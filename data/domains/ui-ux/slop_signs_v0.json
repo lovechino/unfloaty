@@ -1,0 +1,324 @@
+{
+  "_about": "Danh mục dấu hiệu 'AI slop' trong giao diện, mỗi dấu hiệu nối với thuật ngữ giúp tránh nó và một phép đo trên trang đã render. Lời mô tả viết lại, không chép nguồn; 'refs' chỉ là URL tham khảo. 'check' là đặc tả, chưa có code. Ngưỡng là mặc định tạm (threshold_status: provisional), chờ kênh đo slop chốt. 'scoring': 'scored' = được tính vào điểm khi có harness; 'signal_only' = chỉ báo ra cho judge/người chấm, không tự động đánh trượt.",
+  "version": "v0",
+  "signs": [
+    {
+      "id": "violet-gradient",
+      "sign": "Gradient tím/chàm ở hero, nút hoặc chữ tiêu đề",
+      "why": "Màu nhấn mặc định của nhiều bộ mẫu CSS phổ biến, nên mô hình hay lặp lại.",
+      "term_ids": [
+        "color-scheme"
+      ],
+      "group": "color",
+      "check": {
+        "measure": "computed background-image, color của mọi phần tử hiển thị",
+        "fail_when": "có linear/radial-gradient với điểm màu hue 230°–290° và độ bão hoà ≥ 40%"
+      },
+      "refs": [
+        "https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p",
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design",
+        "https://github.com/Leonxlnx/taste-skill (MIT) skills/taste-skill/SKILL.md: cấm violet"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "gradient-headline",
+      "sign": "Chữ tiêu đề tô gradient",
+      "why": "Mẫu trang landing hay gặp.",
+      "term_ids": [
+        "color-scheme"
+      ],
+      "group": "color",
+      "check": {
+        "measure": "h1–h3 có background-clip: text và background-image gradient",
+        "fail_when": "có ở tiêu đề chính mà yêu cầu không nhắc"
+      },
+      "refs": [
+        "https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p",
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "default-font-only",
+      "sign": "Chỉ dùng một font mặc định (Inter, system-ui) cho mọi thứ",
+      "why": "Lựa chọn trung bình của dữ liệu huấn luyện, không phải chọn cho nội dung.",
+      "term_ids": [
+        "type-scale",
+        "swiss-style"
+      ],
+      "group": "typography",
+      "check": {
+        "measure": "tập font-family đầu tiên đã nạp của mọi phần tử chữ",
+        "fail_when": "chỉ một họ font và thuộc {Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial} khi yêu cầu có nói tới thương hiệu hay phong cách",
+        "note": "Không phải lỗi tự thân; chỉ là tín hiệu, cần người chấm."
+      },
+      "refs": [
+        "https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p",
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "signal_only"
+    },
+    {
+      "id": "no-type-scale",
+      "sign": "Quá nhiều cỡ chữ, không theo tỉ lệ",
+      "why": "Mỗi khối được chỉnh cỡ riêng.",
+      "term_ids": [
+        "type-scale"
+      ],
+      "group": "typography",
+      "check": {
+        "measure": "tập font-size đã tính (px) của chữ hiển thị",
+        "fail_when": "> 7 cỡ khác nhau, hoặc tỉ lệ giữa hai cỡ liền kề lệch nhau > 15%"
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "long-lines",
+      "sign": "Đoạn văn chạy dài cả màn hình",
+      "why": "Không đặt độ rộng tối đa cho khối chữ.",
+      "term_ids": [
+        "line-length"
+      ],
+      "group": "typography",
+      "check": {
+        "measure": "số ký tự mỗi dòng của đoạn văn ở 1440 px (đo bằng Range.getClientRects)",
+        "fail_when": "trung vị > 90 ký tự"
+      },
+      "refs": [],
+      "scoring": "scored"
+    },
+    {
+      "id": "low-contrast-text",
+      "sign": "Chữ xám nhạt trên nền trắng",
+      "why": "Kiểu 'tinh tế' mặc định, hỏng khả năng đọc.",
+      "term_ids": [
+        "color-contrast (#9)"
+      ],
+      "group": "color",
+      "check": {
+        "measure": "tỉ lệ tương phản WCAG giữa color và nền thực tế",
+        "fail_when": "< 4.5:1 cho chữ thường, < 3:1 cho chữ lớn"
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design",
+        "https://github.com/Leonxlnx/taste-skill (MIT) look.mjs đo tương phản"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "centered-everything",
+      "sign": "Căn giữa gần như mọi khối chữ",
+      "why": "Bố cục đối xứng mặc định.",
+      "term_ids": [
+        "typographic-alignment",
+        "grid-system"
+      ],
+      "group": "layout",
+      "check": {
+        "measure": "text-align của các đoạn ≥ 3 dòng",
+        "fail_when": "> 50% đoạn nhiều dòng căn giữa"
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "three-identical-cards",
+      "sign": "Hàng ba thẻ giống hệt nhau (biểu tượng, tiêu đề, một câu)",
+      "why": "Cấu trúc trang landing phổ biến nhất.",
+      "term_ids": [
+        "grid-system",
+        "visual-hierarchy (#9)"
+      ],
+      "group": "layout",
+      "check": {
+        "measure": "nhóm ≥ 3 phần tử anh em cùng kích thước ±2 px và cùng cấu trúc DOM",
+        "fail_when": "có ở trang mà yêu cầu không xin danh sách tính năng",
+        "note": "Tín hiệu, cần người chấm."
+      },
+      "refs": [
+        "https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p",
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "signal_only"
+    },
+    {
+      "id": "uniform-radius-shadow",
+      "sign": "Mọi thứ cùng bo góc lớn và bóng mờ nhẹ",
+      "why": "Giá trị mặc định của bộ tiện ích CSS.",
+      "term_ids": [
+        "design-system",
+        "flat-design"
+      ],
+      "group": "components",
+      "check": {
+        "measure": "border-radius và box-shadow đã tính trên khối, nút, ảnh",
+        "fail_when": "≥ 80% phần tử có cùng radius ≥ 8 px và có bóng, khi yêu cầu không xin"
+      },
+      "refs": [
+        "https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p",
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "off-scale-spacing",
+      "sign": "Khoảng cách số lẻ, không theo thang",
+      "why": "Mỗi chỗ chỉnh tay.",
+      "term_ids": [
+        "design-token",
+        "grid-system"
+      ],
+      "group": "layout",
+      "check": {
+        "measure": "margin, padding, gap đã tính",
+        "fail_when": "> 20% giá trị không chia hết cho 4 px"
+      },
+      "refs": [],
+      "scoring": "scored"
+    },
+    {
+      "id": "glass-everywhere",
+      "sign": "Kính mờ (backdrop-filter) trên nhiều khối",
+      "why": "Hiệu ứng 'hiện đại' dùng tràn lan.",
+      "term_ids": [
+        "glassmorphism"
+      ],
+      "group": "effects",
+      "check": {
+        "measure": "số phần tử có backdrop-filter khác none",
+        "fail_when": "> 2 phần tử, hoặc chữ trên khối mờ có tương phản < 4.5:1"
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "fade-on-scroll",
+      "sign": "Mọi phần hiện dần khi cuộn",
+      "why": "Hiệu ứng mặc định của nhiều mẫu.",
+      "term_ids": [
+        "reduced-motion (#9)"
+      ],
+      "group": "motion",
+      "check": {
+        "measure": "số section có opacity/transform thay đổi khi vào viewport; với prefers-reduced-motion",
+        "fail_when": "mọi section đều có, hoặc vẫn chạy khi reduced-motion"
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design",
+        "https://github.com/Leonxlnx/taste-skill (MIT) SKILL.md cấm fade-in mọi section"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "emoji-icons",
+      "sign": "Emoji làm biểu tượng giao diện",
+      "why": "Nhanh hơn chọn bộ icon.",
+      "term_ids": [
+        "design-system"
+      ],
+      "group": "components",
+      "check": {
+        "measure": "ký tự emoji (Extended_Pictographic) ở vị trí icon: nút, tiêu đề thẻ, mục danh sách",
+        "fail_when": "có"
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "filler-content",
+      "sign": "Lorem ipsum, tên và số liệu giả, lời khen bịa",
+      "why": "Mô hình lấp chỗ trống bằng nội dung mẫu.",
+      "term_ids": [
+        "filler-text"
+      ],
+      "group": "content",
+      "check": {
+        "measure": "văn bản hiển thị khớp mẫu: lorem ipsum, John/Jane Doe, example.com, 555-, số liệu và trích dẫn không có trong yêu cầu",
+        "fail_when": "có"
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design",
+        "https://github.com/Leonxlnx/taste-skill (MIT) SKILL.md cấm nội dung bịa"
+      ],
+      "scoring": "scored"
+    },
+    {
+      "id": "generic-imagery",
+      "sign": "Ảnh kho, khối 3D trừu tượng thay cho sản phẩm thật",
+      "why": "Không có ảnh thật nên vẽ cho có.",
+      "term_ids": [
+        "stock-photography"
+      ],
+      "group": "imagery",
+      "check": {
+        "measure": "ảnh/hình nền ở hero và khu sản phẩm",
+        "fail_when": "hình trừu tượng hoặc ảnh người chung chung ở chỗ yêu cầu nói về sản phẩm cụ thể",
+        "note": "Khó đo tự động; cần người chấm."
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design",
+        "https://github.com/Leonxlnx/taste-skill (MIT) SKILL.md cấm ảnh kho giả làm ảnh khách hàng"
+      ],
+      "scoring": "signal_only"
+    },
+    {
+      "id": "caps-no-tracking",
+      "sign": "Chữ in hoa nhỏ không nới khoảng",
+      "why": "Không tinh chỉnh chữ.",
+      "term_ids": [
+        "letter-spacing"
+      ],
+      "group": "typography",
+      "check": {
+        "measure": "phần tử text-transform: uppercase và cỡ ≤ 14 px",
+        "fail_when": "letter-spacing ≤ 0"
+      },
+      "refs": [],
+      "scoring": "scored"
+    },
+    {
+      "id": "heading-widow",
+      "sign": "Tiêu đề rơi một từ xuống dòng cuối",
+      "why": "Không xử lý chia dòng.",
+      "term_ids": [
+        "widows-orphans"
+      ],
+      "group": "typography",
+      "check": {
+        "measure": "số từ ở dòng cuối của h1–h3 tại 1440, 768, 390 px",
+        "fail_when": "dòng cuối có 1 từ ở bất kỳ độ rộng nào"
+      },
+      "refs": [],
+      "scoring": "scored"
+    },
+    {
+      "id": "generic-hero",
+      "sign": "Hero mặc định: nhãn nhỏ, tiêu đề lớn, hai nút",
+      "why": "Cấu trúc trung bình của trang landing.",
+      "term_ids": [
+        "visual-hierarchy (#9)"
+      ],
+      "group": "layout",
+      "check": {
+        "measure": "cấu trúc khối đầu trang",
+        "fail_when": "đúng mẫu trên khi yêu cầu nói rõ nội dung khác",
+        "note": "Tín hiệu, cần người chấm."
+      },
+      "refs": [
+        "https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design"
+      ],
+      "scoring": "signal_only"
+    }
+  ],
+  "threshold_status": "provisional"
+}

@@ -1,0 +1,2045 @@
+{
+  "version": "v0",
+  "license": "CC BY-SA 4.0",
+  "genre": "ui-ux",
+  "built_from": [
+    "data/domains/ui-ux/candidates_v0.json",
+    "data/domains/ui-ux/candidates_design_v0.json",
+    "data/domains/ui-ux/selection_v0.json"
+  ],
+  "counts": {
+    "total": 45,
+    "sourced": 45,
+    "needs_source": 0,
+    "url_only": 8,
+    "review_status": {
+      "candidate": 8,
+      "accepted": 32,
+      "reserve": 3,
+      "clarify-only": 2
+    }
+  },
+  "terms": [
+    {
+      "id": "debounce",
+      "term": "Debounce",
+      "aliases": [
+        "debouncing"
+      ],
+      "category": "interaction",
+      "definition": "Gom một loạt sự kiện xảy ra dồn dập (gõ phím, đổi kích thước cửa sổ, bấm liên tục) thành một lần xử lý duy nhất: chỉ chạy khi chuỗi sự kiện đã ngừng được một khoảng ngắn.",
+      "vague_phrases": {
+        "vi": [
+          "gõ tìm kiếm mỗi chữ lại tải lại một lần",
+          "ô tìm kiếm giật, gõ không kịp",
+          "gõ nhanh là app lag",
+          "go 1 chu la load 1 lan"
+        ],
+        "en": [
+          "search reloads on every keystroke",
+          "typing in the search box is laggy"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Ví dụ sản phẩm: ô tìm kiếm có gợi ý tự động trên hầu hết trang web lớn (chưa gắn sản phẩm cụ thể vì chưa có nguồn).",
+      "typical_params": {
+        "delay_ms": "200–500"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "debounce",
+          "url": "https://en.wiktionary.org/w/index.php?title=debounce&oldid=93688438",
+          "revid": 93688438,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:21:04.059Z",
+          "evidence": "wiktionary sense (programming, verb)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Debounce (MDN Glossary)",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:21:45.194Z",
+          "content_sha256": "67b13641ac650a315f48fa761cb08bb57f508291720875ed9b38a8e3a7e2c315",
+          "evidence": "term \"debounce\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "throttle",
+      "term": "Throttle",
+      "aliases": [
+        "throttling"
+      ],
+      "category": "interaction",
+      "definition": "Giới hạn một hàm chỉ được chạy tối đa một lần trong mỗi khoảng thời gian cố định, dù sự kiện kích hoạt nó (cuộn, kéo, di chuột) bắn ra liên tục.",
+      "vague_phrases": {
+        "vi": [
+          "cuộn trang bị giật",
+          "kéo thả thì máy nóng và lag",
+          "di chuột qua là trang chạy chậm",
+          "cuon trang bi khung"
+        ],
+        "en": [
+          "scrolling is janky",
+          "dragging makes the page lag"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Kỹ thuật bên trong code, người dùng chỉ thấy kết quả (cuộn mượt hơn); chưa gắn sản phẩm cụ thể.",
+      "typical_params": {
+        "interval_ms": "16–250"
+      },
+      "notes": "Hay bị nhầm với debounce: throttle chạy đều đặn trong lúc sự kiện còn diễn ra, debounce chỉ chạy khi sự kiện đã dừng.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Throttle (MDN Glossary)",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Throttle",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:21:46.391Z",
+          "content_sha256": "93e3d7e864a37381192a156bde38b7fcfdd6e50173685231fc1c150cdc536c32",
+          "evidence": "term \"throttle\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "reserve"
+    },
+    {
+      "id": "optimistic-ui",
+      "term": "Optimistic UI",
+      "aliases": [
+        "optimistic update",
+        "optimistic response"
+      ],
+      "category": "feedback",
+      "definition": "Cập nhật giao diện ngay khi người dùng thao tác, giả định yêu cầu gửi lên máy chủ sẽ thành công; nếu máy chủ báo lỗi thì hoàn lại trạng thái cũ và thông báo.",
+      "vague_phrases": {
+        "vi": [
+          "bấm thích phải chờ một lúc mới đổi màu",
+          "app phản hồi chậm dù mạng nhanh",
+          "gửi tin nhắn mà nó cứ quay quay",
+          "bam like cho lau moi hien"
+        ],
+        "en": [
+          "the like button takes a second to respond",
+          "the app feels slow even on fast internet"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Ví dụ sản phẩm: nút thích/tim trên các mạng xã hội (chưa có nguồn nêu tên sản phẩm cụ thể).",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Optimistic mutation results",
+          "publisher": "Apollo GraphQL (tài liệu Apollo Client)",
+          "url": "https://www.apollographql.com/docs/react/performance/optimistic-ui",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:21:47.490Z",
+          "content_sha256": "6931c8c673b565fa05e0a506308c7887dc6656c69e8546cd364303e4f01c71ab",
+          "evidence": "term \"optimistic ui\" found on page (URL only)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "useOptimistic",
+          "publisher": "React (tài liệu chính thức)",
+          "url": "https://react.dev/reference/react/useOptimistic",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:21:49.084Z",
+          "content_sha256": "bf76ff2033a58c617ec0f810a1ddb8eb952a745d8f6dddb19c1195dad30fe936",
+          "evidence": "term \"optimistic\" found on page (URL only)",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "skeleton-screen",
+      "term": "Skeleton screen",
+      "aliases": [
+        "skeleton loader",
+        "content placeholder"
+      ],
+      "category": "feedback",
+      "definition": "Khung giữ chỗ màu nhạt có hình dạng gần giống nội dung sắp hiện (khối ảnh, dòng chữ), hiện trong lúc tải để người dùng thấy bố cục ngay thay vì một trang trống.",
+      "vague_phrases": {
+        "vi": [
+          "lúc tải trang trắng xoá",
+          "nội dung hiện ra cái bụp, giật mắt",
+          "mở app phải nhìn màn hình trống",
+          "trang load trang tron"
+        ],
+        "en": [
+          "the page is blank while loading",
+          "content pops in all at once"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn (NN/g) khuyên dùng cho tải cả trang khoảng 2–10 giây; dưới 1 giây không cần, trên 10 giây nên dùng thanh tiến trình.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Skeleton Screens 101",
+          "publisher": "Nielsen Norman Group",
+          "url": "https://www.nngroup.com/articles/skeleton-screens/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:21:50.294Z",
+          "content_sha256": "09a1242eca893db064c247dc5512fe5cbbe115a7d375564c93bb963781e1d866",
+          "evidence": "term \"skeleton screen\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "throbber",
+      "term": "Throbber",
+      "aliases": [
+        "loading spinner",
+        "spinner",
+        "activity indicator"
+      ],
+      "category": "feedback",
+      "definition": "Biểu tượng chuyển động lặp lại báo rằng chương trình đang bận xử lý, nhưng không cho biết đã xong bao nhiêu phần (khác với thanh tiến trình).",
+      "vague_phrases": {
+        "vi": [
+          "bấm xong không biết app có đang chạy không",
+          "tưởng app bị treo",
+          "bấm nút không thấy phản ứng gì",
+          "bam xong ko thay gi"
+        ],
+        "en": [
+          "I can't tell if it's loading or frozen",
+          "nothing happens when I click"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Ví dụ lịch sử trong nguồn: biểu tượng động ở góc trình duyệt NCSA Mosaic, Netscape.",
+      "typical_params": {
+        "show_after_ms": "300–1000"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Throbber",
+          "url": "https://en.wikipedia.org/wiki/Throbber",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:16.819Z",
+          "evidence": "search hit for \"throbber\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "progress-bar",
+      "term": "Progress bar",
+      "aliases": [
+        "progress indicator",
+        "determinate progress"
+      ],
+      "category": "feedback",
+      "definition": "Thanh lấp đầy dần theo phần việc đã hoàn thành của một thao tác dài (tải lên, cài đặt, xuất file), cho người dùng ước được còn bao lâu.",
+      "vague_phrases": {
+        "vi": [
+          "tải file lên không biết còn bao lâu",
+          "cứ quay mãi không biết bao giờ xong",
+          "muốn thấy phần trăm khi upload",
+          "up file ko biet bao gio xong"
+        ],
+        "en": [
+          "no idea how long the upload will take",
+          "it just spins forever"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn sản phẩm cụ thể.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Progress bar",
+          "url": "https://en.wikipedia.org/wiki/Progress_bar",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:10.235Z",
+          "evidence": "search hit for \"progress bar\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "toast",
+      "term": "Toast notification",
+      "aliases": [
+        "toast",
+        "snackbar"
+      ],
+      "category": "feedback",
+      "definition": "Thông báo nhỏ hiện tạm ở rìa màn hình để báo kết quả một thao tác (đã lưu, đã gửi), không chặn người dùng và tự biến mất sau vài giây.",
+      "vague_phrases": {
+        "vi": [
+          "lưu xong không thấy báo gì",
+          "thông báo hiện lên rồi tắt nhanh quá chưa kịp đọc",
+          "muốn hiện chữ 'đã lưu' góc màn hình",
+          "luu xong ko biet da luu chua"
+        ],
+        "en": [
+          "no confirmation after saving",
+          "the message disappears before I can read it"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu ví dụ hệ điều hành: Android, Windows 10, macOS; tên 'snackbar' do Material Design của Google đặt.",
+      "typical_params": {
+        "duration_ms": "4000–10000"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "toast",
+          "url": "https://en.wiktionary.org/w/index.php?title=toast&oldid=96372072",
+          "revid": 96372072,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:21:07.412Z",
+          "evidence": "wiktionary sense (GUI, noun)",
+          "match": "alias"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Pop-up notification",
+          "url": "https://en.wikipedia.org/wiki/Pop-up_notification",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:08.003Z",
+          "evidence": "search hit for \"pop-up notification\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "tooltip",
+      "term": "Tooltip",
+      "aliases": [
+        "hover hint",
+        "hover delay"
+      ],
+      "category": "interaction",
+      "definition": "Ô chữ nhỏ giải thích một phần tử giao diện, hiện ra khi rê chuột (hoặc giữ, hoặc focus bằng bàn phím) lên phần tử đó và ẩn đi khi rời ra.",
+      "vague_phrases": {
+        "vi": [
+          "di chuột vào icon không biết nút làm gì",
+          "chú thích bật lên ngay làm rối mắt",
+          "rê chuột qua mà chú thích nháy liên tục",
+          "icon khong co chu thich"
+        ],
+        "en": [
+          "I don't know what this icon does",
+          "the hint pops up instantly and gets in the way"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Microsoft Word 95 là nơi phổ biến tên gọi; GIMP có tuỳ chọn tắt tooltip.",
+      "typical_params": {
+        "show_delay_ms": "300–700"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Tooltip",
+          "url": "https://en.wikipedia.org/wiki/Tooltip",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:17.936Z",
+          "evidence": "search hit for \"tooltip\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "modal-dialog",
+      "term": "Modal dialog",
+      "aliases": [
+        "modal window",
+        "modal"
+      ],
+      "category": "interaction",
+      "definition": "Cửa sổ nằm trên nội dung chính và chặn mọi thao tác với phần phía sau cho tới khi người dùng xử lý xong hoặc đóng nó; focus bàn phím phải ở trong hộp thoại và trả lại chỗ cũ khi đóng.",
+      "vague_phrases": {
+        "vi": [
+          "mở popup mà trang phía sau vẫn cuộn được",
+          "popup không tắt được bằng phím Esc",
+          "bấm Tab thì nhảy ra ngoài popup",
+          "dong popup xong khong biet dang o dau"
+        ],
+        "en": [
+          "the page behind the popup still scrolls",
+          "Escape doesn't close the popup"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu ví dụ: hộp thoại mở/lưu file, nhập mật khẩu, cảnh báo thao tác không hoàn tác được.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Modal window",
+          "url": "https://en.wikipedia.org/wiki/Modal_window",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:05.807Z",
+          "evidence": "search hit for \"modal window\"",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "focus-indicator",
+      "term": "Focus indicator",
+      "aliases": [
+        "focus ring",
+        "focus outline",
+        "focus-visible"
+      ],
+      "category": "accessibility",
+      "definition": "Dấu hiệu nhìn thấy được (viền, đổi nền) cho biết phần tử nào đang nhận phím bấm, để người dùng bàn phím biết mình đang ở đâu khi nhấn Tab.",
+      "vague_phrases": {
+        "vi": [
+          "bấm Tab không biết đang ở nút nào",
+          "bỏ cái viền xanh khi bấm nút đi",
+          "dùng bàn phím không thấy mình đang chọn gì",
+          "bam tab bi lac"
+        ],
+        "en": [
+          "I can't see where I am when tabbing",
+          "remove the ugly blue outline on buttons"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn sản phẩm cụ thể.",
+      "notes": "Yêu cầu 'bỏ viền xanh' là cách nói mơ hồ hay gặp; cách đúng thường là chỉ hiện viền khi dùng bàn phím (:focus-visible) chứ không xoá hẳn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": ":focus-visible",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/docs/Web/CSS/:focus-visible",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:22:52.428Z",
+          "content_sha256": "89b133adf111ec7d1bc9e36409c487c891a73796db3e6ecad8a2b761d5d1adb0",
+          "evidence": "term \":focus-visible\" found on page (URL only)",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "undo",
+      "term": "Undo",
+      "aliases": [
+        "hoàn tác"
+      ],
+      "category": "interaction",
+      "definition": "Thao tác đảo ngược thay đổi vừa làm, đưa dữ liệu về trạng thái trước đó; thường đi kèm một nút 'Hoàn tác' ngay sau thao tác dễ nhầm như xoá.",
+      "vague_phrases": {
+        "vi": [
+          "lỡ tay xoá là mất luôn",
+          "xoá nhầm không lấy lại được",
+          "muốn có nút quay lại bước trước",
+          "xoa nham mat luon"
+        ],
+        "en": [
+          "I deleted it by accident and can't get it back",
+          "there's no way to go back a step"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn sản phẩm cụ thể.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "undo",
+          "url": "https://en.wiktionary.org/w/index.php?title=undo&oldid=95937589",
+          "revid": 95937589,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:21:08.486Z",
+          "evidence": "wiktionary sense (computing, noun)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "autosave",
+      "term": "Autosave",
+      "aliases": [
+        "auto-save",
+        "draft saving"
+      ],
+      "category": "interaction",
+      "definition": "Tự lưu phần việc đang làm định kỳ hoặc sau mỗi thay đổi, để không mất dữ liệu khi trình duyệt tắt, mất mạng hay lỡ tải lại trang.",
+      "vague_phrases": {
+        "vi": [
+          "đang gõ lỡ tải lại trang mất hết",
+          "mất mạng là mất bài đang viết",
+          "quên bấm lưu là toi",
+          "dang viet thi out ra mat het"
+        ],
+        "en": [
+          "I lost everything when the page reloaded",
+          "I forgot to hit save and lost my work"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu ví dụ: Microsoft Office, OneDrive.",
+      "typical_params": {
+        "interval_ms": "2000–30000"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Autosave",
+          "url": "https://en.wikipedia.org/wiki/Autosave",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:18:52.504Z",
+          "evidence": "search hit for \"autosave\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "lazy-loading",
+      "term": "Lazy loading",
+      "aliases": [
+        "deferred loading"
+      ],
+      "category": "performance",
+      "definition": "Chỉ tải ảnh, video hay phần nội dung khi người dùng sắp cuộn tới, thay vì tải tất cả ngay lúc mở trang.",
+      "vague_phrases": {
+        "vi": [
+          "trang nhiều ảnh mở lâu quá",
+          "vào trang phải chờ tải hết ảnh",
+          "web nặng, điện thoại mở chậm",
+          "trang nhieu anh load lau"
+        ],
+        "en": [
+          "the page with lots of images loads slowly",
+          "it takes forever to open on my phone"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nhắc thuộc tính HTML loading=\"lazy\"; chưa gắn sản phẩm cụ thể.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Lazy loading",
+          "url": "https://en.wikipedia.org/wiki/Lazy_loading",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:04.659Z",
+          "evidence": "search hit for \"lazy loading\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "reserve"
+    },
+    {
+      "id": "infinite-scroll",
+      "term": "Infinite scroll",
+      "aliases": [
+        "infinite scrolling",
+        "endless scrolling"
+      ],
+      "category": "navigation",
+      "definition": "Tự tải thêm nội dung và nối vào cuối danh sách khi người dùng cuộn gần tới đáy, thay cho việc chia thành các trang có nút chuyển.",
+      "vague_phrases": {
+        "vi": [
+          "muốn kéo xuống cuối là tự hiện thêm bài",
+          "bấm sang trang 2, 3 phiền quá",
+          "kéo mãi không tới được chân trang",
+          "keo xuong tu load them"
+        ],
+        "en": [
+          "load more posts when I reach the bottom",
+          "I can never reach the footer"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Windows Live Image Search (sau là Bing) là sản phẩm đầu tiên dùng, năm 2006.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "infinite scroll",
+          "url": "https://en.wiktionary.org/w/index.php?title=infinite_scroll&oldid=93701713",
+          "revid": 93701713,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:21:05.172Z",
+          "evidence": "wiktionary sense (web design, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Infinite scrolling",
+          "url": "https://en.wikipedia.org/wiki/Infinite_scrolling",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:02.456Z",
+          "evidence": "search hit for \"infinite scrolling\"",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "reserve"
+    },
+    {
+      "id": "layout-shift",
+      "term": "Layout shift",
+      "aliases": [
+        "cumulative layout shift",
+        "CLS"
+      ],
+      "category": "performance",
+      "definition": "Hiện tượng các phần tử trên trang bị đẩy sang chỗ khác sau khi đã hiện (do ảnh, quảng cáo, font tải muộn); thường xử lý bằng cách giữ sẵn kích thước cho phần sắp tải.",
+      "vague_phrases": {
+        "vi": [
+          "đang đọc thì chữ bị đẩy xuống",
+          "định bấm nút thì nó nhảy chỗ khác",
+          "trang nhảy lung tung khi đang tải",
+          "bam nham vi nut nhay"
+        ],
+        "en": [
+          "the text jumps while I'm reading",
+          "the button moved right as I clicked it"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chỉ số CLS của Google; nguồn (web.dev) coi CLS ≤ 0,1 là tốt.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Cumulative Layout Shift (CLS)",
+          "publisher": "web.dev (Google)",
+          "url": "https://web.dev/articles/cls",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:22:54.745Z",
+          "content_sha256": "418fcf5df6fd7b8fc588bcfb2ecba2f0a602e5c82ddcd543380e80dd4a17f0f6",
+          "evidence": "term \"cumulative layout shift\" found on page (URL only)",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "fouc",
+      "term": "Flash of unstyled content",
+      "aliases": [
+        "FOUC"
+      ],
+      "category": "performance",
+      "definition": "Khoảnh khắc trang web hiện ra với kiểu chữ và bố cục mặc định của trình duyệt trước khi file CSS tải xong, rồi mới đổi sang giao diện đúng.",
+      "vague_phrases": {
+        "vi": [
+          "mở trang thấy chữ trơn xấu xí một giây rồi mới đẹp",
+          "giao diện nháy lúc mới vào",
+          "trang hien xau roi moi dep"
+        ],
+        "en": [
+          "the page looks broken for a second before styles load",
+          "the site flashes when it opens"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu trình duyệt gặp lỗi: Internet Explorer, Safari, Chrome 50.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Flash of unstyled content",
+          "url": "https://en.wikipedia.org/wiki/Flash_of_unstyled_content",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:18:58.041Z",
+          "evidence": "search hit for \"flash of unstyled content\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "reduced-motion",
+      "term": "Reduced motion",
+      "aliases": [
+        "prefers-reduced-motion"
+      ],
+      "category": "accessibility",
+      "definition": "Tôn trọng cài đặt 'giảm chuyển động' của hệ điều hành: khi người dùng bật, giao diện tắt hoặc làm dịu các hiệu ứng trượt, phóng to, rung, cuộn thị sai.",
+      "vague_phrases": {
+        "vi": [
+          "hiệu ứng chuyển trang làm chóng mặt",
+          "muốn tắt bớt animation cho người dễ say",
+          "trang cứ trượt qua trượt lại nhức mắt",
+          "hieu ung lam chong mat"
+        ],
+        "en": [
+          "the animations make me dizzy",
+          "too much motion on this page"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Tính năng của CSS (media query), có trên các hệ điều hành lớn; chưa gắn sản phẩm cụ thể.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "prefers-reduced-motion",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:22:56.395Z",
+          "content_sha256": "66a16b8c0b177929eb6bdc4821b5955e224323f794da0899cde6479a64135021",
+          "evidence": "term \"prefers-reduced-motion\" found on page (URL only)",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "affordance",
+      "term": "Affordance",
+      "aliases": [
+        "signifier"
+      ],
+      "category": "design-principle",
+      "definition": "Đặc điểm hình thức gợi cho người dùng biết một phần tử làm được gì (nút trông bấm được, thanh trông kéo được) mà không cần giải thích.",
+      "vague_phrases": {
+        "vi": [
+          "nút trông như chữ thường, không ai biết bấm được",
+          "không biết chỗ nào bấm được",
+          "link nhìn không ra là link",
+          "khong biet cho nao bam duoc"
+        ],
+        "en": [
+          "users don't realize it's clickable",
+          "the button doesn't look like a button"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "notes": "'Signifier' là thuật ngữ gần nghĩa (dấu hiệu chỉ ra affordance); để làm alias cho dễ khớp, người duyệt có thể tách riêng.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "affordance",
+          "url": "https://en.wiktionary.org/w/index.php?title=affordance&oldid=91931378",
+          "revid": 91931378,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:21:01.537Z",
+          "evidence": "wiktionary sense (human-machine interaction, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Affordance",
+          "url": "https://en.wikipedia.org/wiki/Affordance",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:18:51.775Z",
+          "evidence": "search hit for \"affordance\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "progressive-disclosure",
+      "term": "Progressive disclosure",
+      "aliases": [
+        "advanced settings",
+        "show more"
+      ],
+      "category": "design-principle",
+      "definition": "Chỉ hiện những lựa chọn cần thiết nhất trước, đẩy tuỳ chọn nâng cao hoặc ít dùng vào một bước sau (nút 'Thêm tuỳ chọn', màn hình phụ) để người mới không bị ngợp.",
+      "vague_phrases": {
+        "vi": [
+          "màn hình cài đặt nhiều lựa chọn quá rối",
+          "người mới nhìn vào là ngợp",
+          "form dài quá không ai điền",
+          "nhieu nut qua roi mat"
+        ],
+        "en": [
+          "the settings screen is overwhelming",
+          "too many options at once"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu hộp thoại in của macOS: vài lựa chọn cơ bản, nút 'Show Details' mở phần nâng cao.",
+      "notes": "Liên quan Hick's law (thời gian chọn tăng theo số lựa chọn); chưa tách thành mục riêng.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Progressive disclosure",
+          "url": "https://en.wikipedia.org/wiki/Progressive_disclosure",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:11.319Z",
+          "evidence": "search hit for \"progressive disclosure\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "touch-target-size",
+      "term": "Touch target size",
+      "aliases": [
+        "target size",
+        "tap target",
+        "hit area"
+      ],
+      "category": "accessibility",
+      "definition": "Kích thước vùng bấm được của một nút hay liên kết (có thể lớn hơn phần nhìn thấy), đủ rộng và đủ cách nhau để bấm trúng bằng ngón tay hay chuột.",
+      "vague_phrases": {
+        "vi": [
+          "nút nhỏ quá bấm trên điện thoại hay trượt",
+          "hay bấm nhầm sang nút bên cạnh",
+          "phải phóng to mới bấm được",
+          "nut be qua bam ko trung"
+        ],
+        "en": [
+          "the buttons are too small to tap",
+          "I keep hitting the wrong button"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "notes": "WCAG 2.2 tiêu chí 2.5.8 (AA) yêu cầu vùng bấm tối thiểu 24×24 CSS px hoặc đủ khoảng cách; 2.5.5 (AAA) là 44×44. Cơ sở lý thuyết: Fitts's law (mục tiêu càng lớn và càng gần thì bấm càng nhanh).",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Fitts's law",
+          "url": "https://en.wikipedia.org/wiki/Fitts's_law",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:18:56.924Z",
+          "evidence": "search hit for \"Fitts's law\"",
+          "match": "related"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Web Content Accessibility Guidelines",
+          "url": "https://en.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:20.170Z",
+          "evidence": "search hit for \"Web Content Accessibility Guidelines\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "visual-hierarchy",
+      "term": "Visual hierarchy",
+      "aliases": [
+        "hierarchy"
+      ],
+      "category": "design-principle",
+      "definition": "Cách sắp xếp kích thước, màu, độ tương phản và vị trí để mắt người xem đi theo đúng thứ tự quan trọng: thứ chính nổi nhất, thứ phụ lùi lại.",
+      "vague_phrases": {
+        "vi": [
+          "giao diện rối mắt, không biết nhìn vào đâu",
+          "cái gì cũng to như nhau",
+          "nút chính không nổi bật",
+          "nhin vao roi mat"
+        ],
+        "en": [
+          "the page is cluttered and confusing",
+          "nothing stands out"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "notes": "'Rối mắt' quá rộng, có thể là hierarchy, whitespace hoặc proximity: đề xuất dùng làm case cần hỏi lại (giống game-feel).",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Visual hierarchy",
+          "url": "https://en.wikipedia.org/wiki/Visual_hierarchy",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:19.053Z",
+          "evidence": "search hit for \"visual hierarchy\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "clarify-only"
+    },
+    {
+      "id": "whitespace",
+      "term": "White space",
+      "aliases": [
+        "negative space",
+        "spacing"
+      ],
+      "category": "layout",
+      "definition": "Khoảng trống có chủ đích giữa và quanh các phần tử (lề, khoảng cách giữa khối, giữa dòng), giúp nội dung dễ đọc và nhóm rõ ràng; không nhất thiết là màu trắng.",
+      "vague_phrases": {
+        "vi": [
+          "giao diện chật chội, các thứ dính vào nhau",
+          "nhìn bị ngợp, thiếu chỗ thở",
+          "chữ sát mép màn hình",
+          "giao dien chat qua"
+        ],
+        "en": [
+          "everything is crammed together",
+          "the layout feels cramped"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "White space (visual arts)",
+          "url": "https://en.wikipedia.org/wiki/White_space_(visual_arts)",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:21.294Z",
+          "evidence": "search hit for \"white space\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "leading",
+      "term": "Line height",
+      "aliases": [
+        "leading",
+        "line spacing"
+      ],
+      "category": "typography",
+      "definition": "Khoảng cách theo chiều dọc giữa các dòng chữ trong một đoạn; quá sát thì mắt dễ đọc nhầm dòng, quá thưa thì đoạn văn rời rạc.",
+      "vague_phrases": {
+        "vi": [
+          "đọc mệt, các dòng dính sát nhau",
+          "đoạn văn dài khó đọc",
+          "chữ lộn dòng khi đọc",
+          "chu dinh nhau kho doc"
+        ],
+        "en": [
+          "the text is hard to read",
+          "lines are too close together"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm typography, không gắn sản phẩm.",
+      "typical_params": {
+        "line_height_ratio": "1.2–1.5"
+      },
+      "notes": "Bài Wikipedia nhắc khuyến nghị của Matthew Butterick: leading khoảng 20–45% cỡ chữ (tức line-height khoảng 1,2–1,45).",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "leading",
+          "url": "https://en.wiktionary.org/w/index.php?title=leading&oldid=92985294",
+          "revid": 92985294,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:21:06.280Z",
+          "evidence": "wiktionary sense (typography, noun)",
+          "match": "alias"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Leading",
+          "url": "https://en.wikipedia.org/wiki/Leading",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:00.257Z",
+          "evidence": "search hit for \"half-leading\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "color-contrast",
+      "term": "Contrast ratio",
+      "aliases": [
+        "color contrast",
+        "text contrast"
+      ],
+      "category": "accessibility",
+      "definition": "Tỉ lệ độ sáng giữa chữ (hoặc biểu tượng) và nền phía sau; tỉ lệ thấp làm chữ khó đọc, nhất là với người thị lực kém hay khi nhìn ngoài nắng.",
+      "vague_phrases": {
+        "vi": [
+          "chữ xám nhạt trên nền trắng khó đọc",
+          "ra ngoài nắng không đọc được",
+          "chữ trắng trên nền vàng nhìn không rõ",
+          "chu mo qua kho doc"
+        ],
+        "en": [
+          "the grey text is hard to read",
+          "I can't read it in sunlight"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm tiếp cận, không gắn sản phẩm.",
+      "notes": "WCAG tiêu chí 1.4.3 (AA): tối thiểu 4.5:1 cho chữ thường, 3:1 cho chữ lớn; 1.4.6 (AAA): 7:1.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Web Content Accessibility Guidelines",
+          "url": "https://en.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:20.170Z",
+          "evidence": "search hit for \"Web Content Accessibility Guidelines\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "responsive-design",
+      "term": "Responsive design",
+      "aliases": [
+        "responsive web design",
+        "mobile-friendly layout"
+      ],
+      "category": "layout",
+      "definition": "Thiết kế bố cục tự co giãn và sắp xếp lại theo bề rộng màn hình (điện thoại, máy tính bảng, máy tính) bằng lưới linh hoạt và media query, thay vì một bản cố định.",
+      "vague_phrases": {
+        "vi": [
+          "mở trên điện thoại bị vỡ giao diện",
+          "phải phóng to mới đọc được trên điện thoại",
+          "trang bị tràn ngang phải kéo qua lại",
+          "giao dien vo tren dt"
+        ],
+        "en": [
+          "the site breaks on my phone",
+          "I have to zoom in to read on mobile"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Audi.com (2001) là trang lớn đầu tiên đổi bố cục theo bề rộng trình duyệt.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Responsive web design",
+          "url": "https://en.wikipedia.org/wiki/Responsive_web_design",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:12.450Z",
+          "evidence": "search hit for \"responsive web design\"",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "breadcrumb",
+      "term": "Breadcrumb",
+      "aliases": [
+        "breadcrumb navigation",
+        "breadcrumbs"
+      ],
+      "category": "navigation",
+      "definition": "Dòng liên kết ngắn thể hiện vị trí của trang hiện tại trong cấu trúc website (Trang chủ › Danh mục › Sản phẩm), cho phép quay lại cấp trên bằng một lần bấm.",
+      "vague_phrases": {
+        "vi": [
+          "vào sâu rồi không biết đang ở đâu",
+          "muốn quay lại danh mục phải bấm back nhiều lần",
+          "lạc trong web",
+          "vao sau roi lac"
+        ],
+        "en": [
+          "I get lost deep in the site",
+          "it's hard to go back up a level"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm điều hướng, không gắn sản phẩm.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Breadcrumb navigation",
+          "url": "https://en.wikipedia.org/wiki/Breadcrumb_navigation",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:18:53.601Z",
+          "evidence": "search hit for \"breadcrumb navigation\"",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "gestalt-proximity",
+      "term": "Law of proximity",
+      "aliases": [
+        "proximity",
+        "gestalt grouping"
+      ],
+      "category": "design-principle",
+      "definition": "Nguyên tắc thị giác: các phần tử đặt gần nhau được hiểu là cùng một nhóm; vì vậy nhãn phải nằm sát ô của nó và các nhóm khác nhau phải cách nhau rõ.",
+      "vague_phrases": {
+        "vi": [
+          "không biết chữ này là nhãn của ô nào",
+          "các nút nằm lộn xộn",
+          "form nhìn như một đống chữ",
+          "nhan nam xa o nhap"
+        ],
+        "en": [
+          "I can't tell which label goes with which field",
+          "the form looks like a wall of text"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguyên tắc nhóm của tâm lý học Gestalt; không gắn sản phẩm.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Principles of grouping",
+          "url": "https://en.wikipedia.org/wiki/Principles_of_grouping",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:09.143Z",
+          "evidence": "search hit for \"principles of grouping\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "dark-pattern",
+      "term": "Dark pattern",
+      "aliases": [
+        "deceptive design"
+      ],
+      "category": "ethics",
+      "definition": "Thiết kế giao diện cố ý đánh lừa hoặc gây khó để người dùng làm điều họ không định làm (đăng ký gói trả phí, khó huỷ, chia sẻ thêm dữ liệu).",
+      "vague_phrases": {
+        "vi": [
+          "làm nút huỷ đăng ký khó thấy thôi",
+          "tự tích sẵn ô đồng ý nhận quảng cáo",
+          "hiện đếm ngược 'sắp hết hàng' cho người ta mua nhanh",
+          "giau nut huy di"
+        ],
+        "en": [
+          "make the cancel button harder to find",
+          "pre-check the marketing consent box"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu nhiều công ty bị phạt hoặc kiện vì dark pattern; không dùng làm ví dụ mẫu.",
+      "notes": "Mục này để agent NHẬN RA và cảnh báo khi người dùng yêu cầu, không phải để cài đặt. Đề xuất dùng làm case kiểu 'cần hỏi lại / từ chối có giải thích'.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Dark pattern",
+          "url": "https://en.wikipedia.org/wiki/Dark_pattern",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:18:54.752Z",
+          "evidence": "search hit for \"dark pattern\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "clarify-only"
+    },
+    {
+      "id": "type-scale",
+      "term": "Type scale",
+      "aliases": [
+        "typographic scale",
+        "modular scale"
+      ],
+      "category": "typography",
+      "definition": "Một bộ cỡ chữ cố định cho cả trang, các cỡ cách nhau theo cùng một tỉ lệ (ví dụ mỗi bậc lớn hơn bậc dưới 1,25 lần). Mọi tiêu đề, đoạn văn, chú thích chỉ được dùng cỡ trong bộ này.",
+      "vague_phrases": {
+        "vi": [
+          "chữ chỗ to chỗ nhỏ lung tung",
+          "tiêu đề với chữ thường nhìn không ăn nhập",
+          "co chu lon nho lon xon",
+          "nhìn rối mắt vì chữ nhiều cỡ quá"
+        ],
+        "en": [
+          "font sizes are all over the place",
+          "the headings don't feel related to the text"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "ratio": "1.2–1.333",
+        "steps": "5–7 cỡ"
+      },
+      "notes": "Khác visual-hierarchy (#9): visual-hierarchy là mục tiêu (người đọc thấy gì trước), type-scale là một cách cài đặt cụ thể cho phần chữ. Nguồn chỉ lưu URL (không phải CC, Spec Network giữ bản quyền); chưa đọc robots.txt, collector sẽ kiểm.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Type Scale (Spec)",
+          "publisher": "Spec Network",
+          "url": "https://spec.fm/specifics/type-scale",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:22:58.757Z",
+          "content_sha256": "521c14bdfd8a321a5130eaf6b0c092eddfa082f71c93fa8b50c3940791b7e256",
+          "evidence": "term \"modular scale\" found on page (URL only)",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "line-length",
+      "term": "Line length",
+      "aliases": [
+        "measure",
+        "characters per line"
+      ],
+      "category": "typography",
+      "definition": "Số ký tự trên một dòng của khối văn bản. Dòng quá dài khiến mắt khó tìm đầu dòng kế tiếp, dòng quá ngắn làm nhịp đọc bị ngắt liên tục; văn bản đọc liền thường giữ khoảng vài chục ký tự mỗi dòng.",
+      "vague_phrases": {
+        "vi": [
+          "đọc bài dài mỏi mắt quá",
+          "chữ chạy tràn hết màn hình",
+          "dong chu dai qua doc bi lac dong",
+          "màn to là chữ kéo dài một mạch"
+        ],
+        "en": [
+          "reading long text is tiring",
+          "the text stretches across the whole screen"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "chars_per_line": "45–75 (đoạn văn), tối đa ~90"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Line length",
+          "url": "https://en.wikipedia.org/wiki/Line_length",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:32.356Z",
+          "evidence": "search hit for \"line length\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Characters per line",
+          "url": "https://en.wikipedia.org/wiki/Characters_per_line",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:23.525Z",
+          "evidence": "search hit for \"characters per line\"",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "letter-spacing",
+      "term": "Letter spacing",
+      "aliases": [
+        "tracking",
+        "letterspacing"
+      ],
+      "category": "typography",
+      "definition": "Khoảng cách đều giữa các ký tự trong cả một đoạn chữ (khác kerning là chỉnh từng cặp). Chữ in hoa và chữ rất nhỏ thường cần nới thêm; chữ tiêu đề rất lớn thường cần siết lại.",
+      "vague_phrases": {
+        "vi": [
+          "chữ in hoa ở menu dính vào nhau",
+          "tiêu đề to mà chữ thưa thớt",
+          "chu in hoa nhin chat choi",
+          "nhãn nhỏ đọc không ra"
+        ],
+        "en": [
+          "the all-caps labels look cramped",
+          "the big headline looks loose"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "uppercase_small": "+0.05em đến +0.12em",
+        "display_large": "−0.01em đến −0.03em"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Letter spacing",
+          "url": "https://en.wikipedia.org/wiki/Letter_spacing",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:31.221Z",
+          "evidence": "search hit for \"letter spacing\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "typographic-alignment",
+      "term": "Typographic alignment",
+      "aliases": [
+        "text alignment",
+        "flush left",
+        "ragged right"
+      ],
+      "category": "typography",
+      "definition": "Cách xếp mép các dòng chữ: căn trái (mép phải lởm chởm), căn giữa, căn phải hoặc căn đều hai bên. Văn bản nhiều dòng đọc dễ nhất khi căn theo đầu dòng; căn giữa hợp với đoạn rất ngắn.",
+      "vague_phrases": {
+        "vi": [
+          "chỗ nào cũng căn giữa nhìn lơ lửng",
+          "đọc đoạn văn căn giữa khó theo dõi",
+          "trang nhìn không có trục",
+          "can giua het nhin loan"
+        ],
+        "en": [
+          "everything is centered and floating",
+          "centered paragraphs are hard to read"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "centered_max_lines": "2–3 dòng"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Typographic alignment",
+          "url": "https://en.wikipedia.org/wiki/Typographic_alignment",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:38.990Z",
+          "evidence": "search hit for \"typographic alignment\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "grid-system",
+      "term": "Grid system",
+      "aliases": [
+        "layout grid",
+        "typographic grid",
+        "column grid"
+      ],
+      "category": "layout",
+      "definition": "Khung cột và khoảng cách cố định mà mọi khối nội dung bám vào. Nhờ lưới, mép các khối thẳng hàng với nhau và khoảng trống lặp lại có quy luật thay vì đặt theo cảm tính.",
+      "vague_phrases": {
+        "vi": [
+          "các khối lệch nhau một chút nhìn khó chịu",
+          "bố cục lộn xộn không thẳng hàng",
+          "moi khoi mot kieu le",
+          "nhìn không có trật tự"
+        ],
+        "en": [
+          "things don't line up",
+          "the layout feels random"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "columns": "12 (desktop), 4–6 (mobile)",
+        "gutter": "16–32 px"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Grid (graphic design)",
+          "url": "https://en.wikipedia.org/wiki/Grid_(graphic_design)",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:30.136Z",
+          "evidence": "search hit for \"grid graphic design\"",
+          "match": "related"
+        },
+        {
+          "source": "wikipedia",
+          "title": "International Typographic Style",
+          "url": "https://en.wikipedia.org/wiki/International_Typographic_Style",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:22.400Z",
+          "evidence": "search hit for \"Swiss style\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "color-scheme",
+      "term": "Color scheme",
+      "aliases": [
+        "colour scheme",
+        "color palette",
+        "palette"
+      ],
+      "category": "color",
+      "definition": "Bộ màu được chọn có chủ đích cho cả giao diện: thường một màu nền trung tính, một màu chữ, một màu nhấn và vài sắc độ của chúng. Mọi màu xuất hiện trên trang đều thuộc bộ này.",
+      "vague_phrases": {
+        "vi": [
+          "màu mè quá",
+          "nhìn như cầu vồng",
+          "mau sac lung tung",
+          "trông như mẫu AI, tím tím xanh xanh"
+        ],
+        "en": [
+          "too many colors",
+          "it looks like every AI template, purple everywhere"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "accent_hues": "1 (tối đa 2)",
+        "neutrals": "3–6 sắc độ"
+      },
+      "notes": "Màu tím/chàm làm gradient là dấu hiệu 'AI slop' hay gặp (mặc định indigo của nhiều bộ mẫu). Xem slop_signs_v0.json.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Color scheme",
+          "url": "https://en.wikipedia.org/wiki/Color_scheme",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:24.583Z",
+          "evidence": "search hit for \"color scheme\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "tint-shade",
+      "term": "Tint and shade",
+      "aliases": [
+        "tint",
+        "shade",
+        "tone",
+        "tonal scale"
+      ],
+      "category": "color",
+      "definition": "Biến thể của một màu: pha với trắng (tint), với đen (shade) hoặc với xám (tone). Dùng các biến thể của chính màu nhấn cho nền, viền, trạng thái hover thay vì thêm màu mới.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có nền nhạt hơn mà thêm màu khác vào nhìn lạc tông",
+          "hover đổi sang màu khác hẳn",
+          "mau nen voi mau nut khong ton nhau"
+        ],
+        "en": [
+          "the hover color doesn't match",
+          "the light background clashes with the button"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "steps": "9–11 bậc từ nhạt tới đậm"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Tint, shade and tone",
+          "url": "https://en.wikipedia.org/wiki/Tint%2C_shade_and_tone",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:23:30.696Z",
+          "evidence": "search hit for \"tints and shades\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "design-system",
+      "term": "Design system",
+      "aliases": [
+        "design language",
+        "component library",
+        "UI kit"
+      ],
+      "category": "system",
+      "definition": "Bộ quy tắc và thành phần dùng chung (màu, chữ, khoảng cách, bo góc, nút, ô nhập...) để mọi màn hình nhìn và hoạt động nhất quán. Thành phần mới được ghép từ bộ có sẵn thay vì tự chế từng chỗ.",
+      "vague_phrases": {
+        "vi": [
+          "nút chỗ này bo tròn chỗ kia vuông",
+          "mỗi trang một kiểu",
+          "nhìn chắp vá",
+          "moi cho mot style"
+        ],
+        "en": [
+          "every page looks different",
+          "the buttons don't match"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Giá trị cụ thể của design system thường ghi thành design token (biến CSS).",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Design system",
+          "url": "https://en.wikipedia.org/wiki/Design_system",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:23:49.583Z",
+          "evidence": "search hit for \"design tokens\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "design-token",
+      "term": "Design token",
+      "aliases": [
+        "design tokens",
+        "CSS custom properties for design"
+      ],
+      "category": "system",
+      "definition": "Tên đặt cho một giá trị thiết kế (màu nhấn, cỡ chữ bậc 3, khoảng cách 16 px, bo góc nhỏ) để code dùng tên thay vì gõ số. Đổi một token là đổi đồng loạt mọi chỗ dùng nó.",
+      "vague_phrases": {
+        "vi": [
+          "muốn đổi màu chủ đạo mà phải sửa cả trăm chỗ",
+          "khoảng cách mỗi chỗ một số lẻ",
+          "so le 13px 17px khap noi"
+        ],
+        "en": [
+          "changing the brand color means editing everything",
+          "spacing values are all different"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "spacing_scale": "bội số của 4 hoặc 8 px"
+      },
+      "notes": "Nguồn: Design Tokens Format Module 2025.10 của W3C Design Tokens Community Group, chỉ lưu URL (giấy phép W3C Community Final Specification Agreement, không phải CC); chưa đọc robots.txt, collector sẽ kiểm.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Design Tokens Format Module 2025.10",
+          "publisher": "W3C Design Tokens Community Group",
+          "url": "https://w3c.github.io/cg-reports/design-tokens/CG-FINAL-format-20251028/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-23T13:23:00.214Z",
+          "content_sha256": "2d7287f0f842f31ee4af8b154ccbe721e94735962197365778965775f117ef5b",
+          "evidence": "term \"design token\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "swiss-style",
+      "term": "International Typographic Style",
+      "aliases": [
+        "Swiss style",
+        "Swiss design"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách thiết kế đồ hoạ lấy lưới chặt chẽ, chữ không chân, căn trái mép phải lởm chởm và khoảng trống làm nền tảng; trang trí rất ít, chữ và bố cục tự tạo nhịp.",
+      "vague_phrases": {
+        "vi": [
+          "muốn kiểu hiện đại mà nghiêm túc, nhiều chữ",
+          "kiểu tối giản như poster châu Âu",
+          "hien dai nhung khong phai kieu kinh mo"
+        ],
+        "en": [
+          "modern but serious, typography-led",
+          "a clean European poster look"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Một trong các hướng khi người dùng nói 'hiện đại' (xem vague_asks_v0.json).",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "International Typographic Style",
+          "url": "https://en.wikipedia.org/wiki/International_Typographic_Style",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:22.400Z",
+          "evidence": "search hit for \"Swiss style\"",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "flat-design",
+      "term": "Flat design",
+      "aliases": [],
+      "category": "visual-style",
+      "definition": "Phong cách giao diện bỏ bóng đổ, chuyển sắc và hiệu ứng nổi khối; dùng mảng màu phẳng, hình đơn giản và chữ rõ. Cần dấu hiệu khác (màu, viền) để người dùng vẫn nhận ra cái gì bấm được.",
+      "vague_phrases": {
+        "vi": [
+          "bỏ hết bóng đổ cho phẳng",
+          "nhìn sạch kiểu app điện thoại mới",
+          "phang phang thoi, dung noi khoi"
+        ],
+        "en": [
+          "make it flat",
+          "no shadows, simple shapes"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Rủi ro: nút phẳng quá mất affordance (#9).",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Flat design",
+          "url": "https://en.wikipedia.org/wiki/Flat_design",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:27.936Z",
+          "evidence": "search hit for \"flat design\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "skeuomorphism",
+      "term": "Skeuomorphism",
+      "aliases": [
+        "skeuomorph",
+        "skeuomorphic design"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách mô phỏng vật thật (da, gỗ, nút bấm nổi, giấy) trong giao diện để gợi cách dùng quen thuộc. Thường là hướng ngược với flat design.",
+      "vague_phrases": {
+        "vi": [
+          "làm cho giống đồ thật",
+          "nút nhìn như nút bấm thật",
+          "kiểu iOS ngày xưa"
+        ],
+        "en": [
+          "make it look like the real thing",
+          "old-school iOS look"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Skeuomorph",
+          "url": "https://en.wikipedia.org/wiki/Skeuomorph",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:35.688Z",
+          "evidence": "search hit for \"skeuomorph\"",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "neumorphism",
+      "term": "Neumorphism",
+      "aliases": [
+        "soft UI",
+        "neomorphism"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách nút và thẻ trông như nổi lên hoặc lõm vào cùng mặt nền, nhờ cặp bóng sáng và tối nhẹ, gần như không có viền hay màu tương phản. Dễ có độ tương phản thấp.",
+      "vague_phrases": {
+        "vi": [
+          "kiểu nút nổi mềm mềm cùng màu nền",
+          "nhìn như nặn từ đất sét",
+          "noi mem cung mau nen"
+        ],
+        "en": [
+          "soft extruded buttons",
+          "everything the same color but raised"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Hay hỏng độ tương phản (color-contrast, #9) và khó nhận ra nút đang bấm.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Neumorphism",
+          "url": "https://en.wikipedia.org/wiki/Neumorphism",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:34.546Z",
+          "evidence": "search hit for \"neumorphism\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "glassmorphism",
+      "term": "Glassmorphism",
+      "aliases": [
+        "frosted glass UI"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách lớp kính mờ: khung bán trong suốt, làm nhoè phần phía sau, viền sáng mảnh. Đẹp khi có nền nhiều màu phía sau và dùng ít; dùng khắp nơi thì chữ trên nền nhoè khó đọc.",
+      "vague_phrases": {
+        "vi": [
+          "chỗ nào cũng mờ mờ trong suốt đọc không ra",
+          "kiểu kính mờ của Apple",
+          "nen mo mo doc khong duoc chu"
+        ],
+        "en": [
+          "everything is blurry and translucent",
+          "frosted glass everywhere"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "blur": "8–24 px",
+        "dùng cho": "lớp nổi (menu, hộp thoại), không cho cả trang"
+      },
+      "notes": "Dùng tràn lan là dấu hiệu 'AI slop' (slop_signs_v0.json).",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glassmorphism",
+          "url": "https://en.wikipedia.org/wiki/Glassmorphism",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:28.992Z",
+          "evidence": "search hit for \"glassmorphism\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "filler-text",
+      "term": "Filler text",
+      "aliases": [
+        "placeholder text",
+        "lorem ipsum",
+        "dummy content"
+      ],
+      "category": "content",
+      "definition": "Nội dung tạm để giữ chỗ khi chưa có nội dung thật: lorem ipsum, tên giả, số liệu và lời khen bịa. Để lại trên trang thật làm trang trông giả và có thể gây hiểu lầm.",
+      "vague_phrases": {
+        "vi": [
+          "trang nhìn giả quá, như trang mẫu",
+          "còn mấy chữ tiếng La-tinh",
+          "so lieu voi danh gia nhin bia",
+          "toàn John Doe với example.com"
+        ],
+        "en": [
+          "it looks like a template",
+          "there's still placeholder text"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Không thay bằng nội dung bịa khác; thay bằng nội dung thật hoặc chỗ trống được đánh dấu rõ.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Lorem ipsum",
+          "url": "https://en.wikipedia.org/wiki/Lorem_ipsum",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:33.464Z",
+          "evidence": "search hit for \"lorem ipsum\"",
+          "match": "alias"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Filler text",
+          "url": "https://en.wikipedia.org/wiki/Filler_text",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:26.837Z",
+          "evidence": "search hit for \"filler text\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "stock-photography",
+      "term": "Stock photography",
+      "aliases": [
+        "stock photo",
+        "stock image"
+      ],
+      "category": "content",
+      "definition": "Ảnh mua sẵn hoặc lấy từ kho chung, không phải ảnh của chính sản phẩm, con người hay địa điểm. Dùng thay cho ảnh thật làm trang trông chung chung và có thể khiến người xem hiểu sai.",
+      "vague_phrases": {
+        "vi": [
+          "ảnh nhìn chung chung như ảnh mạng",
+          "người trong ảnh không phải nhân viên mình",
+          "anh minh hoa nhin gia tran"
+        ],
+        "en": [
+          "the photos look generic",
+          "those people don't work here"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Hình 3D trừu tượng, khối trôi nổi do AI vẽ cũng thuộc nhóm hình minh hoạ chung chung.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Stock photography",
+          "url": "https://en.wikipedia.org/wiki/Stock_photography",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:36.780Z",
+          "evidence": "search hit for \"stock photography\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "widows-orphans",
+      "term": "Widows and orphans",
+      "aliases": [
+        "widow",
+        "orphan",
+        "runt"
+      ],
+      "category": "typography",
+      "definition": "Dòng cuối của đoạn hoặc tiêu đề chỉ còn trơ một từ, hoặc một dòng lẻ bị tách sang cột/trang khác. Với tiêu đề trên web, thường xử lý bằng chia dòng cân bằng hoặc gắn hai từ cuối với nhau.",
+      "vague_phrases": {
+        "vi": [
+          "tiêu đề xuống dòng còn trơ một chữ",
+          "dòng cuối lẻ loi một từ",
+          "tieu de bi rot 1 chu"
+        ],
+        "en": [
+          "the headline wraps with one word alone",
+          "a single word on the last line"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "min_words_last_line": "2"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Widows and orphans",
+          "url": "https://en.wikipedia.org/wiki/Widows_and_orphans",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-23T13:19:40.106Z",
+          "evidence": "search hit for \"widows and orphans\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    }
+  ]
+}

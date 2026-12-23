@@ -1,0 +1,212 @@
+{
+  "_about": "Nội dung bổ sung cho skill/pack (không dùng trong build-glossary): định nghĩa tiếng Anh, cách cài bằng lời, lỗi hay gặp, khi nào cần hỏi lại, thuật ngữ liên quan. Viết lại từ glossary và kiến thức chung về lập trình game; KHÔNG lấy từ dataset, test set hay spec của case. Chỉ là gợi ý, không có nguồn riêng. lab/pack/build-pack.mjs ghép file này vào pack theo id.",
+  "version": "v0",
+  "license": "CC BY-SA 4.0",
+  "notes": {
+    "coyote-time": {
+      "definition_en": "A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.",
+      "how_to": [
+        "Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.",
+        "Allow a grounded jump while the timer is still running, then clear it immediately so the grace jump cannot be reused.",
+        "Do not start the grace period when the character left the ground by jumping."
+      ],
+      "pitfalls": [
+        "Granting the grace period after a jump turns it into a free double jump.",
+        "Never clearing the timer lets the player jump long after falling.",
+        "Off-by-one counting: decrementing before checking shortens the window by one frame; state the window as frames at a fixed step rate, not 'about 0.1 s'.",
+        "Counting the window in frames on a variable frame rate makes it depend on the machine; count in fixed steps or milliseconds."
+      ],
+      "ask_when": [
+        "The user only says jumping 'feels bad' or 'unresponsive': ask whether the jump fails near ledges (coyote time) or right before landing (jump buffer)."
+      ],
+      "related": ["jump-buffer", "variable-jump-height"]
+    },
+    "jump-buffer": {
+      "definition_en": "Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.",
+      "how_to": [
+        "When jump is pressed, store a short countdown instead of discarding the press if the character cannot jump yet.",
+        "Each step, if the countdown is still running and the character is now grounded, perform the jump and clear the countdown.",
+        "Let the countdown expire on its own so old presses are not replayed."
+      ],
+      "pitfalls": [
+        "A buffer that never expires makes the character jump unexpectedly on landing.",
+        "Not clearing the buffer after use produces two jumps from one press.",
+        "Combining with coyote time without care can allow a jump in mid-air; each mechanic should consume its own state."
+      ],
+      "ask_when": [
+        "Same as coyote time: ask whether missed jumps happen just before landing or just after leaving a ledge."
+      ],
+      "related": ["coyote-time"]
+    },
+    "variable-jump-height": {
+      "definition_en": "Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.",
+      "how_to": [
+        "When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.",
+        "Only react to the release while rising; releasing on the way down should change nothing.",
+        "Keep the full-height jump unchanged so existing level design still works."
+      ],
+      "pitfalls": [
+        "Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.",
+        "Applying the cut while falling causes a sudden stop in mid-air.",
+        "Reading the button state only on press events misses the release."
+      ],
+      "ask_when": [
+        "'The jump is too high' can mean the user wants a lower fixed jump or short hops on tap: ask which."
+      ],
+      "related": ["coyote-time"]
+    },
+    "wall-jump": {
+      "definition_en": "Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.",
+      "how_to": [
+        "Detect contact with a wall on the left or right while airborne.",
+        "On jump, set an upward velocity and a horizontal velocity away from the wall.",
+        "Briefly reduce horizontal control after the jump so the player cannot immediately cling back to the same wall, unless climbing one wall is intended."
+      ],
+      "pitfalls": [
+        "Allowing a wall jump while also grounded at a wall can launch the character sideways unexpectedly.",
+        "Without a short lock-out, holding toward the wall lets the player climb a single wall forever.",
+        "A wall-contact check that is too strict makes wall jumps fail when the character is a pixel away."
+      ],
+      "ask_when": [
+        "Ask whether the character should also slide down slowly while touching a wall (wall slide) and whether climbing a single wall is allowed."
+      ],
+      "related": ["ledge-grab"]
+    },
+    "ledge-grab": {
+      "definition_en": "When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.",
+      "how_to": [
+        "While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.",
+        "If so, stop movement and snap the character to a hanging position at the edge.",
+        "Offer clear inputs to climb up or drop down, and play a short climb before control returns."
+      ],
+      "pitfalls": [
+        "A detection band that is too large makes the character teleport up ledges.",
+        "Grabbing while moving upward feels wrong; usually only grab while falling.",
+        "Forgetting a way to let go traps the player."
+      ],
+      "ask_when": [
+        "Ask whether the character should climb automatically or wait for an input, and whether grabbing is allowed from any wall or only at platform tops."
+      ],
+      "related": ["wall-jump"]
+    },
+    "animation-priority": {
+      "definition_en": "An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.",
+      "how_to": [
+        "Give each action a committed phase during which new commands are ignored or queued.",
+        "Decide per action which commands may cancel it and when (for example a dodge may cancel only the end of an attack).",
+        "Make the committed phase visible through animation so players can read it."
+      ],
+      "pitfalls": [
+        "Commitment that is too long makes controls feel unresponsive ('I pressed dodge and nothing happened').",
+        "No commitment at all removes risk and weight from attacks.",
+        "Silently dropping inputs during commitment frustrates players; queuing one input usually feels better."
+      ],
+      "ask_when": [
+        "'Controls feel stiff' may mean commitment is too long or input is laggy: ask whether the delay happens during attacks or all the time."
+      ],
+      "related": ["cooldown", "hitstop"]
+    },
+    "delta-time": {
+      "definition_en": "The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.",
+      "how_to": [
+        "Multiply velocities, timers and accelerations by the elapsed time since the last frame instead of assuming a fixed frame duration.",
+        "For physics, prefer a fixed time step (accumulate elapsed time and advance in equal steps) so results are stable.",
+        "In Phaser, use the delta passed to update or rely on the engine's physics, which already accounts for time."
+      ],
+      "pitfalls": [
+        "Moving by a fixed amount per frame makes the game run faster on high refresh rate screens.",
+        "Large deltas after a pause or tab switch can teleport objects; clamp the delta.",
+        "Mixing per-frame and per-second values in the same formula."
+      ],
+      "ask_when": [
+        "Ask whether speed differences appear between machines or monitors (delta time) or only during heavy scenes (performance)."
+      ],
+      "related": []
+    },
+    "hitbox": {
+      "definition_en": "The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.",
+      "how_to": [
+        "Create a separate area for each attack, active only during the frames when the attack should hit.",
+        "Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.",
+        "Draw hitboxes in a debug mode so their size and timing can be tuned."
+      ],
+      "pitfalls": [
+        "Leaving the hitbox active for the whole animation makes attacks hit before or after they visibly connect.",
+        "Not tracking which targets were already hit causes one swing to deal damage every frame.",
+        "Hitboxes that do not follow the character's facing direction."
+      ],
+      "ask_when": [
+        "'My sword misses enemies it clearly touches' may be hitbox size, timing or the target's hurtbox: ask which attack and when."
+      ],
+      "related": ["hitstop", "knockback"]
+    },
+    "hitstop": {
+      "definition_en": "When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.",
+      "how_to": [
+        "On a successful hit, pause the affected objects' movement and animation for a short duration.",
+        "Scale the duration with the strength of the hit.",
+        "Resume exactly where they stopped; do not drop the knockback or damage that the hit applies."
+      ],
+      "pitfalls": [
+        "Freezing with real-time timers while the game is paused can desynchronise animations.",
+        "Too long a freeze makes combat feel sluggish.",
+        "Freezing the whole game also freezes unrelated objects, which may or may not be wanted."
+      ],
+      "ask_when": [
+        "'Hits feel weak' can be fixed by hitstop, screen shake, sound or knockback: ask what is missing, or propose hitstop first."
+      ],
+      "related": ["knockback", "hitbox"]
+    },
+    "knockback": {
+      "definition_en": "The character is pushed back by the force of a hit, usually losing control briefly while being pushed.",
+      "how_to": [
+        "On hit, set a velocity away from the attacker, often with a small upward component.",
+        "Disable or reduce player control for a short time so the push is visible.",
+        "Scale the force with the attack's strength."
+      ],
+      "pitfalls": [
+        "Direction computed from the wrong position (for example the attack's origin instead of the attacker) pushes the wrong way.",
+        "Knockback into a pit can feel unfair; consider level design.",
+        "Applying knockback every frame of overlap launches the target off screen."
+      ],
+      "ask_when": [
+        "Ask whether knockback should apply to the player, enemies or both, and whether it should interrupt the target's actions."
+      ],
+      "related": ["hitstop", "mercy-invincibility"]
+    },
+    "mercy-invincibility": {
+      "definition_en": "After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.",
+      "how_to": [
+        "When the character takes damage, start an invincibility timer and ignore damage while it runs.",
+        "Show it clearly, usually by blinking the sprite.",
+        "Decide whether the character can still hurt enemies or pass through them during this time."
+      ],
+      "pitfalls": [
+        "Forgetting the timer lets touching an enemy remove all health in a moment.",
+        "Too long a window lets players walk through hazards safely.",
+        "Using the same flag for dodge invincibility and post-hit invincibility mixes two different mechanics."
+      ],
+      "ask_when": [
+        "'I lose all my health at once' can mean missing mercy invincibility or damage applied every frame: confirm which."
+      ],
+      "related": ["knockback"]
+    },
+    "cooldown": {
+      "definition_en": "The minimum time a player must wait after using an ability before it can be used again.",
+      "how_to": [
+        "Store the time when the ability becomes available again, and refuse to use it before then.",
+        "Show the remaining time in the interface (an icon that fills or a number).",
+        "Count the time in game time so pausing does not end cooldowns."
+      ],
+      "pitfalls": [
+        "Starting the cooldown when the button is pressed even if the ability failed to fire.",
+        "Using real-time clocks so cooldowns expire while the game is paused.",
+        "No visual feedback, so players think the input was ignored."
+      ],
+      "ask_when": [
+        "Ask whether the limit should be a time wait (cooldown) or a resource such as stamina or mana."
+      ],
+      "related": ["animation-priority"]
+    }
+  }
+}

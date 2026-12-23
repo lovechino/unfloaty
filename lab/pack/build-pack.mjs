@@ -1,0 +1,424 @@
+// Sinh skills/ và pack/ (phần ship cho người dùng) từ glossary đã duyệt. Không sửa tay file trong hai thư mục này: chạy lại script.
+//
+//   npm run build:pack                  # các domain có đủ dữ liệu
+//   npm run build:pack -- --check       # không ghi, báo lỗi nếu pack/ lệch với glossary (dùng được trong CI)
+//
+// Tuỳ chọn: <dir>/pack_notes_v0.json (định nghĩa tiếng Anh, cách cài, lỗi hay gặp, khi nào hỏi lại, liên quan),
+// ghép theo id; chỉ được có mục accepted.
+// Đầu vào mỗi domain: <dir>/glossary_v0.json + <dir>/selection_v0.json. Chỉ lấy mục `accepted`
+// (lựa chọn của người duyệt ngày 2026-12-19); mục `clarify-only` chỉ vào references/clarify.md.
+// Đầu ra (xem docs/skill-pack.md):
+//   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md}, assets/{glossary.json,glossary.schema.json},
+//   scripts/lookup.mjs, LICENSE.md, ATTRIBUTION.md
+//   pack/glossary-<domain>.md   — một file Markdown cho agent không hỗ trợ skill/MCP
+//   pack/templates/agent-snippet.md — khối chèn vào CLAUDE.md / AGENTS.md / rules (giữa marker unfloaty)
+// Không đưa vào pack: raw/, candidates, seed, dataset/case, lời giải, mutant (xem "Pack" trong docs/CLAUDE.md).
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+import { assertNodeVersion, isMainModule } from '../core/node-version.mjs';
+
+const ROOT = join(import.meta.dirname, '..', '..');
+export const SCHEMA_VERSION = '1';
+export const PACK_VERSION = '0.1.0';
+
+/** Cấu hình từng domain. `ready` = có đủ file đầu vào. */
+export const DOMAINS = [
+  {
+    domain: 'game',
+    dir: 'data/glossary',
+    skill: 'unfloaty',
+    title: 'Game feel vocabulary (2D platformer / action)',
+    description: 'Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping ("I pressed jump at the edge but fell", "every jump is the same height", "nhảy hụt mép oan"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits ("hits feel weak", "touching an enemy drains all my health", "đánh không có lực"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Use when a user describes how a 2D platformer or action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing.',
+    engine_note: 'Phaser 3.90, 2D platformer (the scope the glossary was built and evaluated for).',
+  },
+  {
+    domain: 'ui-ux',
+    dir: 'data/domains/ui-ux',
+    skill: 'uxvocab',
+    title: 'UI/UX design vocabulary',
+    description: 'Designs and fixes web and app interfaces so they look intentional instead of generic or AI-made. Use when creating a page, screen, component or landing page, or when a user says how a UI should look or behave without naming the technique: "make it look modern", "it looks AI-generated", "font sizes are all over the place", "the text jumps while I read", "the like button takes a second to change", "nút nhỏ quá bấm hay trượt", "nhìn rối mắt", "làm cho sang hơn". Maps the wording to precise terms with defaults, how-to steps and pitfalls: type scale, grid, colour scheme, contrast, line length, whitespace, design tokens, layout shift, skeleton screen, optimistic UI, debounce, toast, modal, focus indicator, touch target, reduced motion. Includes a checklist of common AI-design signs to avoid. Asks back when the request is too broad. Covers Vietnamese and English phrasing.',
+    ui: true,
+    engine_note: 'Web front-end (HTML/CSS/JS), framework-agnostic.',
+  },
+];
+
+const read = f => JSON.parse(readFileSync(f, 'utf8'));
+
+/** Giấy phép của một nguồn, viết lại cho người dùng quốc tế (nguồn ngoài CC chỉ được dùng làm bằng chứng URL). */
+export const packLicense = p => p.source === 'external' ? 'not CC: URL used as evidence only, no content included' : (p.license ?? null);
+const uniq = a => [...new Set(a)];
+
+/** Hàm thuần: glossary + selection → dữ liệu gọn cho người dùng (bỏ trường chỉ pipeline cần). */
+export function toPackGlossary(cfg, glossary, selection, packNotes = null, vagueAsks = null) {
+  const notes = packNotes?.notes ?? {};
+  const accepted = new Set(selection.accepted ?? []);
+  const clarify = new Set(selection.clarify_only ?? []);
+  const byId = new Map(glossary.terms.map(t => [t.id, t]));
+  for (const id of [...accepted, ...clarify]) if (!byId.has(id)) throw new Error(`${cfg.domain}: selection có "${id}" nhưng glossary không có`);
+  for (const id of Object.keys(notes)) if (!accepted.has(id)) throw new Error(`${cfg.domain}: pack_notes có "${id}" nhưng mục này không accepted`);
+  const en = id => notes[id]?.definition_en ?? packNotes?.clarify_en?.[id]?.why;
+  const params = t => packNotes?.params_en?.[t.id] ?? t.typical_params;
+  const slim = t => {
+    const sources = [];
+    const seen = new Set();
+    for (const p of t.provenance ?? []) {
+      if (!p.url || seen.has(p.url)) continue;
+      seen.add(p.url);
+      sources.push({ title: p.title ?? null, url: p.url, license: packLicense(p) });
+    }
+    return {
+      id: t.id,
+      term: t.term,
+      aliases: t.aliases ?? [],
+      category: t.category,
+      status: t.review_status,
+      definition: { ...(en(t.id) ? { en: en(t.id) } : {}), vi: t.definition },
+      ...(packNotes?.clarify_en?.[t.id] ? { ask: { en: packNotes.clarify_en[t.id].ask } } : {}),
+      triggers: { vi: t.vague_phrases?.vi ?? [], en: t.vague_phrases?.en ?? [] },
+      ...(params(t) ? { params: Object.fromEntries(Object.entries(params(t)).map(([k, v]) => [k, { range: String(v), sourced: false }])) } : {}),
+      reference_games: t.reference_games ?? [],
+      ...(t.reference_games_note && !cfg.ui ? { reference_games_note: t.reference_games_note } : {}),
+      ...(t.notes && !cfg.ui ? { notes: t.notes } : {}), // notes của domain UI là ghi chú nội bộ cho người duyệt
+      ...(notes[t.id]?.how_to?.length ? { how_to: notes[t.id].how_to } : {}),
+      ...(notes[t.id]?.pitfalls?.length ? { pitfalls: notes[t.id].pitfalls } : {}),
+      ...(notes[t.id]?.ask_when?.length ? { ask_when: notes[t.id].ask_when } : {}),
+      ...(notes[t.id]?.related?.length ? { related: notes[t.id].related } : {}),
+      sources,
+    };
+  };
+  // Từ ô dù về giao diện ("hiện đại", "sạch"...): không phải thuật ngữ, chỉ để hỏi lại (vague_asks_v0.json).
+  const umbrella = (vagueAsks?.asks ?? []).map(a => ({
+    id: a.id, term: `"${a.id.replaceAll('-', ' ')}"`, aliases: [], category: 'umbrella', status: 'clarify-only',
+    definition: { ...(packNotes?.asks_en?.[a.id] ? { en: packNotes.asks_en[a.id].why } : {}), vi: a.why_ambiguous },
+    triggers: a.phrases, ask: { ...(packNotes?.asks_en?.[a.id] ? { en: packNotes.asks_en[a.id].ask } : {}), vi: a.ask },
+    start_with: a.safe_defaults.filter(id => accepted.has(id)), reference_games: [], sources: [],
+  }));
+  return {
+    schema_version: SCHEMA_VERSION,
+    pack_version: PACK_VERSION,
+    domain: cfg.domain,
+    glossary_version: glossary.version,
+    license: 'CC BY-SA 4.0',
+    terms: glossary.terms.filter(t => accepted.has(t.id)).map(slim),
+    clarify_only: [...umbrella, ...glossary.terms.filter(t => clarify.has(t.id)).map(slim)],
+  };
+}
+
+export const GLOSSARY_SCHEMA = {
+  $schema: 'https://json-schema.org/draft/2020-12/schema',
+  title: 'unfloaty pack glossary',
+  type: 'object',
+  required: ['schema_version', 'pack_version', 'domain', 'glossary_version', 'license', 'terms'],
+  properties: {
+    schema_version: { const: SCHEMA_VERSION },
+    pack_version: { type: 'string' },
+    domain: { type: 'string' },
+    glossary_version: { type: 'string' },
+    license: { type: 'string' },
+    terms: { type: 'array', items: { $ref: '#/$defs/term' } },
+    clarify_only: { type: 'array', items: { $ref: '#/$defs/term' } },
+  },
+  $defs: {
+    term: {
+      type: 'object',
+      required: ['id', 'term', 'aliases', 'category', 'status', 'definition', 'triggers', 'reference_games', 'sources'],
+      properties: {
+        id: { type: 'string', pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' },
+        term: { type: 'string' },
+        aliases: { type: 'array', items: { type: 'string' } },
+        category: { type: 'string' },
+        status: { enum: ['accepted', 'reserve', 'clarify-only'] },
+        definition: { type: 'object', properties: { vi: { type: 'string' }, en: { type: 'string' } }, required: ['vi'] },
+        triggers: { type: 'object', properties: { vi: { type: 'array', items: { type: 'string' } }, en: { type: 'array', items: { type: 'string' } } } },
+        params: { type: 'object', additionalProperties: { type: 'object', required: ['range', 'sourced'], properties: { range: { type: 'string' }, sourced: { type: 'boolean' } } } },
+        reference_games: { type: 'array', items: { type: 'string' } },
+        reference_games_note: { type: 'string' },
+        notes: { type: 'string' },
+        how_to: { type: 'array', items: { type: 'string' } },
+        pitfalls: { type: 'array', items: { type: 'string' } },
+        ask_when: { type: 'array', items: { type: 'string' } },
+        related: { type: 'array', items: { type: 'string' } },
+        ask: { type: 'object', properties: { vi: { type: 'string' }, en: { type: 'string' } } },
+        start_with: { type: 'array', items: { type: 'string' } },
+        sources: { type: 'array', items: { type: 'object', required: ['url'], properties: { title: { type: ['string', 'null'] }, url: { type: 'string' }, license: { type: ['string', 'null'] } } } },
+      },
+    },
+  },
+};
+
+const bullets = a => a.map(x => `- ${x}`).join('\n');
+
+/** Một file Markdown cho một thuật ngữ. */
+export function termMarkdown(t) {
+  const parts = [`# ${t.term}`, '', `id: \`${t.id}\` · category: ${t.category}${t.aliases.length ? ` · aliases: ${t.aliases.join(', ')}` : ''}`, ''];
+  if (t.definition.en) parts.push('## Definition', '', t.definition.en, '');
+  parts.push('## Definition (vi)', '', t.definition.vi, '');
+  parts.push('## What users say', '');
+  if (t.triggers.vi.length) parts.push('Tiếng Việt:', '', bullets(t.triggers.vi.map(x => `"${x}"`)), '');
+  if (t.triggers.en.length) parts.push('English:', '', bullets(t.triggers.en.map(x => `"${x}"`)), '');
+  if (t.params) {
+    parts.push('## Suggested parameters', '', 'Suggestions only, not sourced; confirm with the user or tune by trying them.', '');
+    parts.push(bullets(Object.entries(t.params).map(([k, v]) => `\`${k}\`: ${v.range}`)), '');
+  }
+  if (t.how_to) parts.push('## How to implement', '', 'General guidance, not a reference implementation.', '', t.how_to.map((x, i) => `${i + 1}. ${x}`).join('\n'), '');
+  if (t.pitfalls) parts.push('## Common pitfalls', '', bullets(t.pitfalls), '');
+  if (t.ask_when) parts.push('## When to ask the user', '', bullets(t.ask_when), '');
+  if (t.related) parts.push('## Related terms', '', bullets(t.related.map(r => `\`${r}\` (references/terms/${r}.md)`)), '');
+  if (t.reference_games.length || t.reference_games_note) {
+    parts.push('## Reference games', '');
+    if (t.reference_games.length) parts.push(bullets(t.reference_games), '');
+    if (t.reference_games_note) parts.push(t.reference_games_note, '');
+  }
+  if (t.notes) parts.push('## Notes', '', t.notes, '');
+  parts.push('## Sources', '', bullets(t.sources.map(s => `${s.title ?? s.url}: ${s.url} (${s.license ?? 'licence not recorded'})`)), '');
+  return parts.join('\n');
+}
+
+export function indexMarkdown(cfg, g) {
+  const rows = g.terms.map(t => `| \`${t.id}\` | ${t.term} | ${t.category} | ${[...t.triggers.vi.slice(0, 2), ...t.triggers.en.slice(0, 1)].map(x => `"${x}"`).join('; ')} | [terms/${t.id}.md](terms/${t.id}.md) |`);
+  return [`# Index: ${cfg.title}`, '', `${g.terms.length} terms (glossary ${g.glossary_version}). Search this table (or run \`node scripts/lookup.mjs "<user sentence>"\`), then open the term file.`, '',
+    '| id | term | category | typical user phrasing | file |', '|---|---|---|---|---|', ...rows, ''].join('\n');
+}
+
+export function clarifyMarkdown(cfg, g) {
+  const parts = ['# When to ask instead of guessing', '',
+    'Ask a short clarifying question when the request is too broad to map to one term, or when two terms fit equally well. Offer the candidate terms as options in plain words, and keep the user\'s own wording.', ''];
+  for (const t of g.clarify_only) {
+    parts.push(`## ${t.term} (umbrella term)`, '', ...(t.definition.en ? [t.definition.en, ''] : []), t.definition.vi, '',
+      ...(t.ask ? ['Ask:', '', bullets([t.ask.en, t.ask.vi].filter(Boolean)), ''] : []),
+      ...(t.start_with?.length ? [`If the user has no preference, start with: ${t.start_with.map(x => `\`${x}\``).join(', ')}.`, ''] : []), 'Typical phrasing:', '', bullets([...t.triggers.vi, ...t.triggers.en].map(x => `"${x}"`)), '');
+    if (t.notes) parts.push(t.notes, '');
+  }
+  const byCat = {};
+  for (const t of g.terms) (byCat[t.category] ??= []).push(t);
+  parts.push('## Options to offer, by area', '');
+  for (const [cat, ts] of Object.entries(byCat).sort()) parts.push(`- **${cat}**: ${ts.map(t => `${t.term} (\`${t.id}\`)`).join(', ')}`);
+  parts.push('');
+  return parts.join('\n');
+}
+
+export function skillMarkdown(cfg, g) {
+  if (cfg.ui) return uiSkillMarkdown(cfg, g);
+  return `---
+name: ${cfg.skill}
+description: ${JSON.stringify(cfg.description)}
+license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
+metadata:
+  pack-version: "${PACK_VERSION}"
+  glossary-version: "${g.glossary_version}"
+  domain: "${cfg.domain}"
+  source: "https://github.com/lovechino/unfloaty"
+---
+
+# ${cfg.title}
+
+Users often describe what they want by feel ("${g.terms[0]?.triggers.en[0] ?? ''}", "${g.terms[0]?.triggers.vi[0] ?? ''}"). This skill maps that wording to the precise term, so you implement the right mechanic with sensible parameters. Scope: ${cfg.engine_note}
+
+## Workflow
+
+1. Find the vague phrase in the request. Look it up in [references/INDEX.md](references/INDEX.md), or run:
+   \`node scripts/lookup.mjs "<the user's sentence>"\` (add \`--json\` for machine output, \`--id=<id>\` for one entry).
+2. Open the matching \`references/terms/<id>.md\`: definition, typical phrasing, suggested parameters, how to implement, common pitfalls and when to ask.
+3. Before changing code, restate your reading in one line, keeping the user's words: "I read '<their words>' as <term>: <what you will change, with the default parameter>."
+4. If the request is too broad (for example only "make it feel better") or two terms fit, ask instead of guessing: see [references/clarify.md](references/clarify.md).
+5. Implement following "How to implement" and avoid the listed pitfalls. Suggested parameters are unsourced starting points: say so, and make them easy to tune.
+6. If the user already used the correct term, skip step 3 and just implement.
+
+## Notes
+
+- Each term has an English definition and the original Vietnamese one; user phrasing is listed in both languages for matching.
+- Do not invent terms that are not in the index; if nothing fits, ask the user.
+- Machine-readable data: [assets/glossary.json](assets/glossary.json) (schema: [assets/glossary.schema.json](assets/glossary.schema.json)). The same file is meant for an MCP server and for agents without skill support.
+- Attribution for the vocabulary data: [ATTRIBUTION.md](ATTRIBUTION.md).
+`;
+}
+
+const frontmatter = (cfg, g) => skillMarkdown({ ...cfg, ui: false }, g).split('\n---\n')[0] + '\n---\n';
+
+/** SKILL.md của domain UI: hai việc khác nhau, dựng giao diện mới và sửa giao diện theo lời than phiền. */
+export function uiSkillMarkdown(cfg, g) {
+  return `${frontmatter(cfg, g)}
+# ${cfg.title}
+
+Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). Left alone, a model fills the gaps with the average template: violet gradient, default font, three identical cards, invented testimonials. This skill turns the wording into precise design decisions. Scope: ${cfg.engine_note}
+
+## Creating a new page, screen or component
+
+1. Work out the subject, the audience and the one main action. If the project already has tokens or components, reuse them and skip step 3.
+2. If a missing answer would change the whole design (no idea what the product is, or only "make it modern"), ask one short question from [references/clarify.md](references/clarify.md). Otherwise choose, and say what you chose.
+3. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
+   - colour: neutrals plus one accent (\`color-scheme\`, \`tint-shade\`), readable on its background (\`color-contrast\`)
+   - type: 5 to 7 sizes (\`type-scale\`), line height (\`leading\`), text width (\`line-length\`)
+   - space and layout: one spacing scale (\`design-token\`, \`whitespace\`), one container and grid (\`grid-system\`)
+   Open \`references/terms/<id>.md\` for the ones you are unsure about.
+4. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (\`filler-text\`). Make it work on a phone (\`responsive-design\`) and with a keyboard (\`focus-indicator\`, \`touch-target-size\`).
+5. Before finishing, go through [references/slop-signs.md](references/slop-signs.md) and fix every sign the user did not ask for.
+6. Tell the user the main choices in two or three lines, using plain words, and list any content they still need to supply.
+
+## Fixing or changing an existing interface
+
+1. Look up the user's phrase in [references/INDEX.md](references/INDEX.md), or run \`node scripts/lookup.mjs "<the user's sentence>"\` (\`--json\` for machine output, \`--id=<id>\` for one entry).
+2. Open the matching \`references/terms/<id>.md\`.
+3. Restate your reading in one line, keeping their words: "I read '<their words>' as <term>: <what you will change, with the default value>."
+4. If the request is too broad or two terms fit, ask: see [references/clarify.md](references/clarify.md).
+5. Change only what the request covers, follow "How to implement" and avoid the listed pitfalls.
+
+If the user already used the correct term, skip the restating and implement it.
+
+## Notes
+
+- What the user asks for wins over this skill, including a purple gradient.
+- Suggested values are starting points, not sourced rules; keep them in variables so they are easy to tune.
+- Do not invent terms that are not in the index.
+- Machine-readable data: [assets/glossary.json](assets/glossary.json). Attribution: [ATTRIBUTION.md](ATTRIBUTION.md).
+`;
+}
+
+/** Danh mục dấu hiệu "AI slop" kèm cách sửa, bản tiếng Anh ở pack_notes.signs_en. */
+export function slopSignsMarkdown(g, signs, packNotes) {
+  const known = new Set([...g.terms, ...g.clarify_only].map(t => t.id));
+  const rows = signs.signs.map(s => {
+    const en = packNotes?.signs_en?.[s.id];
+    if (!en) throw new Error(`ui-ux: signs_en thiếu "${s.id}"`);
+    const ids = s.term_ids.map(x => x.replace(/ \(#\d+\)$/, '')).filter(x => known.has(x));
+    return `| ${en[0]} | ${en[1]} | ${ids.map(x => `\`${x}\``).join(', ')} |`;
+  });
+  return ['# Signs of a generic, AI-made interface', '',
+    'Check the finished page against this list. None of these is wrong in itself: keep one when the user asked for it or the subject calls for it, and be able to say why.', '',
+    '| Sign | Do this instead | Terms |', '|---|---|---|', ...rows, ''].join('\n');
+}
+
+export function attributionMarkdown(cfg, g) {
+  const all = new Map();
+  for (const t of [...g.terms, ...g.clarify_only]) for (const s of t.sources) {
+    if (!all.has(s.url)) all.set(s.url, { ...s, ids: [] });
+    all.get(s.url).ids.push(t.id);
+  }
+  const rows = [...all.values()].sort((a, b) => a.url.localeCompare(b.url))
+    .map(s => `- ${s.title ?? s.url} — ${s.url} — ${s.license ?? 'licence not recorded'} — used for: ${uniq(s.ids).join(', ')}`);
+  return ['# Attribution', '', `Vocabulary data in this skill was written by the unfloaty project (https://github.com/lovechino/unfloaty) and adapts material from the sources below. The definitions are Vietnamese paraphrases; sources marked CC BY-SA require attribution and share-alike. Sources that are not CC were used only as evidence (URL), and none of their content is included.`, '', ...rows, ''].join('\n');
+}
+
+export function licenseMarkdown() {
+  return ['# Licence', '',
+    '- Vocabulary data (`SKILL.md`, `references/`, `assets/`, `ATTRIBUTION.md`): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ . Attribution: see ATTRIBUTION.md.',
+    '- Code (`scripts/`): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , same as the unfloaty repository.', ''].join('\n');
+}
+
+export function singleFileMarkdown(cfg, g, extra = []) {
+  if (cfg.ui) {
+    const demote = s => s.replace(/^(#+) /gm, '#$1 ');
+    const workflow = uiSkillMarkdown(cfg, g).replace(/^---\n[\s\S]*?\n---\n/, '').split('## Notes')[0]
+      .replace(/^# .*\n/m, '').replace(/\[references\/clarify\.md\]\([^)]*\)/g, '"When to ask instead of guessing" below')
+      .replace(/\[references\/slop-signs\.md\]\([^)]*\)/g, '"Signs of a generic, AI-made interface" below')
+      .replace(/\[references\/INDEX\.md\]\([^)]*\), or run .*\./g, 'the term list below.')
+      .replace(/ *Open `references\/terms\/<id>\.md` for the ones you are unsure about\.\n/, '').replace(/Open the matching `references\/terms\/<id>\.md`\./, 'Read the matching term below.');
+    return [`# ${cfg.title} (single-file version)`, '',
+      `For agents and chat models without skill support: save this file in your project (for example docs/${cfg.skill}/glossary.md) and reference it from AGENTS.md / CLAUDE.md, or attach it to the chat. Generated from the unfloaty glossary ${g.glossary_version}; licence CC BY-SA 4.0, sources listed per term.`, '',
+      workflow.trim(), '', ...extra.map(demote), '## Terms', '',
+      ...g.terms.map(t => demote(demote(termMarkdown(t))).replace(/ \(references\/terms\/[^)]*\)/g, '')), ''].join('\n');
+  }
+  return [`# ${cfg.title} (single-file version)`, '',
+    `For agents without skill or MCP support: put this file in your project (for example docs/${cfg.skill}/glossary.md) and reference it from AGENTS.md / CLAUDE.md. Generated from the unfloaty glossary ${g.glossary_version}; licence CC BY-SA 4.0, sources listed per term.`, '',
+    'How to use: when a request describes a feel instead of a technique, find the matching term below, restate "I read <their words> as <term>", ask if it is ambiguous, then implement.', '',
+    ...g.terms.map(t => termMarkdown(t).replace(/^# /, '## ').replace(/\n## /g, '\n### ')), ''].join('\n');
+}
+
+export function snippetMarkdown() {
+  return ['<!-- unfloaty:start -->',
+    '## Vocabulary skills (unfloaty, uxvocab)',
+    '',
+    'When the user describes how a game or interface should feel without naming the technique (for example "nhảy hụt mép oan", "hits feel weak", "the text jumps while I read"):',
+    '',
+    '1. Look the phrase up in the installed vocabulary skill (`unfloaty`, `uxvocab`) or in `docs/<skill>/glossary.md` (for example `docs/unfloaty/glossary.md`) if skills are not supported.',
+    '2. Restate: "I read <their words> as <term>: <change, default parameter>". Keep their wording.',
+    '3. Ask a short question if the request is broad or two terms fit; do not guess.',
+    '4. Skip this when the user already used the correct term.',
+    '<!-- unfloaty:end -->', ''].join('\n');
+}
+
+/** Toàn bộ file của pack dưới dạng {đường dẫn tương đối: nội dung}. */
+export function buildPackFiles(root = ROOT) {
+  const files = {};
+  const built = [];
+  const skipped = [];
+  const lookupSrc = readFileSync(join(root, 'lab', 'pack', 'lookup.mjs'), 'utf8');
+  for (const cfg of DOMAINS) {
+    const gf = join(root, cfg.dir, 'glossary_v0.json');
+    const sf = join(root, cfg.dir, 'selection_v0.json');
+    if (!existsSync(gf) || !existsSync(sf)) { skipped.push(`${cfg.domain}: thiếu ${relative(root, existsSync(gf) ? sf : gf)}`); continue; }
+    const nf = join(root, cfg.dir, 'pack_notes_v0.json');
+    const notes = existsSync(nf) ? read(nf) : null;
+    const g = toPackGlossary(cfg, read(gf), read(sf), notes, cfg.ui ? read(join(root, cfg.dir, 'vague_asks_v0.json')) : null);
+    if (!g.terms.length) { skipped.push(`${cfg.domain}: chưa có mục accepted`); continue; }
+    const base = `skills/${cfg.skill}`;
+    files[`${base}/SKILL.md`] = skillMarkdown(cfg, g);
+    files[`${base}/references/INDEX.md`] = indexMarkdown(cfg, g);
+    files[`${base}/references/clarify.md`] = clarifyMarkdown(cfg, g);
+    if (cfg.ui) files[`${base}/references/slop-signs.md`] = slopSignsMarkdown(g, read(join(root, cfg.dir, 'slop_signs_v0.json')), notes);
+    for (const t of g.terms) files[`${base}/references/terms/${t.id}.md`] = termMarkdown(t);
+    files[`${base}/assets/glossary.json`] = JSON.stringify(g, null, 2) + '\n';
+    files[`${base}/assets/glossary.schema.json`] = JSON.stringify(GLOSSARY_SCHEMA, null, 2) + '\n';
+    files[`${base}/scripts/lookup.mjs`] = lookupSrc;
+    files[`${base}/LICENSE.md`] = licenseMarkdown();
+    files[`${base}/ATTRIBUTION.md`] = attributionMarkdown(cfg, g);
+    files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], files[`${base}/references/slop-signs.md`]] : []);
+    built.push(`${cfg.domain} → ${cfg.skill} (${g.terms.length} mục)`);
+  }
+  files['pack/templates/agent-snippet.md'] = snippetMarkdown();
+  return { files, built, skipped };
+}
+
+/** Kiểm các ràng buộc của đặc tả Agent Skills (agentskills.io) cho frontmatter. */
+export function checkSkillFrontmatter(skillDir, md) {
+  const errs = [];
+  const m = md.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!m) return ['thiếu frontmatter YAML'];
+  const name = m[1].match(/^name: (.+)$/m)?.[1]?.trim();
+  const descRaw = m[1].match(/^description: (.+)$/m)?.[1]?.trim();
+  const desc = descRaw?.startsWith('"') ? JSON.parse(descRaw) : descRaw;
+  if (!name) errs.push('thiếu name');
+  else {
+    if (name.length > 64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) errs.push(`name "${name}" sai quy cách (a-z0-9, gạch nối đơn, ≤ 64 ký tự)`);
+    if (name !== skillDir) errs.push(`name "${name}" không trùng tên thư mục "${skillDir}"`);
+  }
+  if (!desc) errs.push('thiếu description');
+  else if (desc.length > 1024) errs.push(`description dài ${desc.length} > 1024 ký tự`);
+  const lines = md.split('\n').length;
+  if (lines > 500) errs.push(`SKILL.md dài ${lines} dòng (> 500)`);
+  return errs;
+}
+
+function listFiles(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? listFiles(p) : [p]; });
+}
+
+if (isMainModule(import.meta)) {
+  assertNodeVersion();
+  const check = process.argv.includes('--check');
+  const { files, built, skipped } = buildPackFiles();
+  const problems = [];
+  for (const [p, content] of Object.entries(files)) {
+    if (p.endsWith('/SKILL.md')) problems.push(...checkSkillFrontmatter(p.split('/').at(-2), content).map(e => `${p}: ${e}`));
+  }
+  const expected = new Set(Object.keys(files).map(p => join(ROOT, p)));
+  const existing = [...listFiles(join(ROOT, 'pack')), ...listFiles(join(ROOT, 'skills'))];
+  if (check) {
+    for (const [p, content] of Object.entries(files)) {
+      const f = join(ROOT, p);
+      if (!existsSync(f)) problems.push(`${p}: chưa sinh`);
+      else if (readFileSync(f, 'utf8') !== content) problems.push(`${p}: lệch với glossary (chạy npm run build:pack)`);
+    }
+    for (const f of existing) if (!expected.has(f)) problems.push(`${relative(ROOT, f)}: file thừa (thư mục này sinh tự động)`);
+  } else {
+    for (const f of existing) if (!expected.has(f)) rmSync(f);
+    for (const [p, content] of Object.entries(files)) {
+      mkdirSync(dirname(join(ROOT, p)), { recursive: true });
+      writeFileSync(join(ROOT, p), content);
+    }
+  }
+  if (skipped.length) console.log(`Bỏ qua: ${skipped.join('; ')}`);
+  if (problems.length) { console.error(`Lỗi (${problems.length}):\n- ${problems.join('\n- ')}`); process.exit(1); }
+  console.log(`${check ? 'pack/ khớp glossary' : 'Đã sinh pack/'}: ${built.join(', ')}`);
+}

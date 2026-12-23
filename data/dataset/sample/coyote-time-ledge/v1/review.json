@@ -1,0 +1,42 @@
+{
+  "case_id": "coyote-time-ledge",
+  "version": 1,
+  "critic": [
+    {
+      "round": 1,
+      "session": "critic: mẫu minh hoạ",
+      "issues": [
+        {
+          "kind": "ambiguous",
+          "severity": "minor",
+          "message": "Ví dụ ý kiến critic: 'bấm trễ một chút' không nói rõ trễ bao nhiêu; chấp nhận được vì bản termed và spec đã chốt 6 khung.",
+          "resolution": "Giữ nguyên: case dùng để đo việc model tự chọn tham số hợp lý từ lời mơ hồ."
+        }
+      ]
+    }
+  ],
+  "gates": {
+    "schema": {
+      "status": "pass"
+    },
+    "pii": {
+      "status": "pass"
+    },
+    "duplicate": {
+      "status": "pass"
+    },
+    "leak": {
+      "status": "pass"
+    },
+    "mutation": {
+      "status": "not-run",
+      "detail": "Harness trình duyệt chưa nối với cổng mutation."
+    }
+  },
+  "decision": {
+    "verdict": "rejected",
+    "reason": "Niêm phong trước khi test chạy thật. Reviewer chỉ ra B3 dùng spec.params.coyote_frames.value (6) thay vì max (9), nên đánh trượt bản cài đúng có cửa sổ 8–9 khung; probe chỉ đọc blocked.down. Đã sửa ở v2.",
+    "arbiter_session": "builder: m2-case-format",
+    "decided_at": "2026-12-19T00:00:00Z"
+  }
+}

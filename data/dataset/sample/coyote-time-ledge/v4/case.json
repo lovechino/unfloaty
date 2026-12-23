@@ -1,0 +1,65 @@
+{
+  "id": "coyote-time-ledge",
+  "version": 4,
+  "term_ids": [
+    "coyote-time"
+  ],
+  "kind": "implement",
+  "lang": "vi",
+  "prompt_vague": "Nhân vật của mình chạy tới sát mép bục rồi mới bấm nhảy thì hay bị rớt xuống luôn, cảm giác game nuốt nút. Sửa sao cho bấm trễ một chút vẫn nhảy được nhé.",
+  "prompt_termed": "Thêm coyote time cho nhân vật: trong 6 khung hình (100 ms ở 60 fps) sau khi rơi khỏi mép nền mà chưa nhảy, bấm nhảy vẫn được tính như đang đứng trên nền. Hết cửa sổ thì không nhảy được nữa, và cửa sổ này không mở khi nhân vật rời nền bằng chính cú nhảy.",
+  "spec": {
+    "summary": "Cho phép nhảy trong một cửa sổ ngắn sau khi rơi khỏi mép nền; không biến thành nhảy giữa không trung hay nhảy đôi.",
+    "fps": 60,
+    "tolerance_frames": 1,
+    "params": {
+      "coyote_frames": {
+        "value": 6,
+        "unit": "frames",
+        "min": 4,
+        "max": 9,
+        "note": "Cửa sổ tính từ khung đầu tiên nhân vật không còn chạm nền."
+      }
+    },
+    "behaviors": [
+      {
+        "id": "B1",
+        "given": "nhân vật đứng trên nền",
+        "when": "bấm nhảy",
+        "then": "nhân vật bật lên (vận tốc y âm) trong vòng 1 khung",
+        "boundary": true
+      },
+      {
+        "id": "B2",
+        "given": "nhân vật chạy sang phải và rơi khỏi mép nền mà không nhảy",
+        "when": "bấm nhảy ở khung thứ coyote_frames.min − tolerance_frames sau khi rời nền (khung 3)",
+        "then": "nhân vật bật lên như khi đứng trên nền"
+      },
+      {
+        "id": "B3",
+        "given": "nhân vật rơi khỏi mép nền mà không nhảy",
+        "when": "bấm nhảy ở khung thứ coyote_frames.max + tolerance_frames + 2 sau khi rời nền (khung 12)",
+        "then": "nhân vật không bật lên, tiếp tục rơi",
+        "boundary": true
+      },
+      {
+        "id": "B4",
+        "given": "nhân vật vừa nhảy từ nền lên (rời nền bằng cú nhảy)",
+        "when": "bấm nhảy lần nữa ở khung thứ 2 sau khi rời nền",
+        "then": "không có cú nhảy thứ hai: vận tốc y không bị đặt lại về giá trị nhảy",
+        "boundary": true
+      }
+    ],
+    "notes": "Màn chơi cố định của starter/game.html: bục trái x 0..320 (mặt trên y = 384), khe sâu x 320..480 (rơi ra khỏi thế giới), bục phải x 480..640 có quái e1 (hp 3). Người chơi bắt đầu ở (64, 360). Test kiểm theo khoảng: \"nhảy được\" ở khung ≤ min − dung sai, \"không nhảy được\" ở khung ≥ max + dung sai + 1, để mọi bản cài có cửa sổ trong [min, max] đều qua. B1, B3, B4 là hành vi biên (starter vốn đã đúng); B2 là hành vi cốt lõi mà starter phải fail."
+  },
+  "status": "pending",
+  "provenance": {
+    "role": "builder",
+    "session": "builder: m2-starter-contract",
+    "source": "pipeline",
+    "notes": "Case mẫu minh hoạ định dạng, tự viết, không lấy từ test set. v4: thêm starter/game.html theo hợp đồng starter (docs/game-contract.md); reference = starter + cơ chế; đánh dấu hành vi biên.",
+    "parent_version": 3
+  },
+  "created_at": "2026-12-19T00:00:00Z",
+  "starter": "starter/game.html"
+}

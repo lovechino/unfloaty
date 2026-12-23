@@ -1,0 +1,24 @@
+{
+  "_note": "Cụm từ dùng để tìm bằng chứng nguồn trên Wikipedia (list=search). Đây chỉ là đầu vào để tìm nguồn, chưa phải glossary.",
+  "glossary_pages": ["Glossary of video game terms"],
+  "phrases": [
+    "coyote time", "jump buffer", "input buffer", "input buffering", "variable jump height",
+    "double jump", "wall jump", "wall slide", "air control", "air dash", "dash",
+    "ledge grab", "one-way platform", "moving platform", "fast fall", "terminal velocity",
+    "game feel", "juiciness", "hitstop", "hit stop", "hitlag", "hitstun", "screen shake",
+    "camera shake", "invincibility frames", "i-frames", "knockback", "hitbox", "hurtbox",
+    "input lag", "frame rate", "frame data", "startup frames", "recovery frames",
+    "animation canceling", "animation cancelling", "telegraphing", "squash and stretch",
+    "easing", "tweening", "parallax scrolling", "camera dead zone", "screen scrolling",
+    "collision detection", "corner correction", "slope", "momentum", "acceleration curve",
+    "respawn", "checkpoint", "precision platformer", "kaizo", "pixel-perfect",
+    "slow motion", "bullet time", "particle effects", "dust particles", "afterimage",
+    "rubber banding", "difficulty curve", "spike pit", "bottomless pit", "fixed timestep",
+    "jump buffering", "buffered input", "buffered jump", "hit-stop", "hit pause", "hitpause",
+    "variable-height jump", "jump height", "inbetweening", "easing function", "delta time",
+    "game loop", "frame-perfect", "animation priority", "invulnerability period", "mercy invincibility",
+    "coyote jump", "screenshake", "hit sparks", "freeze frame",
+    "slightly before touching the ground", "frame rate-dependent weapon degradation", "grabbing onto ledges",
+    "more knockback from attacks", "holding the jump button longer"
+  ]
+}

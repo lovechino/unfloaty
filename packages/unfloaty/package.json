@@ -1,0 +1,24 @@
+{
+  "name": "unfloaty",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Game-feel vocabulary for coding agents: an MCP server (and, later, an installer) for the unfloaty skill",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "unfloaty": "bin/unfloaty.mjs"
+  },
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

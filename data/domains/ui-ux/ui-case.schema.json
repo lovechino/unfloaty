@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ui-case.schema.json",
+  "title": "Case ứng viên cho domain UI/UX (bản nháp)",
+  "description": "Schema riêng cho case UI, tách khỏi lab/dataset/case.schema.json (dành cho game Phaser, fps cố định 60). Spec đo trên trang HTML đã render theo độ rộng viewport. Đây là định dạng ứng viên: chưa có starter, test, reference hay mutant (làm sau khi game xong M2–M4). Chỉ dùng thuật ngữ trong candidates_design_v0.json hoặc candidates_v0.json của PR #9 (ghi '(#9)').",
+  "type": "object",
+  "required": ["_about", "version", "domain", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "_about": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^v[0-9]+$" },
+    "domain": { "const": "ui-ux" },
+    "cases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/case" } }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": ["id", "kind", "term_ids", "prompt_vague", "prompt_termed"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "kind": { "enum": ["implement", "clarify"] },
+        "term_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "prompt_vague": { "type": "string", "minLength": 1, "maxLength": 2000, "description": "lời người dùng, không chứa thuật ngữ hay alias của term_ids" },
+        "prompt_termed": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "starter_requirements": { "type": "string", "minLength": 1, "description": "trang khởi đầu cần có gì; builder viết starter theo đây" },
+        "spec": { "$ref": "#/$defs/spec" },
+        "expected_questions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "implement" } }, "required": ["kind"] },
+          "then": { "required": ["spec", "starter_requirements"], "not": { "required": ["expected_questions"] } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "clarify" } }, "required": ["kind"] },
+          "then": { "required": ["expected_questions"], "not": { "required": ["spec"] } }
+        }
+      ]
+    },
+    "spec": {
+      "type": "object",
+      "required": ["widths", "behaviors"],
+      "additionalProperties": false,
+      "properties": {
+        "widths": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 280, "maximum": 2560 }, "description": "độ rộng viewport (CSS px) để đo" },
+        "params": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value", "unit"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "number" },
+              "unit": { "enum": ["px", "em", "rem", "count", "ratio", "deg", "ms", "percent"] },
+              "min": { "type": "number" },
+              "max": { "type": "number" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "behaviors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "given", "when", "then"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^B[0-9]+$" },
+              "given": { "type": "string", "minLength": 1 },
+              "when": { "type": "string", "minLength": 1 },
+              "then": { "type": "string", "minLength": 1 },
+              "boundary": { "type": "boolean", "description": "điều không được đổi hoặc giới hạn; như case game" },
+              "needs_judge": { "type": "boolean", "description": "không đo tự động được, để judge/người chấm" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

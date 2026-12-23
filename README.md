@@ -1,0 +1,171 @@
+# unfloaty
+
+**Say what feels wrong. Get the technique that fixes it.** Two skills for coding agents that turn vague requests into precise techniques with sensible defaults, and ask when your words could mean more than one thing. English and Vietnamese.
+
+| Skill | Use it for | Example |
+|---|---|---|
+| `uxvocab` | Creating and fixing web or app interfaces that don't look like a generic AI template | "make it look modern", "the text jumps while I read" → layout shift |
+| `unfloaty` | 2D platformer and action game feel | "the jump misses at the edge" → coyote time, "hits feel weak" → hitstop |
+
+[![ci](https://github.com/lovechino/unfloaty/actions/workflows/ci.yml/badge.svg)](https://github.com/lovechino/unfloaty/actions/workflows/ci.yml)
+![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)
+![vocabulary: CC BY-SA 4.0](https://img.shields.io/badge/vocabulary-CC%20BY--SA%204.0-lightgrey)
+![node: >=24.2](https://img.shields.io/badge/node-%3E%3D24.2-green)
+
+## What it does
+
+You describe how something should look or feel. The skill names the technique, with suggested values, and asks back when the request is too broad. For a new page, `uxvocab` has the agent decide colours, type sizes, spacing and layout before writing code, then check the result against 18 common signs of AI-made design.
+
+Behind each skill is a lookup script. For `unfloaty`:
+
+```
+$ node scripts/lookup.mjs "vừa rơi khỏi mép bấm nhảy mà không nhảy"
+0.60  coyote-time  (Coyote time)  match: "chạy tới mép bấm nhảy mà không nhảy"  → references/terms/coyote-time.md
+
+$ node scripts/lookup.mjs "hits feel weak"
+1.00  hitstop  (Hitstop)  match: "hits feel weak"  → references/terms/hitstop.md
+
+$ node scripts/lookup.mjs "make it feel better"
+1.00  game-feel  (Game feel)  [too broad: ask back]  match: "make it feel better"  → references/clarify.md
+```
+
+The agent then opens the term's file: what the technique is, how to implement it, common mistakes, and when to ask you first. Vietnamese typed without diacritics works too.
+
+## Install
+
+Run these inside your project. Leave out `--skill` (or the skill name) to choose from both.
+
+With the [skills CLI](https://github.com/vercel-labs/skills), for most coding agents:
+
+```
+npx skills add lovechino/unfloaty --skill uxvocab
+```
+
+With the GitHub CLI (`gh skill` is in preview), naming your agent, for example `opencode`, `gemini-cli`, `codex`, `cursor` or `claude-code`:
+
+```
+gh skill install lovechino/unfloaty uxvocab --agent opencode
+```
+
+As a Claude Code plugin with both skills:
+
+```
+/plugin marketplace add lovechino/unfloaty
+/plugin install unfloaty@unfloaty
+```
+
+<details>
+<summary>By hand</summary>
+
+Copy `skills/uxvocab/` or `skills/unfloaty/` into your project:
+
+- Claude Code: `.claude/skills/`
+- Codex, Cursor, Gemini CLI, OpenCode and several others: `.agents/skills/`
+</details>
+
+<details>
+<summary>From a local clone</summary>
+
+```
+gh skill install ./unfloaty uxvocab --from-local --agent opencode
+npx skills add ./unfloaty --skill uxvocab
+```
+</details>
+
+<details>
+<summary>Chat models and agents without skill support</summary>
+
+Attach [pack/glossary-ui-ux.md](pack/glossary-ui-ux.md) (or [pack/glossary-game.md](pack/glossary-game.md)) to the chat and ask the model to follow it. In a project, save it as `docs/uxvocab/glossary.md` (or `docs/unfloaty/glossary.md`) and paste `pack/templates/agent-snippet.md` into your `AGENTS.md` or `CLAUDE.md`.
+</details>
+
+## Try it
+
+With `uxvocab`:
+
+- "Use the uxvocab skill. Make a landing page for a small coffee roastery in Da Lat."
+- "This page looks AI-generated. Fix it."
+- "The text jumps while I'm reading."
+- "Nút nhỏ quá, bấm hay trượt."
+- "Make it look modern." (with nothing else to go on, it should ask what you mean)
+
+With `unfloaty`, in a Phaser or other 2D project:
+
+- "I pressed jump right as I ran off the ledge and just fell."
+- "Attacks feel weak, like hitting air."
+- "Nhảy hụt mép oan quá."
+- "Make it feel better." (it should ask what you mean)
+
+## Terms included
+
+<details>
+<summary>unfloaty: 12 terms</summary>
+
+| Term | What people say |
+|---|---|
+| Coyote time | "jump doesn't work at the edge" |
+| Jump buffer | "jump feels unresponsive" |
+| Variable jump height | "every jump is the same height" |
+| Wall jump | "bounce off walls" |
+| Ledge grab | "I barely missed the ledge and fell" |
+| Animation priority | "I pressed dodge and nothing happened" |
+| Delta time | "game runs faster on a fast PC" |
+| Hitbox | "my hit didn't connect" |
+| Hitstop | "hits feel weak" |
+| Knockback | "enemies don't get pushed back" |
+| Mercy invincibility | "touching an enemy drains all my health" |
+| Cooldown | "I can spam the ability" |
+
+Full index with Vietnamese phrasing: [skills/unfloaty/references/INDEX.md](skills/unfloaty/references/INDEX.md).
+</details>
+
+<details>
+<summary>uxvocab: 32 terms</summary>
+
+- **Look and layout:** type scale, line length, leading, letter spacing, alignment, grid, whitespace, colour scheme, tints and shades, contrast, design tokens, design system, responsive design, widows and orphans
+- **Styles:** Swiss style, flat design, neumorphism, glassmorphism
+- **Content:** filler text, stock photography
+- **Behaviour:** debounce, optimistic UI, skeleton screen, toast, tooltip, modal dialog, focus indicator, undo, autosave, layout shift, touch target size, reduced motion
+
+Full index with Vietnamese phrasing: [skills/uxvocab/references/INDEX.md](skills/uxvocab/references/INDEX.md). Signs of AI-made design: [skills/uxvocab/references/slop-signs.md](skills/uxvocab/references/slop-signs.md).
+</details>
+
+## Does it actually help?
+
+Not measured yet, for either skill, and we won't claim it does until it is.
+
+For the game skill, the lab in this repository runs each request two ways, with and without the vocabulary, plays the resulting game in a headless browser with scripted input, and checks behaviour frame by frame (for example: run off a ledge, press jump 3 frames later, did the character jump?). Each test must fail on a deliberately broken version before we trust it. What tests can't check will go to an LLM judge, used only once it agrees with human scores. Tests for the UI skill are planned; its values and checklist are v0 and open to correction. Status: [CONTRIBUTING.md](CONTRIBUTING.md#status).
+
+## FAQ
+
+<details>
+<summary>Can't the model just figure out what I mean?</summary>
+
+Sometimes. Measuring how often, against a strong prompt without the vocabulary, is the point of the lab.
+</details>
+
+<details>
+<summary>Does it only work with Phaser?</summary>
+
+No. The terms are engine-agnostic. The lab's tests use Phaser 3.90 because they need a real game to play.
+</details>
+
+<details>
+<summary>Does it send anything over the network?</summary>
+
+No. The skill is Markdown, JSON and one Node script with no dependencies and no network calls. See [SECURITY.md](SECURITY.md).
+</details>
+
+<details>
+<summary>Where do the definitions come from?</summary>
+
+Mostly Wikipedia and Wiktionary, paraphrased, with the source of every entry listed. That is why the vocabulary is CC BY-SA 4.0.
+</details>
+
+## Contributing
+
+Lab commands, project status, documents and conventions: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+- **Code:** Apache-2.0 ([LICENSE](LICENSE)).
+- **Vocabulary** (`skills/` except `scripts/`, `pack/`, `data/glossary/`, `data/domains/`): CC BY-SA 4.0 ([LICENSE-DATA](LICENSE-DATA)), because it contains paraphrased content from Wikipedia and Wiktionary. Attribution: `ATTRIBUTION.md` in each skill.

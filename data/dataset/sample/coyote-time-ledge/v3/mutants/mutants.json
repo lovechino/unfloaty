@@ -1,0 +1,20 @@
+{
+  "no-coyote": {
+    "description": "Chỉ cho nhảy khi đang chạm nền ở đúng khung bấm: rơi khỏi mép là mất quyền nhảy ngay, như chưa có coyote time.",
+    "breaks": [
+      "B2"
+    ]
+  },
+  "coyote-never-expires": {
+    "description": "Cửa sổ coyote không bao giờ hết: rơi khỏi mép bao lâu cũng nhảy được, thành nhảy giữa không trung.",
+    "breaks": [
+      "B3"
+    ]
+  },
+  "coyote-after-jump": {
+    "description": "Cú nhảy không tiêu cửa sổ coyote: vừa nhảy lên mà bấm tiếp trong vài khung thì nhảy thêm lần nữa (nhảy đôi ngoài ý muốn).",
+    "breaks": [
+      "B4"
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "_note": "Đầu vào collector cho domain UI/UX (cùng định dạng data/glossary/seed_sources.json). Collector hiện chỉ đọc data/glossary/, xem README.md.",
+  "wiktionary": {
+    "_note": "Mục từ en.wiktionary.org (CC BY-SA 4.0). Chỉ giữ các nghĩa có nhãn trong keep_labels.",
+    "keep_labels": [
+      "programming",
+      "computing",
+      "graphical user interface",
+      "human-machine interaction",
+      "web design",
+      "typography",
+      "Internet",
+      "design"
+    ],
+    "titles": [
+      "affordance",
+      "breadcrumb",
+      "dark pattern",
+      "debounce",
+      "infinite scroll",
+      "leading",
+      "toast",
+      "undo"
+    ]
+  },
+  "wikidata": {
+    "queries": [
+      "debounce",
+      "throttling",
+      "optimistic UI",
+      "skeleton screen",
+      "throbber",
+      "progress bar",
+      "pop-up notification",
+      "tooltip",
+      "modal window",
+      "focus",
+      "undo",
+      "autosave",
+      "lazy loading",
+      "infinite scrolling",
+      "cumulative layout shift",
+      "flash of unstyled content",
+      "affordance",
+      "progressive disclosure",
+      "Fitts's law",
+      "visual hierarchy",
+      "white space",
+      "leading",
+      "contrast ratio",
+      "responsive web design",
+      "breadcrumb navigation",
+      "principles of grouping",
+      "dark pattern"
+    ]
+  },
+  "viwiki": {
+    "phrases": [
+      "thiết kế web đáp ứng",
+      "khả năng tiếp cận",
+      "trải nghiệm người dùng",
+      "giao diện người dùng",
+      "khoảng trắng"
+    ]
+  },
+  "external": {
+    "refs": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+        "title": "Debounce (MDN Glossary)",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "debounce",
+          "debouncing"
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Throttle",
+        "title": "Throttle (MDN Glossary)",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "throttle",
+          "throttling"
+        ]
+      },
+      {
+        "url": "https://www.apollographql.com/docs/react/performance/optimistic-ui",
+        "title": "Optimistic mutation results",
+        "publisher": "Apollo GraphQL (tài liệu Apollo Client)",
+        "terms": [
+          "optimistic ui",
+          "optimistic"
+        ]
+      },
+      {
+        "url": "https://react.dev/reference/react/useOptimistic",
+        "title": "useOptimistic",
+        "publisher": "React (tài liệu chính thức)",
+        "terms": [
+          "optimistic",
+          "useoptimistic"
+        ]
+      },
+      {
+        "url": "https://www.nngroup.com/articles/skeleton-screens/",
+        "title": "Skeleton Screens 101",
+        "publisher": "Nielsen Norman Group",
+        "terms": [
+          "skeleton screen",
+          "skeleton screens",
+          "spinner",
+          "progress bar"
+        ]
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/",
+        "title": "Dialog (Modal) Pattern",
+        "publisher": "W3C WAI-ARIA Authoring Practices Guide",
+        "terms": [
+          "modal dialog",
+          "dialog (modal)",
+          "focus"
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/docs/Web/CSS/:focus-visible",
+        "title": ":focus-visible",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          ":focus-visible",
+          "focus indicator"
+        ]
+      },
+      {
+        "url": "https://web.dev/articles/cls",
+        "title": "Cumulative Layout Shift (CLS)",
+        "publisher": "web.dev (Google)",
+        "terms": [
+          "cumulative layout shift",
+          "layout shift"
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+        "title": "prefers-reduced-motion",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "prefers-reduced-motion",
+          "reduced motion"
+        ]
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+        "title": "Understanding SC 2.5.8 Target Size (Minimum)",
+        "publisher": "W3C WAI",
+        "terms": [
+          "target size",
+          "24 by 24"
+        ]
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum",
+        "title": "Understanding SC 1.4.3 Contrast (Minimum)",
+        "publisher": "W3C WAI",
+        "terms": [
+          "contrast ratio",
+          "4.5:1"
+        ]
+      },
+      {
+        "url": "https://spec.fm/specifics/type-scale",
+        "title": "Type Scale (Spec)",
+        "publisher": "Spec Network",
+        "terms": [
+          "modular scale",
+          "type scale"
+        ]
+      },
+      {
+        "url": "https://w3c.github.io/cg-reports/design-tokens/CG-FINAL-format-20251028/",
+        "title": "Design Tokens Format Module 2025.10",
+        "publisher": "W3C Design Tokens Community Group",
+        "terms": [
+          "design token",
+          "design tokens"
+        ]
+      }
+    ]
+  }
+}

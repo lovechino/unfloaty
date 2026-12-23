@@ -1,0 +1,31 @@
+{
+  "case_id": "coyote-time-ledge",
+  "version": 4,
+  "gates": {
+    "structure": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "pii": {
+      "status": "pass"
+    },
+    "duplicate": {
+      "status": "pass"
+    },
+    "leak": {
+      "status": "pass"
+    },
+    "manifest": {
+      "status": "pass"
+    },
+    "mutation": {
+      "status": "not-run"
+    }
+  },
+  "decision": {
+    "verdict": "pending",
+    "reason": "Mẫu minh hoạ định dạng, chưa qua arbiter."
+  }
+}

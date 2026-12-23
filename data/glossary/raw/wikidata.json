@@ -1,0 +1,2096 @@
+{
+  "_license": "Dữ liệu từ Wikidata, CC0 1.0 (public domain). Xem provenance của từng item.",
+  "searches": [
+    {
+      "query": "coyote time",
+      "ids": [
+        "Q138680700"
+      ]
+    },
+    {
+      "query": "hitstop",
+      "ids": []
+    },
+    {
+      "query": "hitbox",
+      "ids": [
+        "Q124066681",
+        "Q14913022",
+        "Q384997",
+        "Q5871725",
+        "Q135024482"
+      ]
+    },
+    {
+      "query": "double jump",
+      "ids": [
+        "Q134994988",
+        "Q107648782",
+        "Q121056211",
+        "Q99964389",
+        "Q52001882"
+      ]
+    },
+    {
+      "query": "wall jump",
+      "ids": [
+        "Q7962646",
+        "Q99672206"
+      ]
+    },
+    {
+      "query": "platform game",
+      "ids": [
+        "Q828322",
+        "Q122821678"
+      ]
+    },
+    {
+      "query": "side-scrolling video game",
+      "ids": [
+        "Q1223895"
+      ]
+    },
+    {
+      "query": "parallax scrolling",
+      "ids": [
+        "Q119906"
+      ]
+    },
+    {
+      "query": "collision detection",
+      "ids": [
+        "Q1550329",
+        "Q122189832",
+        "Q122904032",
+        "Q122944446",
+        "Q117459525"
+      ]
+    },
+    {
+      "query": "frame rate",
+      "ids": [
+        "Q119565",
+        "Q8565307",
+        "Q122697661",
+        "Q123437466",
+        "Q125362419"
+      ]
+    },
+    {
+      "query": "input lag",
+      "ids": [
+        "Q6036791",
+        "Q5282640"
+      ]
+    },
+    {
+      "query": "checkpoint (video games)",
+      "ids": []
+    },
+    {
+      "query": "respawn",
+      "ids": [
+        "Q7884447",
+        "Q135021580",
+        "Q135028925",
+        "Q2164003",
+        "Q7315850"
+      ]
+    },
+    {
+      "query": "game loop",
+      "ids": [
+        "Q26836266"
+      ]
+    },
+    {
+      "query": "delta timing",
+      "ids": [
+        "Q5254802"
+      ]
+    },
+    {
+      "query": "squash and stretch",
+      "ids": [
+        "Q7582111"
+      ]
+    },
+    {
+      "query": "bullet time",
+      "ids": [
+        "Q122374013",
+        "Q1004422",
+        "Q4996813",
+        "Q126449936",
+        "Q135030444"
+      ]
+    },
+    {
+      "query": "motion blur",
+      "ids": [
+        "Q6917741",
+        "Q852589",
+        "Q115800688",
+        "Q2519251",
+        "Q137941510"
+      ]
+    },
+    {
+      "query": "inbetweening",
+      "ids": [
+        "Q2002674",
+        "Q140206084"
+      ]
+    },
+    {
+      "query": "easing function",
+      "ids": [
+        "Q142564792"
+      ]
+    },
+    {
+      "query": "invincibility frames",
+      "ids": []
+    },
+    {
+      "query": "knockback",
+      "ids": [
+        "Q142335232",
+        "Q122826542",
+        "Q135015476"
+      ]
+    },
+    {
+      "query": "combo (video games)",
+      "ids": []
+    },
+    {
+      "query": "cooldown (video games)",
+      "ids": []
+    },
+    {
+      "query": "screen shake",
+      "ids": []
+    },
+    {
+      "query": "game feel",
+      "ids": [
+        "Q25339898"
+      ]
+    },
+    {
+      "query": "bunny hopping",
+      "ids": [
+        "Q965513"
+      ]
+    },
+    {
+      "query": "tank controls",
+      "ids": [
+        "Q55634690",
+        "Q140303004"
+      ]
+    },
+    {
+      "query": "noclip",
+      "ids": [
+        "Q135045750",
+        "Q63062115",
+        "Q2660367",
+        "Q135019217",
+        "Q111943946"
+      ]
+    },
+    {
+      "query": "invisible wall",
+      "ids": [
+        "Q135075360",
+        "Q6061275",
+        "Q18151108",
+        "Q142446325",
+        "Q134623163"
+      ]
+    },
+    {
+      "query": "telegraphing",
+      "ids": [
+        "Q60793722",
+        "Q7696267",
+        "Q53237409",
+        "Q64286795",
+        "Q102063192"
+      ]
+    },
+    {
+      "query": "hitstun",
+      "ids": [
+        "Q122312038"
+      ]
+    },
+    {
+      "query": "clipping (video games)",
+      "ids": []
+    },
+    {
+      "query": "spawning (gaming)",
+      "ids": []
+    },
+    {
+      "query": "idle animation",
+      "ids": [
+        "Q5989129"
+      ]
+    },
+    {
+      "query": "frame-perfect",
+      "ids": []
+    },
+    {
+      "query": "pixel-perfect",
+      "ids": [
+        "Q731789",
+        "Q130384400",
+        "Q130841745",
+        "Q134670239"
+      ]
+    },
+    {
+      "query": "dead zone",
+      "ids": [
+        "Q5245447",
+        "Q55230365",
+        "Q1180873",
+        "Q135017501",
+        "Q466792"
+      ]
+    },
+    {
+      "query": "endless runner",
+      "ids": [
+        "Q57775833"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "Q138680700",
+      "labels": {
+        "en": "coyote time"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q138680700",
+        "url": "https://www.wikidata.org/w/index.php?title=Q138680700&oldid=2476225644",
+        "revid": 2476225644,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q124066681",
+      "labels": {
+        "en": "HitBox"
+      },
+      "descriptions": {
+        "en": "2017 video game"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q124066681",
+        "url": "https://www.wikidata.org/w/index.php?title=Q124066681&oldid=2518512355",
+        "revid": 2518512355,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q14913022",
+      "labels": {
+        "en": "Hitbox Team"
+      },
+      "descriptions": {
+        "en": "Australian indie video game developer"
+      },
+      "aliases": {
+        "en": [
+          "Hitbox Pty Ltd"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q14913022",
+        "url": "https://www.wikidata.org/w/index.php?title=Q14913022&oldid=2552567191",
+        "revid": 2552567191,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q384997",
+      "labels": {
+        "en": "hitbox"
+      },
+      "descriptions": {
+        "en": "virtual collision detection tool"
+      },
+      "aliases": {
+        "en": [
+          "collision hull",
+          "collision geometry"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Hitbox"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q384997",
+        "url": "https://www.wikidata.org/w/index.php?title=Q384997&oldid=2581443510",
+        "revid": 2581443510,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q5871725",
+      "labels": {
+        "en": "Hitbox"
+      },
+      "descriptions": {
+        "en": "web analytics software"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Hitbox (web analytics)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q5871725",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5871725&oldid=1577786536",
+        "revid": 1577786536,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q135024482",
+      "labels": {
+        "en": "Hitboxer"
+      },
+      "descriptions": {
+        "en": "video game developed by Late Byte Studio"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135024482",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135024482&oldid=2569530451",
+        "revid": 2569530451,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q134994988",
+      "labels": {
+        "en": "Double Jump"
+      },
+      "descriptions": {
+        "en": "2020 video game developed by Ben Nichol"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q134994988",
+        "url": "https://www.wikidata.org/w/index.php?title=Q134994988&oldid=2569478526",
+        "revid": 2569478526,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q107648782",
+      "labels": {
+        "en": "double jump"
+      },
+      "descriptions": {
+        "en": "video game movement mechanic"
+      },
+      "aliases": {
+        "en": [
+          "mid-air jumping"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Double jump (video gaming)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q107648782",
+        "url": "https://www.wikidata.org/w/index.php?title=Q107648782&oldid=2522395959",
+        "revid": 2522395959,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q121056211",
+      "labels": {
+        "en": "Double-jump diffusion model based on the generalized double exponential distribution of the random jump and its application"
+      },
+      "descriptions": {
+        "en": "scholarly article in Systems Engineering-Theory & Practice, no. 11, 2013"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q121056211",
+        "url": "https://www.wikidata.org/w/index.php?title=Q121056211&oldid=2058568729",
+        "revid": 2058568729,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q99964389",
+      "labels": {
+        "en": "Double Jump JK Flip-Flop and Multiple Jump Sequential Circuits"
+      },
+      "descriptions": {
+        "en": "article published in 1995",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q99964389",
+        "url": "https://www.wikidata.org/w/index.php?title=Q99964389&oldid=1302486086",
+        "revid": 1302486086,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q52001882",
+      "labels": {
+        "en": "Double-Jump migration and diffusive instability"
+      },
+      "descriptions": {
+        "en": "scientific article published in May 2004",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q52001882",
+        "url": "https://www.wikidata.org/w/index.php?title=Q52001882&oldid=2417731962",
+        "revid": 2417731962,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q7962646",
+      "labels": {
+        "en": "wall jump"
+      },
+      "descriptions": {
+        "en": "video game mechanic where a character jumps off of a vertical surface to propel themselves higher in the opposite direction"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Wall jump"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q7962646",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7962646&oldid=2522629180",
+        "revid": 2522629180,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q99672206",
+      "labels": {
+        "en": "Wall Jumpers"
+      },
+      "descriptions": {
+        "en": "painting by Malcolm Morley"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q99672206",
+        "url": "https://www.wikidata.org/w/index.php?title=Q99672206&oldid=2438941275",
+        "revid": 2438941275,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q828322",
+      "labels": {
+        "en": "platform game",
+        "vi": "trò chơi platform"
+      },
+      "descriptions": {
+        "en": "video game where the core objective is to move the player character between points in an environment"
+      },
+      "aliases": {
+        "en": [
+          "platform video game",
+          "platforming game",
+          "platforming video game",
+          "platformer game",
+          "platformer video game",
+          "jump 'n' run",
+          "Platform",
+          "platformer"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Platformer",
+        "viwiki": "Trò chơi platform"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q828322",
+        "url": "https://www.wikidata.org/w/index.php?title=Q828322&oldid=2558334016",
+        "revid": 2558334016,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q122821678",
+      "labels": {
+        "en": "Platform Game Maker"
+      },
+      "descriptions": {
+        "en": "2023 early access video game"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122821678",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122821678&oldid=2362403761",
+        "revid": 2362403761,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q1223895",
+      "labels": {
+        "en": "side-scrolling video game",
+        "vi": "Trò chơi cuộn cảnh màn hình ngang"
+      },
+      "descriptions": {
+        "en": "video game genre"
+      },
+      "aliases": {
+        "en": [
+          "side-scroller",
+          "side-scrolling game",
+          "side scroller video game",
+          "horizontally scrolling video game"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Side-scrolling video game",
+        "viwiki": "Trò chơi cuộn cảnh màn hình ngang"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1223895",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1223895&oldid=2581934877",
+        "revid": 2581934877,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q119906",
+      "labels": {
+        "en": "parallax scrolling"
+      },
+      "descriptions": {
+        "en": "computer graphics technique, where background images move past the camera more slowly than foreground images, creating an illusion of depth in a 2D scene and adding to the sense of immersion in the virtual experience"
+      },
+      "aliases": {
+        "en": [
+          "side-scrolling"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Parallax scrolling"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q119906",
+        "url": "https://www.wikidata.org/w/index.php?title=Q119906&oldid=2581934626",
+        "revid": 2581934626,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q1550329",
+      "labels": {
+        "en": "collision detection"
+      },
+      "descriptions": {
+        "en": "term in computer science"
+      },
+      "aliases": {
+        "en": [
+          "detection of collisions"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Collision detection"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1550329",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1550329&oldid=2498215783",
+        "revid": 2498215783,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q122189832",
+      "labels": {
+        "en": "Collision detection device"
+      },
+      "descriptions": {
+        "en": "US patent 11491936"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122189832",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122189832&oldid=2433450285",
+        "revid": 2433450285,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q122904032",
+      "labels": {
+        "en": "Collision detection using state management of configuration items"
+      },
+      "descriptions": {
+        "en": "US patent 11269838"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122904032",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122904032&oldid=2432577766",
+        "revid": 2432577766,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q122944446",
+      "labels": {
+        "en": "Collision detection and avoidance"
+      },
+      "descriptions": {
+        "en": "US patent 11222549"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122944446",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122944446&oldid=2432404260",
+        "revid": 2432404260,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q117459525",
+      "labels": {
+        "en": "Collision-detection device for gripper systems and method for detecting a collision"
+      },
+      "descriptions": {
+        "en": "US patent 11511433"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q117459525",
+        "url": "https://www.wikidata.org/w/index.php?title=Q117459525&oldid=2433532128",
+        "revid": 2433532128,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q119565",
+      "labels": {
+        "en": "frame rate",
+        "vi": "tốc độ khung hình"
+      },
+      "descriptions": {
+        "en": "measure of frequency of image frames in video"
+      },
+      "aliases": {
+        "en": [
+          "framerate",
+          "frame frequency",
+          "FPS",
+          "frames per second"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Frame rate",
+        "viwiki": "Tốc độ khung hình"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q119565",
+        "url": "https://www.wikidata.org/w/index.php?title=Q119565&oldid=2577813067",
+        "revid": 2577813067,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q8565307",
+      "labels": {
+        "en": "frame rate control"
+      },
+      "descriptions": {
+        "en": "method for achieving higher color quality in low color resolution display"
+      },
+      "aliases": {
+        "en": [
+          "FRC"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Frame rate control"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q8565307",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8565307&oldid=2572558340",
+        "revid": 2572558340,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q122697661",
+      "labels": {
+        "en": "Frame-rate scalable video coding"
+      },
+      "descriptions": {
+        "en": "US patent 11523127"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122697661",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122697661&oldid=2433572209",
+        "revid": 2433572209,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q123437466",
+      "labels": {
+        "en": "Frame rate conversion"
+      },
+      "descriptions": {
+        "en": "US patent 11431942"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q123437466",
+        "url": "https://www.wikidata.org/w/index.php?title=Q123437466&oldid=2433170979",
+        "revid": 2433170979,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q125362419",
+      "labels": {
+        "en": "Frame rate adjustment method and terminal"
+      },
+      "descriptions": {
+        "en": "US patent 11404023"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q125362419",
+        "url": "https://www.wikidata.org/w/index.php?title=Q125362419&oldid=2433059585",
+        "revid": 2433059585,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q6036791",
+      "labels": {
+        "en": "input lag"
+      },
+      "descriptions": {
+        "en": "delay between an electrical input from the point of stimulation to action"
+      },
+      "aliases": {
+        "en": [
+          "latency lag"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Input lag"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q6036791",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6036791&oldid=2549142383",
+        "revid": 2549142383,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q5282640",
+      "labels": {
+        "en": "display lag"
+      },
+      "descriptions": {
+        "en": "latency or lag between when the signal is sent to the display and when the display starts to show that signal"
+      },
+      "aliases": {
+        "en": [
+          "display input lag",
+          "sceen input lag",
+          "input lag",
+          "display latency"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Display lag"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q5282640",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5282640&oldid=2526797457",
+        "revid": 2526797457,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q7884447",
+      "labels": {
+        "en": "Respawn Entertainment",
+        "vi": "Respawn Entertainment"
+      },
+      "descriptions": {
+        "en": "American video game developer"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Respawn Entertainment",
+        "viwiki": "Respawn Entertainment"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q7884447",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7884447&oldid=2552566207",
+        "revid": 2552566207,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q135021580",
+      "labels": {
+        "en": "Respawn"
+      },
+      "descriptions": {
+        "en": "video game developed by Bugbomb"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135021580",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135021580&oldid=2569517650",
+        "revid": 2569517650,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q135028925",
+      "labels": {
+        "en": "Respawn"
+      },
+      "descriptions": {
+        "en": "2023 video game developed by 夕末游戏"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135028925",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135028925&oldid=2569542385",
+        "revid": 2569542385,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q2164003",
+      "labels": {
+        "en": "spawning",
+        "vi": "Spawn (trò chơi điện tử)"
+      },
+      "descriptions": {
+        "en": "video game term"
+      },
+      "aliases": {
+        "en": [
+          "spawn",
+          "respawn"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Spawning (video games)",
+        "viwiki": "Spawn (trò chơi điện tử)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q2164003",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2164003&oldid=2552346834",
+        "revid": 2552346834,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q7315850",
+      "labels": {
+        "en": "Respawn"
+      },
+      "descriptions": {
+        "en": "episode of 30 Rock (S5 E23)"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Respawn (30 Rock)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q7315850",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7315850&oldid=2566776089",
+        "revid": 2566776089,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q26836266",
+      "labels": {
+        "en": "game loop"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Game loop"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q26836266",
+        "url": "https://www.wikidata.org/w/index.php?title=Q26836266&oldid=2348552276",
+        "revid": 2348552276,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q5254802",
+      "labels": {
+        "en": "Delta time"
+      },
+      "descriptions": {
+        "en": "concept in game programming"
+      },
+      "aliases": {
+        "en": [
+          "Delta timing"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Delta timing"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q5254802",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5254802&oldid=2583467894",
+        "revid": 2583467894,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q7582111",
+      "labels": {
+        "en": "Squash and stretch"
+      },
+      "descriptions": {
+        "en": "12 basic principles of animation"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Squash and stretch"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q7582111",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7582111&oldid=1517436280",
+        "revid": 1517436280,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q122374013",
+      "labels": {
+        "en": "Bullet Time"
+      },
+      "descriptions": {
+        "en": "2021 video game"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122374013",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122374013&oldid=2518644449",
+        "revid": 2518644449,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q1004422",
+      "labels": {
+        "en": "bullet time",
+        "vi": "Bullet time"
+      },
+      "descriptions": {
+        "en": "visual effect"
+      },
+      "aliases": {
+        "en": [
+          "bullet-time",
+          "frozen moment",
+          "the big freeze",
+          "dead time",
+          "flow motion",
+          "time slice"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Bullet time",
+        "viwiki": "Bullet time"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1004422",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1004422&oldid=2538033448",
+        "revid": 2538033448,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q4996813",
+      "labels": {
+        "en": "Bullet Time"
+      },
+      "descriptions": {
+        "en": "2001 novel by David A. McIntee"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Bullet Time (novel)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q4996813",
+        "url": "https://www.wikidata.org/w/index.php?title=Q4996813&oldid=2488000337",
+        "revid": 2488000337,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q126449936",
+      "labels": {
+        "en": "bullet time"
+      },
+      "descriptions": {
+        "en": "video game mechanic using the eponymous visual effect"
+      },
+      "aliases": {
+        "en": [
+          "bullet-time"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q126449936",
+        "url": "https://www.wikidata.org/w/index.php?title=Q126449936&oldid=2294563857",
+        "revid": 2294563857,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q135030444",
+      "labels": {
+        "en": "Bullet Time Battle"
+      },
+      "descriptions": {
+        "en": "2023 video game developed by Motion Game Studio"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135030444",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135030444&oldid=2569538473",
+        "revid": 2569538473,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q6917741",
+      "labels": {
+        "en": "Motion Blur"
+      },
+      "descriptions": {
+        "en": "video game developer"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Motion Blur"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q6917741",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6917741&oldid=2552585872",
+        "revid": 2552585872,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q852589",
+      "labels": {
+        "en": "motion blur",
+        "vi": "Motion blur"
+      },
+      "descriptions": {
+        "en": "apparent streaking of moving objects in a photograph or a sequence of frames, such as a film or animation"
+      },
+      "aliases": {
+        "en": [
+          "blur",
+          "smear",
+          "smudge",
+          "blot",
+          "blurry",
+          "blurred",
+          "blurring"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Motion blur",
+        "viwiki": "Motion blur"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q852589",
+        "url": "https://www.wikidata.org/w/index.php?title=Q852589&oldid=2582078545",
+        "revid": 2582078545,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q115800688",
+      "labels": {
+        "en": "Motion Blur"
+      },
+      "descriptions": {
+        "en": "Norwegian film production company"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q115800688",
+        "url": "https://www.wikidata.org/w/index.php?title=Q115800688&oldid=2579019809",
+        "revid": 2579019809,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q2519251",
+      "labels": {
+        "en": "motion blur"
+      },
+      "descriptions": {
+        "en": "blur produced by the movement of the lens during the exhibition"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q2519251",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2519251&oldid=2323050896",
+        "revid": 2323050896,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q137941510",
+      "labels": {
+        "en": "Motion Blur"
+      },
+      "descriptions": {
+        "en": "2628th strip of the webcomic xkcd"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q137941510",
+        "url": "https://www.wikidata.org/w/index.php?title=Q137941510&oldid=2484579660",
+        "revid": 2484579660,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q2002674",
+      "labels": {
+        "en": "inbetweening",
+        "vi": "xen khung"
+      },
+      "descriptions": {
+        "en": "process of drawing a frame between two keyframes to make the animation more smoother and lifelike"
+      },
+      "aliases": {
+        "en": [
+          "tweening",
+          "In-Betweening",
+          "In Betweening",
+          "In-Between Animation",
+          "In Between Animation",
+          "In-Between Art",
+          "In Between Art",
+          "Inbetween Art",
+          "Inbetween Animation"
+        ],
+        "vi": [
+          "chèn khung"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Inbetweening"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q2002674",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2002674&oldid=2579160783",
+        "revid": 2579160783,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q140206084",
+      "labels": {
+        "en": "Inbetweening for computer animation utilizing moving point constraints"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q140206084",
+        "url": "https://www.wikidata.org/w/index.php?title=Q140206084&oldid=2506033507",
+        "revid": 2506033507,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q142564792",
+      "labels": {
+        "en": "Easing function"
+      },
+      "descriptions": {
+        "en": "function specifying how variables transition between values"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Easing function"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q142564792",
+        "url": "https://www.wikidata.org/w/index.php?title=Q142564792&oldid=2582615189",
+        "revid": 2582615189,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:07.437Z"
+      }
+    },
+    {
+      "id": "Q142335232",
+      "labels": {
+        "en": "Knockback",
+        "vi": "Đánh bật lùi"
+      },
+      "descriptions": {
+        "en": "enchantment in Minecraft"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q142335232",
+        "url": "https://www.wikidata.org/w/index.php?title=Q142335232&oldid=2576138228",
+        "revid": 2576138228,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q122826542",
+      "labels": {
+        "en": "Knockback: The Awakening"
+      },
+      "descriptions": {
+        "en": "2020 early access video game"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122826542",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122826542&oldid=2374573303",
+        "revid": 2374573303,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q135015476",
+      "labels": {
+        "en": "Knockback Knockout"
+      },
+      "descriptions": {
+        "en": "2023 video game developed by 2GT"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135015476",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135015476&oldid=2569490951",
+        "revid": 2569490951,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q25339898",
+      "labels": {
+        "en": "Game feel"
+      },
+      "descriptions": {
+        "en": "feeling when playing a game"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Game feel"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q25339898",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25339898&oldid=2568731063",
+        "revid": 2568731063,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q965513",
+      "labels": {
+        "en": "Bunny hopping"
+      },
+      "descriptions": {
+        "en": "in video games, a technique used to increase movement speed and control"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Bunny hopping"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q965513",
+        "url": "https://www.wikidata.org/w/index.php?title=Q965513&oldid=2348882294",
+        "revid": 2348882294,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q55634690",
+      "labels": {
+        "en": "tank controls"
+      },
+      "descriptions": {
+        "en": "control system used in video games"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Tank controls (video games)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q55634690",
+        "url": "https://www.wikidata.org/w/index.php?title=Q55634690&oldid=2522581047",
+        "revid": 2522581047,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q140303004",
+      "labels": {
+        "en": "Tank controls"
+      },
+      "descriptions": {
+        "en": "Wikimedia disambiguation page",
+        "vi": "trang định hướng Wikimedia"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Tank controls"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q140303004",
+        "url": "https://www.wikidata.org/w/index.php?title=Q140303004&oldid=2508457551",
+        "revid": 2508457551,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q135045750",
+      "labels": {
+        "en": "NOCLIP"
+      },
+      "descriptions": {
+        "en": "2024 video game developed by DELIRIUM Labs"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135045750",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135045750&oldid=2569592968",
+        "revid": 2569592968,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q63062115",
+      "labels": {
+        "en": "Noclip"
+      },
+      "descriptions": {
+        "en": "crowdfunded media company"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Noclip"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q63062115",
+        "url": "https://www.wikidata.org/w/index.php?title=Q63062115&oldid=2512627551",
+        "revid": 2512627551,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q2660367",
+      "labels": {
+        "en": "noclip mode"
+      },
+      "descriptions": {
+        "en": "video game cheat"
+      },
+      "aliases": {
+        "en": [
+          "noclipping",
+          "no clip",
+          "no clipping"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Noclip mode"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q2660367",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2660367&oldid=2174721630",
+        "revid": 2174721630,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q135019217",
+      "labels": {
+        "en": "Noclipped"
+      },
+      "descriptions": {
+        "en": "2022 video game developed by MateussDev"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135019217",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135019217&oldid=2569508839",
+        "revid": 2569508839,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q111943946",
+      "labels": {
+        "en": "noclip.website"
+      },
+      "descriptions": {
+        "en": "video game map viewer website"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Noclip.website"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q111943946",
+        "url": "https://www.wikidata.org/w/index.php?title=Q111943946&oldid=2575267198",
+        "revid": 2575267198,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q135075360",
+      "labels": {
+        "en": "Invisible Wall"
+      },
+      "descriptions": {
+        "en": "video game developed by Right Hand Lab"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135075360",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135075360&oldid=2569715335",
+        "revid": 2569715335,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q6061275",
+      "labels": {
+        "en": "invisible wall"
+      },
+      "descriptions": {
+        "en": "boundary feature in some video games"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Invisible wall"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q6061275",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6061275&oldid=2522637596",
+        "revid": 2522637596,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q18151108",
+      "labels": {
+        "en": "The Invisible Wall"
+      },
+      "descriptions": {
+        "en": "1947 film by Eugene Forde"
+      },
+      "aliases": {
+        "en": [
+          "Invisible Wall"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "The Invisible Wall (1947 film)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q18151108",
+        "url": "https://www.wikidata.org/w/index.php?title=Q18151108&oldid=2561042334",
+        "revid": 2561042334,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q142446325",
+      "labels": {
+        "en": "Invisible Wall"
+      },
+      "descriptions": {
+        "en": "fictional character from My Hero Academia"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q142446325",
+        "url": "https://www.wikidata.org/w/index.php?title=Q142446325&oldid=2584000917",
+        "revid": 2584000917,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q134623163",
+      "labels": {
+        "en": "Invisible Wall"
+      },
+      "descriptions": {
+        "en": "novel by Roy J. Snell"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q134623163",
+        "url": "https://www.wikidata.org/w/index.php?title=Q134623163&oldid=2490286704",
+        "revid": 2490286704,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q60793722",
+      "labels": {
+        "en": "Telegraphing"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Telegraphing (entertainment)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q60793722",
+        "url": "https://www.wikidata.org/w/index.php?title=Q60793722&oldid=1337347787",
+        "revid": 1337347787,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q7696267",
+      "labels": {
+        "en": "Telegraphing"
+      },
+      "descriptions": {
+        "en": "Sporting terminology"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Telegraphing (sports)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q7696267",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7696267&oldid=2142404832",
+        "revid": 2142404832,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q53237409",
+      "labels": {
+        "en": "Telegraphing your telomere length to the next generation"
+      },
+      "descriptions": {
+        "en": "scientific article published in July 2017",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q53237409",
+        "url": "https://www.wikidata.org/w/index.php?title=Q53237409&oldid=2412365646",
+        "revid": 2412365646,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q64286795",
+      "labels": {
+        "en": "Telegraphing Extraordinary"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q64286795",
+        "url": "https://www.wikidata.org/w/index.php?title=Q64286795&oldid=2217889884",
+        "revid": 2217889884,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q102063192",
+      "labels": {
+        "en": "Telegraphing in Scientific Writing"
+      },
+      "descriptions": {
+        "en": "scientific article published on 12 November 2020",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q102063192",
+        "url": "https://www.wikidata.org/w/index.php?title=Q102063192&oldid=1642011803",
+        "revid": 1642011803,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q122312038",
+      "labels": {
+        "en": "Hitstun"
+      },
+      "descriptions": {
+        "en": "2023 video game"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q122312038",
+        "url": "https://www.wikidata.org/w/index.php?title=Q122312038&oldid=2518851427",
+        "revid": 2518851427,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q5989129",
+      "labels": {
+        "en": "idle animation"
+      },
+      "descriptions": {
+        "en": "animations player characters do when the user inputs no action"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Idle animation"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q5989129",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5989129&oldid=2583467376",
+        "revid": 2583467376,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q731789",
+      "labels": {
+        "en": "Pixel Perfect"
+      },
+      "descriptions": {
+        "en": "2004 television film directed by Mark A.Z. Dippé"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Pixel Perfect (film)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q731789",
+        "url": "https://www.wikidata.org/w/index.php?title=Q731789&oldid=2570432059",
+        "revid": 2570432059,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q130384400",
+      "labels": {
+        "en": "Pixel Perfect Dude"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q130384400",
+        "url": "https://www.wikidata.org/w/index.php?title=Q130384400&oldid=2552587265",
+        "revid": 2552587265,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q130841745",
+      "labels": {
+        "en": "Pixel Perfect: Using Vision Transformers to Improve Road Quality Predictions from Medium Resolution and Heterogeneous Satellite Imagery"
+      },
+      "descriptions": {
+        "en": "scientific article published on 31 July 2023",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q130841745",
+        "url": "https://www.wikidata.org/w/index.php?title=Q130841745&oldid=2390246035",
+        "revid": 2390246035,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q134670239",
+      "labels": {},
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q134670239",
+        "url": "https://www.wikidata.org/w/index.php?title=Q134670239&oldid=2355772532",
+        "revid": 2355772532,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q5245447",
+      "labels": {
+        "en": "Dead Zone"
+      },
+      "descriptions": {
+        "en": "1986 video game"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Dead Zone (video game)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q5245447",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5245447&oldid=2570481170",
+        "revid": 2570481170,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q55230365",
+      "labels": {
+        "en": "Dead Zone"
+      },
+      "descriptions": {
+        "en": "Book by Dave Galanter and Greg Brodeur"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q55230365",
+        "url": "https://www.wikidata.org/w/index.php?title=Q55230365&oldid=2531599478",
+        "revid": 2531599478,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q1180873",
+      "labels": {
+        "en": "The Dead Zone"
+      },
+      "descriptions": {
+        "en": "television series"
+      },
+      "aliases": {
+        "en": [
+          "Dead Zone",
+          "Stephen King's Dead Zone"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "The Dead Zone (TV series)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1180873",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1180873&oldid=2569398176",
+        "revid": 2569398176,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q135017501",
+      "labels": {
+        "en": "DEAD ZONE"
+      },
+      "descriptions": {
+        "en": "2022 video game developed by TheLea Games"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135017501",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135017501&oldid=2569489838",
+        "revid": 2569489838,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q466792",
+      "labels": {
+        "en": "The Dead Zone"
+      },
+      "descriptions": {
+        "en": "1983 film by David Cronenberg"
+      },
+      "aliases": {
+        "en": [
+          "Dead Zone"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "The Dead Zone (film)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q466792",
+        "url": "https://www.wikidata.org/w/index.php?title=Q466792&oldid=2584023772",
+        "revid": 2584023772,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    },
+    {
+      "id": "Q57775833",
+      "labels": {
+        "en": "endless runner game",
+        "vi": "Trò chơi chạy vô tận"
+      },
+      "descriptions": {
+        "en": "video game genre"
+      },
+      "aliases": {
+        "en": [
+          "endless running game",
+          "infinite runner",
+          "endless runner"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Endless runner",
+        "viwiki": "Trò chơi chạy vô tận"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q57775833",
+        "url": "https://www.wikidata.org/w/index.php?title=Q57775833&oldid=2535720373",
+        "revid": 2535720373,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-19T03:57:08.444Z"
+      }
+    }
+  ]
+}

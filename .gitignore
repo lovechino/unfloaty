@@ -1,0 +1,34 @@
+# --- Dữ liệu private: KHÔNG BAO GIỜ commit vào repo public (xem docs/CLAUDE.md) ---
+# Danh sách mẫu dùng chung với CI và test: lab/core/private-paths.mjs (sửa một nơi thì sửa cả nơi kia).
+data/dataset/test/
+data/dataset/dev/
+/dataset/test/
+/dataset/dev/
+reported/
+coyote-lab/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite3-wal
+*.db-wal
+*-journal
+*-shm
+
+# --- Secret ---
+.env
+.env.*
+!.env.example
+
+# --- Cache / build ---
+.cache/
+node_modules/
+dist/
+coverage/
+*.log
+
+# --- Claude Code: cấu hình cá nhân, không commit ---
+.claude/settings.local.json
+
+# --- Private planning and design notes ---
+/docs/

@@ -1,0 +1,26 @@
+{
+  "_about": "Lựa chọn của người duyệt cho glossary v0. build-glossary đọc file này để đặt review_status: accepted = dùng trong thí nghiệm; reserve = dự phòng; clarify-only = chỉ dùng làm case \"model cần hỏi lại\" (biến thể E). Mục không có ở đây giữ candidate.",
+  "version": "v0",
+  "accepted": [
+    "coyote-time",
+    "jump-buffer",
+    "variable-jump-height",
+    "wall-jump",
+    "ledge-grab",
+    "mercy-invincibility",
+    "knockback",
+    "cooldown",
+    "hitbox",
+    "animation-priority",
+    "hitstop",
+    "delta-time"
+  ],
+  "reserve": [
+    "checkpoint",
+    "double-jump",
+    "hitstun"
+  ],
+  "clarify_only": [
+    "game-feel"
+  ]
+}

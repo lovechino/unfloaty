@@ -1,0 +1,236 @@
+{
+  "_license": "Không lưu nội dung các trang này (không phải CC). Chỉ có URL, ngày lấy, HTTP status, SHA-256 của nội dung lúc lấy và các thuật ngữ đã xác nhận có xuất hiện.",
+  "refs": [
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:21:45.194Z",
+      "terms_checked": [
+        "debounce",
+        "debouncing"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "67b13641ac650a315f48fa761cb08bb57f508291720875ed9b38a8e3a7e2c315",
+      "terms_found": [
+        "debounce",
+        "debouncing"
+      ],
+      "title": "Debounce (MDN Glossary)",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Throttle",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:21:46.391Z",
+      "terms_checked": [
+        "throttle",
+        "throttling"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "93e3d7e864a37381192a156bde38b7fcfdd6e50173685231fc1c150cdc536c32",
+      "terms_found": [
+        "throttle",
+        "throttling"
+      ],
+      "title": "Throttle (MDN Glossary)",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://www.apollographql.com/docs/react/performance/optimistic-ui",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:21:47.490Z",
+      "terms_checked": [
+        "optimistic ui",
+        "optimistic"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "6931c8c673b565fa05e0a506308c7887dc6656c69e8546cd364303e4f01c71ab",
+      "terms_found": [
+        "optimistic ui",
+        "optimistic"
+      ],
+      "title": "Optimistic mutation results",
+      "publisher": "Apollo GraphQL (tài liệu Apollo Client)"
+    },
+    {
+      "url": "https://react.dev/reference/react/useOptimistic",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:21:49.084Z",
+      "terms_checked": [
+        "optimistic",
+        "useoptimistic"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "bf76ff2033a58c617ec0f810a1ddb8eb952a745d8f6dddb19c1195dad30fe936",
+      "terms_found": [
+        "optimistic",
+        "useoptimistic"
+      ],
+      "title": "useOptimistic",
+      "publisher": "React (tài liệu chính thức)"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/skeleton-screens/",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:21:50.294Z",
+      "terms_checked": [
+        "skeleton screen",
+        "skeleton screens",
+        "spinner",
+        "progress bar"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "09a1242eca893db064c247dc5512fe5cbbe115a7d375564c93bb963781e1d866",
+      "terms_found": [
+        "skeleton screen",
+        "skeleton screens",
+        "spinner",
+        "progress bar"
+      ],
+      "title": "Skeleton Screens 101",
+      "publisher": "Nielsen Norman Group"
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:22:51.127Z",
+      "terms_checked": [
+        "modal dialog",
+        "dialog (modal)",
+        "focus"
+      ],
+      "robots_allowed": true,
+      "http_status": 403,
+      "content_sha256": "46288025c522000feb8a7b25714dea555cc2636c6686c07effeab1a86c5cf4db",
+      "terms_found": [],
+      "title": "Dialog (Modal) Pattern",
+      "publisher": "W3C WAI-ARIA Authoring Practices Guide"
+    },
+    {
+      "url": "https://developer.mozilla.org/docs/Web/CSS/:focus-visible",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:22:52.428Z",
+      "terms_checked": [
+        ":focus-visible",
+        "focus indicator"
+      ],
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "89b133adf111ec7d1bc9e36409c487c891a73796db3e6ecad8a2b761d5d1adb0",
+      "terms_found": [
+        ":focus-visible",
+        "focus indicator"
+      ],
+      "title": ":focus-visible",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://web.dev/articles/cls",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:22:54.745Z",
+      "terms_checked": [
+        "cumulative layout shift",
+        "layout shift"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "418fcf5df6fd7b8fc588bcfb2ecba2f0a602e5c82ddcd543380e80dd4a17f0f6",
+      "terms_found": [
+        "cumulative layout shift",
+        "layout shift"
+      ],
+      "title": "Cumulative Layout Shift (CLS)",
+      "publisher": "web.dev (Google)"
+    },
+    {
+      "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:22:56.395Z",
+      "terms_checked": [
+        "prefers-reduced-motion",
+        "reduced motion"
+      ],
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "66a16b8c0b177929eb6bdc4821b5955e224323f794da0899cde6479a64135021",
+      "terms_found": [
+        "prefers-reduced-motion",
+        "reduced motion"
+      ],
+      "title": "prefers-reduced-motion",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:22:57.593Z",
+      "terms_checked": [
+        "target size",
+        "24 by 24"
+      ],
+      "robots_allowed": true,
+      "http_status": 403,
+      "content_sha256": "afc6cff181081e087dea4508ec9d7daf7bfda19dbbe6fff283c37d9aca340dab",
+      "terms_found": [],
+      "title": "Understanding SC 2.5.8 Target Size (Minimum)",
+      "publisher": "W3C WAI"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:22:57.749Z",
+      "terms_checked": [
+        "contrast ratio",
+        "4.5:1"
+      ],
+      "robots_allowed": true,
+      "http_status": 403,
+      "content_sha256": "354bfc6e53f43986b0c7fcba9599028eb27e816fcb05bc65d5054279e5e1e17f",
+      "terms_found": [],
+      "title": "Understanding SC 1.4.3 Contrast (Minimum)",
+      "publisher": "W3C WAI"
+    },
+    {
+      "url": "https://spec.fm/specifics/type-scale",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:22:58.757Z",
+      "terms_checked": [
+        "modular scale",
+        "type scale"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "521c14bdfd8a321a5130eaf6b0c092eddfa082f71c93fa8b50c3940791b7e256",
+      "terms_found": [
+        "modular scale"
+      ],
+      "title": "Type Scale (Spec)",
+      "publisher": "Spec Network"
+    },
+    {
+      "url": "https://w3c.github.io/cg-reports/design-tokens/CG-FINAL-format-20251028/",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-23T13:23:00.214Z",
+      "terms_checked": [
+        "design token",
+        "design tokens"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "2d7287f0f842f31ee4af8b154ccbe721e94735962197365778965775f117ef5b",
+      "terms_found": [
+        "design token",
+        "design tokens"
+      ],
+      "title": "Design Tokens Format Module 2025.10",
+      "publisher": "W3C Design Tokens Community Group"
+    }
+  ]
+}

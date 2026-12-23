@@ -1,0 +1,35 @@
+{
+  "case_id": "coyote-time-ledge",
+  "version": 2,
+  "gates": {
+    "structure": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "pii": {
+      "status": "pass"
+    },
+    "duplicate": {
+      "status": "pass"
+    },
+    "leak": {
+      "status": "pass"
+    },
+    "manifest": {
+      "status": "pass"
+    },
+    "mutation": {
+      "status": "fail",
+      "checked_at": "2026-12-19T00:00:00Z",
+      "detail": "Harness thật (PR #13): test.mjs không export scenarios, không chạy được; reference 0/3."
+    }
+  },
+  "decision": {
+    "verdict": "rejected",
+    "reason": "test.mjs viết theo hợp đồng tạm (open nhiều phiên trong một hàm), không chạy được với harness thật; reference đếm cửa sổ coyote 5 khung thay vì 6 (giảm bộ đếm trước khi xét nhảy). Đã sửa ở v3.",
+    "arbiter_session": "builder: m2-case-format",
+    "decided_at": "2026-12-19T00:00:00Z"
+  }
+}

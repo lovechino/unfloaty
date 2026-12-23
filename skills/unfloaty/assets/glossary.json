@@ -1,0 +1,890 @@
+{
+  "schema_version": "1",
+  "pack_version": "0.1.0",
+  "domain": "game",
+  "glossary_version": "v0",
+  "license": "CC BY-SA 4.0",
+  "terms": [
+    {
+      "id": "coyote-time",
+      "term": "Coyote time",
+      "aliases": [
+        "coyote jump",
+        "grace jump"
+      ],
+      "category": "movement",
+      "status": "accepted",
+      "definition": {
+        "en": "A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.",
+        "vi": "Khoảng thời gian rất ngắn sau khi nhân vật đã rời khỏi mép nền mà người chơi vẫn được phép nhảy, như thể vẫn còn đứng trên nền. Giúp bù cho việc mắt và tay người chơi phản ứng chậm hơn khung hình."
+      },
+      "triggers": {
+        "vi": [
+          "chạy tới mép bấm nhảy mà không nhảy",
+          "nhảy hụt mép oan",
+          "game nuốt nút nhảy ở mép",
+          "rớt xuống dù đã bấm nhảy rồi",
+          "nhay o mep k an"
+        ],
+        "en": [
+          "jump doesn't work at the edge",
+          "I pressed jump but fell off",
+          "edge jumps feel unfair"
+        ]
+      },
+      "params": {
+        "window_ms": {
+          "range": "60–150",
+          "sourced": false
+        },
+        "window_frames_60fps": {
+          "range": "4–9",
+          "sourced": false
+        }
+      },
+      "reference_games": [
+        "Celeste",
+        "Katana Zero"
+      ],
+      "how_to": [
+        "Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.",
+        "Allow a grounded jump while the timer is still running, then clear it immediately so the grace jump cannot be reused.",
+        "Do not start the grace period when the character left the ground by jumping."
+      ],
+      "pitfalls": [
+        "Granting the grace period after a jump turns it into a free double jump.",
+        "Never clearing the timer lets the player jump long after falling.",
+        "Off-by-one counting: decrementing before checking shortens the window by one frame; state the window as frames at a fixed step rate, not 'about 0.1 s'.",
+        "Counting the window in frames on a variable frame rate makes it depend on the machine; count in fixed steps or milliseconds."
+      ],
+      "ask_when": [
+        "The user only says jumping 'feels bad' or 'unresponsive': ask whether the jump fails near ledges (coyote time) or right before landing (jump buffer)."
+      ],
+      "related": [
+        "jump-buffer",
+        "variable-jump-height"
+      ],
+      "sources": [
+        {
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Celeste (video game)",
+          "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "coyote time",
+          "url": "https://en.wiktionary.org/w/index.php?title=coyote_time&oldid=88203458",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Q138680700",
+          "url": "https://www.wikidata.org/w/index.php?title=Q138680700&oldid=2476225644",
+          "license": "CC0 1.0"
+        },
+        {
+          "title": "Flynn: Advanced Jump Mechanics",
+          "url": "https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Celeste & Forgiveness",
+          "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ]
+    },
+    {
+      "id": "jump-buffer",
+      "term": "Jump buffer",
+      "aliases": [
+        "input buffer (jump)",
+        "jump buffering"
+      ],
+      "category": "movement",
+      "status": "accepted",
+      "definition": {
+        "en": "Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.",
+        "vi": "Ghi nhớ lần bấm nhảy xảy ra hơi sớm (khi nhân vật còn trên không, sắp chạm đất) và thực hiện cú nhảy ngay khi nhân vật chạm đất, thay vì bỏ qua lần bấm đó."
+      },
+      "triggers": {
+        "vi": [
+          "bấm nhảy liên tục mà lúc được lúc không",
+          "vừa đáp đất bấm nhảy không ăn",
+          "điều khiển bị lì",
+          "nhảy không nhạy",
+          "bam nhay som ti la k nhay"
+        ],
+        "en": [
+          "jump feels unresponsive",
+          "jump input gets eaten when landing",
+          "controls feel sluggish"
+        ]
+      },
+      "params": {
+        "window_ms": {
+          "range": "80–150",
+          "sourced": false
+        }
+      },
+      "reference_games": [
+        "Celeste"
+      ],
+      "how_to": [
+        "When jump is pressed, store a short countdown instead of discarding the press if the character cannot jump yet.",
+        "Each step, if the countdown is still running and the character is now grounded, perform the jump and clear the countdown.",
+        "Let the countdown expire on its own so old presses are not replayed."
+      ],
+      "pitfalls": [
+        "A buffer that never expires makes the character jump unexpectedly on landing.",
+        "Not clearing the buffer after use produces two jumps from one press.",
+        "Combining with coyote time without care can allow a jump in mid-air; each mechanic should consume its own state."
+      ],
+      "ask_when": [
+        "Same as coyote time: ask whether missed jumps happen just before landing or just after leaving a ledge."
+      ],
+      "related": [
+        "coyote-time"
+      ],
+      "sources": [
+        {
+          "title": "buffer",
+          "url": "https://en.wiktionary.org/w/index.php?title=buffer&oldid=94548856",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Flynn: Advanced Jump Mechanics",
+          "url": "https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Celeste (video game)",
+          "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Celeste & Forgiveness",
+          "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ]
+    },
+    {
+      "id": "variable-jump-height",
+      "term": "Variable jump height",
+      "aliases": [
+        "short hop",
+        "variable-height jump"
+      ],
+      "category": "movement",
+      "status": "accepted",
+      "definition": {
+        "en": "Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.",
+        "vi": "Độ cao cú nhảy phụ thuộc vào thời gian giữ nút: nhả sớm thì nhảy thấp, giữ lâu thì nhảy cao tới mức tối đa. Thường làm bằng cách giảm vận tốc đi lên khi người chơi nhả nút."
+      },
+      "triggers": {
+        "vi": [
+          "nhảy lúc nào cũng cao như nhau",
+          "không nhảy thấp được",
+          "muốn nhảy nhẹ nhẹ thôi",
+          "nhảy cứng đơ"
+        ],
+        "en": [
+          "every jump is the same height",
+          "can't do small hops",
+          "jump feels stiff"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros."
+      ],
+      "how_to": [
+        "When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.",
+        "Only react to the release while rising; releasing on the way down should change nothing.",
+        "Keep the full-height jump unchanged so existing level design still works."
+      ],
+      "pitfalls": [
+        "Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.",
+        "Applying the cut while falling causes a sudden stop in mid-air.",
+        "Reading the button state only on press events misses the release."
+      ],
+      "ask_when": [
+        "'The jump is too high' can mean the user wants a lower fixed jump or short hops on tap: ask which."
+      ],
+      "related": [
+        "coyote-time"
+      ],
+      "sources": [
+        {
+          "title": "short hop",
+          "url": "https://en.wiktionary.org/w/index.php?title=short_hop&oldid=95864045",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Variable-height platformer jumps",
+          "url": "https://spindlebink.github.io/post/02-02-23/variable-height-jumps",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "World 1-1",
+          "url": "https://en.wikipedia.org/wiki/World_1-1",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "wall-jump",
+      "term": "Wall jump",
+      "aliases": [
+        "wall kick"
+      ],
+      "category": "movement",
+      "status": "accepted",
+      "definition": {
+        "en": "Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.",
+        "vi": "Nhảy bật ra khỏi một bề mặt thẳng đứng, đẩy nhân vật lên cao và về phía ngược với bức tường; có thể lặp lại giữa hai bức tường gần nhau để leo lên."
+      },
+      "triggers": {
+        "vi": [
+          "bám tường rồi bật ra",
+          "đạp tường nhảy lên",
+          "leo lên giữa hai bức tường"
+        ],
+        "en": [
+          "bounce off walls",
+          "kick off the wall"
+        ]
+      },
+      "reference_games": [
+        "Super Metroid",
+        "Mega Man X",
+        "Celeste"
+      ],
+      "how_to": [
+        "Detect contact with a wall on the left or right while airborne.",
+        "On jump, set an upward velocity and a horizontal velocity away from the wall.",
+        "Briefly reduce horizontal control after the jump so the player cannot immediately cling back to the same wall, unless climbing one wall is intended."
+      ],
+      "pitfalls": [
+        "Allowing a wall jump while also grounded at a wall can launch the character sideways unexpectedly.",
+        "Without a short lock-out, holding toward the wall lets the player climb a single wall forever.",
+        "A wall-contact check that is too strict makes wall jumps fail when the character is a pixel away."
+      ],
+      "ask_when": [
+        "Ask whether the character should also slide down slowly while touching a wall (wall slide) and whether climbing a single wall is allowed."
+      ],
+      "related": [
+        "ledge-grab"
+      ],
+      "sources": [
+        {
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "wall jump",
+          "url": "https://en.wiktionary.org/w/index.php?title=wall_jump&oldid=93733736",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Q7962646",
+          "url": "https://www.wikidata.org/w/index.php?title=Q7962646&oldid=2522629180",
+          "license": "CC0 1.0"
+        },
+        {
+          "title": "Celeste & Forgiveness",
+          "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ]
+    },
+    {
+      "id": "ledge-grab",
+      "term": "Ledge grab",
+      "aliases": [
+        "ledge hang"
+      ],
+      "category": "movement",
+      "status": "accepted",
+      "definition": {
+        "en": "When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.",
+        "vi": "Khi nhảy hơi thiếu độ cao, nhân vật tự bám vào mép nền và có thể leo lên, thay vì trượt xuống."
+      },
+      "triggers": {
+        "vi": [
+          "nhảy thiếu chút là rớt",
+          "cho bám mép rồi leo lên",
+          "hụt mép tí xíu mà rơi"
+        ],
+        "en": [
+          "I barely missed the ledge and fell",
+          "grab the edge"
+        ]
+      },
+      "reference_games": [
+        "Super Smash Bros.",
+        "Pseudoregalia",
+        "Tomb Raider (1996)"
+      ],
+      "how_to": [
+        "While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.",
+        "If so, stop movement and snap the character to a hanging position at the edge.",
+        "Offer clear inputs to climb up or drop down, and play a short climb before control returns."
+      ],
+      "pitfalls": [
+        "A detection band that is too large makes the character teleport up ledges.",
+        "Grabbing while moving upward feels wrong; usually only grab while falling.",
+        "Forgetting a way to let go traps the player."
+      ],
+      "ask_when": [
+        "Ask whether the character should climb automatically or wait for an input, and whether grabbing is allowed from any wall or only at platform tops."
+      ],
+      "related": [
+        "wall-jump"
+      ],
+      "sources": [
+        {
+          "title": "Pseudoregalia",
+          "url": "https://en.wikipedia.org/wiki/Pseudoregalia",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Consortium: The Tower",
+          "url": "https://en.wikipedia.org/wiki/Consortium%3A_The_Tower",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Tomb Raider (1996 video game)",
+          "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(1996_video_game)",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "animation-priority",
+      "term": "Animation priority",
+      "aliases": [
+        "animation commitment",
+        "animation lock"
+      ],
+      "category": "combat",
+      "status": "accepted",
+      "definition": {
+        "en": "An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.",
+        "vi": "Hoạt ảnh của nhân vật được ưu tiên hơn lệnh mới: đã ra đòn thì phải chờ hoạt ảnh xong mới làm được việc khác, kể cả khi bấm né."
+      },
+      "triggers": {
+        "vi": [
+          "bấm né mà nhân vật không né",
+          "đánh xong bị đứng hình",
+          "điều khiển bị trễ khi đánh",
+          "nhân vật lì"
+        ],
+        "en": [
+          "I pressed dodge and nothing happened",
+          "stuck in attack animation",
+          "controls feel delayed"
+        ]
+      },
+      "reference_games": [
+        "Dark Souls",
+        "Monster Hunter"
+      ],
+      "how_to": [
+        "Give each action a committed phase during which new commands are ignored or queued.",
+        "Decide per action which commands may cancel it and when (for example a dodge may cancel only the end of an attack).",
+        "Make the committed phase visible through animation so players can read it."
+      ],
+      "pitfalls": [
+        "Commitment that is too long makes controls feel unresponsive ('I pressed dodge and nothing happened').",
+        "No commitment at all removes risk and weight from attacks.",
+        "Silently dropping inputs during commitment frustrates players; queuing one input usually feels better."
+      ],
+      "ask_when": [
+        "'Controls feel stiff' may mean commitment is too long or input is laggy: ask whether the delay happens during attacks or all the time."
+      ],
+      "related": [
+        "cooldown",
+        "hitstop"
+      ],
+      "sources": [
+        {
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Monster Hunter",
+          "url": "https://en.wikipedia.org/wiki/Monster_Hunter",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Soulslike",
+          "url": "https://en.wikipedia.org/wiki/Soulslike",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "delta-time",
+      "term": "Delta time",
+      "aliases": [
+        "frame-rate independence",
+        "delta timing"
+      ],
+      "category": "tech",
+      "status": "accepted",
+      "definition": {
+        "en": "The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.",
+        "vi": "Thời gian trôi qua giữa hai khung hình, dùng để nhân với vận tốc sao cho nhân vật di chuyển cùng tốc độ dù máy chạy nhanh hay chậm."
+      },
+      "triggers": {
+        "vi": [
+          "máy mạnh thì nhân vật chạy nhanh hơn",
+          "màn hình 144Hz nhảy cao hơn",
+          "tốc độ thay đổi theo máy"
+        ],
+        "en": [
+          "game runs faster on a fast PC",
+          "speed depends on frame rate"
+        ]
+      },
+      "reference_games": [
+        "Dark Souls II"
+      ],
+      "reference_games_note": "Phản ví dụ, không phải game dùng đúng kỹ thuật: Dark Souls II từng có lỗi độ bền vũ khí giảm theo tốc độ khung hình (chạy nhiều khung hình mỗi giây hơn thì vũ khí hỏng nhanh hơn), được vá vào tháng 4/2015.",
+      "notes": "Dark Souls II là ví dụ lỗi khi gắn logic game với framerate (tính theo khung hình thay vì theo thời gian thực); delta time là cách tránh loại lỗi này. Đừng trình bày Dark Souls II như game minh hoạ delta time.",
+      "how_to": [
+        "Multiply velocities, timers and accelerations by the elapsed time since the last frame instead of assuming a fixed frame duration.",
+        "For physics, prefer a fixed time step (accumulate elapsed time and advance in equal steps) so results are stable.",
+        "In Phaser, use the delta passed to update or rely on the engine's physics, which already accounts for time."
+      ],
+      "pitfalls": [
+        "Moving by a fixed amount per frame makes the game run faster on high refresh rate screens.",
+        "Large deltas after a pause or tab switch can teleport objects; clamp the delta.",
+        "Mixing per-frame and per-second values in the same formula."
+      ],
+      "ask_when": [
+        "Ask whether speed differences appear between machines or monitors (delta time) or only during heavy scenes (performance)."
+      ],
+      "sources": [
+        {
+          "title": "Delta timing",
+          "url": "https://en.wikipedia.org/wiki/Delta_timing",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "delta time",
+          "url": "https://en.wiktionary.org/w/index.php?title=delta_time&oldid=89973967",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Q5254802",
+          "url": "https://www.wikidata.org/w/index.php?title=Q5254802&oldid=2583467894",
+          "license": "CC0 1.0"
+        },
+        {
+          "title": "Fix Your Timestep!",
+          "url": "https://gafferongames.com/post/fix_your_timestep/",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Dark Souls II",
+          "url": "https://en.wikipedia.org/wiki/Dark_Souls_II",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "hitbox",
+      "term": "Hitbox",
+      "aliases": [
+        "attack box"
+      ],
+      "category": "combat",
+      "status": "accepted",
+      "definition": {
+        "en": "The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.",
+        "vi": "Vùng của đòn tấn công có thể gây sát thương hoặc hiệu ứng lên đối tượng khác."
+      },
+      "triggers": {
+        "vi": [
+          "chém trúng mà không mất máu",
+          "đánh hụt dù chạm rồi",
+          "kiếm dài mà trúng ngắn"
+        ],
+        "en": [
+          "my hit didn't connect",
+          "attack range feels wrong"
+        ]
+      },
+      "reference_games": [
+        "Street Fighter II",
+        "Super Smash Bros."
+      ],
+      "how_to": [
+        "Create a separate area for each attack, active only during the frames when the attack should hit.",
+        "Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.",
+        "Draw hitboxes in a debug mode so their size and timing can be tuned."
+      ],
+      "pitfalls": [
+        "Leaving the hitbox active for the whole animation makes attacks hit before or after they visibly connect.",
+        "Not tracking which targets were already hit causes one swing to deal damage every frame.",
+        "Hitboxes that do not follow the character's facing direction."
+      ],
+      "ask_when": [
+        "'My sword misses enemies it clearly touches' may be hitbox size, timing or the target's hurtbox: ask which attack and when."
+      ],
+      "related": [
+        "hitstop",
+        "knockback"
+      ],
+      "sources": [
+        {
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "hitbox",
+          "url": "https://en.wiktionary.org/w/index.php?title=hitbox&oldid=96333692",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Q384997",
+          "url": "https://www.wikidata.org/w/index.php?title=Q384997&oldid=2581443510",
+          "license": "CC0 1.0"
+        },
+        {
+          "title": "Touhou Project",
+          "url": "https://vi.wikipedia.org/wiki/Touhou_Project",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "hitstop",
+      "term": "Hitstop",
+      "aliases": [
+        "hitlag",
+        "hit pause",
+        "freeze frame"
+      ],
+      "category": "feedback",
+      "status": "accepted",
+      "definition": {
+        "en": "When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.",
+        "vi": "Khi đòn đánh trúng, cả người đánh và người bị đánh (hoặc cả game) đứng khựng vài khung hình, làm cú đánh có cảm giác nặng và có lực."
+      },
+      "triggers": {
+        "vi": [
+          "đánh không có lực",
+          "chém như chém gió",
+          "đánh không đã tay",
+          "danh k co luc"
+        ],
+        "en": [
+          "hits feel weak",
+          "attacks have no impact",
+          "combat feels floaty"
+        ]
+      },
+      "params": {
+        "duration_ms": {
+          "range": "30–120",
+          "sourced": false
+        }
+      },
+      "reference_games": [
+        "Street Fighter II",
+        "Super Smash Bros."
+      ],
+      "notes": "Bằng chứng Wikipedia yếu (chỉ một trang nhắc 'hitlag'). Nên tìm thêm nguồn.",
+      "how_to": [
+        "On a successful hit, pause the affected objects' movement and animation for a short duration.",
+        "Scale the duration with the strength of the hit.",
+        "Resume exactly where they stopped; do not drop the knockback or damage that the hit applies."
+      ],
+      "pitfalls": [
+        "Freezing with real-time timers while the game is paused can desynchronise animations.",
+        "Too long a freeze makes combat feel sluggish.",
+        "Freezing the whole game also freezes unrelated objects, which may or may not be wanted."
+      ],
+      "ask_when": [
+        "'Hits feel weak' can be fixed by hitstop, screen shake, sound or knockback: ask what is missing, or propose hitstop first."
+      ],
+      "related": [
+        "knockback",
+        "hitbox"
+      ],
+      "sources": [
+        {
+          "title": "Super Smash Flash",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Flash",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "hitstop",
+          "url": "https://en.wiktionary.org/w/index.php?title=hitstop&oldid=92376945",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Thoughts on Hitstop (Sakurai's Famitsu column vol. 490)",
+          "url": "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Hitstop/Hitfreeze/Hitlag/Hitpause/Hitshit",
+          "url": "https://critpoints.net/2017/05/17/hitstophitfreezehitlaghitpausehitshit/",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Sakurai talks about the term hitstop used in fighting games",
+          "url": "https://mynintendonews.com/2015/11/12/sakurai-talks-about-the-term-hitstop-used-in-fighting-games/",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ]
+    },
+    {
+      "id": "knockback",
+      "term": "Knockback",
+      "aliases": [
+        "knock-back"
+      ],
+      "category": "combat",
+      "status": "accepted",
+      "definition": {
+        "en": "The character is pushed back by the force of a hit, usually losing control briefly while being pushed.",
+        "vi": "Nhân vật bị đẩy lùi bởi lực của đòn đánh; thường mất điều khiển trong lúc bị đẩy."
+      },
+      "triggers": {
+        "vi": [
+          "đánh trúng mà quái đứng im",
+          "bị đánh không văng ra",
+          "cho bị bật lùi lại"
+        ],
+        "en": [
+          "enemies don't get pushed back",
+          "add pushback on hit"
+        ]
+      },
+      "reference_games": [
+        "Hollow Knight",
+        "Super Smash Bros."
+      ],
+      "how_to": [
+        "On hit, set a velocity away from the attacker, often with a small upward component.",
+        "Disable or reduce player control for a short time so the push is visible.",
+        "Scale the force with the attack's strength."
+      ],
+      "pitfalls": [
+        "Direction computed from the wrong position (for example the attack's origin instead of the attacker) pushes the wrong way.",
+        "Knockback into a pit can feel unfair; consider level design.",
+        "Applying knockback every frame of overlap launches the target off screen."
+      ],
+      "ask_when": [
+        "Ask whether knockback should apply to the player, enemies or both, and whether it should interrupt the target's actions."
+      ],
+      "related": [
+        "hitstop",
+        "mercy-invincibility"
+      ],
+      "sources": [
+        {
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Super Smash Bros.",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Bros.",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Knockback (Digital Game Mechanic Index)",
+          "url": "https://dgmiwiki.wpi.edu/mechanic/knockback",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ]
+    },
+    {
+      "id": "mercy-invincibility",
+      "term": "Mercy invincibility",
+      "aliases": [
+        "flashing invulnerability",
+        "invulnerability period"
+      ],
+      "category": "combat",
+      "status": "accepted",
+      "definition": {
+        "en": "After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.",
+        "vi": "Sau khi bị trúng đòn, nhân vật nhấp nháy và miễn sát thương trong một lúc, để không bị mất nhiều máu liên tiếp vì cùng một nguồn."
+      },
+      "triggers": {
+        "vi": [
+          "chạm quái một cái mất sạch máu",
+          "bị trừ máu liên tục khi đứng gần quái",
+          "cham quai la chet luon"
+        ],
+        "en": [
+          "touching an enemy drains all my health",
+          "taking damage every frame"
+        ]
+      },
+      "params": {
+        "duration_ms": {
+          "range": "1000–2000",
+          "sourced": false
+        }
+      },
+      "reference_games": [
+        "Super Mario Bros.",
+        "Mega Man"
+      ],
+      "notes": "Hai nguồn Wikipedia là phản ví dụ: Bangai-O ghi rõ game không có khoảng bất tử ngắn sau khi trúng đòn, Mega Man (1990, bản DOS, không phải Mega Man trên NES trong reference_games) có bài đánh giá chê game có quá ít khoảng bất tử đó. Trang DGMI nói về bất tử nói chung (gồm cả i-frame khi lướt), nhưng có nêu bất tử ngắn sau khi trúng đòn và ví dụ Super Mario Bros.",
+      "how_to": [
+        "When the character takes damage, start an invincibility timer and ignore damage while it runs.",
+        "Show it clearly, usually by blinking the sprite.",
+        "Decide whether the character can still hurt enemies or pass through them during this time."
+      ],
+      "pitfalls": [
+        "Forgetting the timer lets touching an enemy remove all health in a moment.",
+        "Too long a window lets players walk through hazards safely.",
+        "Using the same flag for dodge invincibility and post-hit invincibility mixes two different mechanics."
+      ],
+      "ask_when": [
+        "'I lose all my health at once' can mean missing mercy invincibility or damage applied every frame: confirm which."
+      ],
+      "related": [
+        "knockback"
+      ],
+      "sources": [
+        {
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Bangai-O",
+          "url": "https://en.wikipedia.org/wiki/Bangai-O",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Mega Man (1990 video game)",
+          "url": "https://en.wikipedia.org/wiki/Mega_Man_(1990_video_game)",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Invincibility (Digital Game Mechanic Index)",
+          "url": "https://dgmiwiki.wpi.edu/mechanic/invincibility",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ]
+    },
+    {
+      "id": "cooldown",
+      "term": "Cooldown",
+      "aliases": [],
+      "category": "combat",
+      "status": "accepted",
+      "definition": {
+        "en": "The minimum time a player must wait after using an ability before it can be used again.",
+        "vi": "Thời gian tối thiểu phải chờ sau khi dùng một kỹ năng trước khi dùng lại được."
+      },
+      "triggers": {
+        "vi": [
+          "spam kỹ năng liên tục được",
+          "dash hoài không giới hạn"
+        ],
+        "en": [
+          "I can spam the ability",
+          "dash has no limit"
+        ]
+      },
+      "reference_games": [
+        "Dead Cells",
+        "World of Warcraft"
+      ],
+      "how_to": [
+        "Store the time when the ability becomes available again, and refuse to use it before then.",
+        "Show the remaining time in the interface (an icon that fills or a number).",
+        "Count the time in game time so pausing does not end cooldowns."
+      ],
+      "pitfalls": [
+        "Starting the cooldown when the button is pressed even if the ability failed to fire.",
+        "Using real-time clocks so cooldowns expire while the game is paused.",
+        "No visual feedback, so players think the input was ignored."
+      ],
+      "ask_when": [
+        "Ask whether the limit should be a time wait (cooldown) or a resource such as stamina or mana."
+      ],
+      "related": [
+        "animation-priority"
+      ],
+      "sources": [
+        {
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "cooldown",
+          "url": "https://en.wiktionary.org/w/index.php?title=cooldown&oldid=92517940",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Cookie Run: Kingdom",
+          "url": "https://vi.wikipedia.org/wiki/Cookie_Run%3A_Kingdom",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
+  ],
+  "clarify_only": [
+    {
+      "id": "game-feel",
+      "term": "Game feel",
+      "aliases": [],
+      "category": "feedback",
+      "status": "clarify-only",
+      "definition": {
+        "vi": "Cảm giác 'sờ được' khi điều khiển game: mức độ phản hồi nhanh, chuyển động có trọng lượng, và các hiệu ứng phụ (rung màn hình, hạt, âm thanh) làm hành động có cảm giác thoả mãn. Không có định nghĩa thống nhất."
+      },
+      "triggers": {
+        "vi": [
+          "chơi không đã",
+          "thiếu cảm giác",
+          "làm cho mượt hơn",
+          "game nhạt",
+          "choi k phe"
+        ],
+        "en": [
+          "make it feel better",
+          "game feels flat",
+          "needs more juice"
+        ]
+      },
+      "reference_games": [
+        "Celeste",
+        "Super Meat Boy"
+      ],
+      "notes": "Từ ô dù; thường cần hỏi lại người dùng muốn cụ thể phần nào.",
+      "sources": [
+        {
+          "title": "Game feel",
+          "url": "https://en.wikipedia.org/wiki/Game_feel",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Q25339898",
+          "url": "https://www.wikidata.org/w/index.php?title=Q25339898&oldid=2568731063",
+          "license": "CC0 1.0"
+        }
+      ]
+    }
+  ]
+}

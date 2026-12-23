@@ -1,0 +1,2705 @@
+{
+  "_about": "Ứng viên MỚI cho glossary (bản đề xuất v1), cùng định dạng candidates_v0.json. Tất cả lấy nguồn từ mục của trang 'Glossary of video game terms' đã có sẵn trong raw/wikipedia_glossary.json (CC BY-SA 4.0), nên build được ngay với dữ liệu thô hiện tại, không cần tải thêm. Định nghĩa viết lại bằng tiếng Việt. reference_games chỉ ghi khi mục nguồn nêu game hoặc là ví dụ quen thuộc (khi đó reference_games_note nói rõ chưa có nguồn riêng). Chưa gộp vào candidates_v0.json: test hiện giới hạn v0 ở 40–60 mục và nguyên tắc dự án là không ghi đè bản cũ.",
+  "version": "v1-proposal",
+  "prepared": "2026-12-19",
+  "candidates": [
+    {
+      "id": "triple-jump",
+      "term": "Triple jump",
+      "aliases": [
+        "third jump"
+      ],
+      "category": "movement",
+      "definition": "Cho nhân vật nhảy thêm hai lần khi đang trên không; phải chạm đất mới hồi lại các lần nhảy trên không.",
+      "vague_phrases": {
+        "vi": [
+          "muốn nhảy được ba lần trên không",
+          "nhảy đôi chưa đủ, cho thêm một cú nữa",
+          "nhay 3 lan"
+        ],
+        "en": [
+          "let me jump three times in the air",
+          "double jump isn't enough"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Triple jump"
+        }
+      ]
+    },
+    {
+      "id": "strafing",
+      "term": "Strafing",
+      "aliases": [
+        "strafe",
+        "sidestep"
+      ],
+      "category": "movement",
+      "definition": "Di chuyển ngang sang hai bên trong khi camera hoặc hướng ngắm vẫn giữ vào mục tiêu, thường để né đòn.",
+      "vague_phrases": {
+        "vi": [
+          "muốn đi ngang mà vẫn nhìn vào địch",
+          "né sang bên mà không quay người",
+          "di ngang van nham"
+        ],
+        "en": [
+          "move sideways while still facing the enemy",
+          "sidestep without turning"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Strafing"
+        }
+      ]
+    },
+    {
+      "id": "circle-strafing",
+      "term": "Circle strafing",
+      "aliases": [
+        "circle strafe"
+      ],
+      "category": "movement",
+      "definition": "Vừa đi ngang vừa xoay hướng ngắm để chạy vòng quanh kẻ địch, giữ tâm ngắm gần như cố định vào nó.",
+      "vague_phrases": {
+        "vi": [
+          "chạy vòng quanh con quái mà vẫn bắn trúng",
+          "đi vòng tròn quanh địch để né đạn",
+          "chay vong quanh ban"
+        ],
+        "en": [
+          "run circles around the enemy while shooting",
+          "orbit the target and keep aiming"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Circle strafing"
+        }
+      ]
+    },
+    {
+      "id": "rocket-jump",
+      "term": "Rocket jump",
+      "aliases": [
+        "rocket jumping",
+        "grenade jumping"
+      ],
+      "category": "movement",
+      "definition": "Dùng lực đẩy của vụ nổ do chính mình gây ra (bắn tên lửa xuống chân) để bay cao hoặc xa hơn cú nhảy thường, thường đổi lại bằng một ít máu.",
+      "vague_phrases": {
+        "vi": [
+          "bắn xuống chân để bay lên cao",
+          "dùng vụ nổ để nhảy xa hơn",
+          "ban duoi chan bay len"
+        ],
+        "en": [
+          "shoot at your feet to fly higher",
+          "use explosions to jump further"
+        ]
+      },
+      "reference_games": [
+        "Quake"
+      ],
+      "reference_games_note": "Ví dụ quen thuộc; cần người duyệt xác nhận bài glossary nguồn có nêu game không.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Rocket jumping"
+        }
+      ]
+    },
+    {
+      "id": "auto-aim",
+      "term": "Auto-aim",
+      "aliases": [
+        "aim assist",
+        "aim-assist",
+        "soft lock",
+        "hard lock"
+      ],
+      "category": "control",
+      "definition": "Cơ chế giúp ngắm: khoá thẳng vào mục tiêu gần (khoá cứng) hoặc kéo nhẹ tâm ngắm về phía mục tiêu (hỗ trợ mềm) để giảm độ khó khi ngắm.",
+      "vague_phrases": {
+        "vi": [
+          "bắn bằng tay cầm khó trúng quá",
+          "muốn tâm ngắm tự dính vào địch một chút",
+          "ngắm cực, bắn mãi không trúng",
+          "ngam kho qua"
+        ],
+        "en": [
+          "aiming with a controller is too hard",
+          "make the crosshair stick to enemies a little"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Auto-aim"
+        }
+      ]
+    },
+    {
+      "id": "analog-dead-zone",
+      "term": "Analog stick dead zone",
+      "aliases": [
+        "deadzone",
+        "stick dead zone"
+      ],
+      "category": "control",
+      "definition": "Vùng nhỏ quanh tâm cần analog mà game bỏ qua chuyển động, để cần hơi lệch hoặc mòn không làm nhân vật tự trôi; thường chỉnh được.",
+      "vague_phrases": {
+        "vi": [
+          "không chạm cần mà nhân vật vẫn tự đi",
+          "tay cầm bị trôi",
+          "đẩy nhẹ cần không ăn, đẩy mạnh thì giật",
+          "nhan vat tu troi"
+        ],
+        "en": [
+          "my character drifts without touching the stick",
+          "small stick movements are ignored"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "typical_params": {
+        "inner_deadzone": "0.1–0.25 (tỉ lệ biên độ cần)"
+      },
+      "notes": "Chỉ dùng nghĩa cần analog của mục glossary 'Dead zone'; nghĩa camera đã có ở mục camera-dead-zone (không dùng mục glossary này cho camera).",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Dead zone"
+        }
+      ]
+    },
+    {
+      "id": "free-look",
+      "term": "Free look",
+      "aliases": [
+        "mouselook"
+      ],
+      "category": "camera",
+      "definition": "Cho người chơi tự xoay camera nhìn quanh độc lập với hướng di chuyển (bằng chuột hoặc cần phải), trong giới hạn của thế giới game.",
+      "vague_phrases": {
+        "vi": [
+          "muốn tự xoay camera nhìn xung quanh",
+          "camera cứ dí sau lưng không cho nhìn",
+          "dung chuot de nhin xung quanh"
+        ],
+        "en": [
+          "let me look around freely",
+          "I can't rotate the camera"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Free look"
+        }
+      ]
+    },
+    {
+      "id": "field-of-view",
+      "term": "Field of view",
+      "aliases": [
+        "FOV",
+        "field of vision"
+      ],
+      "category": "camera",
+      "definition": "Góc nhìn của camera, quyết định thấy được bao nhiêu phần thế giới trên màn hình; FOV hẹp dễ gây chóng mặt ở góc nhìn thứ nhất, FOV rộng làm méo rìa hình.",
+      "vague_phrases": {
+        "vi": [
+          "nhìn như qua ống nhòm, chơi một lúc thấy chóng mặt",
+          "màn hình rộng mà thấy ít quá",
+          "góc nhìn hẹp, bị say",
+          "fov hep chong mat"
+        ],
+        "en": [
+          "it feels like looking through a tube",
+          "the view is too zoomed in on my ultrawide"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "typical_params": {
+        "fov_degrees_first_person": "80–110 (ngang)"
+      },
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Field of view"
+        }
+      ]
+    },
+    {
+      "id": "head-bob",
+      "term": "Head bob",
+      "aliases": [
+        "view bobbing",
+        "camera bob"
+      ],
+      "category": "camera",
+      "definition": "Camera góc nhìn thứ nhất nhấp nhô lên xuống (và lắc nhẹ hai bên) theo nhịp bước chân; thường có tuỳ chọn tắt vì dễ gây say.",
+      "vague_phrases": {
+        "vi": [
+          "đi bộ mà màn hình rung lắc chóng mặt",
+          "muốn camera nhún theo bước chân cho thật",
+          "tat rung man hinh khi di"
+        ],
+        "en": [
+          "walking makes the screen bounce and I feel sick",
+          "add a little bob when walking"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Head bob"
+        }
+      ]
+    },
+    {
+      "id": "flip-screen",
+      "term": "Flip-screen",
+      "aliases": [
+        "screen-by-screen scrolling",
+        "room transition"
+      ],
+      "category": "camera",
+      "definition": "Thế giới chia thành từng màn hình tĩnh; khi nhân vật chạm mép, khung hình lật ngay sang màn hình kế bên thay vì cuộn liên tục.",
+      "vague_phrases": {
+        "vi": [
+          "muốn qua mép màn hình là chuyển sang phòng khác",
+          "không cuộn, chuyển từng màn như game cũ",
+          "chuyen man khi cham mep"
+        ],
+        "en": [
+          "switch screens when I reach the edge",
+          "no scrolling, one room at a time"
+        ]
+      },
+      "reference_games": [
+        "Celeste"
+      ],
+      "reference_games_note": "Cần người duyệt xác nhận; Celeste chuyển phòng theo kiểu gần flip-screen nhưng có cuộn ngắn.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Flip-screen"
+        }
+      ]
+    },
+    {
+      "id": "charge-shot",
+      "term": "Charge shot",
+      "aliases": [
+        "charged attack",
+        "charge attack"
+      ],
+      "category": "combat",
+      "definition": "Đòn bắn hoặc đánh tích lực: giữ nút càng lâu thì đòn càng mạnh, đổi lại mất thời gian chuẩn bị.",
+      "vague_phrases": {
+        "vi": [
+          "giữ nút bắn lâu thì ra đạn to",
+          "muốn đòn mạnh hơn nếu gồng lâu",
+          "giu nut ban de ban manh"
+        ],
+        "en": [
+          "hold the button for a stronger shot",
+          "charge up the attack"
+        ]
+      },
+      "reference_games": [
+        "Mega Man"
+      ],
+      "reference_games_note": "Ví dụ quen thuộc (bắn tích lực của Mega Man từ phần 4); chưa có nguồn riêng.",
+      "typical_params": {
+        "full_charge_ms": "600–1500"
+      },
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Charge shot"
+        }
+      ]
+    },
+    {
+      "id": "critical-hit",
+      "term": "Critical hit",
+      "aliases": [
+        "crit"
+      ],
+      "category": "combat",
+      "definition": "Đòn đánh hiếm gây sát thương cao hơn bình thường, do may rủi hoặc do trúng điểm yếu, thường đi kèm hiệu ứng hình và tiếng riêng.",
+      "vague_phrases": {
+        "vi": [
+          "thỉnh thoảng đánh ra sát thương to",
+          "muốn có đòn chí mạng",
+          "đánh trúng điểm yếu thì mất nhiều máu",
+          "danh chi mang"
+        ],
+        "en": [
+          "sometimes hits should do big damage",
+          "add crits"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "typical_params": {
+        "crit_chance": "5–15%",
+        "crit_multiplier": "1.5–2×"
+      },
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Critical hit"
+        }
+      ]
+    },
+    {
+      "id": "parry",
+      "term": "Parry",
+      "aliases": [
+        "perfect block",
+        "deflect"
+      ],
+      "category": "combat",
+      "definition": "Đỡ đòn đúng thời điểm trong một khoảng rất ngắn để vô hiệu sát thương, có thể phản đòn hoặc làm đối thủ bị hở; bấm sai thời điểm thì chịu đòn.",
+      "vague_phrases": {
+        "vi": [
+          "đỡ đúng lúc thì phản lại đòn",
+          "muốn có đỡ hoàn hảo",
+          "chặn đòn đúng nhịp thì địch bị choáng",
+          "do dung luc"
+        ],
+        "en": [
+          "block at the right moment to counter",
+          "add a perfect-block mechanic"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "typical_params": {
+        "parry_window_ms": "100–250"
+      },
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Parry"
+        }
+      ]
+    },
+    {
+      "id": "splash-damage",
+      "term": "Splash damage",
+      "aliases": [
+        "area damage",
+        "damage falloff"
+      ],
+      "category": "combat",
+      "definition": "Sát thương lan ra một vùng quanh điểm nổ, trúng cả những mục tiêu không bị bắn trực tiếp; thường giảm dần theo khoảng cách.",
+      "vague_phrases": {
+        "vi": [
+          "bắn trúng một con mà cả đám xung quanh mất máu",
+          "nổ phải lan ra xung quanh",
+          "no lan ra ca dam"
+        ],
+        "en": [
+          "explosions should hurt everyone nearby",
+          "damage should spread around the impact"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Splash damage"
+        }
+      ]
+    },
+    {
+      "id": "damage-over-time",
+      "term": "Damage over time",
+      "aliases": [
+        "DoT",
+        "poison",
+        "burn"
+      ],
+      "category": "combat",
+      "definition": "Hiệu ứng trừ máu dần theo thời gian hoặc theo lượt (trúng độc, bị cháy) thay vì trừ một lần.",
+      "vague_phrases": {
+        "vi": [
+          "trúng độc thì máu tụt từ từ",
+          "bị đốt thì mất máu dần",
+          "mau tut tu tu khi trung doc"
+        ],
+        "en": [
+          "poison should drain health slowly",
+          "burning damage over time"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "typical_params": {
+        "tick_interval_ms": "500–1000"
+      },
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Damage over time"
+        }
+      ]
+    },
+    {
+      "id": "status-effect",
+      "term": "Status effect",
+      "aliases": [
+        "buff",
+        "debuff"
+      ],
+      "category": "combat",
+      "definition": "Trạng thái tạm thời làm nhân vật khác bình thường: có lợi (tăng tốc, tăng sức mạnh) hoặc có hại (độc, choáng, chậm, hoá đá).",
+      "vague_phrases": {
+        "vi": [
+          "trúng đòn băng thì bị chậm lại",
+          "muốn có hiệu ứng choáng, độc",
+          "ăn bình thì chạy nhanh một lúc",
+          "trung bang bi cham"
+        ],
+        "en": [
+          "ice attacks should slow you",
+          "add stun and poison effects"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Status effect"
+        }
+      ]
+    },
+    {
+      "id": "hitscan",
+      "term": "Hitscan",
+      "aliases": [
+        "instant hit"
+      ],
+      "category": "combat",
+      "definition": "Cách tính đòn bắn trúng ngay lập tức dọc theo một đường thẳng, không có viên đạn bay; khác với đạn vật lý có thời gian bay.",
+      "vague_phrases": {
+        "vi": [
+          "bắn phải trúng ngay, không thấy đạn bay",
+          "đạn bay chậm quá, muốn bắn là trúng",
+          "ban la trung ngay"
+        ],
+        "en": [
+          "shots should hit instantly",
+          "no bullet travel time"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Hitscan"
+        }
+      ]
+    },
+    {
+      "id": "bullet-sponge",
+      "term": "Bullet sponge",
+      "aliases": [
+        "damage sponge",
+        "tanky enemy"
+      ],
+      "category": "combat",
+      "definition": "Kẻ địch cần quá nhiều đòn mới hạ được so với mức hợp lý, làm trận đánh lê thê; thường là dấu hiệu máu quá cao so với sát thương.",
+      "vague_phrases": {
+        "vi": [
+          "đánh mãi con quái không chết",
+          "boss trâu quá, chán",
+          "bắn cả băng đạn mới hạ được một con",
+          "quai trau qua"
+        ],
+        "en": [
+          "this enemy takes forever to kill",
+          "the boss is just a damage sponge"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Là lời phàn nàn về cân bằng (máu/sát thương), không phải cơ chế để cài.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Bullet sponge"
+        }
+      ]
+    },
+    {
+      "id": "glass-cannon",
+      "term": "Glass cannon",
+      "aliases": [
+        "high damage low defense"
+      ],
+      "category": "combat",
+      "definition": "Nhân vật hoặc lối chơi dồn hết vào sát thương mà hy sinh khả năng chịu đòn: đánh rất đau nhưng chết rất nhanh.",
+      "vague_phrases": {
+        "vi": [
+          "nhân vật đánh đau nhưng máu giấy",
+          "muốn một class mạnh mà mỏng",
+          "danh dau nhung mau it"
+        ],
+        "en": [
+          "hits hard but dies in one hit",
+          "a fragile high-damage class"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Glass cannon"
+        }
+      ]
+    },
+    {
+      "id": "kiting",
+      "term": "Kiting",
+      "aliases": [
+        "kite"
+      ],
+      "category": "combat",
+      "definition": "Vừa lùi vừa đánh: dụ kẻ địch đuổi theo mình rồi tấn công từ xa, giữ khoảng cách để nó không chạm được.",
+      "vague_phrases": {
+        "vi": [
+          "vừa chạy vừa bắn để quái không đuổi kịp",
+          "dụ quái đi chỗ khác",
+          "vua chay vua ban"
+        ],
+        "en": [
+          "run and shoot so it can't catch you",
+          "lead enemies away"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Kiting"
+        }
+      ]
+    },
+    {
+      "id": "taunt",
+      "term": "Taunt",
+      "aliases": [
+        "provoke",
+        "aggro pull"
+      ],
+      "category": "combat",
+      "definition": "Hành động khiêu khích: trong game đánh theo nhóm, ép kẻ địch tấn công nhân vật chịu đòn; trong game đối kháng, một động tác trêu đối thủ.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có chiêu kéo quái về phía tank",
+          "khiêu khích cho địch đánh mình",
+          "keo quai ve tank"
+        ],
+        "en": [
+          "make enemies attack the tank",
+          "a move that provokes the enemy"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Taunt"
+        }
+      ]
+    },
+    {
+      "id": "zoning",
+      "term": "Zoning",
+      "aliases": [
+        "zoner",
+        "keep-away"
+      ],
+      "category": "combat",
+      "definition": "Lối đánh giữ đối thủ ở xa bằng đạn và đòn tầm xa liên tục, không cho áp sát.",
+      "vague_phrases": {
+        "vi": [
+          "nhân vật cứ bắn chưởng từ xa không cho lại gần",
+          "muốn một nhân vật chuyên đánh xa giữ khoảng cách",
+          "ban chuong tu xa"
+        ],
+        "en": [
+          "keep the opponent away with projectiles",
+          "a keep-away character"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Zoning"
+        }
+      ]
+    },
+    {
+      "id": "frame-advantage",
+      "term": "Frame advantage",
+      "aliases": [
+        "plus on block",
+        "minus on block",
+        "frame data"
+      ],
+      "category": "combat",
+      "definition": "Chênh lệch số khung hình giữa hai bên sau một đòn đánh hoặc đỡ: bên hồi phục nhanh hơn được hành động trước.",
+      "vague_phrases": {
+        "vi": [
+          "đánh xong thì ai được ra đòn trước",
+          "đỡ được rồi mà vẫn bị đánh tiếp",
+          "sau don ai ra truoc"
+        ],
+        "en": [
+          "who gets to act first after a blocked attack",
+          "I blocked but still lost the exchange"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Khái niệm game đối kháng; hữu ích cho case 'đánh trúng rồi mà vẫn thua nhịp'.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Frame advantage"
+        }
+      ]
+    },
+    {
+      "id": "footsies",
+      "term": "Footsies",
+      "aliases": [
+        "spacing",
+        "neutral game"
+      ],
+      "category": "combat",
+      "definition": "Lối di chuyển tiến lùi quanh tầm đánh để dụ đối thủ ra đòn hụt rồi phạt, hoặc tìm cơ hội vào combo.",
+      "vague_phrases": {
+        "vi": [
+          "muốn chơi kiểu nhử đòn ở tầm đánh",
+          "tiến lùi dụ đối thủ đánh hụt",
+          "nhu don tam danh"
+        ],
+        "en": [
+          "bait whiffs at the edge of range",
+          "play the spacing game"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Footsies"
+        }
+      ]
+    },
+    {
+      "id": "button-mashing",
+      "term": "Button mashing",
+      "aliases": [
+        "mashing",
+        "spamming"
+      ],
+      "category": "control",
+      "definition": "Bấm loạn nhiều nút liên tục mà không theo chiến thuật; cũng chỉ các đoạn game yêu cầu bấm thật nhanh một nút.",
+      "vague_phrases": {
+        "vi": [
+          "bấm bừa cũng thắng",
+          "muốn đoạn phải bấm liên tục để thoát",
+          "người mới cứ bấm loạn là ra chiêu",
+          "bam bua van thang"
+        ],
+        "en": [
+          "mashing buttons wins too easily",
+          "add a mash-to-escape moment"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Cách nói 'bấm bừa cũng thắng' thường là phàn nàn về thiết kế combo hoặc input buffer quá rộng.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Button mashing"
+        }
+      ]
+    },
+    {
+      "id": "bullet-hell",
+      "term": "Bullet hell",
+      "aliases": [
+        "danmaku",
+        "manic shooter"
+      ],
+      "category": "combat",
+      "definition": "Kiểu game bắn súng nơi người chơi phải luồn lách qua rất nhiều đạn bắn ra theo hoa văn dày đặc; thường đi kèm hitbox nhân vật rất nhỏ.",
+      "vague_phrases": {
+        "vi": [
+          "muốn đạn bay đầy màn hình phải né",
+          "boss bắn hoa văn đạn",
+          "dan day man hinh"
+        ],
+        "en": [
+          "fill the screen with bullet patterns",
+          "dodge waves of bullets"
+        ]
+      },
+      "reference_games": [
+        "Touhou Project"
+      ],
+      "reference_games_note": "Touhou Project đã có trong nguồn viwiki của mục hitbox; cần xác nhận cho mục này.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Bullet hell"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "term": "Health",
+      "aliases": [
+        "HP",
+        "hit points",
+        "health bar"
+      ],
+      "category": "progression",
+      "definition": "Chỉ số cho biết nhân vật chịu được bao nhiêu sát thương; trúng đòn thì giảm, về không thì gục hoặc thua.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có thanh máu",
+          "không biết mình còn bao nhiêu máu",
+          "trúng đòn là chết ngay, muốn chịu được vài đòn",
+          "thanh mau"
+        ],
+        "en": [
+          "show a health bar",
+          "I die in one hit, give me some HP"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Health"
+        }
+      ]
+    },
+    {
+      "id": "lives",
+      "term": "Lives",
+      "aliases": [
+        "life",
+        "extra lives",
+        "stock"
+      ],
+      "category": "progression",
+      "definition": "Số lần được chơi lại sau khi thua; hết mạng thường là game over và phải chơi lại từ đầu hoặc từ điểm lưu.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có 3 mạng",
+          "chết một lần là chơi lại từ đầu, gắt quá",
+          "hiện số mạng góc màn hình",
+          "co 3 mang"
+        ],
+        "en": [
+          "give the player three lives",
+          "one death sends me back to the start"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Life"
+        }
+      ]
+    },
+    {
+      "id": "extra-life",
+      "term": "Extra life",
+      "aliases": [
+        "1-up",
+        "1UP",
+        "one-up"
+      ],
+      "category": "progression",
+      "definition": "Vật phẩm hoặc phần thưởng cộng thêm một mạng trong game có số lần chơi giới hạn.",
+      "vague_phrases": {
+        "vi": [
+          "ăn nấm xanh thì thêm mạng",
+          "muốn có vật phẩm cộng mạng",
+          "an duoc them mang"
+        ],
+        "en": [
+          "an item that gives an extra life",
+          "reward a 1-up"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros."
+      ],
+      "reference_games_note": "Ví dụ quen thuộc (nấm 1-Up); chưa có nguồn riêng.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "1-up"
+        }
+      ]
+    },
+    {
+      "id": "continue",
+      "term": "Continue",
+      "aliases": [
+        "continue screen",
+        "credit"
+      ],
+      "category": "progression",
+      "definition": "Lựa chọn chơi tiếp sau khi mất mạng cuối cùng, thay vì kết thúc và bắt đầu lại từ đầu; có thể bị giới hạn số lần hoặc mất điểm.",
+      "vague_phrases": {
+        "vi": [
+          "hết mạng thì cho chơi tiếp chứ đừng bắt lại từ đầu",
+          "muốn màn hình đếm ngược 'tiếp tục?'",
+          "het mang cho choi tiep"
+        ],
+        "en": [
+          "let me continue after losing all lives",
+          "add a continue countdown"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Continue"
+        }
+      ]
+    },
+    {
+      "id": "game-over",
+      "term": "Game over",
+      "aliases": [
+        "game over screen"
+      ],
+      "category": "progression",
+      "definition": "Kết thúc ván chơi khi điều kiện thua xảy ra, kèm màn hình báo thua và các lựa chọn tiếp theo.",
+      "vague_phrases": {
+        "vi": [
+          "chết rồi mà không hiện gì cả",
+          "muốn màn hình thua có nút chơi lại",
+          "chet xong ko co gi"
+        ],
+        "en": [
+          "nothing happens when I die",
+          "add a game over screen with retry"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Game over"
+        }
+      ]
+    },
+    {
+      "id": "power-up",
+      "term": "Power-up",
+      "aliases": [
+        "pickup",
+        "buff item"
+      ],
+      "category": "progression",
+      "definition": "Vật phẩm cho nhân vật thêm khả năng hoặc sức mạnh tạm thời khi nhặt; loại cho vĩnh viễn thường gọi là perk hay upgrade.",
+      "vague_phrases": {
+        "vi": [
+          "ăn vật phẩm thì mạnh lên một lúc",
+          "muốn có đồ nhặt để bắn nhanh hơn",
+          "nhat do manh len"
+        ],
+        "en": [
+          "pick up items that make you stronger for a while",
+          "add power-ups"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Power-up"
+        }
+      ]
+    },
+    {
+      "id": "god-mode",
+      "term": "God mode",
+      "aliases": [
+        "invincibility cheat",
+        "infinite health",
+        "invulnerability"
+      ],
+      "category": "progression",
+      "definition": "Chế độ (thường là cheat hoặc công cụ dev) làm nhân vật không mất máu; có biến thể chạm vào địch là địch chết.",
+      "vague_phrases": {
+        "vi": [
+          "muốn chế độ bất tử để thử màn",
+          "bật không chết để test",
+          "che do bat tu"
+        ],
+        "en": [
+          "add an invincible mode for testing",
+          "let me turn off dying"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros."
+      ],
+      "reference_games_note": "Nguồn glossary nhắc ngôi sao Super Star của Mario làm ví dụ bất tử chạm là hạ địch.",
+      "notes": "Khác mercy-invincibility (bất tử ngắn sau khi trúng đòn) và invincibility-frames (bất tử trong một động tác).",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "God mode"
+        }
+      ]
+    },
+    {
+      "id": "stamina",
+      "term": "Stamina",
+      "aliases": [
+        "stamina bar",
+        "endurance"
+      ],
+      "category": "progression",
+      "definition": "Tài nguyên tiêu hao khi chạy, né, đánh và tự hồi theo thời gian; hết thì phải dừng lại thở, buộc người chơi tính nhịp.",
+      "vague_phrases": {
+        "vi": [
+          "chạy mãi không mệt, muốn có thể lực",
+          "né liên tục được quá dễ",
+          "muốn thanh thể lực hồi dần",
+          "chay mai ko met"
+        ],
+        "en": [
+          "add a stamina bar for sprinting",
+          "dodging should cost something"
+        ]
+      },
+      "reference_games": [
+        "Dark Souls"
+      ],
+      "reference_games_note": "Ví dụ quen thuộc; chưa có nguồn riêng.",
+      "typical_params": {
+        "regen_delay_ms": "500–1000"
+      },
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Stamina"
+        }
+      ]
+    },
+    {
+      "id": "experience-point",
+      "term": "Experience points",
+      "aliases": [
+        "XP",
+        "EXP"
+      ],
+      "category": "progression",
+      "definition": "Điểm tích luỹ khi hạ địch hoặc làm nhiệm vụ, đủ ngưỡng thì nhân vật lên cấp.",
+      "vague_phrases": {
+        "vi": [
+          "đánh quái phải được điểm để lên cấp",
+          "muốn thanh kinh nghiệm",
+          "danh quai len cap"
+        ],
+        "en": [
+          "killing enemies should give XP",
+          "add a level-up bar"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Experience point"
+        }
+      ]
+    },
+    {
+      "id": "skill-tree",
+      "term": "Skill tree",
+      "aliases": [
+        "talent tree",
+        "tech tree"
+      ],
+      "category": "progression",
+      "definition": "Sơ đồ kỹ năng dạng cây: mở kỹ năng sau phải mở kỹ năng trước, người chơi dùng điểm để chọn hướng phát triển nhân vật.",
+      "vague_phrases": {
+        "vi": [
+          "muốn cây kỹ năng để nâng cấp",
+          "lên cấp xong cho chọn kỹ năng",
+          "cay ky nang"
+        ],
+        "en": [
+          "add a skill tree",
+          "let players choose abilities on level up"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Skill tree"
+        }
+      ]
+    },
+    {
+      "id": "upgrade",
+      "term": "Upgrade",
+      "aliases": [
+        "level up item",
+        "enhance"
+      ],
+      "category": "progression",
+      "definition": "Cơ chế làm một vật phẩm, vũ khí hay nhân vật mạnh lên vĩnh viễn, thường bằng tài nguyên thu được.",
+      "vague_phrases": {
+        "vi": [
+          "muốn nâng cấp súng",
+          "thu thập đồ để cường hoá",
+          "nang cap vu khi"
+        ],
+        "en": [
+          "let me upgrade my weapon",
+          "spend resources to make gear stronger"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Upgrade"
+        }
+      ]
+    },
+    {
+      "id": "level-scaling",
+      "term": "Level scaling",
+      "aliases": [
+        "enemy scaling",
+        "dynamic leveling"
+      ],
+      "category": "progression",
+      "definition": "Tự điều chỉnh chỉ số kẻ địch (hoặc người chơi) theo cấp hiện tại để độ khó luôn tương đương.",
+      "vague_phrases": {
+        "vi": [
+          "lên cấp cao rồi quái vẫn dễ quá",
+          "muốn quái mạnh lên theo mình",
+          "quai manh theo cap"
+        ],
+        "en": [
+          "enemies should scale with my level",
+          "the game gets too easy once I level up"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Level scaling"
+        }
+      ]
+    },
+    {
+      "id": "unlockable",
+      "term": "Unlockable",
+      "aliases": [
+        "unlock",
+        "secret content"
+      ],
+      "category": "progression",
+      "definition": "Nội dung chỉ mở ra sau khi đạt điều kiện trong game (phá đảo, thu đủ vật phẩm): nhân vật, trang phục, màn chơi, chế độ.",
+      "vague_phrases": {
+        "vi": [
+          "phá đảo xong mở được nhân vật mới",
+          "muốn có phần thưởng ẩn",
+          "mo khoa nhan vat"
+        ],
+        "en": [
+          "unlock a new character after beating the game",
+          "add hidden rewards"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Unlockable"
+        }
+      ]
+    },
+    {
+      "id": "collectible",
+      "term": "Collectible",
+      "aliases": [
+        "collectable",
+        "hidden item"
+      ],
+      "category": "progression",
+      "definition": "Vật phẩm rải trong màn để người chơi tìm và gom, có thể có hoặc không có tác dụng; giúp tăng giá trị chơi lại.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có đồ giấu trong màn để đi tìm",
+          "rải đồng xu khắp màn",
+          "giau do trong man"
+        ],
+        "en": [
+          "hide collectibles in levels",
+          "add coins to find"
+        ]
+      },
+      "reference_games": [
+        "Celeste"
+      ],
+      "reference_games_note": "Dâu tây trong Celeste là ví dụ quen thuộc; chưa có nguồn riêng.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Collectible"
+        }
+      ]
+    },
+    {
+      "id": "permadeath",
+      "term": "Permadeath",
+      "aliases": [
+        "hardcore mode",
+        "perma-death"
+      ],
+      "category": "progression",
+      "definition": "Khi nhân vật chết thì mất hẳn tiến trình, phải chơi lại từ đầu thay vì từ điểm lưu.",
+      "vague_phrases": {
+        "vi": [
+          "chết là mất hết, chơi lại từ đầu",
+          "muốn chế độ khó không được lưu",
+          "chet la mat het"
+        ],
+        "en": [
+          "dying should wipe your progress",
+          "add a hardcore mode"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Permadeath"
+        }
+      ]
+    },
+    {
+      "id": "save-point",
+      "term": "Save point",
+      "aliases": [
+        "save station"
+      ],
+      "category": "level",
+      "definition": "Vị trí cố định trong màn để lưu tiến trình; chết hoặc thua thì quay về điểm lưu dùng gần nhất.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có chỗ lưu game giữa màn",
+          "chết là phải đi lại cả đoạn dài",
+          "diem luu game"
+        ],
+        "en": [
+          "add places to save mid-level",
+          "dying sends me too far back"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Gần với checkpoint (đã có): checkpoint thường tự kích hoạt và không lưu vào file.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Save point"
+        }
+      ]
+    },
+    {
+      "id": "quicksave",
+      "term": "Quicksave",
+      "aliases": [
+        "quick save",
+        "quickload"
+      ],
+      "category": "level",
+      "definition": "Lưu nhanh bằng một nút bất cứ lúc nào (và tải lại bằng một nút khác), không cần mở menu chọn file; thường chỉ có một ô lưu.",
+      "vague_phrases": {
+        "vi": [
+          "muốn bấm một nút là lưu ngay",
+          "lưu game phải vào menu lâu quá",
+          "bam nut la luu"
+        ],
+        "en": [
+          "save with one key press",
+          "quick save and load"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Quicksave"
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "term": "Pause",
+      "aliases": [
+        "pause menu"
+      ],
+      "category": "level",
+      "definition": "Tạm dừng toàn bộ diễn biến game (vật lý, thời gian, kẻ địch) và thường mở menu tuỳ chọn, tiếp tục đúng chỗ khi bỏ dừng.",
+      "vague_phrases": {
+        "vi": [
+          "bấm Esc không dừng được game",
+          "muốn tạm dừng mà quái vẫn đánh",
+          "tạm dừng xong nhân vật bị nhảy chỗ",
+          "ko pause duoc"
+        ],
+        "en": [
+          "I can't pause the game",
+          "enemies still move while paused"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Cách nói 'tạm dừng xong bị nhảy chỗ' thường do vật lý dùng delta time lớn sau khi tiếp tục.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Pause"
+        }
+      ]
+    },
+    {
+      "id": "title-screen",
+      "term": "Title screen",
+      "aliases": [
+        "start screen",
+        "main menu"
+      ],
+      "category": "ui",
+      "definition": "Màn hình đầu tiên khi mở game, hiện tên game và các lựa chọn bắt đầu, tuỳ chọn, thoát.",
+      "vague_phrases": {
+        "vi": [
+          "mở game vào thẳng màn chơi luôn",
+          "muốn màn hình bắt đầu có nút Chơi",
+          "man hinh bat dau"
+        ],
+        "en": [
+          "the game starts immediately",
+          "add a start screen with a Play button"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Title screen"
+        }
+      ]
+    },
+    {
+      "id": "minimap",
+      "term": "Minimap",
+      "aliases": [
+        "mini-map",
+        "radar"
+      ],
+      "category": "ui",
+      "definition": "Bản đồ thu nhỏ ở góc màn hình giúp định hướng, có thể hiện vị trí đồng đội, kẻ địch, mục tiêu.",
+      "vague_phrases": {
+        "vi": [
+          "hay bị lạc, muốn bản đồ nhỏ góc màn hình",
+          "không biết đang ở đâu trong màn",
+          "ban do nho goc"
+        ],
+        "en": [
+          "I keep getting lost, add a minimap",
+          "show where I am"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Minimap"
+        }
+      ]
+    },
+    {
+      "id": "cutscene",
+      "term": "Cutscene",
+      "aliases": [
+        "cinematic",
+        "in-game cinematic"
+      ],
+      "category": "ui",
+      "definition": "Đoạn phim hoặc cảnh dựng sẵn ngắt nhịp chơi để kể chuyện; người chơi thường chỉ xem, đôi khi bỏ qua được.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có đoạn phim giới thiệu trước màn",
+          "đoạn phim dài không bỏ qua được",
+          "doan phim cot truyen"
+        ],
+        "en": [
+          "add a story scene before the level",
+          "let me skip the cutscene"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Cutscene"
+        }
+      ]
+    },
+    {
+      "id": "quick-time-event",
+      "term": "Quick time event",
+      "aliases": [
+        "QTE"
+      ],
+      "category": "control",
+      "definition": "Đoạn yêu cầu bấm đúng nút được hiện lên trong một khoảng thời gian ngắn để thành công; bấm trễ hoặc sai thì chịu hậu quả.",
+      "vague_phrases": {
+        "vi": [
+          "hiện nút lên rồi phải bấm kịp",
+          "muốn đoạn bấm theo gợi ý trong cảnh phim",
+          "bam nut theo goi y"
+        ],
+        "en": [
+          "show a button prompt you must press in time",
+          "add a QTE"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Quick time event"
+        }
+      ]
+    },
+    {
+      "id": "hub-area",
+      "term": "Hub area",
+      "aliases": [
+        "hub",
+        "hub world"
+      ],
+      "category": "level",
+      "definition": "Khu vực trung tâm nối tới các màn chơi riêng, nơi người chơi quay về để chọn màn tiếp theo.",
+      "vague_phrases": {
+        "vi": [
+          "muốn một khu trung tâm để chọn màn",
+          "chơi xong màn quay về sảnh",
+          "sanh chon man"
+        ],
+        "en": [
+          "add a hub to pick levels from",
+          "return to a central area after each level"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Hub"
+        }
+      ]
+    },
+    {
+      "id": "overworld",
+      "term": "Overworld",
+      "aliases": [
+        "world map",
+        "hub world"
+      ],
+      "category": "level",
+      "definition": "Bản đồ lớn nối các khu vực hoặc màn chơi lại với nhau; trong game đi cảnh còn chỉ các màn trên mặt đất (đối lập với màn dưới hầm).",
+      "vague_phrases": {
+        "vi": [
+          "muốn bản đồ thế giới để đi giữa các màn",
+          "chọn màn trên bản đồ như Mario",
+          "ban do the gioi"
+        ],
+        "en": [
+          "add a world map between levels",
+          "pick levels on a map"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Overworld"
+        }
+      ]
+    },
+    {
+      "id": "warp-zone",
+      "term": "Warp zone",
+      "aliases": [
+        "warp pipe",
+        "shortcut"
+      ],
+      "category": "level",
+      "definition": "Lối tắt bí mật đưa người chơi vượt qua một hoặc nhiều màn.",
+      "vague_phrases": {
+        "vi": [
+          "muốn lối tắt bí mật nhảy màn",
+          "có ống chui xuống là qua mấy màn",
+          "loi tat bi mat"
+        ],
+        "en": [
+          "add a secret shortcut to skip levels",
+          "a hidden warp"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros."
+      ],
+      "reference_games_note": "Ví dụ quen thuộc (Warp Zone ở màn 1-2); chưa có nguồn riêng.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Warp zone"
+        }
+      ]
+    },
+    {
+      "id": "secret-level",
+      "term": "Secret level",
+      "aliases": [
+        "hidden level",
+        "bonus level"
+      ],
+      "category": "level",
+      "definition": "Màn chơi chỉ mở khi làm một việc đặc biệt ít được chỉ dẫn, thường tìm ra nhờ khám phá hoặc thử nghiệm.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có màn ẩn",
+          "tìm được lối bí mật thì vào màn khác",
+          "man an"
+        ],
+        "en": [
+          "add a hidden level",
+          "secret areas that unlock extra stages"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Secret level"
+        }
+      ]
+    },
+    {
+      "id": "bonus-stage",
+      "term": "Bonus stage",
+      "aliases": [
+        "bonus round"
+      ],
+      "category": "level",
+      "definition": "Màn chơi phụ cho cơ hội kiếm thêm điểm hoặc vật phẩm, thường dưới dạng trò chơi nhỏ, không có nguy cơ mất mạng.",
+      "vague_phrases": {
+        "vi": [
+          "muốn màn thưởng ăn xu",
+          "xong màn chính có màn phụ kiếm điểm",
+          "man thuong"
+        ],
+        "en": [
+          "add a bonus round",
+          "a stage just for extra points"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Bonus stage"
+        }
+      ]
+    },
+    {
+      "id": "gating",
+      "term": "Gating",
+      "aliases": [
+        "progression gate",
+        "ability gate"
+      ],
+      "category": "level",
+      "definition": "Cách thiết kế điều tiết khi nào người chơi được tiếp cận khu vực, kỹ năng hay vũ khí mới (ví dụ cửa chỉ mở khi có kỹ năng nhảy đôi).",
+      "vague_phrases": {
+        "vi": [
+          "muốn có cửa chỉ mở khi có kỹ năng mới",
+          "người chơi vào khu khó quá sớm",
+          "khoa khu vuc"
+        ],
+        "en": [
+          "lock areas until you get a new ability",
+          "players reach hard areas too early"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Gating"
+        }
+      ]
+    },
+    {
+      "id": "sequence-breaking",
+      "term": "Sequence breaking",
+      "aliases": [
+        "sequence break",
+        "skip"
+      ],
+      "category": "level",
+      "definition": "Làm các sự kiện hoặc vượt khu vực sai thứ tự nhà thiết kế định, thường bằng kỹ thuật di chuyển hoặc lỗi.",
+      "vague_phrases": {
+        "vi": [
+          "người chơi nhảy lách qua tường vào khu sau",
+          "bỏ qua được đoạn bắt buộc",
+          "choi tat qua man"
+        ],
+        "en": [
+          "players can skip the intended route",
+          "you can reach the end early"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Có thể là lỗi cần chặn (invisible wall, gating) hoặc tính năng cố ý cho speedrun.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Sequence breaking"
+        }
+      ]
+    },
+    {
+      "id": "softlock",
+      "term": "Softlock",
+      "aliases": [
+        "soft lock",
+        "stuck state"
+      ],
+      "category": "level",
+      "definition": "Tình huống game vẫn chạy nhưng không thể tiến tiếp (kẹt trong hố không thoát, hết chìa khoá), chỉ còn cách tải lại.",
+      "vague_phrases": {
+        "vi": [
+          "rơi vào chỗ kẹt không ra được",
+          "game không đứng mà không đi tiếp được",
+          "ket khong ra duoc"
+        ],
+        "en": [
+          "I'm stuck and can't progress",
+          "fell into a pit with no way out"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Softlock"
+        }
+      ]
+    },
+    {
+      "id": "spawn-point",
+      "term": "Spawn point",
+      "aliases": [
+        "spawn location",
+        "spawner"
+      ],
+      "category": "level",
+      "definition": "Vị trí trong màn nơi nhân vật, kẻ địch hoặc vật phẩm được tạo ra; đặt điểm sinh hợp lý là một phần thiết kế màn.",
+      "vague_phrases": {
+        "vi": [
+          "quái xuất hiện ngay sát mặt",
+          "hồi sinh xong bị bắn ngay",
+          "quai hien sat mat"
+        ],
+        "en": [
+          "enemies spawn right on top of me",
+          "I respawn into danger"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Liên quan respawn (đã có).",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Spawn point"
+        }
+      ]
+    },
+    {
+      "id": "enemy-wave",
+      "term": "Enemy wave",
+      "aliases": [
+        "wave",
+        "wave spawning"
+      ],
+      "category": "level",
+      "definition": "Kẻ địch đến theo từng đợt; hạ hết một đợt thì có quãng nghỉ ngắn trước đợt mạnh hơn.",
+      "vague_phrases": {
+        "vi": [
+          "muốn quái ra theo từng đợt",
+          "hết một đợt thì nghỉ chút rồi ra đợt mạnh hơn",
+          "quai ra tung dot"
+        ],
+        "en": [
+          "send enemies in waves",
+          "short break between waves"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "typical_params": {
+        "break_between_waves_ms": "3000–10000"
+      },
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Wave"
+        }
+      ]
+    },
+    {
+      "id": "procedural-generation",
+      "term": "Procedural generation",
+      "aliases": [
+        "procgen",
+        "random level generation"
+      ],
+      "category": "level",
+      "definition": "Tạo màn chơi, bản đồ hay vật phẩm bằng thuật toán có yếu tố ngẫu nhiên thay vì dựng tay từng màn.",
+      "vague_phrases": {
+        "vi": [
+          "mỗi lần chơi màn khác nhau",
+          "muốn bản đồ tự sinh ngẫu nhiên",
+          "map tu sinh"
+        ],
+        "en": [
+          "levels should be different every run",
+          "generate the map randomly"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Nên dùng seed cố định để tái hiện (khớp harness: Math.random có seed).",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Procedural generation"
+        }
+      ]
+    },
+    {
+      "id": "random-encounter",
+      "term": "Random encounter",
+      "aliases": [
+        "random battle"
+      ],
+      "category": "level",
+      "definition": "Trận đánh nổ ra ngẫu nhiên khi đi trên bản đồ mà không thấy kẻ địch trước.",
+      "vague_phrases": {
+        "vi": [
+          "đang đi tự nhiên bị đánh",
+          "muốn gặp quái ngẫu nhiên khi đi trong cỏ",
+          "gap quai ngau nhien"
+        ],
+        "en": [
+          "battles start randomly while walking",
+          "random fights in the grass"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Random encounter"
+        }
+      ]
+    },
+    {
+      "id": "fast-travel",
+      "term": "Fast travel",
+      "aliases": [
+        "teleport",
+        "waypoint travel"
+      ],
+      "category": "level",
+      "definition": "Dịch chuyển tức thời giữa các địa điểm đã khám phá thay vì phải tự đi lại quãng đường đó.",
+      "vague_phrases": {
+        "vi": [
+          "đi bộ lại xa quá",
+          "muốn dịch chuyển tới chỗ đã tới",
+          "dich chuyen nhanh"
+        ],
+        "en": [
+          "walking back is too long",
+          "teleport to places I've visited"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Fast travel"
+        }
+      ]
+    },
+    {
+      "id": "fog-of-war",
+      "term": "Fog of war",
+      "aliases": [
+        "fog",
+        "unexplored area"
+      ],
+      "category": "level",
+      "definition": "Lớp che phủ các vùng chưa quan sát được trên bản đồ, giấu kẻ địch ở đó cho tới khi có đơn vị nhìn thấy.",
+      "vague_phrases": {
+        "vi": [
+          "muốn bản đồ tối, đi tới đâu sáng tới đó",
+          "không được thấy quân địch ở xa",
+          "ban do toi di toi dau sang toi do"
+        ],
+        "en": [
+          "the map should be hidden until explored",
+          "hide enemies you can't see"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Fog of war"
+        }
+      ]
+    },
+    {
+      "id": "environmental-storytelling",
+      "term": "Environmental storytelling",
+      "aliases": [
+        "world storytelling"
+      ],
+      "category": "design",
+      "definition": "Kể chuyện qua cách bày trí môi trường (đồ vật, dấu vết, kiến trúc) thay vì bằng đoạn phim hay hội thoại.",
+      "vague_phrases": {
+        "vi": [
+          "muốn kể chuyện mà không cần chữ",
+          "cho người chơi đoán chuyện qua cảnh vật",
+          "ke chuyen qua canh"
+        ],
+        "en": [
+          "tell the story without dialogue",
+          "let the environment hint at what happened"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Environmental storytelling"
+        }
+      ]
+    },
+    {
+      "id": "on-rails",
+      "term": "On rails",
+      "aliases": [
+        "linear",
+        "rail shooter"
+      ],
+      "category": "level",
+      "definition": "Lối chơi chỉ đi theo một hướng định sẵn, ít khám phá hay rẽ nhánh.",
+      "vague_phrases": {
+        "vi": [
+          "game cứ đi một đường thẳng, chán",
+          "muốn camera tự chạy, chỉ cần bắn",
+          "di mot duong thang"
+        ],
+        "en": [
+          "the game is too linear",
+          "camera moves on its own, I just shoot"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Có thể là lời phàn nàn (quá tuyến tính) hoặc yêu cầu (rail shooter).",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "On rails"
+        }
+      ]
+    },
+    {
+      "id": "difficulty-level",
+      "term": "Difficulty level",
+      "aliases": [
+        "difficulty",
+        "easy mode",
+        "hard mode"
+      ],
+      "category": "mode",
+      "definition": "Mức độ thử thách người chơi chọn; mức cao thường có kẻ địch mạnh hơn, ít tài nguyên hơn hoặc thời gian gắt hơn.",
+      "vague_phrases": {
+        "vi": [
+          "khó quá, muốn có chế độ dễ",
+          "bạn mình chơi không nổi, thêm mức dễ",
+          "muốn chọn độ khó",
+          "kho qua them che do de"
+        ],
+        "en": [
+          "it's too hard, add an easy mode",
+          "let players choose difficulty"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Difficulty"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-difficulty",
+      "term": "Dynamic difficulty adjustment",
+      "aliases": [
+        "DDA",
+        "adaptive difficulty",
+        "dynamic game difficulty balancing"
+      ],
+      "category": "mode",
+      "definition": "Tự điều chỉnh độ khó trong lúc chơi dựa trên kết quả của người chơi (chết nhiều thì dễ đi, chơi giỏi thì khó lên).",
+      "vague_phrases": {
+        "vi": [
+          "chết nhiều thì game nên dễ đi",
+          "muốn độ khó tự điều chỉnh",
+          "de di khi chet nhieu"
+        ],
+        "en": [
+          "make it easier when I keep dying",
+          "difficulty should adapt to the player"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Dynamic game difficulty balancing"
+        }
+      ]
+    },
+    {
+      "id": "rubber-banding",
+      "term": "Rubber banding",
+      "aliases": [
+        "catch-up mechanic"
+      ],
+      "category": "mode",
+      "definition": "Kỹ thuật giữ thế cân bằng: đối thủ máy tự nhanh lên khi bị bỏ xa và chậm lại khi dẫn trước, nổi bật trong game đua xe.",
+      "vague_phrases": {
+        "vi": [
+          "xe máy tự dưng vọt lên dù mình chạy tốt",
+          "muốn đối thủ không bị bỏ quá xa",
+          "xe may duoi kip vo ly"
+        ],
+        "en": [
+          "AI cars catch up unrealistically",
+          "keep the race close"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Trong mạng, 'rubber banding' còn chỉ hiện tượng nhân vật bị kéo giật về vị trí cũ do lag; người duyệt có thể tách nghĩa.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Rubber banding"
+        }
+      ]
+    },
+    {
+      "id": "endless-mode",
+      "term": "Endless mode",
+      "aliases": [
+        "survival mode",
+        "endless runner"
+      ],
+      "category": "mode",
+      "definition": "Chế độ chơi không có điểm kết thúc: người chơi cố trụ càng lâu càng tốt trước thử thách tăng dần, xếp hạng theo thời gian hoặc điểm.",
+      "vague_phrases": {
+        "vi": [
+          "muốn chơi mãi tới khi chết rồi tính điểm",
+          "chế độ vô tận",
+          "che do vo tan"
+        ],
+        "en": [
+          "play until you die and see your score",
+          "add an endless mode"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Endless mode"
+        }
+      ]
+    },
+    {
+      "id": "score-attack",
+      "term": "Score attack",
+      "aliases": [
+        "high score mode"
+      ],
+      "category": "mode",
+      "definition": "Chế độ thử thách đạt điểm cao nhất có thể trong một màn hoặc cả game.",
+      "vague_phrases": {
+        "vi": [
+          "muốn đua điểm cao",
+          "chơi lại để phá kỷ lục điểm",
+          "dua diem cao"
+        ],
+        "en": [
+          "compete for the highest score",
+          "replay to beat my best score"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Score attack"
+        }
+      ]
+    },
+    {
+      "id": "time-attack",
+      "term": "Time attack",
+      "aliases": [
+        "time trial"
+      ],
+      "category": "mode",
+      "definition": "Chế độ thử thách phá màn nhanh nhất hoặc trong giới hạn thời gian, thường lưu thời gian tốt nhất.",
+      "vague_phrases": {
+        "vi": [
+          "muốn bấm giờ xem phá màn nhanh bao lâu",
+          "đua thời gian với bạn",
+          "bam gio pha man"
+        ],
+        "en": [
+          "time how fast I clear the level",
+          "add a time trial"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Time attack"
+        }
+      ]
+    },
+    {
+      "id": "score-multiplier",
+      "term": "Score multiplier",
+      "aliases": [
+        "multiplier",
+        "combo multiplier"
+      ],
+      "category": "mode",
+      "definition": "Hệ số nhân điểm trong một khoảng thời gian hay chuỗi hành động; thường tăng khi giữ chuỗi và về 1 khi bị trúng đòn.",
+      "vague_phrases": {
+        "vi": [
+          "đánh liên tục thì điểm nhân lên",
+          "muốn hệ số nhân điểm",
+          "diem nhan len khi danh lien tuc"
+        ],
+        "en": [
+          "keep the streak to multiply points",
+          "add a score multiplier"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Multiplier"
+        }
+      ]
+    },
+    {
+      "id": "split-screen",
+      "term": "Split-screen multiplayer",
+      "aliases": [
+        "split-screen",
+        "couch co-op"
+      ],
+      "category": "multiplayer",
+      "definition": "Chia một màn hình thành nhiều khung nhìn để nhiều người chơi cùng lúc trên một máy.",
+      "vague_phrases": {
+        "vi": [
+          "muốn chơi hai người trên một máy",
+          "chia đôi màn hình cho hai người",
+          "choi 2 nguoi 1 may"
+        ],
+        "en": [
+          "two players on one screen",
+          "split the screen for co-op"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Split-screen multiplayer"
+        }
+      ]
+    },
+    {
+      "id": "drop-in-drop-out",
+      "term": "Drop-in, drop-out",
+      "aliases": [
+        "drop-in co-op"
+      ],
+      "category": "multiplayer",
+      "definition": "Người chơi khác có thể tham gia hoặc rời ván bất cứ lúc nào mà không phải chờ và không làm hỏng ván của người khác.",
+      "vague_phrases": {
+        "vi": [
+          "bạn vào chơi cùng giữa chừng được",
+          "muốn rời mà không làm hỏng ván người kia",
+          "vao choi giua chung"
+        ],
+        "en": [
+          "let a friend join mid-game",
+          "leaving shouldn't break the session"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Drop-in, drop-out"
+        }
+      ]
+    },
+    {
+      "id": "arachnophobia-mode",
+      "term": "Arachnophobia mode",
+      "aliases": [
+        "phobia filter"
+      ],
+      "category": "accessibility",
+      "definition": "Tuỳ chọn hỗ trợ thay hoặc che hình nhện để người sợ nhện vẫn chơi được.",
+      "vague_phrases": {
+        "vi": [
+          "người sợ nhện không dám chơi",
+          "muốn tắt hình con nhện",
+          "tat hinh nhen"
+        ],
+        "en": [
+          "hide spiders for people who are scared of them",
+          "add a spider filter"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Arachnophobia mode"
+        }
+      ]
+    },
+    {
+      "id": "quality-of-life",
+      "term": "Quality of life",
+      "aliases": [
+        "QoL"
+      ],
+      "category": "design",
+      "definition": "Những cải tiến nhỏ làm game dễ chơi, mượt và dễ tiếp cận hơn mà không đổi bản chất lối chơi (ví dụ tự sắp xếp đồ, bỏ qua thoại).",
+      "vague_phrases": {
+        "vi": [
+          "mấy chỗ nhỏ khó chịu, sửa cho tiện",
+          "muốn chơi đỡ cực mà không đổi game",
+          "sua cho tien hon"
+        ],
+        "en": [
+          "small annoyances that should be fixed",
+          "make it more convenient without changing the game"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Quá rộng: đề xuất dùng làm case cần hỏi lại (giống game-feel).",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Quality of life"
+        }
+      ]
+    },
+    {
+      "id": "emergent-gameplay",
+      "term": "Emergent gameplay",
+      "aliases": [
+        "emergence"
+      ],
+      "category": "design",
+      "definition": "Lối chơi nảy sinh từ sáng tạo của người chơi khi các luật đơn giản kết hợp với nhau, không do nhà thiết kế lập trình sẵn.",
+      "vague_phrases": {
+        "vi": [
+          "muốn người chơi tự nghĩ ra cách chơi",
+          "các cơ chế kết hợp ra trò mới",
+          "tu nghi ra cach choi"
+        ],
+        "en": [
+          "let players invent their own strategies",
+          "systems should combine in surprising ways"
+        ]
+      },
+      "reference_games": [
+        "EVE Online"
+      ],
+      "reference_games_note": "Nguồn glossary nêu EVE Online làm ví dụ.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Emergent gameplay"
+        }
+      ]
+    },
+    {
+      "id": "compulsion-loop",
+      "term": "Compulsion loop",
+      "aliases": [
+        "core loop",
+        "gameplay loop"
+      ],
+      "category": "design",
+      "definition": "Vòng lặp hành động → phần thưởng → mở thêm hành động, được thiết kế để giữ người chơi quay lại.",
+      "vague_phrases": {
+        "vi": [
+          "chơi một lúc là chán, không muốn quay lại",
+          "muốn vòng lặp chơi cuốn hơn",
+          "choi chan nhanh"
+        ],
+        "en": [
+          "players get bored quickly",
+          "make the core loop more engaging"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Có mặt trái (gây nghiện); agent nên nhắc khi người dùng yêu cầu kiểu thao túng.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Compulsion loop"
+        }
+      ]
+    },
+    {
+      "id": "power-creep",
+      "term": "Power creep",
+      "aliases": [
+        "powercreep"
+      ],
+      "category": "design",
+      "definition": "Hiện tượng nội dung mới ra sau luôn mạnh hơn cái cũ, dần làm lệch cân bằng và làm đồ cũ vô dụng.",
+      "vague_phrases": {
+        "vi": [
+          "đồ mới mạnh quá, đồ cũ thành rác",
+          "mỗi bản cập nhật lại phải mạnh hơn",
+          "do moi manh qua"
+        ],
+        "en": [
+          "new items make old ones useless",
+          "each update is more broken"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Power creep"
+        }
+      ]
+    },
+    {
+      "id": "snowballing",
+      "term": "Snowballing",
+      "aliases": [
+        "snowball effect"
+      ],
+      "category": "design",
+      "definition": "Một lợi thế nhỏ ban đầu dẫn tới lợi thế ngày càng lớn, khiến bên dẫn trước gần như chắc thắng.",
+      "vague_phrases": {
+        "vi": [
+          "ai thắng đầu trận là thắng luôn",
+          "dẫn trước một chút là không lật được",
+          "dan truoc la thang"
+        ],
+        "en": [
+          "whoever gets ahead early just wins",
+          "no way to come back"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Hay đi cùng biện pháp cân bằng như rubber banding.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Snowballing"
+        }
+      ]
+    },
+    {
+      "id": "boss-fight",
+      "term": "Boss",
+      "aliases": [
+        "boss battle",
+        "boss fight"
+      ],
+      "category": "combat",
+      "definition": "Kẻ địch mạnh hơn hẳn bình thường, thường xuất hiện cuối màn hoặc cuối game, có nhiều máu và kiểu tấn công riêng.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có con trùm cuối màn",
+          "cuối màn đánh một con to",
+          "trum cuoi man"
+        ],
+        "en": [
+          "add a boss at the end of the level",
+          "a big enemy to fight at the end"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Boss"
+        }
+      ]
+    },
+    {
+      "id": "superboss",
+      "term": "Superboss",
+      "aliases": [
+        "optional boss",
+        "secret boss"
+      ],
+      "category": "combat",
+      "definition": "Trùm tuỳ chọn, mạnh hơn cả trùm cuối chính, dành cho người chơi muốn thử thách thêm.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có trùm ẩn siêu khó",
+          "phá đảo xong còn con trùm mạnh hơn",
+          "trum an"
+        ],
+        "en": [
+          "add an optional super-hard boss",
+          "a secret boss after the ending"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Superboss"
+        }
+      ]
+    },
+    {
+      "id": "cover-system",
+      "term": "Cover system",
+      "aliases": [
+        "take cover"
+      ],
+      "category": "combat",
+      "definition": "Cơ chế cho nhân vật núp sau tường hoặc vật cản để tránh đòn tầm xa, thường vẫn bắn trả được từ chỗ núp.",
+      "vague_phrases": {
+        "vi": [
+          "muốn núp sau tường tránh đạn",
+          "đứng giữa trời bị bắn hoài",
+          "nup sau tuong"
+        ],
+        "en": [
+          "let me hide behind walls",
+          "add a cover mechanic"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Cover system"
+        }
+      ]
+    },
+    {
+      "id": "moveset",
+      "term": "Moveset",
+      "aliases": [
+        "move list"
+      ],
+      "category": "combat",
+      "definition": "Tập hợp các động tác và đòn mà một nhân vật có thể thực hiện.",
+      "vague_phrases": {
+        "vi": [
+          "nhân vật ít chiêu quá",
+          "muốn thêm đòn cho nhân vật",
+          "nhan vat it chieu"
+        ],
+        "en": [
+          "the character has too few moves",
+          "add more moves"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Moveset"
+        }
+      ]
+    },
+    {
+      "id": "sprite",
+      "term": "Sprite",
+      "aliases": [
+        "sprite sheet"
+      ],
+      "category": "art",
+      "definition": "Hình ảnh 2D dùng làm một phần của cảnh, thường là nhân vật, vật thể và hiệu ứng trong game 2D.",
+      "vague_phrases": {
+        "vi": [
+          "muốn nhân vật là hình vẽ 2D",
+          "đổi hình ô vuông thành nhân vật",
+          "hinh nhan vat 2d"
+        ],
+        "en": [
+          "use a 2D image for the character",
+          "replace the box with a character image"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Sprite"
+        }
+      ]
+    },
+    {
+      "id": "pixel-art",
+      "term": "Pixel art",
+      "aliases": [
+        "pixel graphics"
+      ],
+      "category": "art",
+      "definition": "Phong cách đồ hoạ dựng từ từng điểm ảnh, độ phân giải thấp và bảng màu giới hạn để từng pixel nhìn rõ.",
+      "vague_phrases": {
+        "vi": [
+          "muốn đồ hoạ kiểu điện tử băng cũ",
+          "hình bị mờ khi phóng to, muốn sắc nét kiểu pixel",
+          "do hoa pixel"
+        ],
+        "en": [
+          "make it look retro pixel art",
+          "the pixel art gets blurry when scaled"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "notes": "Cách nói 'hình pixel bị mờ' thường cần tắt khử răng cưa (pixelArt: true trong Phaser).",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Pixel art"
+        }
+      ]
+    },
+    {
+      "id": "palette-swap",
+      "term": "Palette swap",
+      "aliases": [
+        "recolor",
+        "color swap"
+      ],
+      "category": "art",
+      "definition": "Dùng lại cùng một hình nhưng đổi bảng màu để tạo nhân vật hay kẻ địch khác, tiết kiệm công vẽ.",
+      "vague_phrases": {
+        "vi": [
+          "muốn quái cùng hình mà khác màu",
+          "người chơi 2 đổi màu áo",
+          "doi mau nhan vat"
+        ],
+        "en": [
+          "same enemy sprite in a different color",
+          "player 2 should have a different color"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Palette swap"
+        }
+      ]
+    },
+    {
+      "id": "pop-in",
+      "term": "Pop-in",
+      "aliases": [
+        "LOD pop",
+        "texture pop-in"
+      ],
+      "category": "tech",
+      "definition": "Vật thể hay chi tiết đồ hoạ đột ngột hiện ra hoặc đổi độ chi tiết khi lại gần, nhìn thấy rõ.",
+      "vague_phrases": {
+        "vi": [
+          "cây cối tự dưng hiện ra trước mặt",
+          "đi tới gần mới thấy đồ vật xuất hiện",
+          "do vat hien ra dot ngot"
+        ],
+        "en": [
+          "objects suddenly appear in front of me",
+          "textures pop in late"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Pop-in"
+        }
+      ]
+    },
+    {
+      "id": "ragdoll",
+      "term": "Ragdoll physics",
+      "aliases": [
+        "ragdolling"
+      ],
+      "category": "physics",
+      "definition": "Khi nhân vật gục, cơ thể mềm ra và đổ theo vật lý thay cho động tác chết dựng sẵn.",
+      "vague_phrases": {
+        "vi": [
+          "quái chết đứng đơ rồi biến mất",
+          "muốn chết thì ngã theo vật lý",
+          "chet nga theo vat ly"
+        ],
+        "en": [
+          "enemies just freeze and vanish when they die",
+          "make bodies fall naturally"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Ragdoll"
+        }
+      ]
+    },
+    {
+      "id": "adaptive-music",
+      "term": "Adaptive music",
+      "aliases": [
+        "dynamic music",
+        "interactive music"
+      ],
+      "category": "audio",
+      "definition": "Nhạc game thay đổi theo hành động và trạng thái (vào trận thì dồn dập, an toàn thì dịu lại).",
+      "vague_phrases": {
+        "vi": [
+          "nhạc lúc nào cũng như nhau, không có cảm xúc",
+          "đánh nhau thì nhạc phải dồn dập hơn",
+          "nhac doi theo tran dau"
+        ],
+        "en": [
+          "the music never changes",
+          "music should get intense in combat"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn game: mục glossary nguồn không nêu game cụ thể.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Adaptive Music"
+        }
+      ]
+    },
+    {
+      "id": "metroidvania",
+      "term": "Metroidvania",
+      "aliases": [
+        "search action"
+      ],
+      "category": "genre",
+      "definition": "Thể loại khám phá một thế giới lớn liên thông, khu vực mới chỉ mở khi có kỹ năng hay vật phẩm tìm được ở nơi khác.",
+      "vague_phrases": {
+        "vi": [
+          "muốn game kiểu Hollow Knight, có kỹ năng mới mới vào được chỗ cũ",
+          "bản đồ thông nhau, quay lại khám phá",
+          "game kham pha mo khoa ky nang"
+        ],
+        "en": [
+          "a game like Hollow Knight",
+          "come back to old areas with new abilities"
+        ]
+      },
+      "reference_games": [
+        "Super Metroid",
+        "Castlevania: Symphony of the Night"
+      ],
+      "reference_games_note": "Hai game đặt tên cho thể loại; chưa gắn nguồn riêng ngoài mục glossary.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Metroidvania"
+        }
+      ]
+    },
+    {
+      "id": "roguelike",
+      "term": "Roguelike",
+      "aliases": [
+        "roguelite"
+      ],
+      "category": "genre",
+      "definition": "Thể loại có màn sinh ngẫu nhiên và chết là chơi lại từ đầu; bản 'roguelite' giữ lại một phần tiến trình giữa các lượt.",
+      "vague_phrases": {
+        "vi": [
+          "mỗi lần chết chơi lại màn khác",
+          "muốn game chết là reset nhưng giữ chút nâng cấp",
+          "choi lai map khac moi lan chet"
+        ],
+        "en": [
+          "every run is different and death resets",
+          "keep some upgrades between runs"
+        ]
+      },
+      "reference_games": [
+        "Dead Cells"
+      ],
+      "reference_games_note": "Dead Cells đã có trong reference_games của mục cooldown; chưa có nguồn riêng.",
+      "sources": [
+        {
+          "kind": "glossary",
+          "term": "Roguelike"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "coyote",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Game vocabulary context pack + Prompt Lab (2D platformer, Phaser)",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"tests/**/*.test.mjs\"",
+    "db:init": "node lab/core/db.mjs init",
+    "collect": "node lab/collect/run.mjs",
+    "collect:offline": "node lab/collect/run.mjs --offline",
+    "build:glossary": "node lab/collect/build-glossary.mjs",
+    "build:pack": "node lab/pack/build-pack.mjs",
+    "pack:check": "node lab/pack/build-pack.mjs --check",
+    "collect:sources": "node lab/collect/run-sources.mjs",
+    "collect:sources:offline": "node lab/collect/run-sources.mjs --offline",
+    "dataset:check": "node lab/dataset/check.mjs",
+    "dataset:seal": "node lab/dataset/seal.mjs",
+    "harness:fetch": "node lab/harness/phaser.mjs",
+    "dataset:mutation": "node lab/dataset/mutation.mjs",
+    "eval": "node lab/eval/cli.mjs"
+  }
+}

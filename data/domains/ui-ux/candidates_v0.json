@@ -1,0 +1,933 @@
+{
+  "_about": "Ứng viên glossary cho domain pack UI/UX + design (bản v0, chưa duyệt). Cùng định dạng với data/glossary/candidates_v0.json. 'sources' chỉ là tham chiếu, CHƯA được collector tải nên chưa build được thành glossary; xem README.md cùng thư mục. Định nghĩa viết lại bằng tiếng Việt, không chép nguồn. Ở domain này reference_games để trống, ví dụ sản phẩm (nếu nguồn có nêu) ghi trong reference_games_note.",
+  "version": "v0",
+  "domain": "ui-ux",
+  "candidates": [
+    {
+      "id": "debounce",
+      "term": "Debounce",
+      "aliases": [
+        "debouncing"
+      ],
+      "category": "interaction",
+      "definition": "Gom một loạt sự kiện xảy ra dồn dập (gõ phím, đổi kích thước cửa sổ, bấm liên tục) thành một lần xử lý duy nhất: chỉ chạy khi chuỗi sự kiện đã ngừng được một khoảng ngắn.",
+      "vague_phrases": {
+        "vi": [
+          "gõ tìm kiếm mỗi chữ lại tải lại một lần",
+          "ô tìm kiếm giật, gõ không kịp",
+          "gõ nhanh là app lag",
+          "go 1 chu la load 1 lan"
+        ],
+        "en": [
+          "search reloads on every keystroke",
+          "typing in the search box is laggy"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Ví dụ sản phẩm: ô tìm kiếm có gợi ý tự động trên hầu hết trang web lớn (chưa gắn sản phẩm cụ thể vì chưa có nguồn).",
+      "typical_params": {
+        "delay_ms": "200–500"
+      },
+      "sources": [
+        {
+          "kind": "wiktionary",
+          "title": "debounce",
+          "label": "programming"
+        },
+        {
+          "kind": "external",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+          "term": "debounce"
+        }
+      ]
+    },
+    {
+      "id": "throttle",
+      "term": "Throttle",
+      "aliases": [
+        "throttling"
+      ],
+      "category": "interaction",
+      "definition": "Giới hạn một hàm chỉ được chạy tối đa một lần trong mỗi khoảng thời gian cố định, dù sự kiện kích hoạt nó (cuộn, kéo, di chuột) bắn ra liên tục.",
+      "vague_phrases": {
+        "vi": [
+          "cuộn trang bị giật",
+          "kéo thả thì máy nóng và lag",
+          "di chuột qua là trang chạy chậm",
+          "cuon trang bi khung"
+        ],
+        "en": [
+          "scrolling is janky",
+          "dragging makes the page lag"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Kỹ thuật bên trong code, người dùng chỉ thấy kết quả (cuộn mượt hơn); chưa gắn sản phẩm cụ thể.",
+      "typical_params": {
+        "interval_ms": "16–250"
+      },
+      "notes": "Hay bị nhầm với debounce: throttle chạy đều đặn trong lúc sự kiện còn diễn ra, debounce chỉ chạy khi sự kiện đã dừng.",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Throttle",
+          "term": "throttle"
+        }
+      ]
+    },
+    {
+      "id": "optimistic-ui",
+      "term": "Optimistic UI",
+      "aliases": [
+        "optimistic update",
+        "optimistic response"
+      ],
+      "category": "feedback",
+      "definition": "Cập nhật giao diện ngay khi người dùng thao tác, giả định yêu cầu gửi lên máy chủ sẽ thành công; nếu máy chủ báo lỗi thì hoàn lại trạng thái cũ và thông báo.",
+      "vague_phrases": {
+        "vi": [
+          "bấm thích phải chờ một lúc mới đổi màu",
+          "app phản hồi chậm dù mạng nhanh",
+          "gửi tin nhắn mà nó cứ quay quay",
+          "bam like cho lau moi hien"
+        ],
+        "en": [
+          "the like button takes a second to respond",
+          "the app feels slow even on fast internet"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Ví dụ sản phẩm: nút thích/tim trên các mạng xã hội (chưa có nguồn nêu tên sản phẩm cụ thể).",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://www.apollographql.com/docs/react/performance/optimistic-ui",
+          "term": "optimistic ui"
+        },
+        {
+          "kind": "external",
+          "url": "https://react.dev/reference/react/useOptimistic",
+          "term": "optimistic"
+        }
+      ]
+    },
+    {
+      "id": "skeleton-screen",
+      "term": "Skeleton screen",
+      "aliases": [
+        "skeleton loader",
+        "content placeholder"
+      ],
+      "category": "feedback",
+      "definition": "Khung giữ chỗ màu nhạt có hình dạng gần giống nội dung sắp hiện (khối ảnh, dòng chữ), hiện trong lúc tải để người dùng thấy bố cục ngay thay vì một trang trống.",
+      "vague_phrases": {
+        "vi": [
+          "lúc tải trang trắng xoá",
+          "nội dung hiện ra cái bụp, giật mắt",
+          "mở app phải nhìn màn hình trống",
+          "trang load trang tron"
+        ],
+        "en": [
+          "the page is blank while loading",
+          "content pops in all at once"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn (NN/g) khuyên dùng cho tải cả trang khoảng 2–10 giây; dưới 1 giây không cần, trên 10 giây nên dùng thanh tiến trình.",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://www.nngroup.com/articles/skeleton-screens/",
+          "term": "skeleton screen"
+        }
+      ]
+    },
+    {
+      "id": "throbber",
+      "term": "Throbber",
+      "aliases": [
+        "loading spinner",
+        "spinner",
+        "activity indicator"
+      ],
+      "category": "feedback",
+      "definition": "Biểu tượng chuyển động lặp lại báo rằng chương trình đang bận xử lý, nhưng không cho biết đã xong bao nhiêu phần (khác với thanh tiến trình).",
+      "vague_phrases": {
+        "vi": [
+          "bấm xong không biết app có đang chạy không",
+          "tưởng app bị treo",
+          "bấm nút không thấy phản ứng gì",
+          "bam xong ko thay gi"
+        ],
+        "en": [
+          "I can't tell if it's loading or frozen",
+          "nothing happens when I click"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Ví dụ lịch sử trong nguồn: biểu tượng động ở góc trình duyệt NCSA Mosaic, Netscape.",
+      "typical_params": {
+        "show_after_ms": "300–1000"
+      },
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "throbber",
+          "title": "Throbber"
+        }
+      ]
+    },
+    {
+      "id": "progress-bar",
+      "term": "Progress bar",
+      "aliases": [
+        "progress indicator",
+        "determinate progress"
+      ],
+      "category": "feedback",
+      "definition": "Thanh lấp đầy dần theo phần việc đã hoàn thành của một thao tác dài (tải lên, cài đặt, xuất file), cho người dùng ước được còn bao lâu.",
+      "vague_phrases": {
+        "vi": [
+          "tải file lên không biết còn bao lâu",
+          "cứ quay mãi không biết bao giờ xong",
+          "muốn thấy phần trăm khi upload",
+          "up file ko biet bao gio xong"
+        ],
+        "en": [
+          "no idea how long the upload will take",
+          "it just spins forever"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn sản phẩm cụ thể.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "progress bar",
+          "title": "Progress bar"
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "term": "Toast notification",
+      "aliases": [
+        "toast",
+        "snackbar"
+      ],
+      "category": "feedback",
+      "definition": "Thông báo nhỏ hiện tạm ở rìa màn hình để báo kết quả một thao tác (đã lưu, đã gửi), không chặn người dùng và tự biến mất sau vài giây.",
+      "vague_phrases": {
+        "vi": [
+          "lưu xong không thấy báo gì",
+          "thông báo hiện lên rồi tắt nhanh quá chưa kịp đọc",
+          "muốn hiện chữ 'đã lưu' góc màn hình",
+          "luu xong ko biet da luu chua"
+        ],
+        "en": [
+          "no confirmation after saving",
+          "the message disappears before I can read it"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu ví dụ hệ điều hành: Android, Windows 10, macOS; tên 'snackbar' do Material Design của Google đặt.",
+      "typical_params": {
+        "duration_ms": "4000–10000"
+      },
+      "sources": [
+        {
+          "kind": "wiktionary",
+          "title": "toast",
+          "label": "GUI"
+        },
+        {
+          "kind": "page",
+          "phrase": "pop-up notification",
+          "title": "Pop-up notification"
+        }
+      ]
+    },
+    {
+      "id": "tooltip",
+      "term": "Tooltip",
+      "aliases": [
+        "hover hint",
+        "hover delay"
+      ],
+      "category": "interaction",
+      "definition": "Ô chữ nhỏ giải thích một phần tử giao diện, hiện ra khi rê chuột (hoặc giữ, hoặc focus bằng bàn phím) lên phần tử đó và ẩn đi khi rời ra.",
+      "vague_phrases": {
+        "vi": [
+          "di chuột vào icon không biết nút làm gì",
+          "chú thích bật lên ngay làm rối mắt",
+          "rê chuột qua mà chú thích nháy liên tục",
+          "icon khong co chu thich"
+        ],
+        "en": [
+          "I don't know what this icon does",
+          "the hint pops up instantly and gets in the way"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Microsoft Word 95 là nơi phổ biến tên gọi; GIMP có tuỳ chọn tắt tooltip.",
+      "typical_params": {
+        "show_delay_ms": "300–700"
+      },
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "tooltip",
+          "title": "Tooltip"
+        }
+      ]
+    },
+    {
+      "id": "modal-dialog",
+      "term": "Modal dialog",
+      "aliases": [
+        "modal window",
+        "modal"
+      ],
+      "category": "interaction",
+      "definition": "Cửa sổ nằm trên nội dung chính và chặn mọi thao tác với phần phía sau cho tới khi người dùng xử lý xong hoặc đóng nó; focus bàn phím phải ở trong hộp thoại và trả lại chỗ cũ khi đóng.",
+      "vague_phrases": {
+        "vi": [
+          "mở popup mà trang phía sau vẫn cuộn được",
+          "popup không tắt được bằng phím Esc",
+          "bấm Tab thì nhảy ra ngoài popup",
+          "dong popup xong khong biet dang o dau"
+        ],
+        "en": [
+          "the page behind the popup still scrolls",
+          "Escape doesn't close the popup"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu ví dụ: hộp thoại mở/lưu file, nhập mật khẩu, cảnh báo thao tác không hoàn tác được.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "modal window",
+          "title": "Modal window"
+        }
+      ]
+    },
+    {
+      "id": "focus-indicator",
+      "term": "Focus indicator",
+      "aliases": [
+        "focus ring",
+        "focus outline",
+        "focus-visible"
+      ],
+      "category": "accessibility",
+      "definition": "Dấu hiệu nhìn thấy được (viền, đổi nền) cho biết phần tử nào đang nhận phím bấm, để người dùng bàn phím biết mình đang ở đâu khi nhấn Tab.",
+      "vague_phrases": {
+        "vi": [
+          "bấm Tab không biết đang ở nút nào",
+          "bỏ cái viền xanh khi bấm nút đi",
+          "dùng bàn phím không thấy mình đang chọn gì",
+          "bam tab bi lac"
+        ],
+        "en": [
+          "I can't see where I am when tabbing",
+          "remove the ugly blue outline on buttons"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn sản phẩm cụ thể.",
+      "notes": "Yêu cầu 'bỏ viền xanh' là cách nói mơ hồ hay gặp; cách đúng thường là chỉ hiện viền khi dùng bàn phím (:focus-visible) chứ không xoá hẳn.",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://developer.mozilla.org/docs/Web/CSS/:focus-visible",
+          "term": ":focus-visible"
+        }
+      ]
+    },
+    {
+      "id": "undo",
+      "term": "Undo",
+      "aliases": [
+        "hoàn tác"
+      ],
+      "category": "interaction",
+      "definition": "Thao tác đảo ngược thay đổi vừa làm, đưa dữ liệu về trạng thái trước đó; thường đi kèm một nút 'Hoàn tác' ngay sau thao tác dễ nhầm như xoá.",
+      "vague_phrases": {
+        "vi": [
+          "lỡ tay xoá là mất luôn",
+          "xoá nhầm không lấy lại được",
+          "muốn có nút quay lại bước trước",
+          "xoa nham mat luon"
+        ],
+        "en": [
+          "I deleted it by accident and can't get it back",
+          "there's no way to go back a step"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chưa gắn sản phẩm cụ thể.",
+      "sources": [
+        {
+          "kind": "wiktionary",
+          "title": "undo",
+          "label": "computing"
+        }
+      ]
+    },
+    {
+      "id": "autosave",
+      "term": "Autosave",
+      "aliases": [
+        "auto-save",
+        "draft saving"
+      ],
+      "category": "interaction",
+      "definition": "Tự lưu phần việc đang làm định kỳ hoặc sau mỗi thay đổi, để không mất dữ liệu khi trình duyệt tắt, mất mạng hay lỡ tải lại trang.",
+      "vague_phrases": {
+        "vi": [
+          "đang gõ lỡ tải lại trang mất hết",
+          "mất mạng là mất bài đang viết",
+          "quên bấm lưu là toi",
+          "dang viet thi out ra mat het"
+        ],
+        "en": [
+          "I lost everything when the page reloaded",
+          "I forgot to hit save and lost my work"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu ví dụ: Microsoft Office, OneDrive.",
+      "typical_params": {
+        "interval_ms": "2000–30000"
+      },
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "autosave",
+          "title": "Autosave"
+        }
+      ]
+    },
+    {
+      "id": "lazy-loading",
+      "term": "Lazy loading",
+      "aliases": [
+        "deferred loading"
+      ],
+      "category": "performance",
+      "definition": "Chỉ tải ảnh, video hay phần nội dung khi người dùng sắp cuộn tới, thay vì tải tất cả ngay lúc mở trang.",
+      "vague_phrases": {
+        "vi": [
+          "trang nhiều ảnh mở lâu quá",
+          "vào trang phải chờ tải hết ảnh",
+          "web nặng, điện thoại mở chậm",
+          "trang nhieu anh load lau"
+        ],
+        "en": [
+          "the page with lots of images loads slowly",
+          "it takes forever to open on my phone"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nhắc thuộc tính HTML loading=\"lazy\"; chưa gắn sản phẩm cụ thể.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "lazy loading",
+          "title": "Lazy loading"
+        }
+      ]
+    },
+    {
+      "id": "infinite-scroll",
+      "term": "Infinite scroll",
+      "aliases": [
+        "infinite scrolling",
+        "endless scrolling"
+      ],
+      "category": "navigation",
+      "definition": "Tự tải thêm nội dung và nối vào cuối danh sách khi người dùng cuộn gần tới đáy, thay cho việc chia thành các trang có nút chuyển.",
+      "vague_phrases": {
+        "vi": [
+          "muốn kéo xuống cuối là tự hiện thêm bài",
+          "bấm sang trang 2, 3 phiền quá",
+          "kéo mãi không tới được chân trang",
+          "keo xuong tu load them"
+        ],
+        "en": [
+          "load more posts when I reach the bottom",
+          "I can never reach the footer"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Windows Live Image Search (sau là Bing) là sản phẩm đầu tiên dùng, năm 2006.",
+      "sources": [
+        {
+          "kind": "wiktionary",
+          "title": "infinite scroll",
+          "label": "web design"
+        },
+        {
+          "kind": "page",
+          "phrase": "infinite scrolling",
+          "title": "Infinite scrolling"
+        }
+      ]
+    },
+    {
+      "id": "layout-shift",
+      "term": "Layout shift",
+      "aliases": [
+        "cumulative layout shift",
+        "CLS"
+      ],
+      "category": "performance",
+      "definition": "Hiện tượng các phần tử trên trang bị đẩy sang chỗ khác sau khi đã hiện (do ảnh, quảng cáo, font tải muộn); thường xử lý bằng cách giữ sẵn kích thước cho phần sắp tải.",
+      "vague_phrases": {
+        "vi": [
+          "đang đọc thì chữ bị đẩy xuống",
+          "định bấm nút thì nó nhảy chỗ khác",
+          "trang nhảy lung tung khi đang tải",
+          "bam nham vi nut nhay"
+        ],
+        "en": [
+          "the text jumps while I'm reading",
+          "the button moved right as I clicked it"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Chỉ số CLS của Google; nguồn (web.dev) coi CLS ≤ 0,1 là tốt.",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://web.dev/articles/cls",
+          "term": "cumulative layout shift"
+        }
+      ]
+    },
+    {
+      "id": "fouc",
+      "term": "Flash of unstyled content",
+      "aliases": [
+        "FOUC"
+      ],
+      "category": "performance",
+      "definition": "Khoảnh khắc trang web hiện ra với kiểu chữ và bố cục mặc định của trình duyệt trước khi file CSS tải xong, rồi mới đổi sang giao diện đúng.",
+      "vague_phrases": {
+        "vi": [
+          "mở trang thấy chữ trơn xấu xí một giây rồi mới đẹp",
+          "giao diện nháy lúc mới vào",
+          "trang hien xau roi moi dep"
+        ],
+        "en": [
+          "the page looks broken for a second before styles load",
+          "the site flashes when it opens"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu trình duyệt gặp lỗi: Internet Explorer, Safari, Chrome 50.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "flash of unstyled content",
+          "title": "Flash of unstyled content"
+        }
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "term": "Reduced motion",
+      "aliases": [
+        "prefers-reduced-motion"
+      ],
+      "category": "accessibility",
+      "definition": "Tôn trọng cài đặt 'giảm chuyển động' của hệ điều hành: khi người dùng bật, giao diện tắt hoặc làm dịu các hiệu ứng trượt, phóng to, rung, cuộn thị sai.",
+      "vague_phrases": {
+        "vi": [
+          "hiệu ứng chuyển trang làm chóng mặt",
+          "muốn tắt bớt animation cho người dễ say",
+          "trang cứ trượt qua trượt lại nhức mắt",
+          "hieu ung lam chong mat"
+        ],
+        "en": [
+          "the animations make me dizzy",
+          "too much motion on this page"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Tính năng của CSS (media query), có trên các hệ điều hành lớn; chưa gắn sản phẩm cụ thể.",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "term": "prefers-reduced-motion"
+        }
+      ]
+    },
+    {
+      "id": "affordance",
+      "term": "Affordance",
+      "aliases": [
+        "signifier"
+      ],
+      "category": "design-principle",
+      "definition": "Đặc điểm hình thức gợi cho người dùng biết một phần tử làm được gì (nút trông bấm được, thanh trông kéo được) mà không cần giải thích.",
+      "vague_phrases": {
+        "vi": [
+          "nút trông như chữ thường, không ai biết bấm được",
+          "không biết chỗ nào bấm được",
+          "link nhìn không ra là link",
+          "khong biet cho nao bam duoc"
+        ],
+        "en": [
+          "users don't realize it's clickable",
+          "the button doesn't look like a button"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "notes": "'Signifier' là thuật ngữ gần nghĩa (dấu hiệu chỉ ra affordance); để làm alias cho dễ khớp, người duyệt có thể tách riêng.",
+      "sources": [
+        {
+          "kind": "wiktionary",
+          "title": "affordance",
+          "label": "human-machine interaction"
+        },
+        {
+          "kind": "page",
+          "phrase": "affordance",
+          "title": "Affordance"
+        }
+      ]
+    },
+    {
+      "id": "progressive-disclosure",
+      "term": "Progressive disclosure",
+      "aliases": [
+        "advanced settings",
+        "show more"
+      ],
+      "category": "design-principle",
+      "definition": "Chỉ hiện những lựa chọn cần thiết nhất trước, đẩy tuỳ chọn nâng cao hoặc ít dùng vào một bước sau (nút 'Thêm tuỳ chọn', màn hình phụ) để người mới không bị ngợp.",
+      "vague_phrases": {
+        "vi": [
+          "màn hình cài đặt nhiều lựa chọn quá rối",
+          "người mới nhìn vào là ngợp",
+          "form dài quá không ai điền",
+          "nhieu nut qua roi mat"
+        ],
+        "en": [
+          "the settings screen is overwhelming",
+          "too many options at once"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu hộp thoại in của macOS: vài lựa chọn cơ bản, nút 'Show Details' mở phần nâng cao.",
+      "notes": "Liên quan Hick's law (thời gian chọn tăng theo số lựa chọn); chưa tách thành mục riêng.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "progressive disclosure",
+          "title": "Progressive disclosure"
+        }
+      ]
+    },
+    {
+      "id": "touch-target-size",
+      "term": "Touch target size",
+      "aliases": [
+        "target size",
+        "tap target",
+        "hit area"
+      ],
+      "category": "accessibility",
+      "definition": "Kích thước vùng bấm được của một nút hay liên kết (có thể lớn hơn phần nhìn thấy), đủ rộng và đủ cách nhau để bấm trúng bằng ngón tay hay chuột.",
+      "vague_phrases": {
+        "vi": [
+          "nút nhỏ quá bấm trên điện thoại hay trượt",
+          "hay bấm nhầm sang nút bên cạnh",
+          "phải phóng to mới bấm được",
+          "nut be qua bam ko trung"
+        ],
+        "en": [
+          "the buttons are too small to tap",
+          "I keep hitting the wrong button"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "notes": "WCAG 2.2 tiêu chí 2.5.8 (AA) yêu cầu vùng bấm tối thiểu 24×24 CSS px hoặc đủ khoảng cách; 2.5.5 (AAA) là 44×44. Cơ sở lý thuyết: Fitts's law (mục tiêu càng lớn và càng gần thì bấm càng nhanh).",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "Fitts's law",
+          "title": "Fitts's law"
+        },
+        {
+          "kind": "page",
+          "phrase": "Web Content Accessibility Guidelines",
+          "title": "Web Content Accessibility Guidelines"
+        }
+      ]
+    },
+    {
+      "id": "visual-hierarchy",
+      "term": "Visual hierarchy",
+      "aliases": [
+        "hierarchy"
+      ],
+      "category": "design-principle",
+      "definition": "Cách sắp xếp kích thước, màu, độ tương phản và vị trí để mắt người xem đi theo đúng thứ tự quan trọng: thứ chính nổi nhất, thứ phụ lùi lại.",
+      "vague_phrases": {
+        "vi": [
+          "giao diện rối mắt, không biết nhìn vào đâu",
+          "cái gì cũng to như nhau",
+          "nút chính không nổi bật",
+          "nhin vao roi mat"
+        ],
+        "en": [
+          "the page is cluttered and confusing",
+          "nothing stands out"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "notes": "'Rối mắt' quá rộng, có thể là hierarchy, whitespace hoặc proximity: đề xuất dùng làm case cần hỏi lại (giống game-feel).",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "visual hierarchy",
+          "title": "Visual hierarchy"
+        }
+      ]
+    },
+    {
+      "id": "whitespace",
+      "term": "White space",
+      "aliases": [
+        "negative space",
+        "spacing"
+      ],
+      "category": "layout",
+      "definition": "Khoảng trống có chủ đích giữa và quanh các phần tử (lề, khoảng cách giữa khối, giữa dòng), giúp nội dung dễ đọc và nhóm rõ ràng; không nhất thiết là màu trắng.",
+      "vague_phrases": {
+        "vi": [
+          "giao diện chật chội, các thứ dính vào nhau",
+          "nhìn bị ngợp, thiếu chỗ thở",
+          "chữ sát mép màn hình",
+          "giao dien chat qua"
+        ],
+        "en": [
+          "everything is crammed together",
+          "the layout feels cramped"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế, không gắn sản phẩm.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "white space",
+          "title": "White space (visual arts)"
+        }
+      ]
+    },
+    {
+      "id": "leading",
+      "term": "Line height",
+      "aliases": [
+        "leading",
+        "line spacing"
+      ],
+      "category": "typography",
+      "definition": "Khoảng cách theo chiều dọc giữa các dòng chữ trong một đoạn; quá sát thì mắt dễ đọc nhầm dòng, quá thưa thì đoạn văn rời rạc.",
+      "vague_phrases": {
+        "vi": [
+          "đọc mệt, các dòng dính sát nhau",
+          "đoạn văn dài khó đọc",
+          "chữ lộn dòng khi đọc",
+          "chu dinh nhau kho doc"
+        ],
+        "en": [
+          "the text is hard to read",
+          "lines are too close together"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm typography, không gắn sản phẩm.",
+      "typical_params": {
+        "line_height_ratio": "1.2–1.5"
+      },
+      "notes": "Bài Wikipedia nhắc khuyến nghị của Matthew Butterick: leading khoảng 20–45% cỡ chữ (tức line-height khoảng 1,2–1,45).",
+      "sources": [
+        {
+          "kind": "wiktionary",
+          "title": "leading",
+          "label": "typography"
+        },
+        {
+          "kind": "page",
+          "phrase": "half-leading",
+          "title": "Leading"
+        }
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "term": "Contrast ratio",
+      "aliases": [
+        "color contrast",
+        "text contrast"
+      ],
+      "category": "accessibility",
+      "definition": "Tỉ lệ độ sáng giữa chữ (hoặc biểu tượng) và nền phía sau; tỉ lệ thấp làm chữ khó đọc, nhất là với người thị lực kém hay khi nhìn ngoài nắng.",
+      "vague_phrases": {
+        "vi": [
+          "chữ xám nhạt trên nền trắng khó đọc",
+          "ra ngoài nắng không đọc được",
+          "chữ trắng trên nền vàng nhìn không rõ",
+          "chu mo qua kho doc"
+        ],
+        "en": [
+          "the grey text is hard to read",
+          "I can't read it in sunlight"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm tiếp cận, không gắn sản phẩm.",
+      "notes": "WCAG tiêu chí 1.4.3 (AA): tối thiểu 4.5:1 cho chữ thường, 3:1 cho chữ lớn; 1.4.6 (AAA): 7:1.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "Web Content Accessibility Guidelines",
+          "title": "Web Content Accessibility Guidelines"
+        }
+      ]
+    },
+    {
+      "id": "responsive-design",
+      "term": "Responsive design",
+      "aliases": [
+        "responsive web design",
+        "mobile-friendly layout"
+      ],
+      "category": "layout",
+      "definition": "Thiết kế bố cục tự co giãn và sắp xếp lại theo bề rộng màn hình (điện thoại, máy tính bảng, máy tính) bằng lưới linh hoạt và media query, thay vì một bản cố định.",
+      "vague_phrases": {
+        "vi": [
+          "mở trên điện thoại bị vỡ giao diện",
+          "phải phóng to mới đọc được trên điện thoại",
+          "trang bị tràn ngang phải kéo qua lại",
+          "giao dien vo tren dt"
+        ],
+        "en": [
+          "the site breaks on my phone",
+          "I have to zoom in to read on mobile"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Audi.com (2001) là trang lớn đầu tiên đổi bố cục theo bề rộng trình duyệt.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "responsive web design",
+          "title": "Responsive web design"
+        }
+      ]
+    },
+    {
+      "id": "breadcrumb",
+      "term": "Breadcrumb",
+      "aliases": [
+        "breadcrumb navigation",
+        "breadcrumbs"
+      ],
+      "category": "navigation",
+      "definition": "Dòng liên kết ngắn thể hiện vị trí của trang hiện tại trong cấu trúc website (Trang chủ › Danh mục › Sản phẩm), cho phép quay lại cấp trên bằng một lần bấm.",
+      "vague_phrases": {
+        "vi": [
+          "vào sâu rồi không biết đang ở đâu",
+          "muốn quay lại danh mục phải bấm back nhiều lần",
+          "lạc trong web",
+          "vao sau roi lac"
+        ],
+        "en": [
+          "I get lost deep in the site",
+          "it's hard to go back up a level"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm điều hướng, không gắn sản phẩm.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "breadcrumb navigation",
+          "title": "Breadcrumb navigation"
+        }
+      ]
+    },
+    {
+      "id": "gestalt-proximity",
+      "term": "Law of proximity",
+      "aliases": [
+        "proximity",
+        "gestalt grouping"
+      ],
+      "category": "design-principle",
+      "definition": "Nguyên tắc thị giác: các phần tử đặt gần nhau được hiểu là cùng một nhóm; vì vậy nhãn phải nằm sát ô của nó và các nhóm khác nhau phải cách nhau rõ.",
+      "vague_phrases": {
+        "vi": [
+          "không biết chữ này là nhãn của ô nào",
+          "các nút nằm lộn xộn",
+          "form nhìn như một đống chữ",
+          "nhan nam xa o nhap"
+        ],
+        "en": [
+          "I can't tell which label goes with which field",
+          "the form looks like a wall of text"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguyên tắc nhóm của tâm lý học Gestalt; không gắn sản phẩm.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "principles of grouping",
+          "title": "Principles of grouping"
+        }
+      ]
+    },
+    {
+      "id": "dark-pattern",
+      "term": "Dark pattern",
+      "aliases": [
+        "deceptive design"
+      ],
+      "category": "ethics",
+      "definition": "Thiết kế giao diện cố ý đánh lừa hoặc gây khó để người dùng làm điều họ không định làm (đăng ký gói trả phí, khó huỷ, chia sẻ thêm dữ liệu).",
+      "vague_phrases": {
+        "vi": [
+          "làm nút huỷ đăng ký khó thấy thôi",
+          "tự tích sẵn ô đồng ý nhận quảng cáo",
+          "hiện đếm ngược 'sắp hết hàng' cho người ta mua nhanh",
+          "giau nut huy di"
+        ],
+        "en": [
+          "make the cancel button harder to find",
+          "pre-check the marketing consent box"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu nhiều công ty bị phạt hoặc kiện vì dark pattern; không dùng làm ví dụ mẫu.",
+      "notes": "Mục này để agent NHẬN RA và cảnh báo khi người dùng yêu cầu, không phải để cài đặt. Đề xuất dùng làm case kiểu 'cần hỏi lại / từ chối có giải thích'.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "dark pattern",
+          "title": "Dark pattern"
+        }
+      ]
+    }
+  ]
+}

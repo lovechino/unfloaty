@@ -1,0 +1,41 @@
+# Eval runner (M3, khung)
+
+Một vòng A/B: hai biến thể prompt × mọi case `implement` đã `accepted` × N lần thử, gửi chung **một Message Batch**, lưu kết quả vào SQLite ngay khi batch xong, chấm tầng 1 (code chạy được) và tầng 2 (test hành vi) bằng harness trình duyệt, rồi in báo cáo markdown.
+
+Prompt, tham số và lý do: `docs/drafts/eval-prompts-rubric.md`. Bảng `runs`/`results`: `docs/schema.md`.
+
+## Chạy
+
+```
+npm run eval -- --a A --b D --split dev                      # cần COYOTE_LAB_DATA, ANTHROPIC_API_KEY, trình duyệt + npm run harness:fetch
+npm run eval -- --a A --b D --split dev --resume msgbatch_…  # tiếp tục batch đã gửi; dòng đã lưu không ghi lại
+npm run eval -- --a A --b T --split sample --include-pending --dry-run req.jsonl   # chỉ ghi request, không gọi API
+```
+
+Tuỳ chọn: `--attempts` (mặc định 3), `--max-usd` (mặc định 50: chặn trước khi gửi nếu cận trên ước tính vượt), `--out <file>` (ghi báo cáo), `--db <file>` (DB khác `$COYOTE_LAB_DATA/db/lab.sqlite`), `--dir <thư mục dataset>`.
+
+## Có gì
+
+| File | Việc |
+|---|---|
+| `prompts.mjs` | khung prompt chung; hợp đồng đọc nguyên văn từ `lab/harness/game-contract.md`; biến thể T, A, C, D; system có `cache_control` TTL 1 giờ; `effort: medium`, `max_tokens: 32000`, không gửi nhiệt độ |
+| `dataset.mjs` | nạp phiên bản `accepted` mới nhất của mỗi case; bỏ case `clarify` (cần judge); từ chối test set |
+| `batch.mjs` | client Message Batches bằng HTTP thuần (lab không dependency), `anthropic-version: 2026-10-21` |
+| `extract.mjs` | kiểm `stop_reason` trước; lấy khối ```html đầu tiên; tách refusal / không có khối / bị cắt / lỗi API |
+| `grade.mjs` | chạy test của case trên output qua `lab/dataset/case-harness.mjs` |
+| `stats.mjs` | điểm theo case (trung bình N lần), bootstrap cặp có seed, theo thuật ngữ, điều kiện dừng tạm (PLAN §7 mục 4) |
+| `cost.mjs` | chi phí theo `usage` (giá batch); ước tính cận trên trước khi gửi |
+| `report.mjs` | báo cáo: kết luận, bảng, CI, tốt lên/tệ đi, theo nhóm, 2–3 case minh hoạ mỗi chiều; không in output thô |
+| `run.mjs`, `cli.mjs` | ghép các bước |
+
+Refusal, lỗi API, batch hết hạn: lưu với `tests_pass = NULL`, không tính vào mẫu số và đếm riêng trong báo cáo. Không có khối html hoặc bị cắt vì hết `max_tokens`: tính là fail.
+
+## Chưa có
+
+- Biến thể nhiều lượt B, B′, E (cần một lượt gọi trước khi sinh code).
+- Tầng 3 (judge theo rubric) và case `clarify`: M4.
+- Đo độ trễ (`latency_ms` để trống: batch không cho độ trễ từng request có ý nghĩa).
+- Ảnh chụp và báo cáo lỗi chi tiết khi case fail: harness đã có `reportDir`, runner chưa nối.
+- Kiểm S8 (model đổi màn chơi/`Tuning`) bằng diff.
+
+Test (`tests/eval.test.mjs`) chỉ dùng dữ liệu giả: client batch giả, grader giả, không gọi API, không mở trình duyệt. Chạy thật trên dataset cần `coyote-lab` và API key.

@@ -1,0 +1,687 @@
+{
+  "_about": "Nội dung bổ sung cho skill UI/UX (không dùng trong build-glossary): định nghĩa tiếng Anh, cách cài, lỗi hay gặp, khi nào hỏi lại, liên quan. Viết từ glossary và kiến thức chung về front-end, không lấy từ dataset. Chỉ là gợi ý, chưa được đo. lab/pack/build-pack.mjs ghép theo id. asks_en và signs_en là bản tiếng Anh của vague_asks_v0.json và slop_signs_v0.json.",
+  "version": "v0",
+  "license": "CC BY-SA 4.0",
+  "notes": {
+    "debounce": {
+      "definition_en": "Collapses a burst of events (typing, resizing, repeated clicks) into one action that runs only after the burst has paused for a short time.",
+      "how_to": [
+        "On each event, cancel the pending timer and start a new one; run the work when the timer fires.",
+        "For search, also cancel or ignore the previous request so an older response cannot overwrite a newer one.",
+        "Run immediately on explicit submit (Enter), without waiting for the timer."
+      ],
+      "pitfalls": [
+        "Recreating the debounced function on every render resets the timer, so nothing is debounced.",
+        "Debouncing the input's own value makes typing feel laggy; debounce the request, not the text."
+      ],
+      "ask_when": [
+        "The user wants regular updates during scrolling or dragging: that is throttling, not debouncing."
+      ],
+      "related": [
+        "optimistic-ui"
+      ]
+    },
+    "optimistic-ui": {
+      "definition_en": "Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.",
+      "how_to": [
+        "Save the previous state, apply the change on screen, then send the request.",
+        "On failure, restore the previous state and say what went wrong, with a way to retry.",
+        "On success, reconcile with the server's value."
+      ],
+      "pitfalls": [
+        "No rollback: the screen says it worked when it did not.",
+        "Rapid toggling can apply responses out of order; keep only the latest intent."
+      ],
+      "ask_when": [
+        "The action is hard to reverse or involves money: confirm before showing success early."
+      ],
+      "related": [
+        "undo",
+        "toast"
+      ]
+    },
+    "skeleton-screen": {
+      "definition_en": "Pale placeholder shapes that match the layout of content still loading, so the page structure is visible at once.",
+      "how_to": [
+        "Give the placeholder the same dimensions as the real content, so nothing moves when it arrives.",
+        "Mark the loading region with aria-busy and hide the placeholder shapes from screen readers.",
+        "Replace the placeholder with an error or empty state when loading fails or returns nothing."
+      ],
+      "pitfalls": [
+        "A skeleton that does not match the final layout causes a layout shift.",
+        "Showing it for very fast loads adds a flash; wait briefly before showing it.",
+        "Shimmer that ignores the reduced-motion setting."
+      ],
+      "related": [
+        "layout-shift",
+        "reduced-motion"
+      ]
+    },
+    "toast": {
+      "definition_en": "A small temporary message at the edge of the screen that reports a result without blocking the user, then disappears by itself.",
+      "how_to": [
+        "Render messages in a live region (role=\"status\") so screen readers announce them.",
+        "Pause the timer while the toast is hovered or focused, and offer a close button.",
+        "Stack or queue several messages instead of overlapping them."
+      ],
+      "pitfalls": [
+        "Using a toast for errors the user must act on: it vanishes before they read it.",
+        "Covering the main button or bottom navigation on small screens."
+      ],
+      "related": [
+        "undo",
+        "modal-dialog"
+      ]
+    },
+    "tooltip": {
+      "definition_en": "A small text label that explains an element, shown on hover or keyboard focus and hidden when the pointer or focus leaves.",
+      "how_to": [
+        "Show it on focus as well as hover, and connect it with aria-describedby.",
+        "Let Escape close it, and keep it open while the pointer is over the tooltip itself.",
+        "Flip or shift it to stay inside the viewport."
+      ],
+      "pitfalls": [
+        "Putting essential information or buttons in a tooltip: touch users may never see it.",
+        "Using a tooltip as the only name of an icon button; give the button an accessible name."
+      ],
+      "related": [
+        "touch-target-size",
+        "focus-indicator"
+      ]
+    },
+    "modal-dialog": {
+      "definition_en": "A window above the page that blocks everything behind it until the user finishes or closes it; keyboard focus stays inside and returns where it was on close.",
+      "how_to": [
+        "Prefer the native dialog element with showModal(), which handles the backdrop, Escape and making the page behind inert.",
+        "Give it a visible title and connect it with aria-labelledby.",
+        "Return focus to the control that opened it, and scroll long content inside the dialog."
+      ],
+      "pitfalls": [
+        "Tab reaching controls behind the dialog.",
+        "Opening one modal from another.",
+        "Discarding typed input when the user clicks the backdrop."
+      ],
+      "ask_when": [
+        "The content is only a result message: a toast or inline text may be enough."
+      ],
+      "related": [
+        "focus-indicator",
+        "toast"
+      ]
+    },
+    "focus-indicator": {
+      "definition_en": "A visible mark (outline, background change) showing which element will receive key presses.",
+      "how_to": [
+        "Style :focus-visible with a clear outline and a small offset, so it appears for keyboard use but not on every mouse click.",
+        "Give the outline at least 3:1 contrast against the colours around it."
+      ],
+      "pitfalls": [
+        "outline: none with no replacement leaves keyboard users lost.",
+        "overflow: hidden on a parent clipping the outline.",
+        "Signalling focus only with a slight colour change."
+      ],
+      "related": [
+        "color-contrast",
+        "modal-dialog"
+      ]
+    },
+    "undo": {
+      "definition_en": "Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.",
+      "how_to": [
+        "Apply the action, then show an Undo button for several seconds.",
+        "Keep the data needed to restore the item, including its position, until the undo period ends."
+      ],
+      "pitfalls": [
+        "Undo that restores the item but in a different place.",
+        "Asking for confirmation on every small action when undo would be enough."
+      ],
+      "ask_when": [
+        "The action cannot be reversed (sending, paying): use a confirmation instead."
+      ],
+      "related": [
+        "toast",
+        "optimistic-ui"
+      ]
+    },
+    "autosave": {
+      "definition_en": "Saves work in progress regularly or after each change, so nothing is lost if the browser closes or the network drops.",
+      "how_to": [
+        "Save shortly after the user stops typing, and also when the page is hidden.",
+        "Show a quiet status: Saving, Saved, or Not saved with a retry.",
+        "Keep a local copy when offline and send it once the connection returns."
+      ],
+      "pitfalls": [
+        "Saying Saved before the save has succeeded.",
+        "Overwriting newer edits made in another tab."
+      ],
+      "related": [
+        "debounce",
+        "undo"
+      ]
+    },
+    "layout-shift": {
+      "definition_en": "Content already on screen jumps to another position because something (image, ad, font) loaded late.",
+      "how_to": [
+        "Set width and height, or aspect-ratio, on images, video and embeds.",
+        "Reserve space for banners and late content, or insert it below what the user is reading.",
+        "Use a fallback font with similar metrics while the web font loads."
+      ],
+      "pitfalls": [
+        "Animating top, height or margin instead of transform.",
+        "Inserting a notice above the text the user is reading."
+      ],
+      "related": [
+        "skeleton-screen"
+      ]
+    },
+    "touch-target-size": {
+      "definition_en": "The size of the area that responds to a tap or click, which can be larger than the visible icon, plus enough distance from its neighbours.",
+      "how_to": [
+        "Aim for about 44 by 44 CSS px for touch controls; WCAG 2.2 AA sets a minimum of 24 by 24, with a spacing exception.",
+        "Enlarge the area with padding on the button itself, keeping the icon the same size.",
+        "Make the whole label or row clickable for checkboxes and list items."
+      ],
+      "pitfalls": [
+        "Adding margin instead of padding: it moves neighbours away but does not enlarge the target.",
+        "Enlarged areas that overlap, so taps trigger the wrong control."
+      ],
+      "related": [
+        "responsive-design"
+      ]
+    },
+    "color-contrast": {
+      "definition_en": "The luminance ratio between text or icons and the background behind them; a low ratio makes text hard to read.",
+      "how_to": [
+        "Meet WCAG AA: at least 4.5:1 for normal text, 3:1 for large text and for the parts that identify a control.",
+        "Compute the ratio for each text and background pair, including hover, disabled-looking and placeholder text.",
+        "Fix it by changing lightness within the same hue, so the palette stays consistent."
+      ],
+      "pitfalls": [
+        "Light grey secondary text on white.",
+        "Text over photos or gradients: check the lightest and darkest area behind the text.",
+        "Checking only the light theme."
+      ],
+      "related": [
+        "color-scheme",
+        "tint-shade"
+      ]
+    },
+    "leading": {
+      "definition_en": "The vertical distance between lines of text; too tight and the eye slips to the wrong line, too loose and the paragraph falls apart.",
+      "how_to": [
+        "Set line-height without a unit: about 1.5 for body text and 1.05 to 1.25 for large headings.",
+        "Increase it slightly for longer lines.",
+        "Vietnamese stacks accents above and below letters, so check headings with accented capitals before tightening."
+      ],
+      "pitfalls": [
+        "One line-height for everything: headings look loose or body text looks cramped.",
+        "Fixed px line-height that breaks when the font size changes."
+      ],
+      "related": [
+        "line-length",
+        "type-scale"
+      ]
+    },
+    "reduced-motion": {
+      "definition_en": "Respects the operating system's reduce-motion setting by removing or softening sliding, zooming, shaking and parallax effects.",
+      "how_to": [
+        "Put large movement inside @media (prefers-reduced-motion: no-preference), or switch it off in the reduce query.",
+        "Replace movement with a short fade or an instant change, keeping the information it carried.",
+        "Check the same setting for animations driven by JavaScript."
+      ],
+      "pitfalls": [
+        "Content that stays invisible because its reveal animation never runs.",
+        "Removing feedback altogether instead of the movement."
+      ],
+      "related": [
+        "skeleton-screen"
+      ]
+    },
+    "responsive-design": {
+      "definition_en": "A layout that resizes and rearranges itself for the available width, using flexible grids and media or container queries.",
+      "how_to": [
+        "Start with the narrow layout and add columns when the content has room, not at specific device sizes.",
+        "Use minmax(), clamp() and max-width instead of fixed widths.",
+        "Check at about 360, 768 and 1280 px: no horizontal scrolling and nothing cut off."
+      ],
+      "pitfalls": [
+        "Shrinking the desktop layout instead of rearranging it.",
+        "Hiding important content on phones.",
+        "Long words, tables or code forcing the page wider than the screen."
+      ],
+      "related": [
+        "grid-system",
+        "touch-target-size"
+      ]
+    },
+    "whitespace": {
+      "definition_en": "Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.",
+      "how_to": [
+        "Use less space inside a group than between groups, so the grouping is visible without boxes.",
+        "Take every gap from one spacing scale.",
+        "Give the most important element the most room."
+      ],
+      "pitfalls": [
+        "The same gap everywhere, so nothing looks grouped.",
+        "Adding cards, borders and dividers where space alone would do.",
+        "So much space that related items look unrelated or key content drops off the first screen."
+      ],
+      "ask_when": [
+        "The user says cluttered: ask whether it is spacing, too many colours, too many text sizes or misalignment."
+      ],
+      "related": [
+        "grid-system",
+        "design-token"
+      ]
+    },
+    "type-scale": {
+      "definition_en": "A fixed set of text sizes for the whole interface, each step related to the next by a similar ratio; every heading, paragraph and caption uses one of them.",
+      "how_to": [
+        "Pick a base size (usually 16 px) and a ratio, then define 5 to 7 sizes as variables.",
+        "Assign each size a role (caption, body, subheading, heading, display) and use only those.",
+        "Use weight and colour to separate levels before adding another size."
+      ],
+      "pitfalls": [
+        "One-off sizes such as 15 px or 17 px next to 16 px.",
+        "Neighbouring levels so close that the difference looks accidental.",
+        "A display size that overflows on phones; reduce it with clamp()."
+      ],
+      "related": [
+        "leading",
+        "design-token"
+      ]
+    },
+    "line-length": {
+      "definition_en": "The number of characters per line in a block of text; very long lines make the next line hard to find, very short ones break the rhythm.",
+      "how_to": [
+        "Limit reading text with max-width of about 60 to 70ch.",
+        "Limit the text block, not the whole section, so images and tables can stay wide."
+      ],
+      "pitfalls": [
+        "Paragraphs stretching across a wide desktop screen.",
+        "Setting the limit in px, so it stops working when the font size changes."
+      ],
+      "related": [
+        "leading",
+        "typographic-alignment"
+      ]
+    },
+    "letter-spacing": {
+      "definition_en": "Uniform space between the characters of a piece of text, as opposed to kerning, which adjusts individual pairs.",
+      "how_to": [
+        "Leave body text at the font's default.",
+        "Open up small uppercase labels a little; tighten very large headings slightly.",
+        "Use em units so the spacing follows the font size."
+      ],
+      "pitfalls": [
+        "Small uppercase text with no extra spacing.",
+        "Tightening so much that Vietnamese accents or letters touch.",
+        "Wide spacing on lowercase paragraphs."
+      ],
+      "related": [
+        "type-scale"
+      ]
+    },
+    "typographic-alignment": {
+      "definition_en": "Which edge the lines of text line up on: left, centre, right or both. Multi-line text is easiest to read aligned to the start of the line.",
+      "how_to": [
+        "Align paragraphs, lists and form labels to the start edge.",
+        "Keep centring for very short text, two or three lines at most.",
+        "Align numbers in tables to the end edge with tabular figures."
+      ],
+      "pitfalls": [
+        "Centring every section, which leaves no shared edge for the eye to follow.",
+        "Justified text with large gaps between words on narrow screens."
+      ],
+      "related": [
+        "grid-system",
+        "line-length"
+      ]
+    },
+    "grid-system": {
+      "definition_en": "A set of columns and gaps that every block lines up with, so edges align and spacing repeats predictably.",
+      "how_to": [
+        "Define one container width and side margin, and reuse them in every section.",
+        "Use CSS grid with a consistent gap; let blocks span different numbers of columns to match their importance.",
+        "Check that the left edges of headings, text and images line up."
+      ],
+      "pitfalls": [
+        "Three identical cards in a row as the default answer to every section.",
+        "Sections with slightly different container widths.",
+        "Nested padding that pushes content off the grid."
+      ],
+      "related": [
+        "whitespace",
+        "responsive-design",
+        "swiss-style"
+      ]
+    },
+    "color-scheme": {
+      "definition_en": "A deliberately chosen set of colours for the whole interface: neutrals for background and text, usually one accent, and variations of these.",
+      "how_to": [
+        "Start from the brand or the subject (product photos, place, material) and choose the accent from it.",
+        "Assign roles: background, surface, text, muted text, border, accent, and success, warning and error.",
+        "Keep the accent for the main action and key highlights, so it still stands out."
+      ],
+      "pitfalls": [
+        "Falling back to a violet or indigo gradient because no colour was specified.",
+        "Several accents competing on one screen.",
+        "Using colour alone to show state."
+      ],
+      "ask_when": [
+        "No brand colour is given: propose one or two palettes with a reason, or ask."
+      ],
+      "related": [
+        "tint-shade",
+        "color-contrast"
+      ]
+    },
+    "tint-shade": {
+      "definition_en": "Variations of one colour mixed with white (tint), black (shade) or grey (tone), used for backgrounds, borders and states instead of new colours.",
+      "how_to": [
+        "Build a light-to-dark ramp for the accent and for the neutrals; oklch() keeps the lightness steps even.",
+        "Use pale steps for backgrounds, middle ones for borders, dark ones for text.",
+        "Move one or two steps for hover and pressed states."
+      ],
+      "pitfalls": [
+        "Middle steps used for text without checking contrast.",
+        "Changing only opacity, so the colour depends on whatever is behind it."
+      ],
+      "related": [
+        "color-scheme",
+        "design-token"
+      ]
+    },
+    "design-system": {
+      "definition_en": "Shared rules and components (colour, type, spacing, corners, buttons, fields) that keep every screen consistent.",
+      "how_to": [
+        "Look for existing tokens and components in the project first and reuse them.",
+        "Define each component's states: default, hover, focus, disabled, loading and error.",
+        "Vary corner radius and shadow by role instead of applying one value to everything."
+      ],
+      "pitfalls": [
+        "Adding a second button style next to the existing one.",
+        "Emoji used as interface icons; use one consistent icon set.",
+        "Large corner radius and soft shadow on every element."
+      ],
+      "related": [
+        "design-token"
+      ]
+    },
+    "design-token": {
+      "definition_en": "A name for a design value (accent colour, heading size, medium gap) that code uses instead of the raw number, so one edit changes it everywhere.",
+      "how_to": [
+        "Declare tokens as CSS custom properties on :root, named by purpose.",
+        "Base spacing on multiples of 4 or 8 px.",
+        "Switch themes by changing token values, not component rules."
+      ],
+      "pitfalls": [
+        "Raw hex colours and odd px values scattered through components.",
+        "Naming tokens after their look (blue-button), which becomes wrong when the colour changes."
+      ],
+      "related": [
+        "design-system",
+        "type-scale"
+      ]
+    },
+    "swiss-style": {
+      "definition_en": "A graphic style built on a strict grid, sans-serif type, left-aligned text and generous space, with little decoration.",
+      "how_to": [
+        "Set a clear grid and align everything to it, including large type.",
+        "Create contrast with size and position rather than boxes, shadows or gradients.",
+        "Use black, white and one strong accent."
+      ],
+      "pitfalls": [
+        "Removing decoration without adding structure, which only looks empty.",
+        "Weak size contrast between heading and body."
+      ],
+      "related": [
+        "grid-system",
+        "type-scale",
+        "typographic-alignment"
+      ]
+    },
+    "flat-design": {
+      "definition_en": "An interface style without shadows, gradients or fake depth, using flat colour areas, simple shapes and clear type.",
+      "how_to": [
+        "Separate surfaces with colour or a thin border.",
+        "Keep clickable things recognisable through fill, underline or border, plus clear hover and focus states."
+      ],
+      "pitfalls": [
+        "Buttons that look like plain labels.",
+        "Mixing flat elements with a few leftover shadows."
+      ],
+      "related": [
+        "color-scheme",
+        "neumorphism"
+      ]
+    },
+    "neumorphism": {
+      "definition_en": "A style where controls look raised from or pressed into a background of the same colour, using a pair of soft light and dark shadows.",
+      "how_to": [
+        "Use it on a few large controls, not on text or dense forms.",
+        "Add a border, icon or colour change so the pressed and focused states are clear."
+      ],
+      "pitfalls": [
+        "Contrast between control and background is often too low.",
+        "On and off states that look almost the same."
+      ],
+      "ask_when": [
+        "Accessibility matters or the screen has many controls: warn the user and suggest a flatter style."
+      ],
+      "related": [
+        "color-contrast",
+        "flat-design"
+      ]
+    },
+    "glassmorphism": {
+      "definition_en": "A frosted-glass style: a translucent panel that blurs what is behind it, with a thin light border.",
+      "how_to": [
+        "Reserve it for one or two floating layers, such as a menu or player bar.",
+        "Combine backdrop-filter: blur() with a fairly opaque background colour, so text stays readable.",
+        "Provide a solid background where backdrop-filter is not supported."
+      ],
+      "pitfalls": [
+        "Glass on every card: text becomes hard to read and scrolling can slow down.",
+        "Glass over a plain background, where the effect is invisible."
+      ],
+      "related": [
+        "color-contrast"
+      ]
+    },
+    "filler-text": {
+      "definition_en": "Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.",
+      "how_to": [
+        "Write copy about the user's actual subject from what they told you.",
+        "Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user."
+      ],
+      "pitfalls": [
+        "Inventing statistics, customer quotes or logos: it can mislead visitors.",
+        "Generic slogans that would fit any product."
+      ],
+      "ask_when": [
+        "Real figures, reviews or contact details are needed: ask for them, do not invent them."
+      ],
+      "related": [
+        "stock-photography"
+      ]
+    },
+    "stock-photography": {
+      "definition_en": "Generic library images used instead of pictures of the actual product, people or place.",
+      "how_to": [
+        "Use the user's own images when they exist.",
+        "Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio."
+      ],
+      "pitfalls": [
+        "Abstract 3D shapes or blobs standing in for a real product.",
+        "Images of people or places that suggest something untrue."
+      ],
+      "ask_when": [
+        "The page sells a physical product or place: ask for real photos."
+      ],
+      "related": [
+        "filler-text"
+      ]
+    },
+    "widows-orphans": {
+      "definition_en": "A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.",
+      "how_to": [
+        "Use text-wrap: balance on headings and text-wrap: pretty on paragraphs.",
+        "Check headings at phone and desktop widths."
+      ],
+      "pitfalls": [
+        "Manual line breaks that look right at one width and wrong at another."
+      ],
+      "related": [
+        "typographic-alignment"
+      ]
+    }
+  },
+  "asks_en": {
+    "modern": {
+      "why": "'Modern' points at several opposite styles; a wrong guess gives exactly the template look the user wants to avoid.",
+      "ask": "Which kind of modern: clear type and grid with little decoration, flat with simple colour areas, or some frosted-glass layers? Is there a site you like?"
+    },
+    "clean": {
+      "why": "Clutter can come from too many text sizes, too many colours, too little space or misalignment, and each has a different fix.",
+      "ask": "What feels most cluttered: text in many sizes, many colours, blocks too close together, or things not lining up?"
+    },
+    "premium": {
+      "why": "A premium look depends mostly on real images, restraint and typography, not on dark backgrounds and gold.",
+      "ask": "Do you have real photos of the product or place? Does the brand already have colours and a font?"
+    },
+    "professional": {
+      "why": "It usually means consistent and trustworthy, which depends on real content as much as on style.",
+      "ask": "Do you have real content (figures, reviews, photos) to replace the placeholders?"
+    },
+    "less-ai-looking": {
+      "why": "The generic look has several separate causes, listed in slop-signs.md.",
+      "ask": "What looks most AI-made to you: the colours, the type, the row of identical cards, or the text and images?"
+    }
+  },
+  "signs_en": {
+    "violet-gradient": [
+      "Violet or indigo gradient in the hero, buttons or headings",
+      "Choose an accent from the brand or subject; use flat colour."
+    ],
+    "gradient-headline": [
+      "Headline text filled with a gradient",
+      "Use one solid text colour; get emphasis from size and weight."
+    ],
+    "default-font-only": [
+      "One default font (Inter, system-ui) for everything",
+      "Choose a typeface that suits the subject, or keep the default on purpose and say so."
+    ],
+    "no-type-scale": [
+      "Many unrelated text sizes",
+      "Define 5 to 7 sizes and use only those."
+    ],
+    "long-lines": [
+      "Paragraphs as wide as the screen",
+      "Limit reading text to about 60 to 70 characters per line."
+    ],
+    "low-contrast-text": [
+      "Pale grey text on white",
+      "Reach at least 4.5:1 for normal text and 3:1 for large text."
+    ],
+    "centered-everything": [
+      "Almost every text block centred",
+      "Align multi-line text to the start edge."
+    ],
+    "three-identical-cards": [
+      "A row of three identical cards (icon, title, one sentence)",
+      "Vary layout by importance, or use a list, a table or one strong example."
+    ],
+    "uniform-radius-shadow": [
+      "The same large corner radius and soft shadow on everything",
+      "Set radius and shadow by role; most blocks need neither."
+    ],
+    "off-scale-spacing": [
+      "Odd gaps that follow no scale",
+      "Take every gap from one scale, in multiples of 4 px."
+    ],
+    "glass-everywhere": [
+      "Frosted glass on many blocks",
+      "Keep it for at most two floating layers."
+    ],
+    "fade-on-scroll": [
+      "Every section fades in while scrolling",
+      "Show content at once; animate one meaningful moment and respect reduced motion."
+    ],
+    "emoji-icons": [
+      "Emoji used as interface icons",
+      "Use one icon set, or no icons."
+    ],
+    "filler-content": [
+      "Lorem ipsum, invented names, numbers or testimonials",
+      "Write real copy; mark missing facts clearly and list them for the user."
+    ],
+    "generic-imagery": [
+      "Stock photos or abstract 3D shapes instead of the real product",
+      "Use real images or a labelled image slot."
+    ],
+    "caps-no-tracking": [
+      "Small uppercase labels without letter spacing",
+      "Add a little letter spacing, or use sentence case."
+    ],
+    "heading-widow": [
+      "A heading whose last line is a single word",
+      "Use text-wrap: balance and check several widths."
+    ],
+    "generic-hero": [
+      "Default hero: small label, big headline, two buttons",
+      "Open with what is specific here: the product, a price, a photo or the main task."
+    ]
+  },
+  "params_en": {
+    "type-scale": {
+      "ratio": "1.2–1.333",
+      "steps": "5–7 sizes"
+    },
+    "line-length": {
+      "chars_per_line": "45–75 for paragraphs, about 90 at most"
+    },
+    "leading": {
+      "line_height_body": "1.4–1.6",
+      "line_height_heading": "1.05–1.25"
+    },
+    "letter-spacing": {
+      "small_uppercase": "+0.05em to +0.12em",
+      "large_display": "-0.01em to -0.03em"
+    },
+    "typographic-alignment": {
+      "centered_max_lines": "2–3 lines"
+    },
+    "grid-system": {
+      "columns": "12 (desktop), 4–6 (mobile)",
+      "gutter": "16–32 px"
+    },
+    "color-scheme": {
+      "accent_hues": "1 (2 at most)",
+      "neutrals": "3–6 steps"
+    },
+    "tint-shade": {
+      "steps": "9–11 from light to dark"
+    },
+    "design-token": {
+      "spacing_scale": "multiples of 4 or 8 px"
+    },
+    "glassmorphism": {
+      "blur": "8–24 px",
+      "use_for": "floating layers such as menus and dialogs, not the whole page"
+    },
+    "widows-orphans": {
+      "min_words_last_line": "2"
+    }
+  },
+  "clarify_en": {
+    "visual-hierarchy": {
+      "why": "The order in which size, colour, contrast and position lead the eye. Saying a page is confusing may mean hierarchy, spacing or grouping.",
+      "ask": "What should people notice first on this screen, and what second?"
+    },
+    "dark-pattern": {
+      "why": "A design that tricks people or makes a choice hard on purpose (hidden cost, difficult cancellation). Recognise it and warn the user; do not build it.",
+      "ask": "This may mislead your visitors. Shall I build a clear version that makes the choice just as easy both ways?"
+    }
+  }
+}

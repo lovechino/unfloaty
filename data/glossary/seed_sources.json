@@ -1,0 +1,281 @@
+{
+  "_note": "Đầu vào cho lab/collect/run-sources.mjs (nguồn ngoài trang glossary của Wikipedia tiếng Anh). Đây chỉ là danh sách cần tra; chọn bằng chứng cho từng ứng viên làm thủ công trong candidates_v0.json.",
+  "wiktionary": {
+    "_note": "Mục từ en.wiktionary.org (CC BY-SA 4.0). Chỉ giữ các nghĩa có nhãn trong keep_labels.",
+    "keep_labels": [
+      "video games",
+      "video game",
+      "video gaming",
+      "gaming",
+      "computer games",
+      "computing",
+      "computer graphics",
+      "animation",
+      "programming",
+      "fighting games",
+      "graphical user interface",
+      "physics",
+      "cinematography",
+      "film"
+    ],
+    "titles": [
+      "hitstop",
+      "coyote time",
+      "short hop",
+      "buffer",
+      "double jump",
+      "wall jump",
+      "hitbox",
+      "hurtbox",
+      "hitstun",
+      "invincibility frame",
+      "iframe",
+      "knockback",
+      "respawn",
+      "spawn",
+      "checkpoint",
+      "bunny hop",
+      "cooldown",
+      "combo",
+      "frame rate",
+      "clipping",
+      "noclip",
+      "side-scroller",
+      "side-scrolling",
+      "tween",
+      "tweening",
+      "easing",
+      "bullet time",
+      "motion blur",
+      "telegraph",
+      "stunlock",
+      "frame-perfect",
+      "pixel-perfect",
+      "dead zone",
+      "deadzone",
+      "delta time",
+      "juice",
+      "juicy",
+      "autorun",
+      "tank controls",
+      "hitmarker",
+      "collision detection",
+      "bottomless pit",
+      "platformer"
+    ]
+  },
+  "wikidata": {
+    "_note": "Tìm item trên www.wikidata.org (CC0) theo nhãn tiếng Anh; lưu top-5 kết quả kèm nhãn/mô tả en+vi.",
+    "queries": [
+      "coyote time",
+      "hitstop",
+      "hitbox",
+      "double jump",
+      "wall jump",
+      "platform game",
+      "side-scrolling video game",
+      "parallax scrolling",
+      "collision detection",
+      "frame rate",
+      "input lag",
+      "checkpoint (video games)",
+      "respawn",
+      "game loop",
+      "delta timing",
+      "squash and stretch",
+      "bullet time",
+      "motion blur",
+      "inbetweening",
+      "easing function",
+      "invincibility frames",
+      "knockback",
+      "combo (video games)",
+      "cooldown (video games)",
+      "screen shake",
+      "game feel",
+      "bunny hopping",
+      "tank controls",
+      "noclip",
+      "invisible wall",
+      "telegraphing",
+      "hitstun",
+      "clipping (video games)",
+      "spawning (gaming)",
+      "idle animation",
+      "frame-perfect",
+      "pixel-perfect",
+      "dead zone",
+      "endless runner"
+    ]
+  },
+  "viwiki": {
+    "_note": "Tìm cụm từ chính xác trên vi.wikipedia.org (CC BY-SA 4.0). Kết quả nhiễu, chọn thủ công.",
+    "phrases": [
+      "trò chơi đi cảnh",
+      "trò chơi điện tử đi cảnh",
+      "nhảy đôi",
+      "nhảy tường",
+      "phát hiện va chạm",
+      "tốc độ khung hình",
+      "cuộn thị sai",
+      "cuộn cảnh",
+      "cuộn cảnh ngang",
+      "điểm lưu",
+      "điểm kiểm tra",
+      "hồi sinh",
+      "hitbox",
+      "combo",
+      "bullet time",
+      "độ trễ đầu vào",
+      "vòng lặp trò chơi",
+      "làm mờ chuyển động",
+      "nén và giãn",
+      "game feel",
+      "khung hình bất tử",
+      "hitstop",
+      "coyote time",
+      "chạy tự động",
+      "thời gian hồi chiêu",
+      "hồi chiêu",
+      "bức tường vô hình"
+    ]
+  },
+  "external": {
+    "_note": "Nguồn không phải CC: chỉ kiểm tra robots.txt, tải trang để xác nhận thuật ngữ có xuất hiện, lưu URL + hash + thuật ngữ tìm thấy. Không lưu nội dung. Không dùng forum hay bài đăng của người dùng.",
+    "refs": [
+      {
+        "url": "https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics",
+        "title": "Flynn: Advanced Jump Mechanics",
+        "publisher": "GameMaker (blog chính thức)",
+        "terms": [
+          "jump buffer",
+          "jump buffering",
+          "buffer",
+          "coyote time",
+          "variable jump height",
+          "variable jump"
+        ]
+      },
+      {
+        "url": "https://spindlebink.github.io/post/02-02-23/variable-height-jumps",
+        "title": "Variable-height platformer jumps",
+        "publisher": "blog cá nhân của dev (spindlebink)",
+        "terms": [
+          "variable height",
+          "variable-height jump",
+          "variable jump height",
+          "jump height"
+        ]
+      },
+      {
+        "url": "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/",
+        "title": "Thoughts on Hitstop (Sakurai's Famitsu column vol. 490)",
+        "publisher": "Source Gaming (bản dịch)",
+        "terms": [
+          "hitstop",
+          "hit stop",
+          "hitlag",
+          "freeze"
+        ]
+      },
+      {
+        "url": "https://critpoints.net/2017/05/17/hitstophitfreezehitlaghitpausehitshit/",
+        "title": "Hitstop/Hitfreeze/Hitlag/Hitpause/Hitshit",
+        "publisher": "Critical Points (blog thiết kế game)",
+        "terms": [
+          "hitstop",
+          "hitfreeze",
+          "hitlag",
+          "hitpause",
+          "screen shake"
+        ]
+      },
+      {
+        "url": "https://mynintendonews.com/2015/11/12/sakurai-talks-about-the-term-hitstop-used-in-fighting-games/",
+        "title": "Sakurai talks about the term hitstop used in fighting games",
+        "publisher": "My Nintendo News",
+        "terms": [
+          "hitstop",
+          "hitlag"
+        ]
+      },
+      {
+        "url": "https://gameprogrammingpatterns.com/game-loop.html",
+        "title": "Game Loop (Game Programming Patterns)",
+        "publisher": "Robert Nystrom, Game Programming Patterns",
+        "terms": [
+          "game loop",
+          "fixed time step",
+          "variable time step",
+          "frame rate",
+          "elapsed"
+        ]
+      },
+      {
+        "url": "https://gafferongames.com/post/fix_your_timestep/",
+        "title": "Fix Your Timestep!",
+        "publisher": "Gaffer On Games",
+        "terms": [
+          "delta time",
+          "fixed delta time",
+          "timestep",
+          "frame rate",
+          "game loop"
+        ]
+      },
+      {
+        "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+        "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+        "publisher": "Game Developer (Gamasutra), bài của Itay Keren",
+        "terms": [
+          "camera window",
+          "dead zone",
+          "camera-window",
+          "position snapping",
+          "platform snapping"
+        ]
+      },
+      {
+        "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+        "title": "Celeste & Forgiveness",
+        "publisher": "Maddy Makes Games (bài của Maddy Thorson, đạo diễn Celeste)",
+        "terms": [
+          "jump buffering",
+          "coyote time",
+          "wall-jump",
+          "corner correction"
+        ]
+      },
+      {
+        "url": "https://dgmiwiki.wpi.edu/mechanic/invincibility",
+        "title": "Invincibility (Digital Game Mechanic Index)",
+        "publisher": "Digital Game Mechanic Index (WPI)",
+        "terms": [
+          "invincibility",
+          "invincibility frames",
+          "mercy invincibility",
+          "invulnerability"
+        ]
+      },
+      {
+        "url": "https://dgmiwiki.wpi.edu/mechanic/knockback",
+        "title": "Knockback (Digital Game Mechanic Index)",
+        "publisher": "Digital Game Mechanic Index (WPI)",
+        "terms": [
+          "knockback",
+          "hollow knight",
+          "super smash bros"
+        ]
+      }
+    ],
+    "_skipped": "Đã thử nhưng trang trả HTTP 403 cho client tự động (không vượt): gamedev.net/news/4298-your-players-hate-missed-jump-inputs-heres-why, gamespot.com/articles/celeste-dev-explains-how-they-made-their-game-feel/1100-6474775, coddy.tech/learn/godot/input_and_movement/variable_jump. Không phân giải được tên miền (NXDOMAIN trên DNS của ISP, 8.8.8.8 và 1.1.1.1, ngày 2026-12-19): 3m-phaser.flossmanuals.net/docs/ch012 (đề xuất trong PR #10 cho variable-jump-height)."
+  },
+  "wiki_sites_skipped": {
+    "_note": "Wiki game đã xem xét nhưng không dùng (kiểm tra ngày 2026-12-19)",
+    "celeste.fandom.com (và Fandom nói chung)": "robots.txt và API nằm sau Cloudflare challenge cho client tự động — không vượt bot-detection",
+    "www.ssbwiki.com": "robots.txt cấm /api.php",
+    "www.mariowiki.com": "robots.txt cấm /api.php",
+    "www.dustloop.com": "robots.txt cho phép nhưng ghi Content-Signal ai-train=no và chặn ClaudeBot; dự án dùng Claude để lọc nên bỏ qua để tôn trọng ý chủ site",
+    "www.giantbomb.com": "robots.txt ghi Content-Signal ai-train=no và chặn ClaudeBot (kiểm 2026-12-19); bỏ qua như Dustloop. Áp cho cả các trang Concepts mà PR #10 đề xuất (Animation Priority, Ledge Grab, Invincibility Frames, Knock-back)"
+  }
+}

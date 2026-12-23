@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "unfloaty pack glossary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pack_version",
+    "domain",
+    "glossary_version",
+    "license",
+    "terms"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "pack_version": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "glossary_version": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "clarify_only": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    }
+  },
+  "$defs": {
+    "term": {
+      "type": "object",
+      "required": [
+        "id",
+        "term",
+        "aliases",
+        "category",
+        "status",
+        "definition",
+        "triggers",
+        "reference_games",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "term": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "reserve",
+            "clarify-only"
+          ]
+        },
+        "definition": {
+          "type": "object",
+          "properties": {
+            "vi": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "vi"
+          ]
+        },
+        "triggers": {
+          "type": "object",
+          "properties": {
+            "vi": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "en": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "range",
+              "sourced"
+            ],
+            "properties": {
+              "range": {
+                "type": "string"
+              },
+              "sourced": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "reference_games": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference_games_note": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "how_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pitfalls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ask_when": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ask": {
+          "type": "object",
+          "properties": {
+            "vi": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          }
+        },
+        "start_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": "string"
+              },
+              "license": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

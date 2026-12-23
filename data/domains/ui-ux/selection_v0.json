@@ -1,0 +1,47 @@
+{
+  "_about": "Lựa chọn TẠM cho skill UI/UX v0 để đóng gói bản thử (2026-12-23); người duyệt chưa xem từng mục. Gồm đề xuất trong selection_proposal.json cộng các thuật ngữ thị giác cần cho việc dựng giao diện mới. build-glossary đọc file này để đặt review_status.",
+  "version": "v0",
+  "accepted": [
+    "debounce",
+    "optimistic-ui",
+    "skeleton-screen",
+    "toast",
+    "tooltip",
+    "modal-dialog",
+    "focus-indicator",
+    "undo",
+    "autosave",
+    "layout-shift",
+    "touch-target-size",
+    "color-contrast",
+    "leading",
+    "reduced-motion",
+    "responsive-design",
+    "whitespace",
+    "type-scale",
+    "line-length",
+    "letter-spacing",
+    "typographic-alignment",
+    "grid-system",
+    "color-scheme",
+    "tint-shade",
+    "design-system",
+    "design-token",
+    "swiss-style",
+    "flat-design",
+    "neumorphism",
+    "glassmorphism",
+    "filler-text",
+    "stock-photography",
+    "widows-orphans"
+  ],
+  "reserve": [
+    "throttle",
+    "lazy-loading",
+    "infinite-scroll"
+  ],
+  "clarify_only": [
+    "visual-hierarchy",
+    "dark-pattern"
+  ]
+}

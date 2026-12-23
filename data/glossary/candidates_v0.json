@@ -1,0 +1,452 @@
+{
+  "_about": "Ứng viên glossary v0 do Claude lọc từ dữ liệu thô (data/glossary/raw/) và viết lại định nghĩa bằng lời mới. Người duyệt đã chọn 12 mục; trạng thái duyệt nằm ở selection_v0.json. 'sources' chỉ là tham chiếu; lab/collect/build-glossary.mjs khớp với dữ liệu thô để gắn provenance thật (URL, revid, giấy phép, ngày lấy). 'needs_source' = chưa tìm được nguồn có giấy phép phù hợp. Các loại nguồn (glossary, page, wiktionary, wikidata, viwiki, external) mô tả ở đầu lab/collect/build-glossary.mjs; 'external' là nguồn không phải CC, chỉ dùng URL làm bằng chứng.",
+  "version": "v0-candidates",
+  "candidates": [
+    {
+      "id": "coyote-time", "term": "Coyote time", "aliases": ["coyote jump", "grace jump"], "category": "movement",
+      "definition": "Khoảng thời gian rất ngắn sau khi nhân vật đã rời khỏi mép nền mà người chơi vẫn được phép nhảy, như thể vẫn còn đứng trên nền. Giúp bù cho việc mắt và tay người chơi phản ứng chậm hơn khung hình.",
+      "vague_phrases": { "vi": ["chạy tới mép bấm nhảy mà không nhảy", "nhảy hụt mép oan", "game nuốt nút nhảy ở mép", "rớt xuống dù đã bấm nhảy rồi", "nhay o mep k an"], "en": ["jump doesn't work at the edge", "I pressed jump but fell off", "edge jumps feel unfair"] },
+      "reference_games": ["Celeste", "Katana Zero"],
+      "typical_params": { "window_ms": "60–150", "window_frames_60fps": "4–9" },
+      "sources": [
+        { "kind": "glossary", "term": "Coyote time" },
+        { "kind": "page", "phrase": "coyote time", "title": "Celeste (video game)" },
+        { "kind": "wiktionary", "title": "coyote time", "label": "video games" },
+        { "kind": "wikidata", "id": "Q138680700" },
+        { "kind": "external", "url": "https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics", "term": "coyote time" },
+        { "kind": "external", "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/", "term": "coyote time" }
+      ]
+    },
+    {
+      "id": "jump-buffer", "term": "Jump buffer", "aliases": ["input buffer (jump)", "jump buffering"], "category": "movement",
+      "definition": "Ghi nhớ lần bấm nhảy xảy ra hơi sớm (khi nhân vật còn trên không, sắp chạm đất) và thực hiện cú nhảy ngay khi nhân vật chạm đất, thay vì bỏ qua lần bấm đó.",
+      "vague_phrases": { "vi": ["bấm nhảy liên tục mà lúc được lúc không", "vừa đáp đất bấm nhảy không ăn", "điều khiển bị lì", "nhảy không nhạy", "bam nhay som ti la k nhay"], "en": ["jump feels unresponsive", "jump input gets eaten when landing", "controls feel sluggish"] },
+      "reference_games": ["Celeste"],
+      "typical_params": { "window_ms": "80–150" },
+      "sources": [
+        { "kind": "wiktionary", "title": "buffer", "label": "video games" },
+        { "kind": "external", "url": "https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics", "term": "jump buffering" },
+        { "kind": "page", "phrase": "slightly before touching the ground", "title": "Celeste (video game)" },
+        { "kind": "external", "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/", "term": "jump buffering" }
+      ]
+    },
+    {
+      "id": "variable-jump-height", "term": "Variable jump height", "aliases": ["short hop", "variable-height jump"], "category": "movement",
+      "definition": "Độ cao cú nhảy phụ thuộc vào thời gian giữ nút: nhả sớm thì nhảy thấp, giữ lâu thì nhảy cao tới mức tối đa. Thường làm bằng cách giảm vận tốc đi lên khi người chơi nhả nút.",
+      "vague_phrases": { "vi": ["nhảy lúc nào cũng cao như nhau", "không nhảy thấp được", "muốn nhảy nhẹ nhẹ thôi", "nhảy cứng đơ"], "en": ["every jump is the same height", "can't do small hops", "jump feels stiff"] },
+      "reference_games": ["Super Mario Bros."],
+      "sources": [
+        { "kind": "wiktionary", "title": "short hop", "label": "video games" },
+        { "kind": "external", "url": "https://spindlebink.github.io/post/02-02-23/variable-height-jumps", "term": "variable-height jump" },
+        { "kind": "page", "phrase": "holding the jump button longer", "title": "World 1-1" }
+      ]
+    },
+    {
+      "id": "double-jump", "term": "Double jump", "aliases": ["air jump"], "category": "movement",
+      "definition": "Cho phép nhân vật nhảy thêm một lần nữa khi đang ở trên không mà không cần chạm vào nền hay tường; thường hồi lại khi chạm đất.",
+      "vague_phrases": { "vi": ["cho nhảy thêm lần nữa trên không", "nhảy 2 lần", "nhay 2 phat"], "en": ["jump again in the air", "jump twice"] },
+      "reference_games": ["Hollow Knight"],
+      "sources": [ { "kind": "glossary", "term": "Double jump" }, { "kind": "wiktionary", "title": "double jump", "label": "video games" }, { "kind": "wikidata", "id": "Q107648782" } ]
+    },
+    {
+      "id": "wall-jump", "term": "Wall jump", "aliases": ["wall kick"], "category": "movement",
+      "definition": "Nhảy bật ra khỏi một bề mặt thẳng đứng, đẩy nhân vật lên cao và về phía ngược với bức tường; có thể lặp lại giữa hai bức tường gần nhau để leo lên.",
+      "vague_phrases": { "vi": ["bám tường rồi bật ra", "đạp tường nhảy lên", "leo lên giữa hai bức tường"], "en": ["bounce off walls", "kick off the wall"] },
+      "reference_games": ["Super Metroid", "Mega Man X", "Celeste"],
+      "sources": [ { "kind": "glossary", "term": "Wall jump" }, { "kind": "wiktionary", "title": "wall jump", "label": "video games" }, { "kind": "wikidata", "id": "Q7962646" }, { "kind": "external", "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/", "term": "wall-jump" } ]
+    },
+    {
+      "id": "wall-climb", "term": "Wall climb", "aliases": ["wall cling"], "category": "movement",
+      "definition": "Khả năng bám và di chuyển lên xuống trên bề mặt thẳng đứng; nhiều game giới hạn bằng thể lực để người chơi không bám mãi.",
+      "vague_phrases": { "vi": ["bám tường leo lên", "dính vào tường"], "en": ["stick to walls", "climb walls"] },
+      "reference_games": ["Celeste"],
+      "sources": [ { "kind": "glossary", "term": "Wall climb" } ]
+    },
+    {
+      "id": "wall-run", "term": "Wall run", "aliases": [], "category": "movement",
+      "definition": "Nhân vật chạy ngang dọc theo bức tường trong một quãng ngắn mà không rơi, rồi thường kết thúc bằng một cú nhảy.",
+      "vague_phrases": { "vi": ["chạy trên tường", "chạy ngang tường như ninja"], "en": ["run along walls"] },
+      "reference_games": ["Prince of Persia: The Sands of Time", "Titanfall 2"],
+      "sources": [ { "kind": "glossary", "term": "Wall run" } ]
+    },
+    {
+      "id": "ledge-grab", "term": "Ledge grab", "aliases": ["ledge hang"], "category": "movement",
+      "definition": "Khi nhảy hơi thiếu độ cao, nhân vật tự bám vào mép nền và có thể leo lên, thay vì trượt xuống.",
+      "vague_phrases": { "vi": ["nhảy thiếu chút là rớt", "cho bám mép rồi leo lên", "hụt mép tí xíu mà rơi"], "en": ["I barely missed the ledge and fell", "grab the edge"] },
+      "reference_games": ["Super Smash Bros.", "Pseudoregalia", "Tomb Raider (1996)"],
+      "sources": [ { "kind": "page", "phrase": "ledge grab", "title": "Pseudoregalia" }, { "kind": "page", "phrase": "ledge grab", "title": "Consortium: The Tower" }, { "kind": "page", "phrase": "grabbing onto ledges", "title": "Tomb Raider (1996 video game)" } ]
+    },
+    {
+      "id": "bunny-hop", "term": "Bunny hopping", "aliases": ["b-hopping", "bhop"], "category": "movement",
+      "definition": "Nhảy liên tục ngay khi vừa chạm đất để giữ hoặc tăng đà di chuyển; ban đầu là lỗi vật lý nhưng sau thành kỹ năng.",
+      "vague_phrases": { "vi": ["nhảy liên tục cho nhanh hơn", "nhảy giữ được tốc độ"], "en": ["jumping keeps my speed", "hop to go faster"] },
+      "reference_games": ["Quake", "Counter-Strike"],
+      "sources": [ { "kind": "glossary", "term": "B-hopping" }, { "kind": "wiktionary", "title": "bunny hop", "label": "video games" }, { "kind": "wikidata", "id": "Q965513" } ]
+    },
+    {
+      "id": "auto-run", "term": "Auto-run", "aliases": ["endless runner movement"], "category": "movement",
+      "definition": "Nhân vật tự chạy về phía trước mà không cần người chơi bấm; người chơi chỉ điều khiển nhảy hoặc hành động khác.",
+      "vague_phrases": { "vi": ["nhân vật tự chạy", "chỉ cần bấm nhảy thôi"], "en": ["character runs by itself", "one-button runner"] },
+      "reference_games": ["Canabalt", "Geometry Dash"],
+      "sources": [
+        { "kind": "glossary", "term": "Auto-run" },
+        { "kind": "glossary", "term": "Endless runner" },
+        { "kind": "wikidata", "id": "Q57775833" },
+        { "kind": "viwiki", "phrase": "chạy tự động", "title": "Trò chơi platform" }
+      ]
+    },
+    {
+      "id": "frame-perfect", "term": "Frame-perfect", "aliases": [], "category": "tech",
+      "definition": "Thao tác phải thực hiện đúng trong một khung hình duy nhất mới thành công. Với game cho người chơi thường, đây thường là dấu hiệu cửa sổ thời gian quá hẹp.",
+      "vague_phrases": { "vi": ["phải bấm chuẩn từng li", "khó quá không ai bấm kịp", "căn giờ bấm gắt quá"], "en": ["timing is way too strict", "impossible timing"] },
+      "reference_games": [],
+      "sources": [ { "kind": "glossary", "term": "Frame-perfect" }, { "kind": "wiktionary", "title": "frame-perfect", "label": "video games" } ]
+    },
+    {
+      "id": "pixel-perfect", "term": "Pixel-perfect", "aliases": ["precision platforming"], "category": "level",
+      "definition": "Yêu cầu nhân vật phải đứng hoặc đi qua đúng một vị trí rất hẹp (cỡ một pixel) mới vượt qua được.",
+      "vague_phrases": { "vi": ["lệch tí là chết", "chỗ này hẹp quá", "khó vô lý"], "en": ["one pixel off and I die", "unfairly precise"] },
+      "reference_games": ["Super Meat Boy"],
+      "sources": [ { "kind": "glossary", "term": "Pixel-perfect" }, { "kind": "wiktionary", "title": "pixel-perfect", "label": "video games" } ]
+    },
+    {
+      "id": "animation-priority", "term": "Animation priority", "aliases": ["animation commitment", "animation lock"], "category": "combat",
+      "definition": "Hoạt ảnh của nhân vật được ưu tiên hơn lệnh mới: đã ra đòn thì phải chờ hoạt ảnh xong mới làm được việc khác, kể cả khi bấm né.",
+      "vague_phrases": { "vi": ["bấm né mà nhân vật không né", "đánh xong bị đứng hình", "điều khiển bị trễ khi đánh", "nhân vật lì"], "en": ["I pressed dodge and nothing happened", "stuck in attack animation", "controls feel delayed"] },
+      "reference_games": ["Dark Souls", "Monster Hunter"],
+      "sources": [ { "kind": "glossary", "term": "Animation priority" }, { "kind": "page", "phrase": "animation priority", "title": "Monster Hunter" }, { "kind": "page", "phrase": "animation priority", "title": "Soulslike" } ]
+    },
+    {
+      "id": "tank-controls", "term": "Tank controls", "aliases": [], "category": "movement",
+      "definition": "Kiểu điều khiển mà lên/xuống là tiến/lùi theo hướng nhân vật đang nhìn, còn trái/phải là xoay tại chỗ, thay vì đi thẳng theo hướng bấm trên màn hình.",
+      "vague_phrases": { "vi": ["bấm trái mà nhân vật xoay vòng", "đi lại khó chịu như xe tăng"], "en": ["character turns instead of moving", "movement feels clunky"] },
+      "reference_games": ["Resident Evil (1996)"],
+      "sources": [ { "kind": "glossary", "term": "Tank controls" }, { "kind": "wiktionary", "title": "tank controls", "label": "gaming" }, { "kind": "wikidata", "id": "Q55634690" } ]
+    },
+    {
+      "id": "camera-dead-zone", "term": "Camera dead zone", "aliases": ["camera window"], "category": "camera",
+      "definition": "Vùng ở giữa màn hình trong đó nhân vật di chuyển mà camera không đi theo; camera chỉ cuộn khi nhân vật ra khỏi vùng này, giúp hình không bị rung theo từng chuyển động nhỏ.",
+      "vague_phrases": { "vi": ["camera giật theo nhân vật", "màn hình lắc lư chóng mặt", "camera bám sát quá"], "en": ["camera is jittery", "camera follows too tightly", "screen makes me dizzy"] },
+      "reference_games": [],
+      "notes": "Đã bỏ nguồn glossary \"Dead zone\" của Wikipedia: mục đó nói về free look bằng chuột và deadzone của cần analog, không phải vùng camera đi theo nhân vật. Bỏ alias \"dead zone\" vì trùng nghĩa với deadzone của cần analog. Nguồn hiện có chỉ là URL (không phải CC), xác nhận thuật ngữ \"camera window\".",
+      "sources": [ { "kind": "external", "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers", "term": "camera window" } ]
+    },
+    {
+      "id": "side-scrolling", "term": "Side-scrolling", "aliases": ["side-scroller"], "category": "camera",
+      "definition": "Góc nhìn ngang, màn hình cuộn theo nhân vật khi di chuyển trái/phải.",
+      "vague_phrases": { "vi": ["màn hình chạy theo nhân vật", "game kiểu Mario"], "en": ["screen follows the player sideways"] },
+      "reference_games": ["Super Mario Bros.", "Sonic the Hedgehog"],
+      "sources": [
+        { "kind": "glossary", "term": "side-scrolling video game" },
+        { "kind": "wikidata", "id": "Q1223895" },
+        { "kind": "viwiki", "phrase": "cuộn cảnh", "title": "Trò chơi cuộn cảnh màn hình ngang" }
+      ]
+    },
+    {
+      "id": "parallax-scrolling", "term": "Parallax scrolling", "aliases": [], "category": "camera",
+      "definition": "Các lớp nền cuộn với tốc độ khác nhau — lớp xa chậm hơn lớp gần — để tạo cảm giác chiều sâu trong game 2D.",
+      "vague_phrases": { "vi": ["nền nhìn phẳng lì", "cho background có chiều sâu", "nen dung yen nhin chan"], "en": ["background looks flat", "add depth to the background"] },
+      "reference_games": ["Moon Patrol", "Sonic the Hedgehog"],
+      "sources": [
+        { "kind": "page", "phrase": "parallax scrolling", "title": "Parallax scrolling" },
+        { "kind": "page", "phrase": "parallax scrolling", "title": "Moon Patrol" },
+        { "kind": "wikidata", "id": "Q119906" },
+        { "kind": "viwiki", "phrase": "cuộn thị sai", "title": "Đồ họa trò chơi điện tử" }
+      ]
+    },
+    {
+      "id": "collision-detection", "term": "Collision detection", "aliases": [], "category": "physics",
+      "definition": "Phần tính toán xem hai đối tượng trong game có đang chạm hay giao nhau hay không, làm cơ sở để chặn di chuyển hoặc kích hoạt sự kiện.",
+      "vague_phrases": { "vi": ["nhân vật đi xuyên tường", "đứng lơ lửng trên nền", "chạm mà không tính"], "en": ["player walks through walls", "hits don't register"] },
+      "reference_games": [],
+      "sources": [
+        { "kind": "glossary", "term": "Collision detection" },
+        { "kind": "wiktionary", "title": "collision detection", "label": "video games" },
+        { "kind": "wikidata", "id": "Q1550329" },
+        { "kind": "viwiki", "phrase": "phát hiện va chạm", "title": "Game engine" }
+      ]
+    },
+    {
+      "id": "clipping", "term": "Clipping", "aliases": ["clip through"], "category": "physics",
+      "definition": "Khi đối tượng lọt xuyên qua vật thể lẽ ra phải chặn nó (ví dụ rơi xuyên sàn), thường do va chạm bị bỏ sót khi di chuyển quá nhanh trong một khung hình.",
+      "vague_phrases": { "vi": ["rơi xuyên sàn", "lọt qua tường khi chạy nhanh", "bị kẹt trong tường"], "en": ["fell through the floor", "stuck inside a wall"] },
+      "reference_games": [],
+      "notes": "Glossary Wikipedia dùng 'clipping' theo cả nghĩa ranh giới vật lý lẫn nghĩa đồ hoạ; ở đây chỉ giữ nghĩa lỗi xuyên vật thể.",
+      "sources": [
+        { "kind": "glossary", "term": "Clipping" },
+        { "kind": "glossary", "term": "Noclip mode" },
+        { "kind": "wiktionary", "title": "noclip", "label": "video games" },
+        { "kind": "wikidata", "id": "Q2660367" }
+      ]
+    },
+    {
+      "id": "invisible-wall", "term": "Invisible wall", "aliases": [], "category": "level",
+      "definition": "Vật cản không nhìn thấy chặn người chơi đi tiếp dù phía trước vẫn có cảnh vật.",
+      "vague_phrases": { "vi": ["bị chặn mà không thấy gì", "không đi tiếp được dù có đường"], "en": ["blocked by nothing", "can't go there for no reason"] },
+      "reference_games": [],
+      "sources": [ { "kind": "glossary", "term": "Invisible wall" }, { "kind": "wikidata", "id": "Q6061275" }, { "kind": "viwiki", "phrase": "bức tường vô hình", "title": "Thế giới mở" } ]
+    },
+    {
+      "id": "bottomless-pit", "term": "Bottomless pit", "aliases": ["death pit"], "category": "level",
+      "definition": "Hố không thấy đáy; rơi xuống đồng nghĩa với mất mạng hoặc quay lại điểm hồi sinh.",
+      "vague_phrases": { "vi": ["rớt xuống hố là chết", "hố sâu"], "en": ["falling in the hole kills you"] },
+      "reference_games": ["Super Mario Bros."],
+      "sources": [ { "kind": "glossary", "term": "Bottomless pit" }, { "kind": "wiktionary", "title": "bottomless pit", "label": "video gaming" } ]
+    },
+    {
+      "id": "checkpoint", "term": "Checkpoint", "aliases": [], "category": "level",
+      "definition": "Điểm trong màn chơi mà khi chết người chơi sẽ bắt đầu lại từ đó, không phải chơi lại từ đầu màn.",
+      "vague_phrases": { "vi": ["chết là phải chơi lại từ đầu", "chơi lại xa quá nản", "cho lưu giữa chừng"], "en": ["dying sends me back too far", "restart from the middle"] },
+      "reference_games": ["Celeste", "Super Mario Bros."],
+      "sources": [ { "kind": "glossary", "term": "Checkpoint" }, { "kind": "wiktionary", "title": "checkpoint", "label": "video games" } ]
+    },
+    {
+      "id": "respawn", "term": "Respawn", "aliases": ["instant respawn"], "category": "level",
+      "definition": "Nhân vật hoặc đối tượng xuất hiện trở lại sau khi bị tiêu diệt. Trong platformer khó, hồi sinh gần như tức thì giúp giảm cảm giác bực bội khi chết nhiều.",
+      "vague_phrases": { "vi": ["chết xong chờ lâu quá", "hồi sinh chậm", "chet xong load lau"], "en": ["respawn takes too long", "waiting after death"] },
+      "reference_games": ["Super Meat Boy"],
+      "sources": [
+        { "kind": "glossary", "term": "Respawn" },
+        { "kind": "glossary", "term": "Spawn" },
+        { "kind": "wiktionary", "title": "respawn", "label": "video games" },
+        { "kind": "wiktionary", "title": "spawn", "label": "video games" },
+        { "kind": "wikidata", "id": "Q2164003" }
+      ]
+    },
+    {
+      "id": "input-lag", "term": "Input lag", "aliases": ["lag", "input latency"], "category": "tech",
+      "definition": "Độ trễ giữa lúc người chơi bấm nút và lúc kết quả hiện ra trên màn hình.",
+      "vague_phrases": { "vi": ["bấm xong một lúc mới chạy", "điều khiển bị delay", "game bị lag"], "en": ["controls feel laggy", "delay after pressing"] },
+      "reference_games": [],
+      "sources": [ { "kind": "glossary", "term": "Lag" }, { "kind": "wikidata", "id": "Q6036791" }, { "kind": "viwiki", "phrase": "độ trễ đầu vào", "title": "Nintendo Switch Online" } ]
+    },
+    {
+      "id": "frame-rate", "term": "Frame rate", "aliases": ["FPS", "frames per second"], "category": "tech",
+      "definition": "Số khung hình game vẽ ra mỗi giây. Khung hình thấp hoặc không đều làm chuyển động trông giật.",
+      "vague_phrases": { "vi": ["game bị giật", "chạy không mượt", "khựng khựng"], "en": ["game stutters", "not smooth", "choppy"] },
+      "reference_games": [],
+      "sources": [
+        { "kind": "glossary", "term": "Frame rate" },
+        { "kind": "glossary", "term": "Performance" },
+        { "kind": "wiktionary", "title": "frame rate", "label": "computer graphics" },
+        { "kind": "wikidata", "id": "Q119565" },
+        { "kind": "viwiki", "phrase": "tốc độ khung hình", "title": "Tốc độ khung hình" }
+      ]
+    },
+    {
+      "id": "delta-time", "term": "Delta time", "aliases": ["frame-rate independence", "delta timing"], "category": "tech",
+      "definition": "Thời gian trôi qua giữa hai khung hình, dùng để nhân với vận tốc sao cho nhân vật di chuyển cùng tốc độ dù máy chạy nhanh hay chậm.",
+      "vague_phrases": { "vi": ["máy mạnh thì nhân vật chạy nhanh hơn", "màn hình 144Hz nhảy cao hơn", "tốc độ thay đổi theo máy"], "en": ["game runs faster on a fast PC", "speed depends on frame rate"] },
+      "reference_games": ["Dark Souls II"],
+      "reference_games_note": "Phản ví dụ, không phải game dùng đúng kỹ thuật: Dark Souls II từng có lỗi độ bền vũ khí giảm theo tốc độ khung hình (chạy nhiều khung hình mỗi giây hơn thì vũ khí hỏng nhanh hơn), được vá vào tháng 4/2015.",
+      "notes": "Dark Souls II là ví dụ lỗi khi gắn logic game với framerate (tính theo khung hình thay vì theo thời gian thực); delta time là cách tránh loại lỗi này. Đừng trình bày Dark Souls II như game minh hoạ delta time.",
+      "sources": [
+        { "kind": "page", "phrase": "delta time", "title": "Delta timing" },
+        { "kind": "wiktionary", "title": "delta time", "label": "programming" },
+        { "kind": "wikidata", "id": "Q5254802" },
+        { "kind": "external", "url": "https://gafferongames.com/post/fix_your_timestep/", "term": "delta time" },
+        { "kind": "page", "phrase": "frame rate-dependent weapon degradation", "title": "Dark Souls II" }
+      ]
+    },
+    {
+      "id": "game-loop", "term": "Game loop", "aliases": ["update loop", "fixed timestep"], "category": "tech",
+      "definition": "Vòng lặp trung tâm chạy liên tục: đọc input, cập nhật trạng thái game, rồi vẽ khung hình. Cập nhật vật lý theo bước thời gian cố định giúp kết quả ổn định.",
+      "vague_phrases": { "vi": ["vật lý lúc được lúc không", "nhảy mỗi lần một khác"], "en": ["physics is inconsistent", "jumps vary randomly"] },
+      "reference_games": [],
+      "sources": [
+        { "kind": "page", "phrase": "game loop", "title": "Video game programming" },
+        { "kind": "wikidata", "id": "Q26836266" },
+        { "kind": "external", "url": "https://gameprogrammingpatterns.com/game-loop.html", "term": "game loop" }
+      ]
+    },
+    {
+      "id": "hitbox", "term": "Hitbox", "aliases": ["attack box"], "category": "combat",
+      "definition": "Vùng của đòn tấn công có thể gây sát thương hoặc hiệu ứng lên đối tượng khác.",
+      "vague_phrases": { "vi": ["chém trúng mà không mất máu", "đánh hụt dù chạm rồi", "kiếm dài mà trúng ngắn"], "en": ["my hit didn't connect", "attack range feels wrong"] },
+      "reference_games": ["Street Fighter II", "Super Smash Bros."],
+      "sources": [
+        { "kind": "glossary", "term": "Hitbox" },
+        { "kind": "wiktionary", "title": "hitbox", "label": "computer graphics" },
+        { "kind": "wikidata", "id": "Q384997" },
+        { "kind": "viwiki", "phrase": "hitbox", "title": "Touhou Project" }
+      ]
+    },
+    {
+      "id": "hurtbox", "term": "Hurtbox", "aliases": [], "category": "combat",
+      "definition": "Vùng trên nhân vật mà nếu bị hitbox chạm vào thì tính là trúng đòn. Hurtbox nhỏ hơn hình vẽ giúp người chơi thấy 'né sát' công bằng hơn.",
+      "vague_phrases": { "vi": ["chưa chạm mà đã chết", "đạn sượt qua mà vẫn mất máu", "bị trúng oan"], "en": ["I got hit without touching", "unfair hits"] },
+      "reference_games": ["Super Smash Bros."],
+      "sources": [ { "kind": "glossary", "term": "Hurtbox" }, { "kind": "wiktionary", "title": "hurtbox", "label": "video games" } ]
+    },
+    {
+      "id": "hitstun", "term": "Hitstun", "aliases": [], "category": "combat",
+      "definition": "Khoảng thời gian ngắn nhân vật bị khoá không hành động được sau khi trúng đòn.",
+      "vague_phrases": { "vi": ["trúng đòn xong vẫn đánh lại được ngay", "quái bị đánh mà không phản ứng"], "en": ["enemies don't react to hits", "no stagger"] },
+      "reference_games": ["Street Fighter II"],
+      "sources": [ { "kind": "glossary", "term": "Hitstun" }, { "kind": "wiktionary", "title": "hitstun", "label": "fighting games" } ]
+    },
+    {
+      "id": "hitstop", "term": "Hitstop", "aliases": ["hitlag", "hit pause", "freeze frame"], "category": "feedback",
+      "definition": "Khi đòn đánh trúng, cả người đánh và người bị đánh (hoặc cả game) đứng khựng vài khung hình, làm cú đánh có cảm giác nặng và có lực.",
+      "vague_phrases": { "vi": ["đánh không có lực", "chém như chém gió", "đánh không đã tay", "danh k co luc"], "en": ["hits feel weak", "attacks have no impact", "combat feels floaty"] },
+      "reference_games": ["Street Fighter II", "Super Smash Bros."],
+      "typical_params": { "duration_ms": "30–120" },
+      "notes": "Bằng chứng Wikipedia yếu (chỉ một trang nhắc 'hitlag'). Nên tìm thêm nguồn.",
+      "sources": [
+        { "kind": "page", "phrase": "hitlag", "title": "Super Smash Flash" },
+        { "kind": "wiktionary", "title": "hitstop", "label": "animation" },
+        { "kind": "external", "url": "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/", "term": "hitstop" },
+        { "kind": "external", "url": "https://critpoints.net/2017/05/17/hitstophitfreezehitlaghitpausehitshit/", "term": "hitstop" },
+        { "kind": "external", "url": "https://mynintendonews.com/2015/11/12/sakurai-talks-about-the-term-hitstop-used-in-fighting-games/", "term": "hitstop" }
+      ]
+    },
+    {
+      "id": "knockback", "term": "Knockback", "aliases": ["knock-back"], "category": "combat",
+      "definition": "Nhân vật bị đẩy lùi bởi lực của đòn đánh; thường mất điều khiển trong lúc bị đẩy.",
+      "vague_phrases": { "vi": ["đánh trúng mà quái đứng im", "bị đánh không văng ra", "cho bị bật lùi lại"], "en": ["enemies don't get pushed back", "add pushback on hit"] },
+      "reference_games": ["Hollow Knight", "Super Smash Bros."],
+      "sources": [ { "kind": "glossary", "term": "Knock-back" }, { "kind": "page", "phrase": "more knockback from attacks", "title": "Super Smash Bros." }, { "kind": "external", "url": "https://dgmiwiki.wpi.edu/mechanic/knockback", "term": "knockback" } ]
+    },
+    {
+      "id": "invincibility-frames", "term": "Invincibility frames", "aliases": ["i-frames", "iframes"], "category": "combat",
+      "definition": "Khoảng thời gian ngắn nhân vật không nhận sát thương, thường gắn với một hành động như lăn né.",
+      "vague_phrases": { "vi": ["né mà vẫn bị trúng", "lăn qua đòn vẫn mất máu"], "en": ["dodge doesn't avoid damage", "rolling through attacks still hurts"] },
+      "reference_games": ["Dark Souls"],
+      "sources": [ { "kind": "glossary", "term": "Invincibility frames" }, { "kind": "glossary", "term": "Iframes" }, { "kind": "wiktionary", "title": "invincibility frame", "label": "video game" } ]
+    },
+    {
+      "id": "mercy-invincibility", "term": "Mercy invincibility", "aliases": ["flashing invulnerability", "invulnerability period"], "category": "combat",
+      "definition": "Sau khi bị trúng đòn, nhân vật nhấp nháy và miễn sát thương trong một lúc, để không bị mất nhiều máu liên tiếp vì cùng một nguồn.",
+      "vague_phrases": { "vi": ["chạm quái một cái mất sạch máu", "bị trừ máu liên tục khi đứng gần quái", "cham quai la chet luon"], "en": ["touching an enemy drains all my health", "taking damage every frame"] },
+      "reference_games": ["Super Mario Bros.", "Mega Man"],
+      "notes": "Hai nguồn Wikipedia là phản ví dụ: Bangai-O ghi rõ game không có khoảng bất tử ngắn sau khi trúng đòn, Mega Man (1990, bản DOS, không phải Mega Man trên NES trong reference_games) có bài đánh giá chê game có quá ít khoảng bất tử đó. Trang DGMI nói về bất tử nói chung (gồm cả i-frame khi lướt), nhưng có nêu bất tử ngắn sau khi trúng đòn và ví dụ Super Mario Bros.",
+      "typical_params": { "duration_ms": "1000–2000" },
+      "sources": [ { "kind": "glossary", "term": "Flashing invulnerability" }, { "kind": "page", "phrase": "invulnerability period", "title": "Bangai-O" }, { "kind": "page", "phrase": "mercy invincibility", "title": "Mega Man (1990 video game)" }, { "kind": "external", "url": "https://dgmiwiki.wpi.edu/mechanic/invincibility", "term": "invincibility" } ]
+    },
+    {
+      "id": "stun-lock", "term": "Stun lock", "aliases": [], "category": "combat",
+      "definition": "Nhân vật bị choáng liên tục, không thể hành động trong thời gian dài vì bị trúng đòn nối tiếp.",
+      "vague_phrases": { "vi": ["bị đánh liên tục không làm gì được", "bị kẹt trong combo của quái"], "en": ["can't do anything while being hit", "trapped in enemy attacks"] },
+      "reference_games": [],
+      "sources": [ { "kind": "glossary", "term": "Stun lock" }, { "kind": "wiktionary", "title": "stunlock", "label": "video games" } ]
+    },
+    {
+      "id": "blockstun", "term": "Blockstun", "aliases": [], "category": "combat",
+      "definition": "Khoảng thời gian sau khi đỡ đòn mà nhân vật chưa thể quay về trạng thái bình thường.",
+      "vague_phrases": { "vi": ["đỡ đòn xong bị khựng", "đỡ đòn không có cảm giác"], "en": ["blocking feels sticky"] },
+      "reference_games": [],
+      "sources": [ { "kind": "glossary", "term": "Blockstun" } ]
+    },
+    {
+      "id": "telegraphing", "term": "Telegraphing", "aliases": ["wind-up", "tell"], "category": "combat",
+      "definition": "Tín hiệu hình ảnh hoặc âm thanh báo trước đòn đánh của đối thủ, cho người chơi đủ thời gian phản ứng.",
+      "vague_phrases": { "vi": ["boss đánh bất ngờ không né kịp", "không biết khi nào quái tấn công", "chết oan vì không thấy trước"], "en": ["boss attacks come out of nowhere", "can't tell when enemies attack"] },
+      "reference_games": ["Dark Souls", "Cuphead"],
+      "sources": [ { "kind": "glossary", "term": "Telegraphing" }, { "kind": "wiktionary", "title": "telegraph", "label": "video games" } ]
+    },
+    {
+      "id": "cooldown", "term": "Cooldown", "aliases": [], "category": "combat",
+      "definition": "Thời gian tối thiểu phải chờ sau khi dùng một kỹ năng trước khi dùng lại được.",
+      "vague_phrases": { "vi": ["spam kỹ năng liên tục được", "dash hoài không giới hạn"], "en": ["I can spam the ability", "dash has no limit"] },
+      "reference_games": ["Dead Cells", "World of Warcraft"],
+      "sources": [
+        { "kind": "glossary", "term": "Cooldown" },
+        { "kind": "wiktionary", "title": "cooldown", "label": "video games" },
+        { "kind": "viwiki", "phrase": "thời gian hồi chiêu", "title": "Cookie Run: Kingdom" }
+      ]
+    },
+    {
+      "id": "combo", "term": "Combo", "aliases": ["attack chain", "attack string"], "category": "combat",
+      "definition": "Chuỗi đòn đánh nối nhanh với nhau, thường khi đối thủ còn đang trong trạng thái bị trúng đòn từ đòn trước.",
+      "vague_phrases": { "vi": ["bấm đánh liên tục cho ra chiêu liên hoàn", "đánh nối đòn"], "en": ["chain attacks together"] },
+      "reference_games": ["Devil May Cry", "Street Fighter II"],
+      "sources": [
+        { "kind": "glossary", "term": "Combo" },
+        { "kind": "wiktionary", "title": "combo", "label": "video games" },
+        { "kind": "viwiki", "phrase": "combo", "title": "Trò chơi điện tử đối kháng" }
+      ]
+    },
+    {
+      "id": "hit-marker", "term": "Hit marker", "aliases": ["hit confirm"], "category": "feedback",
+      "definition": "Hiệu ứng hình ảnh (và thường cả âm thanh) xuất hiện mỗi khi đòn đánh trúng, xác nhận cho người chơi là đã trúng.",
+      "vague_phrases": { "vi": ["không biết đã đánh trúng chưa", "bắn mà không thấy gì xảy ra"], "en": ["no feedback when I hit", "can't tell if I hit"] },
+      "reference_games": ["Call of Duty"],
+      "sources": [ { "kind": "glossary", "term": "Hit marker" }, { "kind": "wiktionary", "title": "hitmarker", "label": "video games" } ]
+    },
+    {
+      "id": "game-feel", "term": "Game feel", "aliases": [], "category": "feedback",
+      "definition": "Cảm giác 'sờ được' khi điều khiển game: mức độ phản hồi nhanh, chuyển động có trọng lượng, và các hiệu ứng phụ (rung màn hình, hạt, âm thanh) làm hành động có cảm giác thoả mãn. Không có định nghĩa thống nhất.",
+      "vague_phrases": { "vi": ["chơi không đã", "thiếu cảm giác", "làm cho mượt hơn", "game nhạt", "choi k phe"], "en": ["make it feel better", "game feels flat", "needs more juice"] },
+      "reference_games": ["Celeste", "Super Meat Boy"],
+      "notes": "Từ ô dù; thường cần hỏi lại người dùng muốn cụ thể phần nào.",
+      "sources": [ { "kind": "page", "phrase": "game feel", "title": "Game feel" }, { "kind": "wikidata", "id": "Q25339898" } ]
+    },
+    {
+      "id": "screen-shake", "term": "Screen shake", "aliases": ["camera shake", "screenshake"], "category": "feedback",
+      "definition": "Rung camera ngắn khi có va chạm mạnh, nổ hoặc đòn đánh lớn để nhấn mạnh lực tác động. Nên có tuỳ chọn tắt vì lý do tiếp cận.",
+      "vague_phrases": { "vi": ["nổ mà không thấy đã", "cho màn hình rung lên", "đòn mạnh mà nhìn nhẹ hều"], "en": ["explosions feel weak", "add some shake"] },
+      "reference_games": ["Nuclear Throne"],
+      "typical_params": { "duration_ms": "80–250", "intensity_px": "2–8" },
+      "sources": [ { "kind": "page", "phrase": "screen shake", "title": "Game feel" }, { "kind": "page", "phrase": "screen shake", "title": "Glitch (Minnesota company)" } ]
+    },
+    {
+      "id": "motion-blur", "term": "Motion blur", "aliases": [], "category": "feedback",
+      "definition": "Hiệu ứng làm mờ theo hướng chuyển động để nhấn mạnh tốc độ.",
+      "vague_phrases": { "vi": ["chạy nhanh mà nhìn không thấy nhanh", "cho có cảm giác tốc độ"], "en": ["doesn't feel fast", "add a sense of speed"] },
+      "reference_games": [],
+      "sources": [ { "kind": "glossary", "term": "Motion blur" }, { "kind": "wikidata", "id": "Q852589" }, { "kind": "viwiki", "phrase": "làm mờ chuyển động", "title": "Motion blur" } ]
+    },
+    {
+      "id": "bullet-time", "term": "Bullet time", "aliases": ["slow motion", "slow-mo"], "category": "feedback",
+      "definition": "Làm chậm thời gian trong game (toàn bộ hoặc một phần) để nhấn mạnh khoảnh khắc hoặc cho người chơi thêm thời gian phản ứng.",
+      "vague_phrases": { "vi": ["cho chậm lại lúc hạ boss", "quay chậm như phim", "slow mo khi né"], "en": ["slow down time", "dramatic slow-mo"] },
+      "reference_games": ["Max Payne", "Katana Zero"],
+      "sources": [
+        { "kind": "page", "phrase": "bullet time", "title": "Bullet time" },
+        { "kind": "page", "phrase": "bullet time", "title": "Max Payne 2: The Fall of Max Payne" },
+        { "kind": "wiktionary", "title": "bullet time", "label": "video games" },
+        { "kind": "wikidata", "id": "Q126449936" },
+        { "kind": "wikidata", "id": "Q1004422" },
+        { "kind": "viwiki", "phrase": "bullet time", "title": "Bullet time" }
+      ]
+    },
+    {
+      "id": "squash-and-stretch", "term": "Squash and stretch", "aliases": [], "category": "animation",
+      "definition": "Nguyên lý hoạt hình: đối tượng bị nén lại khi va chạm và kéo dài khi tăng tốc, tạo cảm giác trọng lượng và đàn hồi.",
+      "vague_phrases": { "vi": ["nhân vật cứng như tượng", "đáp đất nhìn không có lực", "cho nhân vật nảy nảy"], "en": ["character looks stiff", "landing has no weight"] },
+      "reference_games": [],
+      "sources": [
+        { "kind": "page", "phrase": "squash and stretch", "title": "Squash and stretch" },
+        { "kind": "page", "phrase": "squash and stretch", "title": "Twelve basic principles of animation" },
+        { "kind": "wikidata", "id": "Q7582111" },
+        { "kind": "viwiki", "phrase": "nén và giãn", "title": "12 nguyên tắc hoạt hình cơ bản" }
+      ]
+    },
+    {
+      "id": "easing", "term": "Easing", "aliases": ["easing function", "ease-in/ease-out"], "category": "animation",
+      "definition": "Hàm quy định một giá trị thay đổi từ điểm đầu tới điểm cuối như thế nào theo thời gian (nhanh dần, chậm dần...), thay vì đều tuyến tính.",
+      "vague_phrases": { "vi": ["chuyển động nhìn máy móc", "menu bật ra cứng đơ", "di chuyển không tự nhiên", "lam muot hon"], "en": ["movement looks robotic", "transitions feel stiff"] },
+      "reference_games": [],
+      "sources": [ { "kind": "page", "phrase": "easing function", "title": "Easing function" }, { "kind": "wikidata", "id": "Q142564792" } ]
+    },
+    {
+      "id": "tweening", "term": "Tweening", "aliases": ["inbetweening", "interpolation"], "category": "animation",
+      "definition": "Tự động tạo các trạng thái trung gian giữa hai trạng thái chính (vị trí, kích thước, màu...) để chuyển động liền mạch.",
+      "vague_phrases": { "vi": ["vật nhảy cóc từ chỗ này sang chỗ kia", "cho nó trượt từ từ tới"], "en": ["object teleports instead of moving", "animate between positions"] },
+      "reference_games": [],
+      "sources": [
+        { "kind": "page", "phrase": "inbetweening", "title": "Inbetweening" },
+        { "kind": "wiktionary", "title": "tweening", "label": "animation" },
+        { "kind": "wiktionary", "title": "tween", "label": "cinematography" },
+        { "kind": "wikidata", "id": "Q2002674" }
+      ]
+    },
+    {
+      "id": "idle-animation", "term": "Idle animation", "aliases": [], "category": "animation",
+      "definition": "Hoạt ảnh chạy khi người chơi không điều khiển, giúp nhân vật trông sống động thay vì đứng yên.",
+      "vague_phrases": { "vi": ["đứng yên nhìn chết trân", "nhân vật như cục gỗ khi không bấm"], "en": ["character looks dead when idle"] },
+      "reference_games": ["Sonic the Hedgehog"],
+      "sources": [ { "kind": "glossary", "term": "Idle animation" }, { "kind": "wikidata", "id": "Q5989129" } ]
+    }
+  ]
+}

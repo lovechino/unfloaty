@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>coyote time — mutant (COYOTE_MS = 0)</title></head>
+<body style="margin:0;background:#222">
+<script src="phaser.min.js"></script>
+<script>
+// Bản cố ý sai của coyote-ok.html, dùng cho mutation check: cùng hợp đồng, khác đúng một hằng số.
+// Người chơi vẫn nhảy được trong COYOTE_MS sau khi rời mép nền.
+const COYOTE_MS = 0; // MUTATION: bỏ coyote time, chỉ nhảy được khi đang đứng trên nền
+const RUN_SPEED = 200;
+const JUMP_SPEED = 420;
+
+class Main extends Phaser.Scene {
+  constructor() { super('main'); }
+
+  create() {
+    const g = this.add.graphics();
+    g.fillStyle(0x88cc55).fillRect(0, 0, 32, 32); g.generateTexture('player', 32, 32); g.clear();
+    g.fillStyle(0x996633).fillRect(0, 0, 400, 40); g.generateTexture('ledge', 400, 40); g.destroy();
+
+    this.platforms = this.physics.add.staticGroup();
+    this.platforms.create(200, 520, 'ledge'); // x 0..400, mặt trên y = 500
+    this.platforms.create(760, 520, 'ledge'); // x 560..960, khe hở 160 px ở giữa
+
+    this.player = this.physics.add.sprite(300, 470, 'player');
+    this.player.setCollideWorldBounds(true);
+    this.physics.add.collider(this.player, this.platforms);
+
+    this.cursors = this.input.keyboard.createCursorKeys();
+    this.jumpKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+    this.lastGroundedAt = -Infinity;
+  }
+
+  update(time) {
+    const p = this.player;
+    if (this.cursors.left.isDown) p.setVelocityX(-RUN_SPEED);
+    else if (this.cursors.right.isDown) p.setVelocityX(RUN_SPEED);
+    else p.setVelocityX(0);
+
+    if (p.body.blocked.down) this.lastGroundedAt = time;
+    const canJump = time - this.lastGroundedAt <= COYOTE_MS;
+    if (Phaser.Input.Keyboard.JustDown(this.jumpKey) && canJump) {
+      p.setVelocityY(-JUMP_SPEED);
+      this.lastGroundedAt = -Infinity; // không cho nhảy lần hai trong cùng cửa sổ coyote
+    }
+  }
+}
+
+window.__game = new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 960,
+  height: 600,
+  backgroundColor: '#222222',
+  physics: { default: 'arcade', arcade: { gravity: { y: 1000 } } },
+  scene: Main,
+});
+</script>
+</body>
+</html>

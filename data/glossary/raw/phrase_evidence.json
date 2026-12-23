@@ -1,0 +1,4199 @@
+{
+  "_license": "Đoạn trích (snippet) từ Wikipedia, CC BY-SA 4.0. Xem provenance của từng mục.",
+  "evidence": [
+    {
+      "phrase": "coyote time",
+      "hits": [
+        {
+          "title": "Glossary of video game terms",
+          "snippet": "attacks in return while in cover although with an accuracy penalty. Coyote time A game mechanic that grants players the ability to jump for a brief period",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glossary of video game terms",
+            "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:28.431Z"
+          }
+        },
+        {
+          "title": "Celeste (video game)",
+          "snippet": "require more precision. Several mechanics contribute to this, including \"coyote time\", which allows players to jump for a small moment after leaving the ground",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Celeste (video game)",
+            "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:28.431Z"
+          }
+        },
+        {
+          "title": "Wile E. Coyote and the Road Runner",
+          "snippet": "winner due to his superior physical stats, arsenal, and \"toonliness.\" \"Coyote time\" is a term used in the video game community to describe a situation in",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Wile E. Coyote and the Road Runner",
+            "url": "https://en.wikipedia.org/wiki/Wile_E._Coyote_and_the_Road_Runner",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:28.431Z"
+          }
+        },
+        {
+          "title": "Audie Award for Best Male Narrator",
+          "snippet": "Brilliance Audio Winner The Breathtaker (2003) Alice Blanchard Peter Coyote Time Warner AudioBooks Finalist The Enemy (2004) Lee Child Dick Hill Brilliance",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Audie Award for Best Male Narrator",
+            "url": "https://en.wikipedia.org/wiki/Audie_Award_for_Best_Male_Narrator",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:28.431Z"
+          }
+        },
+        {
+          "title": "Katana Zero",
+          "snippet": "taking too much time to respond. Stander resolved the problem using \"coyote time\", a trick in game development in which developers provide the player",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Katana Zero",
+            "url": "https://en.wikipedia.org/wiki/Katana_Zero",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:28.431Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "jump buffer",
+      "hits": []
+    },
+    {
+      "phrase": "input buffer",
+      "hits": [
+        {
+          "title": "Data buffer",
+          "snippet": "In computer science, a data buffer (or just buffer) is a region of memory used to store data temporarily while it is being moved from one place to another",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Data buffer",
+            "url": "https://en.wikipedia.org/wiki/Data_buffer",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:30.697Z"
+          }
+        },
+        {
+          "title": "Optimistic decompression",
+          "snippet": "decompression is a digital forensics technique in which each byte of an input buffer is examined for the possibility of compressed data. If data is found",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Optimistic decompression",
+            "url": "https://en.wikipedia.org/wiki/Optimistic_decompression",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:30.697Z"
+          }
+        },
+        {
+          "title": "One-pass algorithm",
+          "snippet": "items in order, without unbounded buffering; it reads a block into an input buffer, processes it, and moves the result into an output buffer for each step",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "One-pass algorithm",
+            "url": "https://en.wikipedia.org/wiki/One-pass_algorithm",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:30.697Z"
+          }
+        },
+        {
+          "title": "Instrumentation amplifier",
+          "snippet": "InAmp) is a precision differential amplifier that has been outfitted with input buffer amplifiers, which eliminate the need for input impedance matching and",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Instrumentation amplifier",
+            "url": "https://en.wikipedia.org/wiki/Instrumentation_amplifier",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:30.697Z"
+          }
+        },
+        {
+          "title": "Windows Console",
+          "snippet": "An instance of a Windows Console has a screen buffer and an input buffer. The input buffer is a queue where events are stored (from keyboard, mouse etc",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Windows Console",
+            "url": "https://en.wikipedia.org/wiki/Windows_Console",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:30.697Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "input buffering",
+      "hits": [
+        {
+          "title": "Head-of-line blocking",
+          "snippet": "output queues. Only switches with input buffering can suffer HOL blocking. With sufficient internal bandwidth, input buffering is unnecessary; all buffering",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Head-of-line blocking",
+            "url": "https://en.wikipedia.org/wiki/Head-of-line_blocking",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:31.709Z"
+          }
+        },
+        {
+          "title": "Preamplifier",
+          "snippet": "Instrumentation amplifier – Precision differential amplifier with input buffering Logarithmic resistor ladder – Configurable attenuation circuit Low-noise",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Preamplifier",
+            "url": "https://en.wikipedia.org/wiki/Preamplifier",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:31.709Z"
+          }
+        },
+        {
+          "title": "Instrumentation amplifier",
+          "snippet": "Precision differential amplifier with input buffering",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Instrumentation amplifier",
+            "url": "https://en.wikipedia.org/wiki/Instrumentation_amplifier",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:31.709Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "variable jump height",
+      "hits": []
+    },
+    {
+      "phrase": "double jump",
+      "hits": [
+        {
+          "title": "Double jump",
+          "snippet": "Look up double jump in Wiktionary, the free dictionary. Double jump may refer to: Double jump (cheerleading), performing the same jump twice in a row",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Double jump",
+            "url": "https://en.wikipedia.org/wiki/Double_jump",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:33.961Z"
+          }
+        },
+        {
+          "title": "Moonsault",
+          "snippet": "the mat. This was popularized by Ricochet. This is a variation of the double jump moonsault where, from a running start, the attacking wrestler jumps to",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Moonsault",
+            "url": "https://en.wikipedia.org/wiki/Moonsault",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:33.961Z"
+          }
+        },
+        {
+          "title": "Cecilia Colledge",
+          "snippet": " Colledge is credited as being the first female skater to perform a double jump, as well as being the inventor of both the camel spin and the layback",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Cecilia Colledge",
+            "url": "https://en.wikipedia.org/wiki/Cecilia_Colledge",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:33.961Z"
+          }
+        },
+        {
+          "title": "List of cheerleading jumps",
+          "snippet": "Jumps are a fundamental part of cheerleading. They are often performed within cheerleading routines to add visual interest, meet a given competition's",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "List of cheerleading jumps",
+            "url": "https://en.wikipedia.org/wiki/List_of_cheerleading_jumps",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:33.961Z"
+          }
+        },
+        {
+          "title": "2011 IFMAR 1:10 Electric Off-Road World Championships",
+          "snippet": "moguls, hump with negative banking, two single jumps, high speed double jump, double jump and a speed bump. \"Schedule | 2011 IFMAR World Championships Electric",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "2011 IFMAR 1:10 Electric Off-Road World Championships",
+            "url": "https://en.wikipedia.org/wiki/2011_IFMAR_1%3A10_Electric_Off-Road_World_Championships",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:33.961Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "wall jump",
+      "hits": [
+        {
+          "title": "Glossary of video game terms",
+          "snippet": "platform games alongside abilities like wall jumping and double jumping. Wall jump A jump performed off of a vertical surface to propel the player higher",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glossary of video game terms",
+            "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:35.040Z"
+          }
+        },
+        {
+          "title": "Fancy Pants (video game series)",
+          "snippet": "the wall jump, the player had to employ the uses of it straight away to avoid an inevitable death from the slowly filling pit of ink. The wall jump became",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Fancy Pants (video game series)",
+            "url": "https://en.wikipedia.org/wiki/Fancy_Pants_(video_game_series)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:35.040Z"
+          }
+        },
+        {
+          "title": "Player character",
+          "snippet": "Micromanagement Quest Raid Special attack Tap Time sink Twitch gameplay Wall jump Behavior Button mashing Camping Challenge run Cheating Wallhacking Circle",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Player character",
+            "url": "https://en.wikipedia.org/wiki/Player_character",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:35.040Z"
+          }
+        },
+        {
+          "title": "Non-player character",
+          "snippet": "Micromanagement Quest Raid Special attack Tap Time sink Twitch gameplay Wall jump Behavior Button mashing Camping Challenge run Cheating Wallhacking Circle",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Non-player character",
+            "url": "https://en.wikipedia.org/wiki/Non-player_character",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:35.040Z"
+          }
+        },
+        {
+          "title": "Maverick Hunter",
+          "snippet": "exploit weaknesses in certain enemies. Platform elements such as his wall jump from the Mega Man X games would have been \"re-imagined in new ways.\" The",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Maverick Hunter",
+            "url": "https://en.wikipedia.org/wiki/Maverick_Hunter",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:35.040Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "wall slide",
+      "hits": [
+        {
+          "title": "161st Street–Yankee Stadium station",
+          "snippet": "called Wall-Slide by Vito Acconci, which consists of sections of the station walls \"sliding\" out of place, sometimes out of the station. Wall-Slide forms",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "161st Street–Yankee Stadium station",
+            "url": "https://en.wikipedia.org/wiki/161st_Street%E2%80%93Yankee_Stadium_station",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:36.164Z"
+          }
+        },
+        {
+          "title": "ICIUM",
+          "snippet": "were: Great Wall of China slide. The biggest snow building, the Great Wall slide was 15 metres (49 ft) high and 80 metres (260 ft) long. More than 5,000",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "ICIUM",
+            "url": "https://en.wikipedia.org/wiki/ICIUM",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:36.164Z"
+          }
+        },
+        {
+          "title": "Water slide",
+          "snippet": "their tube to the next riders. A variation of the half-pipe called a wall slide typically has a steep enclosed section that exits to a wider upward-rising",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Water slide",
+            "url": "https://en.wikipedia.org/wiki/Water_slide",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:36.164Z"
+          }
+        },
+        {
+          "title": "Aquatica (water parks)",
+          "snippet": "spring 2018. KareKare Curl (2019) - A Proslide Technology TornadoWAVE 60 wall slide, which propels riders up a curved wall. (2 riders required). Opened in",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Aquatica (water parks)",
+            "url": "https://en.wikipedia.org/wiki/Aquatica_(water_parks)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:36.164Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "air control",
+      "hits": [
+        {
+          "title": "552nd Air Control Wing",
+          "snippet": "The 552d Air Control Wing is an operational wing of the United States Air Force. It has been based at Tinker Air Force Base, Oklahoma, since July 1976",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "552nd Air Control Wing",
+            "url": "https://en.wikipedia.org/wiki/552nd_Air_Control_Wing",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:37.276Z"
+          }
+        },
+        {
+          "title": "461st Air Control Wing",
+          "snippet": "The 461st Air Control Wing is an air battle management wing of the United States Air Force. It is assigned to Air Combat Command's Fifteenth Air Force",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "461st Air Control Wing",
+            "url": "https://en.wikipedia.org/wiki/461st_Air_Control_Wing",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:37.276Z"
+          }
+        },
+        {
+          "title": "Forward air control",
+          "snippet": "Forward air control is the provision of guidance to close air support (CAS) aircraft intended to ensure that their attack hits the intended target and",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Forward air control",
+            "url": "https://en.wikipedia.org/wiki/Forward_air_control",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:37.276Z"
+          }
+        },
+        {
+          "title": "116th Air Control Squadron",
+          "snippet": "The 116th Air Control Squadron is a United States Air Force squadron located at Camp Rilea Armed Forces Training Center near Warrenton/Astoria, Oregon",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "116th Air Control Squadron",
+            "url": "https://en.wikipedia.org/wiki/116th_Air_Control_Squadron",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:37.276Z"
+          }
+        },
+        {
+          "title": "141st Air Control Squadron",
+          "snippet": "The 141st Air Control Squadron is a unit of the Puerto Rico Air National Guard. It is a mobile radar command, control and communications element of the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "141st Air Control Squadron",
+            "url": "https://en.wikipedia.org/wiki/141st_Air_Control_Squadron",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:37.276Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "air dash",
+      "hits": [
+        {
+          "title": "North Cariboo Air",
+          "snippet": "North Cariboo Air North Cariboo Air Dash 8 IATA ICAO Call sign - NCB NORTH CARIBOU Founded 1957 AOC # Canada: 1444 United States: NCBF667G Operating bases",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "North Cariboo Air",
+            "url": "https://en.wikipedia.org/wiki/North_Cariboo_Air",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:38.362Z"
+          }
+        },
+        {
+          "title": "Central Mountain Air",
+          "snippet": "A Central Mountain Air Dash 8-300 at Lourdes-de-Blanc-Sablon Airport",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Central Mountain Air",
+            "url": "https://en.wikipedia.org/wiki/Central_Mountain_Air",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:38.362Z"
+          }
+        },
+        {
+          "title": "Contact Air",
+          "snippet": "which was carried out under the Lufthansa CityLine brand using a Contact Air Dash 8-300 (registered D-BEAT), crashed 1,800 metres (5,900 ft) short of the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Contact Air",
+            "url": "https://en.wikipedia.org/wiki/Contact_Air",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:38.362Z"
+          }
+        },
+        {
+          "title": "Pangborn Memorial Airport",
+          "snippet": "View of the terminal from a Horizon Air Dash 8-400",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Pangborn Memorial Airport",
+            "url": "https://en.wikipedia.org/wiki/Pangborn_Memorial_Airport",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:38.362Z"
+          }
+        },
+        {
+          "title": "Newmans Air",
+          "snippet": "Newmans Air Newmans Air Dash-7 at Christchurch Airport, 1984 IATA ICAO Call sign ZQ NZA ANZA Founded 1 June 1984 (1984-06-01) Commenced operations",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Newmans Air",
+            "url": "https://en.wikipedia.org/wiki/Newmans_Air",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:38.362Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "dash",
+      "hits": [
+        {
+          "title": "Dash",
+          "snippet": "The dash is a punctuation mark consisting of a long horizontal line. It is similar in appearance to the hyphen but is longer and sometimes higher from",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Dash",
+            "url": "https://en.wikipedia.org/wiki/Dash",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:39.591Z"
+          }
+        },
+        {
+          "title": "De Havilland Canada Dash 8",
+          "snippet": "The De Havilland Canada DHC-8, commonly known as the Dash 8, is a series of turboprop-powered regional airliners, introduced by de Havilland Canada (DHC)",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "De Havilland Canada Dash 8",
+            "url": "https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:39.591Z"
+          }
+        },
+        {
+          "title": "100 metres",
+          "snippet": "100-meter dash, is a sprint race in track and field competitions. The shortest common outdoor running distance, the 100-metre (109.36 yd) dash is one of",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "100 metres",
+            "url": "https://en.wikipedia.org/wiki/100_metres",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:39.591Z"
+          }
+        },
+        {
+          "title": "Stacey Dash",
+          "snippet": "Stacey Lauretta Dash (born January 20, 1967) is an American actress. Dash played Dionne Marie Davenport in the 1995 feature film Clueless and its television",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Stacey Dash",
+            "url": "https://en.wikipedia.org/wiki/Stacey_Dash",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:39.591Z"
+          }
+        },
+        {
+          "title": "40-yard dash",
+          "snippet": "The 40-yard dash is a sprint covering 40 yards (36.576 m). It is primarily run to evaluate the speed and acceleration of American football players by scouts",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "40-yard dash",
+            "url": "https://en.wikipedia.org/wiki/40-yard_dash",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:39.591Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "ledge grab",
+      "hits": [
+        {
+          "title": "Jigglypuff",
+          "snippet": "2023-10-18. Retrieved 2024-03-09. Good, Owen S. (July 24, 2019). \"Jigglypuff's ledge-grab defense prompts new Smash tournament rule\". Polygon. Archived from the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Jigglypuff",
+            "url": "https://en.wikipedia.org/wiki/Jigglypuff",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:40.616Z"
+          }
+        },
+        {
+          "title": "Consortium: The Tower",
+          "snippet": "situation gone wrong. The game follows Doom (2016) in using a dynamic ledge-grab system, that allows the player to climb onto surfaces if a jump or flight",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Consortium: The Tower",
+            "url": "https://en.wikipedia.org/wiki/Consortium%3A_The_Tower",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:40.616Z"
+          }
+        },
+        {
+          "title": "Pseudoregalia",
+          "snippet": "jumping. Sybil begins with a sword called the Dream Breaker, a jump, a ledge grab and a slide; abilities found in the castle add a slide jump, a wall kick",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Pseudoregalia",
+            "url": "https://en.wikipedia.org/wiki/Pseudoregalia",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:40.616Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "one-way platform",
+      "hits": []
+    },
+    {
+      "phrase": "moving platform",
+      "hits": [
+        {
+          "title": "Gyro tower",
+          "snippet": "panoramic tower, is a revolving observation tower with a vertically moving platform. A gyro tower's observation deck is not simply raised to provide its",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Gyro tower",
+            "url": "https://en.wikipedia.org/wiki/Gyro_tower",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:42.868Z"
+          }
+        },
+        {
+          "title": "TOPIO Dio",
+          "snippet": "manufactured by Vietnam-based company, Tosy. TOPIO Dio has a 3-wheel moving platform, 28 degrees of freedom and is operated remotely with a built-in camera",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "TOPIO Dio",
+            "url": "https://en.wikipedia.org/wiki/TOPIO_Dio",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:42.868Z"
+          }
+        },
+        {
+          "title": "Platform gap",
+          "snippet": "A platform gap (also known technically as the platform train interface or PTI in some countries) is the space between a train car (or other mass transit",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Platform gap",
+            "url": "https://en.wikipedia.org/wiki/Platform_gap",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:42.868Z"
+          }
+        },
+        {
+          "title": "Broken escalator phenomenon",
+          "snippet": "that this effect causes people to step inappropriately fast onto a moving platform that is no longer moving, even when this is obvious to the participant",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Broken escalator phenomenon",
+            "url": "https://en.wikipedia.org/wiki/Broken_escalator_phenomenon",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:42.868Z"
+          }
+        },
+        {
+          "title": "Treadmill",
+          "snippet": "place. Rather than the user powering a mill, the device provides a moving platform with a wide conveyor belt driven by an electric motor or a flywheel",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Treadmill",
+            "url": "https://en.wikipedia.org/wiki/Treadmill",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:42.868Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "fast fall",
+      "hits": [
+        {
+          "title": "F.C. Famalicão",
+          "snippet": "1978–79, and four consecutively from 1990 to 1994. The 2000s brought a fast fall with the club dropping as far as the regional championships. Having fallen",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "F.C. Famalicão",
+            "url": "https://en.wikipedia.org/wiki/F.C._Famalic%C3%A3o",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:43.994Z"
+          }
+        },
+        {
+          "title": "Function generator",
+          "snippet": "diode changes the polarity of the resulting sawtooth, i.e. slow rise and fast fall, or fast rise and slow fall. A 50% duty cycle square wave is easily obtained",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Function generator",
+            "url": "https://en.wikipedia.org/wiki/Function_generator",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:43.994Z"
+          }
+        },
+        {
+          "title": "2000 Ole Miss Rebels football team",
+          "snippet": "2000. Retrieved October 20, 2024 – via Newspapers.com. \"Rebels start fast, fall 32–14\". The Clarion-Ledger. November 19, 2000. Retrieved October 20, 2024",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "2000 Ole Miss Rebels football team",
+            "url": "https://en.wikipedia.org/wiki/2000_Ole_Miss_Rebels_football_team",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:43.994Z"
+          }
+        },
+        {
+          "title": "Udhaya (film)",
+          "snippet": "the original on 23 January 2005. Retrieved 16 October 2023. \"\"We Rise fast, fall fast\": Jyothika\". Cinematoday2.itgo.com. Archived from the original on",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Udhaya (film)",
+            "url": "https://en.wikipedia.org/wiki/Udhaya_(film)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:43.994Z"
+          }
+        },
+        {
+          "title": "2000 Georgia Bulldogs football team",
+          "snippet": "2000. Retrieved October 20, 2024 – via Newspapers.com. \"Rebels start fast, fall 32–14\". The Clarion-Ledger. November 19, 2000. Retrieved October 20, 2024",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "2000 Georgia Bulldogs football team",
+            "url": "https://en.wikipedia.org/wiki/2000_Georgia_Bulldogs_football_team",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:43.994Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "terminal velocity",
+      "hits": [
+        {
+          "title": "Terminal velocity",
+          "snippet": "Terminal velocity is the maximum speed attainable by an object as it falls through a fluid (air is the most common example). It is reached when the sum",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Terminal velocity",
+            "url": "https://en.wikipedia.org/wiki/Terminal_velocity",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:44.993Z"
+          }
+        },
+        {
+          "title": "Terminal Velocity (video game)",
+          "snippet": "Terminal Velocity is a 1995 shooter video game originally developed by Terminal Reality and published by 3D Realms for MS-DOS and Windows 95, and MacSoft",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Terminal Velocity (video game)",
+            "url": "https://en.wikipedia.org/wiki/Terminal_Velocity_(video_game)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:44.993Z"
+          }
+        },
+        {
+          "title": "Terminal Velocity (film)",
+          "snippet": "Terminal Velocity is a 1994 American action film directed by Deran Sarafian, written by David Twohy, and starring Charlie Sheen, Nastassja Kinski, James",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Terminal Velocity (film)",
+            "url": "https://en.wikipedia.org/wiki/Terminal_Velocity_(film)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:44.993Z"
+          }
+        },
+        {
+          "title": "Terminal velocity (disambiguation)",
+          "snippet": "Look up terminal velocity in Wiktionary, the free dictionary. Terminal velocity is the speed at which an object falling through an atmosphere ceases to",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Terminal velocity (disambiguation)",
+            "url": "https://en.wikipedia.org/wiki/Terminal_velocity_(disambiguation)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:44.993Z"
+          }
+        },
+        {
+          "title": "Terminal Reality",
+          "snippet": "Combs' home. During that time it was developing its first release, Terminal Velocity, and pulled together $120,000, received advances on the game and were",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Terminal Reality",
+            "url": "https://en.wikipedia.org/wiki/Terminal_Reality",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:44.993Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "game feel",
+      "hits": [
+        {
+          "title": "Game feel",
+          "snippet": "Game feel is the intangible, tactile sensation experienced when interacting with video games. The term has no agreed upon definition. Game designer Steve",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Game feel",
+            "url": "https://en.wikipedia.org/wiki/Game_feel",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:46.144Z"
+          }
+        },
+        {
+          "title": "Hourglass (Fayray album)",
+          "snippet": "\"Saisho de Saigo no Koi\" served as image song for the movie anime \"Mind Game\".\"feel\" used as insert song in the Kansai TV/Fuji TV drama \"At Home Dad Special\"",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Hourglass (Fayray album)",
+            "url": "https://en.wikipedia.org/wiki/Hourglass_(Fayray_album)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:46.144Z"
+          }
+        },
+        {
+          "title": "Broken Sword: The Sleeping Dragon",
+          "snippet": "of unlimited energy. The idea was first discussed in 2000. To make the game feel like a film, Revolution brought in a cinematic consultant, Bob Keen, who",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Broken Sword: The Sleeping Dragon",
+            "url": "https://en.wikipedia.org/wiki/Broken_Sword%3A_The_Sleeping_Dragon",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:46.144Z"
+          }
+        },
+        {
+          "title": "Master of Monsters",
+          "snippet": "PlayStation version titled Disciples of Gaia with a Japanese role-playing game feel. Master of Monsters: Disciples of Gaia was released in 1998. Gameplay",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Master of Monsters",
+            "url": "https://en.wikipedia.org/wiki/Master_of_Monsters",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:46.144Z"
+          }
+        },
+        {
+          "title": "Pac-Man Championship Edition",
+          "snippet": "react to the game's new features and ideas. It was chosen to make the game feel like an arcade game, due to it being released for the Xbox Live Arcade",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Pac-Man Championship Edition",
+            "url": "https://en.wikipedia.org/wiki/Pac-Man_Championship_Edition",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:46.144Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "juiciness",
+      "hits": [
+        {
+          "title": "Juicy",
+          "snippet": "Look up juicy in Wiktionary, the free dictionary. Juicy, meaning to contain juice, may refer to: Juicy J (born 1975), American rapper Joe Giudice, nicknamed",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Juicy",
+            "url": "https://en.wikipedia.org/wiki/Juicy",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:47.218Z"
+          }
+        },
+        {
+          "title": "Birgit Bonnier",
+          "snippet": "whitish green and flushed or with striped with orange red. Fruit is low in juiciness making it more recommended for a dessert apple. This cultivar was named",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Birgit Bonnier",
+            "url": "https://en.wikipedia.org/wiki/Birgit_Bonnier",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:47.218Z"
+          }
+        },
+        {
+          "title": "Campari tomato",
+          "snippet": "Campari is a type of hybrid tomato noted for its juiciness, high sugar level, low acidity, and lack of mealiness. Camparis are deep red and larger than",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Campari tomato",
+            "url": "https://en.wikipedia.org/wiki/Campari_tomato",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:47.218Z"
+          }
+        },
+        {
+          "title": "Sač",
+          "snippet": "are placed. Dishes prepared in a sač are evenly cooked, retain their juiciness, and are praised for their rich flavour. Sač can also refer to a dish",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Sač",
+            "url": "https://en.wikipedia.org/wiki/Sa%C4%8D",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:47.218Z"
+          }
+        },
+        {
+          "title": "Bundle theory",
+          "snippet": "properties inhere. For example, redness and juiciness are found on top of the table because redness and juiciness inhere in an apple, making the apple red",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bundle theory",
+            "url": "https://en.wikipedia.org/wiki/Bundle_theory",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:47.218Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "hitstop",
+      "hits": []
+    },
+    {
+      "phrase": "hit stop",
+      "hits": [
+        {
+          "title": "Daniel Merriweather",
+          "snippet": "working in the United Kingdom including lead vocals on 2007 Ronson's hit \"Stop Me\", a cover version of \"Stop Me If You Think You've Heard This One Before\"",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Daniel Merriweather",
+            "url": "https://en.wikipedia.org/wiki/Daniel_Merriweather",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:49.525Z"
+          }
+        },
+        {
+          "title": "Give Me the Reason (Luther Vandross album)",
+          "snippet": "Awards. The album also includes Vandross' first Billboard top-20 pop hit, \"Stop to Love.\" It also marked a svelte, thinner Vandross due to a weight loss",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Give Me the Reason (Luther Vandross album)",
+            "url": "https://en.wikipedia.org/wiki/Give_Me_the_Reason_(Luther_Vandross_album)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:49.525Z"
+          }
+        },
+        {
+          "title": "Willie Denson",
+          "snippet": "Dixon five songs for the Shirelles, including \"Mama Said,\" a number 4 hit, \"Stop the Music,\" \"The Things I Want to Hear (Pretty Words),\" \"Love Is a Swingin'",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Willie Denson",
+            "url": "https://en.wikipedia.org/wiki/Willie_Denson",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:49.525Z"
+          }
+        },
+        {
+          "title": "Don't Let Go (David Sneddon song)",
+          "snippet": "It was the second single and follow up to Sneddon's debut number-one hit, \"Stop Living the Lie\". The song was included on Sneddon's debut album, Seven",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Don't Let Go (David Sneddon song)",
+            "url": "https://en.wikipedia.org/wiki/Don't_Let_Go_(David_Sneddon_song)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:49.525Z"
+          }
+        },
+        {
+          "title": "Klique",
+          "snippet": "US Billboard Hot 100 chart was a cover version of Jackie Wilson's 1960 hit, \"Stop Doggin' Me Around,\" which reached #50 on the Hot 100 and #2 on the US",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Klique",
+            "url": "https://en.wikipedia.org/wiki/Klique",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:49.525Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "hitlag",
+      "hits": [
+        {
+          "title": "Super Smash Flash",
+          "snippet": "the original game such as attacks hitting once per frame, activating no hitlag, characters become unable to hold onto ledges, etc.) can be applied to matches",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Super Smash Flash",
+            "url": "https://en.wikipedia.org/wiki/Super_Smash_Flash",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:50.549Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "hitstun",
+      "hits": [
+        {
+          "title": "Higurashi Daybreak",
+          "snippet": "playstyle on a more brutal and burst damage output at the expense of the hitstun, swapped with some knockback effect and recoil on herself. The projectiles",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Higurashi Daybreak",
+            "url": "https://en.wikipedia.org/wiki/Higurashi_Daybreak",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:51.675Z"
+          }
+        },
+        {
+          "title": "Touhou Hisoutensoku",
+          "snippet": "oscillate. Typhoon 台風 Iku Nagae Characters gain superarmor and will not enter hitstun, and also lose the ability to block. Aurora 極光 Tenshi Hinanai Cause a random",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Touhou Hisoutensoku",
+            "url": "https://en.wikipedia.org/wiki/Touhou_Hisoutensoku",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:51.675Z"
+          }
+        },
+        {
+          "title": "Super Smash Bros.",
+          "snippet": "of just \"side\". When characters are hit by attacks, they undergo brief hitstun that leaves them vulnerable to further attacks and combos. Players can",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Super Smash Bros.",
+            "url": "https://en.wikipedia.org/wiki/Super_Smash_Bros.",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:51.675Z"
+          }
+        },
+        {
+          "title": "Glossary of video game terms",
+          "snippet": "contrast to physics-based projectiles which have noticeable travel time. Hitstun In fighting games, a short period of time during which one character is",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glossary of video game terms",
+            "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:51.675Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "screen shake",
+      "hits": [
+        {
+          "title": "Joint Threat Research Intelligence Group",
+          "snippet": "\"encrypt itself, delete all emails, encrypt all files, [and] make [the] screen shake\" when sent to adversaries. The virus can also block a user from logging",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Joint Threat Research Intelligence Group",
+            "url": "https://en.wikipedia.org/wiki/Joint_Threat_Research_Intelligence_Group",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:52.802Z"
+          }
+        },
+        {
+          "title": "Michael Portillo",
+          "snippet": "Times. Retrieved 16 October 2022. \"GB News hires Michael Portillo in on-screen shake-up as early investor quits channel\". i. 18 August 2022. Portillo's Andalucia",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Michael Portillo",
+            "url": "https://en.wikipedia.org/wiki/Michael_Portillo",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:52.802Z"
+          }
+        },
+        {
+          "title": "Game feel",
+          "snippet": "object's physical properties and movement. These effects can include screen shake, changes in view angle, motion blur, and slow motion. Because the camera",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Game feel",
+            "url": "https://en.wikipedia.org/wiki/Game_feel",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:52.802Z"
+          }
+        },
+        {
+          "title": "Glitch (Minnesota company)",
+          "snippet": "disable things such as background animations, controller vibrations, and screen shake. HyperDot was nominated for the Innovation in Accessibility awards at",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glitch (Minnesota company)",
+            "url": "https://en.wikipedia.org/wiki/Glitch_(Minnesota_company)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:52.802Z"
+          }
+        },
+        {
+          "title": "GB News",
+          "snippet": "Butterworth, Benjamin (18 August 2022). \"GB News hires Michael Portillo in on-screen shake-up as it receives millions in new investment\". inews.co.uk. Archived",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "GB News",
+            "url": "https://en.wikipedia.org/wiki/GB_News",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:52.802Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "camera shake",
+      "hits": [
+        {
+          "title": "Image stabilization",
+          "snippet": " camera shake is a particular problem at slow shutter speeds or with long focal length lenses (telephoto or zoom). With video cameras, camera shake causes",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Image stabilization",
+            "url": "https://en.wikipedia.org/wiki/Image_stabilization",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:53.894Z"
+          }
+        },
+        {
+          "title": "Fireworks photography",
+          "snippet": "movements will result in notable camera shake. The most common and effective equipment used to prevent camera shake for long image exposures are a good",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Fireworks photography",
+            "url": "https://en.wikipedia.org/wiki/Fireworks_photography",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:53.894Z"
+          }
+        },
+        {
+          "title": "Self-timer",
+          "snippet": "and 10 or more seconds delay. The self-timer is also used to reduce camera shake when taking photographs in low light or with long (telephoto) lenses",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Self-timer",
+            "url": "https://en.wikipedia.org/wiki/Self-timer",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:53.894Z"
+          }
+        },
+        {
+          "title": "Panasonic Lumix DMC-LZ2",
+          "snippet": "the LZ3. The camera has optical image stabilization, which alleviates camera shake problems. The camera lacks manual control over shutter speed and aperture",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Panasonic Lumix DMC-LZ2",
+            "url": "https://en.wikipedia.org/wiki/Panasonic_Lumix_DMC-LZ2",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:53.894Z"
+          }
+        },
+        {
+          "title": "Nikon AF-S DX Nikkor 18-140mm f/3.5-5.6G ED VR",
+          "snippet": "digital SLR cameras. The lens includes vibration reduction to counter camera shake. It uses an extra-low dispersion glass element to minimize chromatic",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Nikon AF-S DX Nikkor 18-140mm f/3.5-5.6G ED VR",
+            "url": "https://en.wikipedia.org/wiki/Nikon_AF-S_DX_Nikkor_18-140mm_f%2F3.5-5.6G_ED_VR",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:53.894Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "invincibility frames",
+      "hits": [
+        {
+          "title": "IFrame",
+          "snippet": "video compression \"I-Frames\", shorthand for the video game term invincibility frames iFrame (video format), a digital video format developed by Apple",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "IFrame",
+            "url": "https://en.wikipedia.org/wiki/IFrame",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:55.010Z"
+          }
+        },
+        {
+          "title": "Glossary of video game terms",
+          "snippet": "automatically. Invincibility Invincibility frames A brief period of time where a player cannot take damage from attacks. Invincibility frames are most commonly triggered",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glossary of video game terms",
+            "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:55.010Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "i-frames",
+      "hits": [
+        {
+          "title": "Video compression picture types",
+          "snippet": "algorithms are I, P and B. They are different in the following characteristics: I‑frames are the least compressible but don't require other video frames to decode",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Video compression picture types",
+            "url": "https://en.wikipedia.org/wiki/Video_compression_picture_types",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:56.111Z"
+          }
+        },
+        {
+          "title": "Lapped transform",
+          "snippet": "and various other applications. They are used in video coding for coding I-frames in VC-1 and for image coding in the JPEG XR format. More recently, a form",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Lapped transform",
+            "url": "https://en.wikipedia.org/wiki/Lapped_transform",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:56.111Z"
+          }
+        },
+        {
+          "title": "LAPB",
+          "snippet": "determined to be the primary, and the responding station is the secondary. I-Frames (Information frames): Carries upper-layer information and some control",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "LAPB",
+            "url": "https://en.wikipedia.org/wiki/LAPB",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:56.111Z"
+          }
+        },
+        {
+          "title": "H.262/MPEG-2 Part 2",
+          "snippet": "MPEG-2 includes three basic types of coded frames: intra-coded frames (I-frames), predictive-coded frames (P-frames), and bidirectionally-predictive-coded",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "H.262/MPEG-2 Part 2",
+            "url": "https://en.wikipedia.org/wiki/H.262%2FMPEG-2_Part_2",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:56.111Z"
+          }
+        },
+        {
+          "title": "SMPTE 356M",
+          "snippet": "professional video format, it is composed of MPEG-2 video composed of only I-frames and using 4:2:2 chroma subsampling. 8 channel AES3 audio streams are also",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "SMPTE 356M",
+            "url": "https://en.wikipedia.org/wiki/SMPTE_356M",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:56.111Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "knockback",
+      "hits": [
+        {
+          "title": "Harry Potter video games",
+          "snippet": "are unique to the video games (such as \"Flipendo\", described as the \"knockback jinx\", an attacking spell, used to push objects, or \"Spongify\", to make",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Harry Potter video games",
+            "url": "https://en.wikipedia.org/wiki/Harry_Potter_video_games",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:57.192Z"
+          }
+        },
+        {
+          "title": "Rocket jumping",
+          "snippet": "known as blast jumping or explosive jumping) is a technique of using the knockback of an explosive weapon, most often a rocket launcher, to launch the shooter",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Rocket jumping",
+            "url": "https://en.wikipedia.org/wiki/Rocket_jumping",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:57.192Z"
+          }
+        },
+        {
+          "title": "Stopping power",
+          "snippet": "momentum that no \"knockback\" could ever exceed the recoil felt by the shooter, and therefore has no use as a weapon. The myth of \"knockback\" has been spread",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Stopping power",
+            "url": "https://en.wikipedia.org/wiki/Stopping_power",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:57.192Z"
+          }
+        },
+        {
+          "title": "Brian Phelan",
+          "snippet": "(1961) and The Soldier's Tale (1964), while his screenwriting included The Knockback (two parts, 1985), and The Treaty (1991). Phelan was born in Dublin, Ireland",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Brian Phelan",
+            "url": "https://en.wikipedia.org/wiki/Brian_Phelan",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:57.192Z"
+          }
+        },
+        {
+          "title": "Coin flipping",
+          "snippet": "bubblejet and knockback, respectively. Alice privately decides to call \"tails\" on the coin flip. Bob sends Alice his chosen word knockback. Alice computes",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Coin flipping",
+            "url": "https://en.wikipedia.org/wiki/Coin_flipping",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:57.192Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "hitbox",
+      "hits": [
+        {
+          "title": "Hitbox (service)",
+          "snippet": "Hitbox was a live-streaming esports video game website launched in October 2013. It was a competitor to Twitch. It was acquired by Azubu, and then became",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Hitbox (service)",
+            "url": "https://en.wikipedia.org/wiki/Hitbox_(service)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:58.434Z"
+          }
+        },
+        {
+          "title": "Collision detection",
+          "snippet": "instead. Players may use the term \"hitbox\" to refer to these types of interactions regardless. A hurtbox is a hitbox used to detect incoming sources of",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Collision detection",
+            "url": "https://en.wikipedia.org/wiki/Collision_detection",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:58.434Z"
+          }
+        },
+        {
+          "title": "Azubu",
+          "snippet": "new eSports platform. On May 9, 2017, Hitbox shut down, with the new release of the Azubu team and the Hitbox team's new platform Smashcast. Azubu allegedly",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Azubu",
+            "url": "https://en.wikipedia.org/wiki/Azubu",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:58.434Z"
+          }
+        },
+        {
+          "title": "Dustforce",
+          "snippet": "Dustforce is a platform video game developed by Hitbox Team. The game was released in 2012 for Microsoft Windows via Steam in January, and Mac OS X through",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Dustforce",
+            "url": "https://en.wikipedia.org/wiki/Dustforce",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:58.434Z"
+          }
+        },
+        {
+          "title": "Hitbox (disambiguation)",
+          "snippet": "Hitbox may refer to: Hitbox, virtual collision detection tool Hitbox (web analytics), web analytics software Hitbox.tv, defunct video streaming service",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Hitbox (disambiguation)",
+            "url": "https://en.wikipedia.org/wiki/Hitbox_(disambiguation)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:58.434Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "hurtbox",
+      "hits": [
+        {
+          "title": "Disciple Records",
+          "snippet": "Stevenson FuntCase Ganon Graphyt Griefer Habstrakt HelaSex Hi I'm Ghost Hol! Hurtbox Hydraulix Infekt Jeanie Jvst Say Yes Kompany Kozmoz Layz Leotrix London",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Disciple Records",
+            "url": "https://en.wikipedia.org/wiki/Disciple_Records",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:59.868Z"
+          }
+        },
+        {
+          "title": "Collision detection",
+          "snippet": "the term \"hitbox\" to refer to these types of interactions regardless. A hurtbox is a hitbox used to detect incoming sources of damage. In this context",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Collision detection",
+            "url": "https://en.wikipedia.org/wiki/Collision_detection",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:59.868Z"
+          }
+        },
+        {
+          "title": "Glossary of video game terms",
+          "snippet": "Hub An area in a video game from which individual levels are accessed. Hurtbox The area describing precisely where the game will register any hits on",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glossary of video game terms",
+            "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:49:59.868Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "input lag",
+      "hits": [
+        {
+          "title": "Lag (computing)",
+          "snippet": " lower ping can result in faster Internet download and upload rates. Input-lag or input latency is the lag produced by the input device, such as a mouse",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Lag (computing)",
+            "url": "https://en.wikipedia.org/wiki/Lag_(computing)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:00.516Z"
+          }
+        },
+        {
+          "title": "Display lag",
+          "snippet": "the Video Signal Input Lag Tester. Despite its name, the device cannot independently measure input lag. It can only measure input lag and response time",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Display lag",
+            "url": "https://en.wikipedia.org/wiki/Display_lag",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:00.516Z"
+          }
+        },
+        {
+          "title": "Screen tearing",
+          "snippet": "frame is requested. However, because vertical synchronization causes input lag, it interferes with the interactive nature of games, and particularly",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Screen tearing",
+            "url": "https://en.wikipedia.org/wiki/Screen_tearing",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:00.516Z"
+          }
+        },
+        {
+          "title": "LiquidSky",
+          "snippet": "latency and input lag, particularly OnLive. Ian stated that his goal when founding LiquidSky was to offer a service with minimal latency and input lag, thus",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "LiquidSky",
+            "url": "https://en.wikipedia.org/wiki/LiquidSky",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:00.516Z"
+          }
+        },
+        {
+          "title": "Asynchronous reprojection",
+          "snippet": "keep up with the headset's target framerate, and to reduce perceived input lag at all times regardless of internal framerate. Reprojection involves the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Asynchronous reprojection",
+            "url": "https://en.wikipedia.org/wiki/Asynchronous_reprojection",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:00.516Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "frame rate",
+      "hits": [
+        {
+          "title": "Frame rate",
+          "snippet": "Frame rate, commonly expressed in frames per second (frame/s or FPS), is the frequency (rate) at which consecutive images (frames) are captured or displayed",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Frame rate",
+            "url": "https://en.wikipedia.org/wiki/Frame_rate",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:01.638Z"
+          }
+        },
+        {
+          "title": "High frame rate",
+          "snippet": "technology—either film or video—high frame rate (HFR) refers to higher frame rates than typical prior practice. The frame rate for motion picture film cameras",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "High frame rate",
+            "url": "https://en.wikipedia.org/wiki/High_frame_rate",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:01.638Z"
+          }
+        },
+        {
+          "title": "Film frame",
+          "snippet": "said to last six frames, the actual duration of which depends on the frame rate of the system, which varies according to the video or film standard in",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Film frame",
+            "url": "https://en.wikipedia.org/wiki/Film_frame",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:01.638Z"
+          }
+        },
+        {
+          "title": "Fillrate",
+          "snippet": "extremely complex (many pixels have to be drawn for each scene), the frame rate for the sequence may drop. When designing graphics intensive applications",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Fillrate",
+            "url": "https://en.wikipedia.org/wiki/Fillrate",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:01.638Z"
+          }
+        },
+        {
+          "title": "Video",
+          "snippet": "at a slower frame rate of 24 frames per second, which slightly complicates the process of transferring film to video. The minimum frame rate to achieve",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Video",
+            "url": "https://en.wikipedia.org/wiki/Video",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:01.638Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "frame data",
+      "hits": [
+        {
+          "title": "Frame (artificial intelligence)",
+          "snippet": "Frames are an artificial intelligence data structure used to divide knowledge into substructures by representing \"stereotyped situations\". They were proposed",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Frame (artificial intelligence)",
+            "url": "https://en.wikipedia.org/wiki/Frame_(artificial_intelligence)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:02.775Z"
+          }
+        },
+        {
+          "title": "Maestro (software)",
+          "snippet": "be manipulated individually if needed. The frame data window is located below the database. The frame data gives information on the rover position, site",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Maestro (software)",
+            "url": "https://en.wikipedia.org/wiki/Maestro_(software)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:02.775Z"
+          }
+        },
+        {
+          "title": "Ethernet frame",
+          "snippet": "addresses, that identifies an upper layer protocol encapsulated by the frame data. Most notably, an EtherType value of 0x0800 indicates that the frame contains",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Ethernet frame",
+            "url": "https://en.wikipedia.org/wiki/Ethernet_frame",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:02.775Z"
+          }
+        },
+        {
+          "title": "Bias frame",
+          "snippet": "the advantage of drastically reducing the time needed to obtain dark-frame data for dark frame subtraction. Flat-field correction Dark-frame subtraction",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bias frame",
+            "url": "https://en.wikipedia.org/wiki/Bias_frame",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:02.775Z"
+          }
+        },
+        {
+          "title": "Mew2King",
+          "snippet": "methodical and logical style of play, as well as his detailed knowledge of frame data in Melee, earning him the nickname The Robot. He is known to play Melee",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Mew2King",
+            "url": "https://en.wikipedia.org/wiki/Mew2King",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:02.775Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "startup frames",
+      "hits": []
+    },
+    {
+      "phrase": "recovery frames",
+      "hits": [
+        {
+          "title": "Hadouken",
+          "snippet": "used; these will affect its speed, damage caused on impact, amount of recovery frames and sometimes its range. The Hadouken itself has many variations depending",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Hadouken",
+            "url": "https://en.wikipedia.org/wiki/Hadouken",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:04.976Z"
+          }
+        },
+        {
+          "title": "Garou: Mark of the Wolves",
+          "snippet": "Fatal Fury, but because the Real Bout series was predicated on longer recovery frames on hit and block, it was not something Oda was able to realize until",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Garou: Mark of the Wolves",
+            "url": "https://en.wikipedia.org/wiki/Garou%3A_Mark_of_the_Wolves",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:04.976Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "animation canceling",
+      "hits": []
+    },
+    {
+      "phrase": "animation cancelling",
+      "hits": []
+    },
+    {
+      "phrase": "telegraphing",
+      "hits": [
+        {
+          "title": "Telegraphing (entertainment)",
+          "snippet": "Telegraphing, in the creation or performance of creative works, is conveying information to the audience through acting or nonverbal clues, providing a",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Telegraphing (entertainment)",
+            "url": "https://en.wikipedia.org/wiki/Telegraphing_(entertainment)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:08.364Z"
+          }
+        },
+        {
+          "title": "Telegraphing (sports)",
+          "snippet": "would be telegraphing. A rugby team betraying its line-out plays by using an easily decoded line-out code is not telegraphing. While telegraphing is a hazard",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Telegraphing (sports)",
+            "url": "https://en.wikipedia.org/wiki/Telegraphing_(sports)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:08.364Z"
+          }
+        },
+        {
+          "title": "Telegraph (disambiguation)",
+          "snippet": "Look up telegraph, telegrafy, telegraph office, telegraphic, or telegraphing in Wiktionary, the free dictionary. Telegraph is any apparatus or process",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Telegraph (disambiguation)",
+            "url": "https://en.wikipedia.org/wiki/Telegraph_(disambiguation)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:08.364Z"
+          }
+        },
+        {
+          "title": "Stoval, Arizona",
+          "snippet": "to its present-day Stoval in approximately 1911, in order to save on telegraphing. After closing down at some point, the post office was re-established",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Stoval, Arizona",
+            "url": "https://en.wikipedia.org/wiki/Stoval%2C_Arizona",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:08.364Z"
+          }
+        },
+        {
+          "title": "Thailand Post",
+          "snippet": " The department was abolished in 1977 and the country's mailing and telegraphing was assumed by the new government-owned company, \"Communications Authority",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Thailand Post",
+            "url": "https://en.wikipedia.org/wiki/Thailand_Post",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:08.364Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "squash and stretch",
+      "hits": [
+        {
+          "title": "Squash and stretch",
+          "snippet": "Squash and stretch, created by Émile Cohl in 1908 for his short film called Fantasmagorie, is the phrase used to describe \"by far the most important\" of",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Squash and stretch",
+            "url": "https://en.wikipedia.org/wiki/Squash_and_stretch",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:09.389Z"
+          }
+        },
+        {
+          "title": "Betty Boop and Felix",
+          "snippet": "opinions are conveyed to the reader in thought balloons. Also, Felix's squash and stretch abilities and magic bag are absent, and Betty's sex appeal is downplayed",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Betty Boop and Felix",
+            "url": "https://en.wikipedia.org/wiki/Betty_Boop_and_Felix",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:09.389Z"
+          }
+        },
+        {
+          "title": "Twelve basic principles of animation",
+          "snippet": "relevance for today's more prevalent computer animation. The purpose of squash and stretch is to give a sense of weight and flexibility to drawn or computer-animated",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Twelve basic principles of animation",
+            "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:09.389Z"
+          }
+        },
+        {
+          "title": "Walk cycle",
+          "snippet": "believable, expressive, and visually engaging. The principles include Squash and Stretch, Anticipation, Staging, Straight Ahead Action and Pose to Pose, Follow",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Walk cycle",
+            "url": "https://en.wikipedia.org/wiki/Walk_cycle",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:09.389Z"
+          }
+        },
+        {
+          "title": "Rocko's Modern Life",
+          "snippet": "underground comics, the series uses surreal humor to emphasize its squash-and-stretch animation and satirical storytelling. Rocko's Modern Life initially",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Rocko's Modern Life",
+            "url": "https://en.wikipedia.org/wiki/Rocko's_Modern_Life",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:09.389Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "easing",
+      "hits": [
+        {
+          "title": "Quantitative easing",
+          "snippet": "Quantitative easing (QE) is a monetary policy action where a central bank purchases predetermined amounts of government bonds, company shares, or other",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Quantitative easing",
+            "url": "https://en.wikipedia.org/wiki/Quantitative_easing",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:10.515Z"
+          }
+        },
+        {
+          "title": "Close stool",
+          "snippet": "A close stool was an early type of portable toilet, made in the shape of a cabinet or box at sitting height with an opening in the top. The external structure",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Close stool",
+            "url": "https://en.wikipedia.org/wiki/Close_stool",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:10.515Z"
+          }
+        },
+        {
+          "title": "History of Federal Open Market Committee actions",
+          "snippet": "Reserve announced a third round of quantitative easing (QE3). This new round of quantitative easing provided for an open-ended commitment to purchase",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "History of Federal Open Market Committee actions",
+            "url": "https://en.wikipedia.org/wiki/History_of_Federal_Open_Market_Committee_actions",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:10.515Z"
+          }
+        },
+        {
+          "title": "Greenspan put",
+          "snippet": "banks overusing the put's repurchase agreements (or indirect quantitative easing) and creating successive asset price bubbles. The banks so overused Greenspan's",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Greenspan put",
+            "url": "https://en.wikipedia.org/wiki/Greenspan_put",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:10.515Z"
+          }
+        },
+        {
+          "title": "Stimulus (economics)",
+          "snippet": "refer to monetary policies such as lowering interest rates and quantitative easing. A stimulus is sometimes colloquially referred to as \"priming the pump\"",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Stimulus (economics)",
+            "url": "https://en.wikipedia.org/wiki/Stimulus_(economics)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:10.515Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "tweening",
+      "hits": [
+        {
+          "title": "Inbetweening",
+          "snippet": "Inbetweening, also known as tweening, is a process in animation that involves creating intermediate frames, called inbetweens, between two keyframes. The",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Inbetweening",
+            "url": "https://en.wikipedia.org/wiki/Inbetweening",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:11.586Z"
+          }
+        },
+        {
+          "title": "Fantavision",
+          "snippet": "Fantavision a revolutionary breakthrough that brings the animation features of \"tweening\" and \"transforming\" to home computers. Compute! in 1989 called Fantavision",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Fantavision",
+            "url": "https://en.wikipedia.org/wiki/Fantavision",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:11.586Z"
+          }
+        },
+        {
+          "title": "Tween (disambiguation)",
+          "snippet": "Tween (Dungeons & Dragons), a creature in the Dungeon & Dragons series Tweening (short from inbetweening), an animation technique that gives the appearance",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Tween (disambiguation)",
+            "url": "https://en.wikipedia.org/wiki/Tween_(disambiguation)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:11.586Z"
+          }
+        },
+        {
+          "title": "Twixt animation system",
+          "snippet": "in 1984 by Julian Gomez at Sun Microsystems. It featured keyframes and tweening in a track-based graphical interface, and was capable of real-time wireframe",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Twixt animation system",
+            "url": "https://en.wikipedia.org/wiki/Twixt_animation_system",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:11.586Z"
+          }
+        },
+        {
+          "title": "Bowling form",
+          "snippet": "but does not truly fit into either category. A well-known variant of \"tweening\" is the power stroker. Power stroking is often very similar to cranking",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bowling form",
+            "url": "https://en.wikipedia.org/wiki/Bowling_form",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:11.586Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "parallax scrolling",
+      "hits": [
+        {
+          "title": "Parallax scrolling",
+          "snippet": "Parallax scrolling is a technique in computer graphics where background images move past the camera more slowly than foreground images, creating an illusion",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Parallax scrolling",
+            "url": "https://en.wikipedia.org/wiki/Parallax_scrolling",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:12.712Z"
+          }
+        },
+        {
+          "title": "Side-scrolling video game",
+          "snippet": "added multiple layers, which can be scrolled independently for a parallax scrolling effect. Sega's Bomber was a side-scrolling shooter video game released",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Side-scrolling video game",
+            "url": "https://en.wikipedia.org/wiki/Side-scrolling_video_game",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:12.712Z"
+          }
+        },
+        {
+          "title": "Jonathan Smith (games programmer)",
+          "snippet": "His games were notable for containing a large number of sprites and parallax scrolling. His most notable games include Cobra, (which was a license extremely",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Jonathan Smith (games programmer)",
+            "url": "https://en.wikipedia.org/wiki/Jonathan_Smith_(games_programmer)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:12.712Z"
+          }
+        },
+        {
+          "title": "Solipskier",
+          "snippet": "a higher score. The idea came from a brainstorming session about parallax scrolling with speedy action in the foreground and the ability for the player",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Solipskier",
+            "url": "https://en.wikipedia.org/wiki/Solipskier",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:12.712Z"
+          }
+        },
+        {
+          "title": "Moon Patrol",
+          "snippet": "Nishiyama, Moon Patrol is often credited with the introduction of full parallax scrolling in side-scrolling games. Cabinet art for the Williams version was",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Moon Patrol",
+            "url": "https://en.wikipedia.org/wiki/Moon_Patrol",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:12.712Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "camera dead zone",
+      "hits": []
+    },
+    {
+      "phrase": "screen scrolling",
+      "hits": [
+        {
+          "title": "Zombie Raid",
+          "snippet": "Zombie Raid is a screen scrolling, horror-themed light gun shooter game released for the arcade by American Sammy in January 1995. In 1918 England, a small",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Zombie Raid",
+            "url": "https://en.wikipedia.org/wiki/Zombie_Raid",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:14.952Z"
+          }
+        },
+        {
+          "title": "List of songs in DJ Hero 2",
+          "snippet": "recording. Players are challenged to match these actions, shown through on-screen scrolling indicators in synchronization with the mix; correct actions boost the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "List of songs in DJ Hero 2",
+            "url": "https://en.wikipedia.org/wiki/List_of_songs_in_DJ_Hero_2",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:14.952Z"
+          }
+        },
+        {
+          "title": "Crystal Caliburn",
+          "snippet": "pinball game they had played, though were a little irritated by the screen scrolling if set to 640x480 resolution. Christopher Breen found the ball to move",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Crystal Caliburn",
+            "url": "https://en.wikipedia.org/wiki/Crystal_Caliburn",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:14.952Z"
+          }
+        },
+        {
+          "title": "Multiple frames interface",
+          "snippet": "that can be handled by the user. Several frames are permanently on screen. Scrolling the set of frames can be difficult. Many panels open permanently use",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Multiple frames interface",
+            "url": "https://en.wikipedia.org/wiki/Multiple_frames_interface",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:14.952Z"
+          }
+        },
+        {
+          "title": "Mega Man (1995 video game)",
+          "snippet": "well hold their hands and try his luck at a friendship. The constant screen-scrolling and sticky controls makes for a very frustrating game, although the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Mega Man (1995 video game)",
+            "url": "https://en.wikipedia.org/wiki/Mega_Man_(1995_video_game)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:14.952Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "collision detection",
+      "hits": [
+        {
+          "title": "Collision detection",
+          "snippet": "Collision detection is the computational problem of detecting an intersection of two or more objects in virtual space. More precisely, it deals with the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Collision detection",
+            "url": "https://en.wikipedia.org/wiki/Collision_detection",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:16.046Z"
+          }
+        },
+        {
+          "title": "Carrier-sense multiple access with collision detection",
+          "snippet": "Carrier-sense multiple access with collision detection (CSMA/CD) is a medium access control (MAC) method used most notably in early Ethernet technology",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Carrier-sense multiple access with collision detection",
+            "url": "https://en.wikipedia.org/wiki/Carrier-sense_multiple_access_with_collision_detection",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:16.046Z"
+          }
+        },
+        {
+          "title": "Physics engine",
+          "snippet": "typically classical dynamics, including rigid body dynamics (including collision detection), soft body dynamics, and fluid dynamics. It is of use in the domains",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Physics engine",
+            "url": "https://en.wikipedia.org/wiki/Physics_engine",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:16.046Z"
+          }
+        },
+        {
+          "title": "Soft-body dynamics",
+          "snippet": "collisions and mutual collisions between two or more deformable objects. Collision detection may be discrete/a posteriori (meaning objects are advanced in time",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Soft-body dynamics",
+            "url": "https://en.wikipedia.org/wiki/Soft-body_dynamics",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:16.046Z"
+          }
+        },
+        {
+          "title": "Carrier-sense multiple access",
+          "snippet": "on basic CSMA include addition of collision-avoidance (CSMA/CA), collision-detection (CSMA/CD) and collision-resolution techniques. Variations of CSMA",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Carrier-sense multiple access",
+            "url": "https://en.wikipedia.org/wiki/Carrier-sense_multiple_access",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:16.046Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "corner correction",
+      "hits": [
+        {
+          "title": "Honda CBR250R, CBR300R, and CB300F",
+          "snippet": "Mumbai included a tendency to stand up if the rider makes a sloppy mid-corner correction, and brakes and suspension not up to the standards of a track bike",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Honda CBR250R, CBR300R, and CB300F",
+            "url": "https://en.wikipedia.org/wiki/Honda_CBR250R%2C_CBR300R%2C_and_CB300F",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:17.179Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "slope",
+      "hits": [
+        {
+          "title": "Slope",
+          "snippet": "In mathematics, the slope or gradient of a line is a number that describes the direction of the line on a plane. It is commonly denoted by the letter",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Slope",
+            "url": "https://en.wikipedia.org/wiki/Slope",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:18.297Z"
+          }
+        },
+        {
+          "title": "Grade (slope)",
+          "snippet": "The grade (US) or gradient (UK) (also called slope, incline, mainfall, pitch or rise) of a physical feature, landform or constructed line is either the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Grade (slope)",
+            "url": "https://en.wikipedia.org/wiki/Grade_(slope)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:18.297Z"
+          }
+        },
+        {
+          "title": "Slippery slope",
+          "snippet": "In a slippery-slope argument, a course of action is rejected because the slippery slope advocate believes it will lead to a chain reaction resulting in",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Slippery slope",
+            "url": "https://en.wikipedia.org/wiki/Slippery_slope",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:18.297Z"
+          }
+        },
+        {
+          "title": "Escarpment",
+          "snippet": "An escarpment is a steep slope or long cliff that forms as a result of faulting or erosion and separates two relatively level areas having different elevations",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Escarpment",
+            "url": "https://en.wikipedia.org/wiki/Escarpment",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:18.297Z"
+          }
+        },
+        {
+          "title": "Colorado Western Slope",
+          "snippet": "The Western Slope is a colloquial term generally understood to describe the part of the state of Colorado west of the Continental Divide. Bodies of water",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Colorado Western Slope",
+            "url": "https://en.wikipedia.org/wiki/Colorado_Western_Slope",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:18.297Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "momentum",
+      "hits": [
+        {
+          "title": "Momentum",
+          "snippet": "In Newtonian mechanics, momentum (pl.: momenta or momentums; more specifically linear momentum or translational momentum) is the product of the mass and",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Momentum",
+            "url": "https://en.wikipedia.org/wiki/Momentum",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:19.424Z"
+          }
+        },
+        {
+          "title": "Angular momentum",
+          "snippet": "Angular momentum (sometimes called moment of momentum or rotational momentum) is the rotational analog of linear momentum. It is an important physical",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Angular momentum",
+            "url": "https://en.wikipedia.org/wiki/Angular_momentum",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:19.424Z"
+          }
+        },
+        {
+          "title": "Spin (physics)",
+          "snippet": "Spin is an intrinsic form of angular momentum carried by elementary particles, and thus by composite particles such as hadrons, atomic nuclei, and atoms",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Spin (physics)",
+            "url": "https://en.wikipedia.org/wiki/Spin_(physics)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:19.424Z"
+          }
+        },
+        {
+          "title": "Uncertainty principle",
+          "snippet": "with which certain pairs of physical properties, such as position and momentum, can be simultaneously known. In other words, the more accurately one property",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Uncertainty principle",
+            "url": "https://en.wikipedia.org/wiki/Uncertainty_principle",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:19.424Z"
+          }
+        },
+        {
+          "title": "Orbital angular momentum multiplexing",
+          "snippet": "angular momentum multiplexing is a physical layer method for multiplexing signals carried on electromagnetic waves using the orbital angular momentum (OAM)",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Orbital angular momentum multiplexing",
+            "url": "https://en.wikipedia.org/wiki/Orbital_angular_momentum_multiplexing",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:19.424Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "acceleration curve",
+      "hits": [
+        {
+          "title": "Dynamic response index",
+          "snippet": "units of meters per second. ΔV is simply the integral under the shock acceleration curve, equivalent to the “liftoff” velocity of the object undergoing shock",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Dynamic response index",
+            "url": "https://en.wikipedia.org/wiki/Dynamic_response_index",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:20.550Z"
+          }
+        },
+        {
+          "title": "Thrust-to-weight ratio",
+          "snippet": "consumed. Each rocket has a characteristic thrust-to-weight curve, or acceleration curve, not just a scalar quantity. The thrust-to-weight ratio of an engine",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Thrust-to-weight ratio",
+            "url": "https://en.wikipedia.org/wiki/Thrust-to-weight_ratio",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:20.550Z"
+          }
+        },
+        {
+          "title": "Desmodromic valve",
+          "snippet": "desired lift profile. Integration of the jerk curve produces a smooth acceleration curve while the third integral gives an essentially ideal lift curve (cam",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Desmodromic valve",
+            "url": "https://en.wikipedia.org/wiki/Desmodromic_valve",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:20.550Z"
+          }
+        },
+        {
+          "title": "Expansion of the universe",
+          "snippet": "density to the critical density, for a matter-dominated universe. The \"acceleration\" curve shows the trajectory of the scale factor for a universe with dark",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Expansion of the universe",
+            "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:20.550Z"
+          }
+        },
+        {
+          "title": "London Underground 2024 Stock",
+          "snippet": "2025. Retrieved 26 April 2025. \"Siemens Deep Tube Upgrade Programme acceleration curve\". Siemens. Retrieved 26 June 2025. Institution of Mechanical Engineers",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "London Underground 2024 Stock",
+            "url": "https://en.wikipedia.org/wiki/London_Underground_2024_Stock",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:20.550Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "respawn",
+      "hits": [
+        {
+          "title": "Respawn Entertainment",
+          "snippet": "Respawn Entertainment, LLC is an American video game development studio founded in 2010 by Jason West and Vince Zampella and owned by Electronic Arts",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Respawn Entertainment",
+            "url": "https://en.wikipedia.org/wiki/Respawn_Entertainment",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:21.681Z"
+          }
+        },
+        {
+          "title": "Titanfall",
+          "snippet": "games in a shared science fiction universe. The series was created by Respawn Entertainment and debuted on Xbox and Microsoft Windows; it has expanded",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Titanfall",
+            "url": "https://en.wikipedia.org/wiki/Titanfall",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:21.681Z"
+          }
+        },
+        {
+          "title": "Respawn (30 Rock)",
+          "snippet": "\"Respawn\" is the twenty-third episode and season finale of the fifth season of the American television comedy series 30 Rock, and the 103rd overall episode",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Respawn (30 Rock)",
+            "url": "https://en.wikipedia.org/wiki/Respawn_(30_Rock)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:21.681Z"
+          }
+        },
+        {
+          "title": "Star Wars Jedi: Fallen Order",
+          "snippet": "Star Wars Jedi: Fallen Order is a 2019 action-adventure game developed by Respawn Entertainment and published by Electronic Arts. The story is set in the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Star Wars Jedi: Fallen Order",
+            "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi%3A_Fallen_Order",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:21.681Z"
+          }
+        },
+        {
+          "title": "Apex Legends",
+          "snippet": "video game developed by Respawn Entertainment and published by Electronic Arts, set in the same science fiction universe as Respawn's Titanfall series. It",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Apex Legends",
+            "url": "https://en.wikipedia.org/wiki/Apex_Legends",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:21.681Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "checkpoint",
+      "hits": [
+        {
+          "title": "Checkpoint Charlie",
+          "snippet": "Checkpoint Charlie (or \"Checkpoint C\") was the Western Bloc's name for the best-known Berlin Wall crossing point between East Berlin and West Berlin during",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Checkpoint Charlie",
+            "url": "https://en.wikipedia.org/wiki/Checkpoint_Charlie",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:22.803Z"
+          }
+        },
+        {
+          "title": "Visa policy of Thailand",
+          "snippet": "immigration checkpoints in Thailand: Travellers eligible for a visa on arrival may obtain it at one of the following 48 immigration checkpoints: Citizens",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Visa policy of Thailand",
+            "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Thailand",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:22.803Z"
+          }
+        },
+        {
+          "title": "2015 Amado checkpoint protest",
+          "snippet": "The 2015 Amado checkpoint protest took place on May 27, 2015, when approximately seventy-five protesters held a demonstration at the United States Border",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "2015 Amado checkpoint protest",
+            "url": "https://en.wikipedia.org/wiki/2015_Amado_checkpoint_protest",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:22.803Z"
+          }
+        },
+        {
+          "title": "Security checkpoint",
+          "snippet": "Civilian checkpoints or security checkpoints are distinguishable from border or frontier checkpoints in that they are erected and enforced within contiguous",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Security checkpoint",
+            "url": "https://en.wikipedia.org/wiki/Security_checkpoint",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:22.803Z"
+          }
+        },
+        {
+          "title": "Random checkpoint",
+          "snippet": "A random checkpoint is a military and police tactic. In a military context, checkpoints involve the setup of a hasty roadblock by mobile truck- or armored",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Random checkpoint",
+            "url": "https://en.wikipedia.org/wiki/Random_checkpoint",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:22.803Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "precision platformer",
+      "hits": [
+        {
+          "title": "The King's Bird",
+          "snippet": "presentation with bright colors and gameplay inspired by other games of the precision-platformer genre, such as Dustforce, Super Meat Boy and N+. Reception The game",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "The King's Bird",
+            "url": "https://en.wikipedia.org/wiki/The_King's_Bird",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:23.825Z"
+          }
+        },
+        {
+          "title": "Egging On",
+          "snippet": "Retrieved November 26, 2025. Hou, Rita (June 9, 2025). \"This Challenging Precision Platformer Where You Control A Wobbly Egg Receives A Release Date\". 80 Level",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Egging On",
+            "url": "https://en.wikipedia.org/wiki/Egging_On",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:23.825Z"
+          }
+        },
+        {
+          "title": "List of Wii U games",
+          "snippet": "May\". Nintendo Life. Retrieved April 16, 2016. \"Fiendishly Tricky Precision Platformer Chubbins Is Bouncing to the Wii U eShop\". Nintendo Life. March 25",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "List of Wii U games",
+            "url": "https://en.wikipedia.org/wiki/List_of_Wii_U_games",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:23.825Z"
+          }
+        },
+        {
+          "title": "List of video games released in 2027",
+          "snippet": "Retrieved August 18, 2026. Romano, Sal (August 3, 2026). \"Ladder-themed precision platformer Ladder Lad announced for Switch, PC\". Gematsu. Retrieved August 3",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "List of video games released in 2027",
+            "url": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:23.825Z"
+          }
+        },
+        {
+          "title": "UFO 50",
+          "snippet": "collection and was released in April 1983. The game is an auto scrolling precision platformer, about two ninjas who have their sandwich stolen and they have to",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "UFO 50",
+            "url": "https://en.wikipedia.org/wiki/UFO_50",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:23.825Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "kaizo",
+      "hits": [
+        {
+          "title": "Katteni Kaizō",
+          "snippet": "Katteni Kaizō (かってに改蔵; \"Arbitrary Kaizō\") is a Japanese manga series written and illustrated by Kōji Kumeta. It was serialized in Shogakukan's Weekly",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Katteni Kaizō",
+            "url": "https://en.wikipedia.org/wiki/Katteni_Kaiz%C5%8D",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:24.898Z"
+          }
+        },
+        {
+          "title": "Kaizo",
+          "snippet": "Kaizo (Japanese: 改造, Hepburn: kaizō; meaning \"modification\", \"rebuild\", \"remodel\" or \"reconfiguration\") is a philosophy of game design, specifically platforming",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Kaizo",
+            "url": "https://en.wikipedia.org/wiki/Kaizo",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:24.898Z"
+          }
+        },
+        {
+          "title": "Kaizo Mario World",
+          "snippet": "Kaizo Mario World, also known as Asshole Mario, is a series of three ROM hacks of the Super Nintendo Entertainment System video game Super Mario World",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Kaizo Mario World",
+            "url": "https://en.wikipedia.org/wiki/Kaizo_Mario_World",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:24.898Z"
+          }
+        },
+        {
+          "title": "Kaizō",
+          "snippet": "Kaizō (改造 kaizō) was a Japanese general-interest magazine that started publication during the Taishō period and printed many articles of socialist content",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Kaizō",
+            "url": "https://en.wikipedia.org/wiki/Kaiz%C5%8D",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:24.898Z"
+          }
+        },
+        {
+          "title": "Kaizo Hayashi",
+          "snippet": "Kaizo Hayashi (林 海象, Hayashi Kaizō; born July 15, 1957) is a Japanese film director and screenwriter. He made his directorial debut with To Sleep so as",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Kaizo Hayashi",
+            "url": "https://en.wikipedia.org/wiki/Kaizo_Hayashi",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:24.898Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "pixel-perfect",
+      "hits": [
+        {
+          "title": "Pixel Perfect (film)",
+          "snippet": "Pixel Perfect is a 2004 American science fiction comedy film released as a Disney Channel Original Movie. It aired in the United States on January 16",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Pixel Perfect (film)",
+            "url": "https://en.wikipedia.org/wiki/Pixel_Perfect_(film)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:26.150Z"
+          }
+        },
+        {
+          "title": "User experience design",
+          "snippet": "Additional wireframing as a result of test results and fine-tuning Pixel perfect, or pixel-perfect precision, is a term used in web development to describe that",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "User experience design",
+            "url": "https://en.wikipedia.org/wiki/User_experience_design",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:26.150Z"
+          }
+        },
+        {
+          "title": "Native resolution",
+          "snippet": "pixels are perfectly aligned to the pixels in the source is said to be pixel perfect. While CRT monitors can usually display images at various resolutions",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Native resolution",
+            "url": "https://en.wikipedia.org/wiki/Native_resolution",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:26.150Z"
+          }
+        },
+        {
+          "title": "Spencer Redford",
+          "snippet": "for her role as Loretta Modern in the Disney Channel Original Movie Pixel Perfect. Redford graduated from Rochester High School in 2001. Her other television",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Spencer Redford",
+            "url": "https://en.wikipedia.org/wiki/Spencer_Redford",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:26.150Z"
+          }
+        },
+        {
+          "title": "Disney Channel Hits: Take 2",
+          "snippet": "the CD includes songs from The Cheetah Girls, Stuck in the Suburbs, Pixel Perfect, Zenon: Z3, Halloweentown High, Tiger Cruise and a bonus track by Christy",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Disney Channel Hits: Take 2",
+            "url": "https://en.wikipedia.org/wiki/Disney_Channel_Hits%3A_Take_2",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:26.150Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "slow motion",
+      "hits": [
+        {
+          "title": "Slow motion",
+          "snippet": "Slow motion (commonly abbreviated as slow-mo or slo-mo) is an effect in film-making whereby time appears to be slowed down. It was invented by the Austrian",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Slow motion",
+            "url": "https://en.wikipedia.org/wiki/Slow_motion",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:27.208Z"
+          }
+        },
+        {
+          "title": "Raghav Juyal",
+          "snippet": "known as the \"King of Slow Motion\" for his surreal dance moves in slow motion style and for his reinvention of the Slow Motion Walk in India. He rose",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Raghav Juyal",
+            "url": "https://en.wikipedia.org/wiki/Raghav_Juyal",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:27.208Z"
+          }
+        },
+        {
+          "title": "Slow Motion (Lee.M and J. Pearl song)",
+          "snippet": "\"Slow Motion\" is a single by Lee.M and J. Pearl featuring additional vocals from Iyaz and rap by Snoop Dogg. The \"electro house\" dance tune is the debut",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Slow Motion (Lee.M and J. Pearl song)",
+            "url": "https://en.wikipedia.org/wiki/Slow_Motion_(Lee.M_and_J._Pearl_song)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:27.208Z"
+          }
+        },
+        {
+          "title": "Jarren Benton",
+          "snippet": "independent record label Benton Enterprises, Slow Motion, Vol. 2, the sequel to his 2015 EP, Slow Motion. On June 23, 2017, Benton released his third",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Jarren Benton",
+            "url": "https://en.wikipedia.org/wiki/Jarren_Benton",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:27.208Z"
+          }
+        },
+        {
+          "title": "Bullet time",
+          "snippet": "appears to move through the scene at normal speed. Unlike traditional slow motion where the movement of the camera necessarily will also slow in synchrony",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bullet time",
+            "url": "https://en.wikipedia.org/wiki/Bullet_time",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:27.208Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "bullet time",
+      "hits": [
+        {
+          "title": "Bullet time",
+          "snippet": "Bullet time, also known as frozen moment, dead time, flow motion, or time slice, is a visual effect that creates the illusion of time either slowing down",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bullet time",
+            "url": "https://en.wikipedia.org/wiki/Bullet_time",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:28.331Z"
+          }
+        },
+        {
+          "title": "Past Doctor Adventures",
+          "snippet": "44 Byzantium! Keith Topping 1st Ian, Barbara and Vicki July 2001 45 Bullet Time David A. McIntee 7th Sarah Jane Smith August 2001 46 Psi-ence Fiction",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Past Doctor Adventures",
+            "url": "https://en.wikipedia.org/wiki/Past_Doctor_Adventures",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:28.331Z"
+          }
+        },
+        {
+          "title": "Max Payne 2: The Fall of Max Payne",
+          "snippet": "weapons to eliminate enemies, as well as a bullet-time ability, which slows down time during combat. The bullet-time mechanic has been upgraded in the game",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Max Payne 2: The Fall of Max Payne",
+            "url": "https://en.wikipedia.org/wiki/Max_Payne_2%3A_The_Fall_of_Max_Payne",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:28.331Z"
+          }
+        },
+        {
+          "title": "The Matrix",
+          "snippet": "terms such as the red pill, as well as a novel visual effect known as \"bullet time\" in which a character's heightened perception is represented by allowing",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "The Matrix",
+            "url": "https://en.wikipedia.org/wiki/The_Matrix",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:28.331Z"
+          }
+        },
+        {
+          "title": "John Gaeta",
+          "snippet": "Matrix film trilogy, where he advanced methods and formats known as bullet time. John Gaeta was born in New York City and raised in Shoreham, Long Island",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "John Gaeta",
+            "url": "https://en.wikipedia.org/wiki/John_Gaeta",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:28.331Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "particle effects",
+      "hits": [
+        {
+          "title": "Particle system",
+          "snippet": "Second Life format - Ferd Frederix GPU-Particlesystems using WebGL[link removed] - Particle effects directly in the browser using WebGL for calculations.",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Particle system",
+            "url": "https://en.wikipedia.org/wiki/Particle_system",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:29.354Z"
+          }
+        },
+        {
+          "title": "Carrara (software)",
+          "snippet": "The software is also capable of dynamic hair and fur simulations, particle effects, soft body and rigid body dynamics. Carrara is now owned and developed",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Carrara (software)",
+            "url": "https://en.wikipedia.org/wiki/Carrara_(software)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:29.354Z"
+          }
+        },
+        {
+          "title": "Timothy C. May",
+          "snippet": "Timothy C. May, better known as Tim May (December 21, 1951 – December 13, 2018), was an American technical and political writer, and electronic engineer",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Timothy C. May",
+            "url": "https://en.wikipedia.org/wiki/Timothy_C._May",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:29.354Z"
+          }
+        },
+        {
+          "title": "Fork Particle",
+          "snippet": "real time particle system technology to simulate visual effects or particle effects such as CGI explosions, fire, rain, smoke, dust, etc. Fork Particle",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Fork Particle",
+            "url": "https://en.wikipedia.org/wiki/Fork_Particle",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:29.354Z"
+          }
+        },
+        {
+          "title": "Peter Hajba",
+          "snippet": "Bejeweled 2001 – Uplink 2001 – Seven Seas Deluxe 2001 – Max Payne – Particle effects, character animation and sound effects 2001 – Alchemy Deluxe 2002 –",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Peter Hajba",
+            "url": "https://en.wikipedia.org/wiki/Peter_Hajba",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:29.354Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "dust particles",
+      "hits": [
+        {
+          "title": "Cosmic dust",
+          "snippet": "dust that occurs in outer space or has fallen onto Earth. Most cosmic dust particles measure between a few molecules and 0.1 mm (100 μm), such as micrometeoroids",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Cosmic dust",
+            "url": "https://en.wikipedia.org/wiki/Cosmic_dust",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:30.482Z"
+          }
+        },
+        {
+          "title": "Glass with embedded metal and sulfides",
+          "snippet": "cosmic dust particles with bulk compositions that are approximately chondritic. They form the building blocks of anhydrous interplanetary dust particles (IDPs)",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glass with embedded metal and sulfides",
+            "url": "https://en.wikipedia.org/wiki/Glass_with_embedded_metal_and_sulfides",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:30.482Z"
+          }
+        },
+        {
+          "title": "Interplanetary dust cloud",
+          "snippet": "obtain space dust measurement. In the Solar System, interplanetary dust particles have a role in scattering sunlight and in emitting thermal radiation",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Interplanetary dust cloud",
+            "url": "https://en.wikipedia.org/wiki/Interplanetary_dust_cloud",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:30.482Z"
+          }
+        },
+        {
+          "title": "Comet tail",
+          "snippet": "the direction opposite that of the main tail. For some comets, larger dust particles that are less affected by solar wind and can persist along the comet's",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Comet tail",
+            "url": "https://en.wikipedia.org/wiki/Comet_tail",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:30.482Z"
+          }
+        },
+        {
+          "title": "Van Stockum dust",
+          "snippet": "nonzero vorticity but vanishing expansion and shear. (In fact, since dust particles feel no forces, this will turn out to be a timelike geodesic congruence",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Van Stockum dust",
+            "url": "https://en.wikipedia.org/wiki/Van_Stockum_dust",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:30.482Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "afterimage",
+      "hits": [
+        {
+          "title": "Afterimage",
+          "snippet": "(physiological afterimage) or may be pathological (palinopsia). Illusory palinopsia may be a pathological exaggeration of physiological afterimages. Afterimages occur",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Afterimage",
+            "url": "https://en.wikipedia.org/wiki/Afterimage",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:31.609Z"
+          }
+        },
+        {
+          "title": "AfterImage",
+          "snippet": "AfterImage (sometimes spelled as After Image) is a Filipino rock band formed in 1987, best known for their songs \"Habang May Buhay\", \"Next in Line\", and",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "AfterImage",
+            "url": "https://en.wikipedia.org/wiki/AfterImage",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:31.609Z"
+          }
+        },
+        {
+          "title": "Afterimage (magazine)",
+          "snippet": "Afterimage: The Journal of Media Arts and Cultural Criticism is a bimonthly magazine of contemporary art, culture, and politics. It publishes features",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Afterimage (magazine)",
+            "url": "https://en.wikipedia.org/wiki/Afterimage_(magazine)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:31.609Z"
+          }
+        },
+        {
+          "title": "Afterimage (film)",
+          "snippet": "Afterimage (Polish: Powidoki) is a 2016 Polish drama film directed by Andrzej Wajda. It was screened in the Masters section at the 2016 Toronto International",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Afterimage (film)",
+            "url": "https://en.wikipedia.org/wiki/Afterimage_(film)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:31.609Z"
+          }
+        },
+        {
+          "title": "Afterimage (Star Trek: Deep Space Nine)",
+          "snippet": "\"Afterimage\" is the 153rd episode of the television series Star Trek: Deep Space Nine, the third episode of the seventh season, written by René Echevarria",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Afterimage (Star Trek: Deep Space Nine)",
+            "url": "https://en.wikipedia.org/wiki/Afterimage_(Star_Trek%3A_Deep_Space_Nine)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:31.609Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "rubber banding",
+      "hits": [
+        {
+          "title": "Rubber banding",
+          "snippet": "Rubber banding or rubberbanding may refer to: Banding (medical), using an elastic band to constrict an area in medicine Rubber band ligation, a treatment",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Rubber banding",
+            "url": "https://en.wikipedia.org/wiki/Rubber_banding",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:32.680Z"
+          }
+        },
+        {
+          "title": "Dynamic game difficulty balancing",
+          "snippet": "Dynamic game difficulty balancing (DGDB), also known as dynamic difficulty adjustment (DDA), adaptive difficulty, or dynamic game balancing (DGB), is the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Dynamic game difficulty balancing",
+            "url": "https://en.wikipedia.org/wiki/Dynamic_game_difficulty_balancing",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:32.680Z"
+          }
+        },
+        {
+          "title": "Sonic Rivals",
+          "snippet": "the gameplay drew mixed reactions for its controls, level design, and rubber banding. A sequel titled Sonic Rivals 2 was released in 2007 for the same system",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Sonic Rivals",
+            "url": "https://en.wikipedia.org/wiki/Sonic_Rivals",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:32.680Z"
+          }
+        },
+        {
+          "title": "Exhibition of Speed",
+          "snippet": "poorly, with critics pointing to a lack of variety among game modes, rubber banding and poor vehicle handling. Steve Key, writing in Official Dreamcast",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Exhibition of Speed",
+            "url": "https://en.wikipedia.org/wiki/Exhibition_of_Speed",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:32.680Z"
+          }
+        },
+        {
+          "title": "Explorers of the Human Body",
+          "snippet": "is present Co-MC: Heechul Improving flexibility in doing the splits: rubber banding the first two toes together, juggle (soccer) a hacky sack 10 times with",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Explorers of the Human Body",
+            "url": "https://en.wikipedia.org/wiki/Explorers_of_the_Human_Body",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:32.680Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "difficulty curve",
+      "hits": [
+        {
+          "title": "Learning curve",
+          "snippet": "learning curves is often translated into video game gameplay as a \"difficulty curve\", which described how hard the game may get as the player progresses",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Learning curve",
+            "url": "https://en.wikipedia.org/wiki/Learning_curve",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:33.770Z"
+          }
+        },
+        {
+          "title": "Alien Breed II: The Horror Continues",
+          "snippet": "to 6 in Alien Breed and 12 in Alien Breed Special Edition 92). The difficulty curve for AB-II is also steeper than that of its predecessor. Alien Breed",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Alien Breed II: The Horror Continues",
+            "url": "https://en.wikipedia.org/wiki/Alien_Breed_II%3A_The_Horror_Continues",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:33.770Z"
+          }
+        },
+        {
+          "title": "The Reap",
+          "snippet": "visual effects could be overwhelming, and that the game had a high difficulty curve. The Reap is a 3D shoot 'em up game in which players control and shoot",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "The Reap",
+            "url": "https://en.wikipedia.org/wiki/The_Reap",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:33.770Z"
+          }
+        },
+        {
+          "title": "Australian Geoscience Data Cube",
+          "snippet": "countries to maintain ecologically sustainable programs and reduce the difficulty curve of utilizing Remote Sensing data. The AGDC was originally conceived",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Australian Geoscience Data Cube",
+            "url": "https://en.wikipedia.org/wiki/Australian_Geoscience_Data_Cube",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:33.770Z"
+          }
+        },
+        {
+          "title": "GridWars",
+          "snippet": "of millions of points, GridWars 2 has an exponentially increasing difficulty curve. Eventually, the enemy spawn sites become so large that they nearly",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "GridWars",
+            "url": "https://en.wikipedia.org/wiki/GridWars",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:33.770Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "spike pit",
+      "hits": [
+        {
+          "title": "You Might Be the Killer",
+          "snippet": "murders, concluding with the last kill involving throwing Imani into a spike pit. Sam's feelings for Imani allows him to take off the mask. Keeping track",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "You Might Be the Killer",
+            "url": "https://en.wikipedia.org/wiki/You_Might_Be_the_Killer",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:34.891Z"
+          }
+        },
+        {
+          "title": "Forbidden Zone",
+          "snippet": "Rod into the spike pit. As the two queens engage in a cat-fight, Doris distracts her rival with a kiss and throws her into the spike pit. Fausto arrives",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Forbidden Zone",
+            "url": "https://en.wikipedia.org/wiki/Forbidden_Zone",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:34.891Z"
+          }
+        },
+        {
+          "title": "Bears Will Be Bears",
+          "snippet": "stalls them and they watch as Diane (in the shape of a bear) falls into a spike pit the boys built. Barry, his friends, Rocky, and Gilda are all arrested",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bears Will Be Bears",
+            "url": "https://en.wikipedia.org/wiki/Bears_Will_Be_Bears",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:34.891Z"
+          }
+        },
+        {
+          "title": "Mortal Kombat Legends: Scorpion's Revenge",
+          "snippet": "but a vengeful Scorpion attacks him and tackles him off a bridge into a spike pit, impaling them both and killing Sub-Zero. Cage and Sonya pursue Kano to",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Mortal Kombat Legends: Scorpion's Revenge",
+            "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_Legends%3A_Scorpion's_Revenge",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:34.891Z"
+          }
+        },
+        {
+          "title": "Frankie Avalon",
+          "snippet": "of the screen when Goro killed his opponent by knocking him into the spike pit on the Bridge level. His song \"Venus\" was featured in Cranium Command",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Frankie Avalon",
+            "url": "https://en.wikipedia.org/wiki/Frankie_Avalon",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:34.891Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "bottomless pit",
+      "hits": [
+        {
+          "title": "Bottomless Pit (album)",
+          "snippet": "Bottomless Pit is the fifth studio album by experimental hip-hop group Death Grips, released on May 6, 2016, through Third Worlds and Harvest Records.",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bottomless Pit (album)",
+            "url": "https://en.wikipedia.org/wiki/Bottomless_Pit_(album)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:36.000Z"
+          }
+        },
+        {
+          "title": "Abyss (religion)",
+          "snippet": "the New Testament fulfilling the Old. Pope Gregory XVI draws on \"the bottomless pit\" in his criticism of those who argue for \"liberty of conscience\", which",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Abyss (religion)",
+            "url": "https://en.wikipedia.org/wiki/Abyss_(religion)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:36.000Z"
+          }
+        },
+        {
+          "title": "Up from the Bottomless Pit and Other Stories",
+          "snippet": "Up from the Bottomless Pit and Other Stories (ISBN 978-1-59606-128-6) is an original collection featuring a short novel and other short fiction by American",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Up from the Bottomless Pit and Other Stories",
+            "url": "https://en.wikipedia.org/wiki/Up_from_the_Bottomless_Pit_and_Other_Stories",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:36.000Z"
+          }
+        },
+        {
+          "title": "Bottomless pit",
+          "snippet": "Look up bottomless pit in Wiktionary, the free dictionary. Bottomless pit may refer to: Bottomless pit (Bible), a place where demons are imprisoned Bottomless",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bottomless pit",
+            "url": "https://en.wikipedia.org/wiki/Bottomless_pit",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:36.000Z"
+          }
+        },
+        {
+          "title": "Bottomless Pit (band)",
+          "snippet": "Bottomless Pit were an indie rock band from Chicago. Guitarist Andy Cohen and baritone guitarist Tim Midyett, both formerly of Silkworm, formed the band",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bottomless Pit (band)",
+            "url": "https://en.wikipedia.org/wiki/Bottomless_Pit_(band)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:36.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "fixed timestep",
+      "hits": [
+        {
+          "title": "SPICE",
+          "snippet": "sources. SPICE1 has relatively few circuit elements available and uses a fixed-timestep transient analysis. The real popularity of SPICE started with SPICE2",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "SPICE",
+            "url": "https://en.wikipedia.org/wiki/SPICE",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:50:37.140Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "jump buffering",
+      "hits": []
+    },
+    {
+      "phrase": "buffered input",
+      "hits": [
+        {
+          "title": "UNIVAC 1105",
+          "snippet": "per tape. Major differences from the 1103A were in the addition of a buffered Input/Output system consisting of two 120-word buffers which allowed for overlapping",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "UNIVAC 1105",
+            "url": "https://en.wikipedia.org/wiki/UNIVAC_1105",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:09.019Z"
+          }
+        },
+        {
+          "title": "Head-of-line blocking",
+          "snippet": "and multiple requests in HTTP pipelining. A switch may be composed of buffered input ports, a switch fabric, and buffered output ports. If first-in first-out",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Head-of-line blocking",
+            "url": "https://en.wikipedia.org/wiki/Head-of-line_blocking",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:09.019Z"
+          }
+        },
+        {
+          "title": "C file input/output",
+          "snippet": "integer which may be passed to the setvbuf() function to request block buffered input and output for an open stream _IOLBF An abbreviation for \"input/output",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "C file input/output",
+            "url": "https://en.wikipedia.org/wiki/C_file_input%2Foutput",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:09.019Z"
+          }
+        },
+        {
+          "title": "C POSIX library",
+          "snippet": "<stdint.h> Integer types, see C data types Issue 6 C99 <stdio.h> Standard buffered input/output, see C file input/output. Also popen() for unidirectional stream",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "C POSIX library",
+            "url": "https://en.wikipedia.org/wiki/C_POSIX_library",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:09.019Z"
+          }
+        },
+        {
+          "title": "Analog-to-digital converter",
+          "snippet": "counter and control logic to perform analog-to-digital conversions. The buffered input voltage is applied to the integrator and the integrator output voltage",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Analog-to-digital converter",
+            "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:09.019Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "buffered jump",
+      "hits": []
+    },
+    {
+      "phrase": "hit-stop",
+      "hits": [
+        {
+          "title": "Daniel Merriweather",
+          "snippet": "working in the United Kingdom including lead vocals on 2007 Ronson's hit \"Stop Me\", a cover version of \"Stop Me If You Think You've Heard This One Before\"",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Daniel Merriweather",
+            "url": "https://en.wikipedia.org/wiki/Daniel_Merriweather",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:11.261Z"
+          }
+        },
+        {
+          "title": "Give Me the Reason (Luther Vandross album)",
+          "snippet": "Awards. The album also includes Vandross' first Billboard top-20 pop hit, \"Stop to Love.\" It also marked a svelte, thinner Vandross due to a weight loss",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Give Me the Reason (Luther Vandross album)",
+            "url": "https://en.wikipedia.org/wiki/Give_Me_the_Reason_(Luther_Vandross_album)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:11.261Z"
+          }
+        },
+        {
+          "title": "Willie Denson",
+          "snippet": "Dixon five songs for the Shirelles, including \"Mama Said,\" a number 4 hit, \"Stop the Music,\" \"The Things I Want to Hear (Pretty Words),\" \"Love Is a Swingin'",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Willie Denson",
+            "url": "https://en.wikipedia.org/wiki/Willie_Denson",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:11.261Z"
+          }
+        },
+        {
+          "title": "Klique",
+          "snippet": "US Billboard Hot 100 chart was a cover version of Jackie Wilson's 1960 hit, \"Stop Doggin' Me Around,\" which reached #50 on the Hot 100 and #2 on the US",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Klique",
+            "url": "https://en.wikipedia.org/wiki/Klique",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:11.261Z"
+          }
+        },
+        {
+          "title": "Don't Let Go (David Sneddon song)",
+          "snippet": "It was the second single and follow up to Sneddon's debut number-one hit, \"Stop Living the Lie\". The song was included on Sneddon's debut album, Seven",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Don't Let Go (David Sneddon song)",
+            "url": "https://en.wikipedia.org/wiki/Don't_Let_Go_(David_Sneddon_song)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:11.261Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "hit pause",
+      "hits": [
+        {
+          "title": "Whitsundays Songwriter Festival",
+          "snippet": "and performed, including the songs That's How I Pray, Little Baby and I Hit Pause released on Vika & Linda's album Where Do You Come From? which debuted",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Whitsundays Songwriter Festival",
+            "url": "https://en.wikipedia.org/wiki/Whitsundays_Songwriter_Festival",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:12.412Z"
+          }
+        },
+        {
+          "title": "Blackout Tuesday",
+          "snippet": "podcasts in honor of George Floyd\". The Verge. \"MTV Goes Dark, Record Labels Hit Pause as U.S. Protests Rage\". The New York Times. Reuters. June 1, 2020. ISSN 0362-4331",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Blackout Tuesday",
+            "url": "https://en.wikipedia.org/wiki/Blackout_Tuesday",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:12.412Z"
+          }
+        },
+        {
+          "title": "Chuck Comeau",
+          "snippet": "we wanna revive the project. So to me, Role Model is not dead, we just hit pause on it for a little bit and I would like to revive it. I just think we'll",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Chuck Comeau",
+            "url": "https://en.wikipedia.org/wiki/Chuck_Comeau",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:12.412Z"
+          }
+        },
+        {
+          "title": "Darwin Salties",
+          "snippet": "November 2024. Chambers, Nathaniel (6 November 2024). \"Darwin Salties hit pause on 2025 return ambitions\". The Toowoomba Chronicle. Retrieved 25 November",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Darwin Salties",
+            "url": "https://en.wikipedia.org/wiki/Darwin_Salties",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:12.412Z"
+          }
+        },
+        {
+          "title": "Friends with Benefits (TV series)",
+          "snippet": "Jann Claudia Lonow August 5, 2011 (2011-08-05) 1ASP01 1.96 Ben and Sara hit pause to pursue their respective love interests. 3 \"The Benefit of the Unspoken",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Friends with Benefits (TV series)",
+            "url": "https://en.wikipedia.org/wiki/Friends_with_Benefits_(TV_series)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:12.412Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "hitpause",
+      "hits": []
+    },
+    {
+      "phrase": "variable-height jump",
+      "hits": []
+    },
+    {
+      "phrase": "jump height",
+      "hits": [
+        {
+          "title": "Vertical jump",
+          "snippet": "the NFL scouting combine. An important element in maximising vertical jump height is an immediately preceding crouching action which preloads the muscles",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Vertical jump",
+            "url": "https://en.wikipedia.org/wiki/Vertical_jump",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:15.680Z"
+          }
+        },
+        {
+          "title": "Pokémon: Magikarp Jump",
+          "snippet": "contests. To progress in the game, players must increase their Magikarp's jump height through several methods of training, upgrading training equipment, and",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Pokémon: Magikarp Jump",
+            "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon%3A_Magikarp_Jump",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:15.680Z"
+          }
+        },
+        {
+          "title": "Flywheel training",
+          "snippet": "tendon stiffness. This in turn can improve athletic performance in speed, jump height, change of direction and resilience to injury. An early scientific research",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Flywheel training",
+            "url": "https://en.wikipedia.org/wiki/Flywheel_training",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:15.680Z"
+          }
+        },
+        {
+          "title": "Valeriy Skvortsov",
+          "snippet": "of 1964, where he took the 14th place in the high-jump final with a jump height of 2.06 meters. Valeriy Brumel from the Soviet Union), and John Thomas",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Valeriy Skvortsov",
+            "url": "https://en.wikipedia.org/wiki/Valeriy_Skvortsov",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:15.680Z"
+          }
+        },
+        {
+          "title": "Super Mario Bros.: The Lost Levels",
+          "snippet": "controls differently from Mario, with reduced ground friction and increased jump height. The game contains 32 levels across eight worlds, and 20 bonus levels",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Super Mario Bros.: The Lost Levels",
+            "url": "https://en.wikipedia.org/wiki/Super_Mario_Bros.%3A_The_Lost_Levels",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:15.680Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "inbetweening",
+      "hits": [
+        {
+          "title": "Inbetweening",
+          "snippet": "Inbetweening, also known as tweening, is a process in animation that involves creating intermediate frames, called inbetweens, between two keyframes. The",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Inbetweening",
+            "url": "https://en.wikipedia.org/wiki/Inbetweening",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:16.786Z"
+          }
+        },
+        {
+          "title": "Pose-to-pose animation",
+          "snippet": "term used in animation for creating key poses for characters and then inbetweening them in intermediate frames to make the character appear to move from",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Pose-to-pose animation",
+            "url": "https://en.wikipedia.org/wiki/Pose-to-pose_animation",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:16.786Z"
+          }
+        },
+        {
+          "title": "Motion interpolation",
+          "snippet": "animation, interpolation can also be a natural automated process similar to inbetweening, where each frame depicts objects moving fluidly between key frames.",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Motion interpolation",
+            "url": "https://en.wikipedia.org/wiki/Motion_interpolation",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:16.786Z"
+          }
+        },
+        {
+          "title": "Straight-ahead animation",
+          "snippet": "contrasts with its converse, pose-to-pose animation, in that it does not use inbetweening. Straight-ahead action is so named because the animator literally works",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Straight-ahead animation",
+            "url": "https://en.wikipedia.org/wiki/Straight-ahead_animation",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:16.786Z"
+          }
+        },
+        {
+          "title": "Takeshi Honda (animator)",
+          "snippet": "early days of his career. Honda made his debut as an animator with the inbetweening for the 1987 OVA Relic Armor Legaciam and debuted as character designer",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Takeshi Honda (animator)",
+            "url": "https://en.wikipedia.org/wiki/Takeshi_Honda_(animator)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:16.786Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "easing function",
+      "hits": [
+        {
+          "title": "Transition function",
+          "snippet": "In mathematics, a transition function may refer to: an easing function, which specifies how a variable transitions between two values over space or time",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Transition function",
+            "url": "https://en.wikipedia.org/wiki/Transition_function",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:17.875Z"
+          }
+        },
+        {
+          "title": "Easing function",
+          "snippet": "In computer graphics, an easing function is a function that specifies how a variable transitions between two specific values, typically over time or space",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Easing function",
+            "url": "https://en.wikipedia.org/wiki/Easing_function",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:17.875Z"
+          }
+        },
+        {
+          "title": "Hard sigmoid",
+          "snippet": "piecewise linear approximation (output 0, line with slope 0.2, output 1). Easing function Smoothstep Curves and Surfaces in Computer Vision and Graphics, Volume",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Hard sigmoid",
+            "url": "https://en.wikipedia.org/wiki/Hard_sigmoid",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:17.875Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "delta time",
+      "hits": [
+        {
+          "title": "Delta timing",
+          "snippet": "Delta time or delta timing is a concept used by programmers in relation to hardware and network responsiveness. In graphics programming, the term is usually",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Delta timing",
+            "url": "https://en.wikipedia.org/wiki/Delta_timing",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:19.122Z"
+          }
+        },
+        {
+          "title": "Hans Theessink",
+          "snippet": "songbook, a blues-guitar instruction video and a DVD. In 2012, he released Delta Time (2012), performed with Terry Evans and featuring Ry Cooder. In 2013, he",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Hans Theessink",
+            "url": "https://en.wikipedia.org/wiki/Hans_Theessink",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:19.122Z"
+          }
+        },
+        {
+          "title": "Animoca Brands",
+          "snippet": "On March 15, 2022, Animoca Brands announced it would shut down the F1 Delta Time game the next day. The game had previously been lucrative, holding the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Animoca Brands",
+            "url": "https://en.wikipedia.org/wiki/Animoca_Brands",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:19.122Z"
+          }
+        },
+        {
+          "title": "Delta time (disambiguation)",
+          "snippet": "Delta time can mean: ΔT (timekeeping), the time difference between Universal Time and Terrestrial Time. Delta timing, a technique used in graphics programming",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Delta time (disambiguation)",
+            "url": "https://en.wikipedia.org/wiki/Delta_time_(disambiguation)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:19.122Z"
+          }
+        },
+        {
+          "title": "ΔT",
+          "snippet": "Discussions of heat transfer Discussions of the effects of thermal gradients Delta time (disambiguation) Finite difference for the mathematics of the finite difference",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "ΔT",
+            "url": "https://en.wikipedia.org/wiki/%CE%94T",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:19.122Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "game loop",
+      "hits": [
+        {
+          "title": "Video game programming",
+          "snippet": "central component of any game, from a programming standpoint, is the game loop. The game loop allows the game to run smoothly regardless of a user's input or",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Video game programming",
+            "url": "https://en.wikipedia.org/wiki/Video_game_programming",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:20.079Z"
+          }
+        },
+        {
+          "title": "Sir Ignatius Kilage Stadium",
+          "snippet": "March 2017. Naime, Quintina. \"Dwellers crush Rapatona in first away game\". Loop PNG. Retrieved 31 March 2017. \"Sir Kilage Stadium Upgrade\". EMTV. Retrieved",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Sir Ignatius Kilage Stadium",
+            "url": "https://en.wikipedia.org/wiki/Sir_Ignatius_Kilage_Stadium",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:20.079Z"
+          }
+        },
+        {
+          "title": "Raylib",
+          "snippet": "experimental input recording and replay system, optional user-controlled game-loop timing, and OpenGL 4.3 support, with rlgl and raymath promoted to usable",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Raylib",
+            "url": "https://en.wikipedia.org/wiki/Raylib",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:20.079Z"
+          }
+        },
+        {
+          "title": "Domain-specific language",
+          "snippet": "entry for game development. The GameMaker runtime, which manages the main game loop and handles function implementation, allows a simple game to use only",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Domain-specific language",
+            "url": "https://en.wikipedia.org/wiki/Domain-specific_language",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:20.079Z"
+          }
+        },
+        {
+          "title": "Game port",
+          "snippet": "would poll the known ports associated with the sticks as part of their game loop. This did, however, leave the implementation of a lot of housekeeping",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Game port",
+            "url": "https://en.wikipedia.org/wiki/Game_port",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:20.079Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "frame-perfect",
+      "hits": [
+        {
+          "title": "List of major Super Smash Bros. for Wii U tournaments",
+          "snippet": "\"MVG Frame Perfect Series 2 results ft. Armada, ZeRo, Hungrybox, Mango, Mew2King\". EventHubs. Retrieved 28 July 2020. \"MVG Presents: Frame Perfect Series",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "List of major Super Smash Bros. for Wii U tournaments",
+            "url": "https://en.wikipedia.org/wiki/List_of_major_Super_Smash_Bros._for_Wii_U_tournaments",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:21.181Z"
+          }
+        },
+        {
+          "title": "VikkiKitty",
+          "snippet": "Weeks later, she was asked to commentate a larger, regional event, Frame Perfect. Perez was the first prominent woman caster in Super Smash Bros.9:00",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "VikkiKitty",
+            "url": "https://en.wikipedia.org/wiki/VikkiKitty",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:21.181Z"
+          }
+        },
+        {
+          "title": "Kaizo Mario World",
+          "snippet": "notable for pushing the limits of human capability and feature many frame-perfect tricks, which usually require trial and error gameplay. Each of the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Kaizo Mario World",
+            "url": "https://en.wikipedia.org/wiki/Kaizo_Mario_World",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:21.181Z"
+          }
+        },
+        {
+          "title": "Glossary of video game terms",
+          "snippet": "speed of a video game's graphics, typically in frames per second (FPS). Frame-perfect An action that must be performed within a single frame for perfect execution",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glossary of video game terms",
+            "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:21.181Z"
+          }
+        },
+        {
+          "title": "Hungrybox",
+          "snippet": " Dylan, Tate (November 8, 2020). \"iBDW wins Smash Melee Singles at Frame Perfect Series 3: Online\". Hungrybox's YouTube channel. Archived from the original",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Hungrybox",
+            "url": "https://en.wikipedia.org/wiki/Hungrybox",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:21.181Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "animation priority",
+      "hits": [
+        {
+          "title": "Soulslike",
+          "snippet": "to avoid overexertion of their character, and often is based on \"animation priority\" actions that prevent the player from cancelling movement until the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Soulslike",
+            "url": "https://en.wikipedia.org/wiki/Soulslike",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:22.398Z"
+          }
+        },
+        {
+          "title": "Glossary of video game terms",
+          "snippet": "storyboard with sound effects used during early game development. Animation priority A type of gameplay mechanic in which the playable character's animations",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Glossary of video game terms",
+            "url": "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:22.398Z"
+          }
+        },
+        {
+          "title": "Monster Hunter",
+          "snippet": "and debuffs to monsters and allies. Monster Hunter games use an \"animation priority\" combat, committing the player to a move until the animation is completed",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Monster Hunter",
+            "url": "https://en.wikipedia.org/wiki/Monster_Hunter",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:22.398Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "invulnerability period",
+      "hits": [
+        {
+          "title": "Bangai-O",
+          "snippet": "projectiles at the player. The player has a health meter but no brief invulnerability period after being hit, so can die instantly if hit with a barrage of fire",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bangai-O",
+            "url": "https://en.wikipedia.org/wiki/Bangai-O",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:23.423Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "mercy invincibility",
+      "hits": [
+        {
+          "title": "Mega Man (1990 video game)",
+          "snippet": "it \"drag\", and that \"everything hits too hard and there's little mercy invincibility in-between\", leading to quick deaths. Foster added the game's enemies",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Mega Man (1990 video game)",
+            "url": "https://en.wikipedia.org/wiki/Mega_Man_(1990_video_game)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:24.545Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "coyote jump",
+      "hits": []
+    },
+    {
+      "phrase": "screenshake",
+      "hits": []
+    },
+    {
+      "phrase": "hit sparks",
+      "hits": [
+        {
+          "title": "List of players sent off in National Rugby League matches",
+          "snippet": "2022. Young, Chris (27 March 2022). \"'That is nasty': NRL star's 'ugly' hit sparks huge backlash\". Yahoo! Sports. Retrieved 27 March 2022. \"NRL suspends",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "List of players sent off in National Rugby League matches",
+            "url": "https://en.wikipedia.org/wiki/List_of_players_sent_off_in_National_Rugby_League_matches",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:27.928Z"
+          }
+        },
+        {
+          "title": "Craig Reynolds (American football)",
+          "snippet": "1, 2024. \"Can't-Miss Play: Block of the year? Craig Reynolds' pancake hit sparks St. Brown's 27-yard TD\". NFL.com. \"St. Brown on touchdown and Reynolds",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Craig Reynolds (American football)",
+            "url": "https://en.wikipedia.org/wiki/Craig_Reynolds_(American_football)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:27.928Z"
+          }
+        },
+        {
+          "title": "Marc Crawford",
+          "snippet": "Retrieved December 30, 2024. Kerr, Grant (February 18, 2004). \"Naslund hit sparks fury\". The Globe and Mail. Retrieved December 18, 2023. \"Police investigate",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Marc Crawford",
+            "url": "https://en.wikipedia.org/wiki/Marc_Crawford",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:27.928Z"
+          }
+        },
+        {
+          "title": "Gratuitous Sax & Senseless Violins",
+          "snippet": "Tipparade, which measures songs that fall below the threshold of a top 40 hit. \"Sparks - Gratuitous Sax & Senseless Violins\". AllMusic. Retrieved December 21",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Gratuitous Sax & Senseless Violins",
+            "url": "https://en.wikipedia.org/wiki/Gratuitous_Sax_%26_Senseless_Violins",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:27.928Z"
+          }
+        },
+        {
+          "title": "Jake McCabe",
+          "snippet": " Clarke, Mary (January 8, 2017). \"Patrik Laine suffers concussion as hit sparks line brawl between Jets, Sabres\". SB Nation. Retrieved January 9, 2017",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Jake McCabe",
+            "url": "https://en.wikipedia.org/wiki/Jake_McCabe",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:27.928Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "freeze frame",
+      "hits": [
+        {
+          "title": "Nicktoons: Freeze Frame Frenzy",
+          "snippet": "Nicktoons: Freeze Frame Frenzy (also known as SpongeBob SquarePants and Friends in Freeze Frame Frenzy in PAL regions) is a video game for the Game Boy",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Nicktoons: Freeze Frame Frenzy",
+            "url": "https://en.wikipedia.org/wiki/Nicktoons%3A_Freeze_Frame_Frenzy",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:28.951Z"
+          }
+        },
+        {
+          "title": "Freeze-frame shot",
+          "snippet": "In film and video, a freeze frame is when a single frame of content shows repeatedly on the screen—\"freezing\" the action. This can be done in the content",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Freeze-frame shot",
+            "url": "https://en.wikipedia.org/wiki/Freeze-frame_shot",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:28.951Z"
+          }
+        },
+        {
+          "title": "Bugs Bunny's Looney Christmas Tales",
+          "snippet": "cartoons appeared in the show: Bugs Bunny's Christmas Carol (Friz Freleng) Freeze Frame (Chuck Jones) The Fright Before Christmas (Friz Freleng) Looney Tunes",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Bugs Bunny's Looney Christmas Tales",
+            "url": "https://en.wikipedia.org/wiki/Bugs_Bunny's_Looney_Christmas_Tales",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:28.951Z"
+          }
+        },
+        {
+          "title": "Freeze Frame (The J. Geils Band album)",
+          "snippet": "Freeze-Frame is the tenth studio album by American rock band the J. Geils Band, and the last one to feature original vocalist Peter Wolf. The album was",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Freeze Frame (The J. Geils Band album)",
+            "url": "https://en.wikipedia.org/wiki/Freeze_Frame_(The_J._Geils_Band_album)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:28.951Z"
+          }
+        },
+        {
+          "title": "Freeze-Frame (song)",
+          "snippet": "\"Freeze-Frame\" is a song written by Seth Justman and Peter Wolf for the J. Geils Band. It was first released as the opening track on the chart-topping",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Freeze-Frame (song)",
+            "url": "https://en.wikipedia.org/wiki/Freeze-Frame_(song)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T02:51:28.951Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "slightly before touching the ground",
+      "hits": [
+        {
+          "title": "Celeste (video game)",
+          "snippet": "Additional mechanics include the ability for a jump to be input slightly before touching the ground, a mechanic that simulates rounded corners to prevent the",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Celeste (video game)",
+            "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T12:17:05.872Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "frame rate-dependent weapon degradation",
+      "hits": [
+        {
+          "title": "Dark Souls II",
+          "snippet": "improvements, the update did not fix the long-standing frame rate-dependent weapon degradation bug, which was later fixed in a patch released in April",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Dark Souls II",
+            "url": "https://en.wikipedia.org/wiki/Dark_Souls_II",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T12:17:06.634Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "grabbing onto ledges",
+      "hits": [
+        {
+          "title": "AM2R",
+          "snippet": "the original and feature new abilities such as wall jumping and grabbing onto ledges, more in line with the gameplay the series has employed since Super",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "AM2R",
+            "url": "https://en.wikipedia.org/wiki/AM2R",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T12:17:07.718Z"
+          }
+        },
+        {
+          "title": "Tomb Raider (1996 video game)",
+          "snippet": "her from performing other actions which require her hands, such as grabbing onto ledges to prevent falling. By default, she carries two pistols with infinite",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Tomb Raider (1996 video game)",
+            "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(1996_video_game)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T12:17:07.718Z"
+          }
+        },
+        {
+          "title": "Infamous (video game)",
+          "snippet": "that Cole's climbing ability was too touchy, with the character grabbing onto ledges too greedily, making it difficult to fine-tune jumps. In combination",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Infamous (video game)",
+            "url": "https://en.wikipedia.org/wiki/Infamous_(video_game)",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T12:17:07.718Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "more knockback from attacks",
+      "hits": [
+        {
+          "title": "Super Smash Bros.",
+          "snippet": "increases as they take damage. As their total rises, they suffer more knockback from attacks, making it easier for them to be knocked away. Players lose a",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "Super Smash Bros.",
+            "url": "https://en.wikipedia.org/wiki/Super_Smash_Bros.",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T12:17:08.812Z"
+          }
+        }
+      ]
+    },
+    {
+      "phrase": "holding the jump button longer",
+      "hits": [
+        {
+          "title": "World 1-1",
+          "snippet": "Each has a different height, subtly teaching the player that holding the jump button longer makes a higher jump. When encountering variously-sized pits",
+          "provenance": {
+            "source": "wikipedia",
+            "title": "World 1-1",
+            "url": "https://en.wikipedia.org/wiki/World_1-1",
+            "revid": null,
+            "license": "CC BY-SA 4.0",
+            "retrieved_at": "2026-12-19T12:19:33.174Z"
+          }
+        }
+      ]
+    }
+  ]
+}

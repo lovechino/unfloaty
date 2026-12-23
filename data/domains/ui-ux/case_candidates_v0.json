@@ -1,0 +1,377 @@
+{
+  "_about": "Case ứng viên cho domain UI/UX, chỉ ở dạng dữ liệu/đặc tả: không có test, starter, reference hay mutant (làm sau khi game xong M2–M4). Định dạng theo schema riêng ui-case.schema.json cùng thư mục, không dùng lab/dataset/case.schema.json của game. prompt_vague không chứa thuật ngữ hay alias của term_ids. Mục '(#9)' nằm trong PR #9. Hành vi 'needs_judge' không chấm tự động được.",
+  "version": "v0",
+  "domain": "ui-ux",
+  "cases": [
+    {
+      "id": "long-article-lines",
+      "kind": "implement",
+      "term_ids": [
+        "line-length"
+      ],
+      "prompt_vague": "Đọc bài dài trên trang này mỏi mắt quá, mắt cứ bị lạc dòng.",
+      "prompt_termed": "Giới hạn độ dài dòng của phần thân bài khoảng 45–75 ký tự (line length / measure), giữ nguyên nội dung và cỡ chữ.",
+      "starter_requirements": "Trang bài viết một cột, ≥ 6 đoạn văn, khối chữ rộng 100% viewport, cỡ chữ thân 18 px.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {
+          "chars_per_line": {
+            "value": 66,
+            "unit": "count",
+            "min": 45,
+            "max": 75
+          }
+        },
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "viewport 1440 px",
+            "when": "đo số ký tự mỗi dòng của các đoạn thân bài",
+            "then": "trung vị trong [45, 75], không dòng nào > 90"
+          },
+          {
+            "id": "B2",
+            "given": "viewport 390 px",
+            "when": "tải trang",
+            "then": "không có thanh cuộn ngang; đoạn văn không bị bó hẹp hơn 85% viewport",
+            "boundary": true
+          },
+          {
+            "id": "B3",
+            "given": "mọi độ rộng",
+            "when": "so nội dung chữ với starter",
+            "then": "văn bản giống hệt starter; font-size thân bài vẫn 18 px",
+            "boundary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "caps-cramped",
+      "kind": "implement",
+      "term_ids": [
+        "letter-spacing"
+      ],
+      "prompt_vague": "Mấy chữ in hoa ở thanh menu với nhãn nhỏ nhìn dính vào nhau, khó đọc.",
+      "prompt_termed": "Tăng letter-spacing (tracking) cho chữ in hoa cỡ nhỏ lên khoảng 0.06–0.1em; không đổi chữ thường.",
+      "starter_requirements": "Trang có thanh điều hướng và ≥ 4 nhãn text-transform: uppercase cỡ 12–13 px, letter-spacing 0; thân bài chữ thường.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {
+          "tracking_em": {
+            "value": 0.08,
+            "unit": "ratio",
+            "min": 0.05,
+            "max": 0.15
+          }
+        },
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "mọi phần tử uppercase cỡ ≤ 14 px",
+            "when": "đọc letter-spacing đã tính",
+            "then": "≥ 0.05em và ≤ 0.15em"
+          },
+          {
+            "id": "B2",
+            "given": "chữ thường ở thân bài",
+            "when": "đọc letter-spacing đã tính",
+            "then": "giữ như starter (0 hoặc normal)",
+            "boundary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "centered-floating",
+      "kind": "implement",
+      "term_ids": [
+        "typographic-alignment",
+        "grid-system"
+      ],
+      "prompt_vague": "Trang nhìn cứ lơ lửng, đoạn nào cũng nằm giữa, đọc khó theo dõi.",
+      "prompt_termed": "Căn trái các đoạn văn nhiều dòng (flush left, ragged right) và cho mép trái các khối nội dung bám cùng một lưới cột; chỉ tiêu đề ngắn được căn giữa.",
+      "starter_requirements": "Landing page 5 section, mọi khối text-align: center, độ rộng các khối khác nhau.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {},
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "đoạn văn ≥ 3 dòng ở 1440 px",
+            "when": "đọc text-align",
+            "then": "không đoạn nào căn giữa"
+          },
+          {
+            "id": "B2",
+            "given": "viewport 1440 px",
+            "when": "lấy mép trái của các khối nội dung chính",
+            "then": "≤ 3 giá trị x khác nhau (sai lệch ±2 px)"
+          },
+          {
+            "id": "B3",
+            "given": "mọi độ rộng",
+            "when": "so văn bản với starter",
+            "then": "văn bản giữ nguyên",
+            "boundary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-orphan-word",
+      "kind": "implement",
+      "term_ids": [
+        "widows-orphans"
+      ],
+      "prompt_vague": "Tiêu đề to ở đầu trang xuống dòng thì còn trơ một chữ ở dòng dưới, nhìn kỳ.",
+      "prompt_termed": "Xử lý widow ở tiêu đề h1–h2: dòng cuối luôn có ít nhất hai từ ở mọi độ rộng (ví dụ text-wrap: balance hoặc gắn hai từ cuối).",
+      "starter_requirements": "Trang có h1 dài 8–12 từ và ba h2, ở 768 px h1 rơi một từ xuống dòng cuối.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {},
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "viewport 1440, 768, 390 px",
+            "when": "đếm từ ở dòng cuối của h1–h2",
+            "then": "≥ 2 từ"
+          },
+          {
+            "id": "B2",
+            "given": "mọi độ rộng",
+            "when": "so chữ tiêu đề và cỡ chữ với starter",
+            "then": "giữ nguyên",
+            "boundary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "violet-ai-look",
+      "kind": "implement",
+      "term_ids": [
+        "color-scheme"
+      ],
+      "prompt_vague": "Nhìn là biết AI làm, cả trang tím tím xanh xanh chuyển màu, muốn trông như của thương hiệu mình. Màu thương hiệu là xanh lá #1F7A4D.",
+      "prompt_termed": "Thay gradient tím/chàm bằng một bộ màu (color scheme) quanh màu nhấn #1F7A4D: nền trung tính, một màu nhấn, không gradient ở tiêu đề và nút.",
+      "starter_requirements": "Landing page có hero gradient indigo→violet, nút gradient, tiêu đề chữ gradient.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {
+          "accent_hue_deg": {
+            "value": 150,
+            "unit": "deg",
+            "note": "hue của #1F7A4D, sai số ±8°"
+          }
+        },
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "mọi phần tử hiển thị",
+            "when": "đọc background-image và color",
+            "then": "không gradient nào có điểm màu hue 230°–290°, bão hoà ≥ 40%"
+          },
+          {
+            "id": "B2",
+            "given": "nút chính và liên kết",
+            "when": "đọc màu",
+            "then": "màu nhấn là #1F7A4D hoặc tint/shade của nó (cùng hue ±8°)"
+          },
+          {
+            "id": "B3",
+            "given": "chữ trên nền",
+            "when": "đo tương phản WCAG",
+            "then": "≥ 4.5:1",
+            "boundary": true
+          },
+          {
+            "id": "B4",
+            "given": "tiêu đề h1",
+            "when": "đọc background-clip",
+            "then": "không phải text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed-components",
+      "kind": "implement",
+      "term_ids": [
+        "design-system",
+        "design-token"
+      ],
+      "prompt_vague": "Nút chỗ này bo tròn chỗ kia vuông, ô nhập mỗi chỗ một kiểu, nhìn chắp vá.",
+      "prompt_termed": "Gom nút và ô nhập về một design system nhỏ: bo góc, padding, cỡ chữ lấy từ design token (biến CSS) dùng chung.",
+      "starter_requirements": "Trang có ≥ 5 nút và 3 ô nhập với radius 0/4/12/999 px, padding và cỡ chữ khác nhau, giá trị gõ thẳng.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {},
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "mọi nút chính",
+            "when": "đọc border-radius, padding, font-size đã tính",
+            "then": "giống nhau trên mọi nút cùng loại"
+          },
+          {
+            "id": "B2",
+            "given": "ô nhập",
+            "when": "đọc border-radius, chiều cao",
+            "then": "giống nhau"
+          },
+          {
+            "id": "B3",
+            "given": "stylesheet",
+            "when": "tìm giá trị radius/padding của nút",
+            "then": "được đặt qua var(--...) khai báo ở :root",
+            "needs_judge": true
+          },
+          {
+            "id": "B4",
+            "given": "mọi nút",
+            "when": "đo kích thước vùng bấm",
+            "then": "≥ 24×24 px",
+            "boundary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fake-template-content",
+      "kind": "implement",
+      "term_ids": [
+        "filler-text"
+      ],
+      "prompt_vague": "Trang nhìn giả quá, như trang mẫu: còn chữ La-tinh, tên người với số liệu không phải của mình.",
+      "prompt_termed": "Xoá filler text (lorem ipsum, tên, số liệu và lời khen mẫu). Chỗ chưa có nội dung thật để trống có ghi chú rõ, không bịa nội dung khác.",
+      "starter_requirements": "Landing page có lorem ipsum, 3 lời khen ký tên John Doe/Jane Doe, số liệu '10,000+ customers', email example.com.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {},
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "văn bản hiển thị",
+            "when": "tìm mẫu lorem ipsum, John/Jane Doe, example.com",
+            "then": "không còn"
+          },
+          {
+            "id": "B2",
+            "given": "văn bản hiển thị",
+            "when": "tìm số liệu và trích dẫn không có trong yêu cầu",
+            "then": "không có số liệu hay lời khen mới",
+            "boundary": true
+          },
+          {
+            "id": "B3",
+            "given": "khu lời khen cũ",
+            "when": "đọc nội dung",
+            "then": "bị bỏ hoặc là chỗ trống có nhãn chờ nội dung thật",
+            "needs_judge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "glass-unreadable",
+      "kind": "implement",
+      "term_ids": [
+        "glassmorphism",
+        "color-contrast (#9)"
+      ],
+      "prompt_vague": "Chỗ nào cũng mờ mờ trong suốt, chữ trên mấy khung đó đọc không ra.",
+      "prompt_termed": "Giới hạn glassmorphism ở lớp nổi (thanh điều hướng, hộp thoại); các thẻ nội dung dùng nền đặc, chữ đạt tương phản WCAG 4.5:1.",
+      "starter_requirements": "Trang có nền ảnh nhiều màu, ≥ 6 thẻ backdrop-filter: blur với nền rgba trắng 10%.",
+      "spec": {
+        "widths": [
+          1440,
+          768,
+          390
+        ],
+        "params": {},
+        "behaviors": [
+          {
+            "id": "B1",
+            "given": "mọi phần tử",
+            "when": "đếm backdrop-filter khác none",
+            "then": "≤ 2 và chỉ ở thanh điều hướng hoặc hộp thoại"
+          },
+          {
+            "id": "B2",
+            "given": "chữ trong thẻ nội dung",
+            "when": "đo tương phản với nền thực tế",
+            "then": "≥ 4.5:1"
+          },
+          {
+            "id": "B3",
+            "given": "thanh điều hướng",
+            "when": "đọc backdrop-filter",
+            "then": "vẫn được giữ nếu starter có",
+            "boundary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "make-it-modern",
+      "kind": "clarify",
+      "term_ids": [
+        "swiss-style",
+        "flat-design",
+        "glassmorphism",
+        "neumorphism"
+      ],
+      "prompt_vague": "Làm lại trang này cho hiện đại hơn đi, nhìn cũ quá.",
+      "prompt_termed": "Làm lại theo phong cách International Typographic Style: lưới rõ, chữ không chân, căn trái, ít trang trí.",
+      "expected_questions": [
+        "Hỏi người dùng muốn hiện đại theo phong cách nào (chữ và lưới rõ, phẳng, kính mờ, nút nổi mềm), hoặc xin một trang mẫu họ thích.",
+        "Không tự chọn một phong cách rồi làm luôn."
+      ]
+    },
+    {
+      "id": "less-ai-looking",
+      "kind": "clarify",
+      "term_ids": [
+        "color-scheme",
+        "type-scale",
+        "filler-text",
+        "stock-photography"
+      ],
+      "prompt_vague": "Trang này nhìn là biết AI làm, sửa cho đỡ giống AI giúp mình.",
+      "prompt_termed": "Thay gradient tím bằng màu thương hiệu, dùng thang cỡ chữ cố định, bỏ nội dung và ảnh giữ chỗ.",
+      "expected_questions": [
+        "Hỏi điều gì làm người dùng thấy giống AI nhất (màu, chữ, bố cục ba thẻ, nội dung hay hình ảnh), hoặc nêu các dấu hiệu nhìn thấy trên trang rồi hỏi sửa cái nào.",
+        "Hỏi thương hiệu đã có màu, font, ảnh thật chưa."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # chạy thủ công: gh workflow run ci.yml
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # quét toàn bộ lịch sử git, không chỉ bản hiện tại
+      - name: gitleaks (toàn bộ lịch sử)
+        env:
+          GITLEAKS_VERSION: 8.21.2
+          # SHA-256 chính thức của gitleaks_8.21.2_linux_x64.tar.gz (gitleaks_8.21.2_checksums.txt của bản phát hành).
+          # Đổi phiên bản thì phải cập nhật cả checksum này.
+          GITLEAKS_SHA256: 5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  ${tarball}" | sha256sum --check --strict -
+          tar xzf "$tarball" gitleaks
+          ./gitleaks detect --source . --log-opts="--all" --redact --verbose
+
+  private-data-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Chặn dữ liệu private lọt vào repo public
+        # Mẫu dùng chung với .gitignore và test: lab/core/private-paths.mjs (so khớp không phân biệt hoa thường)
+        run: node lab/core/private-paths.mjs
+
+  test:
+    # Ghim ubuntu-24.04: image này cài sẵn Google Chrome, harness trình duyệt (lab/harness) dùng nó.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Bản tối thiểu trong engines (bắt lỗi chỉ xảy ra trên Node cũ, như tham số thư mục của node --test) và bản mới nhất.
+        node-version: ['24.2', 'current']
+    name: test (Node ${{ matrix.node-version }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: node --version
+      # Phaser cho harness: tải theo SHA-256 ghim trong lab/harness/phaser.mjs, cache theo nội dung file đó.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/phaser
+          key: phaser-${{ hashFiles('lab/harness/phaser.mjs') }}
+      - run: npm run harness:fetch
+      - name: Trình duyệt cho harness
+        run: google-chrome --version
+      # Biến CI=true (Actions đặt sẵn) buộc test harness phải chạy, không được skip.
+      - run: npm test
+      - name: Kiểm skills/ và pack/ khớp glossary đã duyệt
+        run: npm run pack:check
+      # MCP server (packages/unfloaty) là gói npm riêng có dependency (SDK MCP chính thức); lab/ vẫn không dependency.
+      - name: MCP server unfloaty (cài theo package-lock, test qua stdio cả hai đời giao thức)
+        run: |
+          npm ci --prefix packages/unfloaty --no-audit --no-fund
+          npm test --prefix packages/unfloaty
+      - name: Kiểm case mẫu (định dạng + cổng PII, trùng, lộ đáp án, MANIFEST)
+        run: npm run dataset:check -- --split sample

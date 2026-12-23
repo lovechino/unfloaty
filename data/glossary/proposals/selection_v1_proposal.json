@@ -1,0 +1,18 @@
+{
+  "_about": "ĐỀ XUẤT của Claude để người duyệt chọn trong 91 ứng viên mới (candidates_v1_proposed.json), không phải lựa chọn chính thức. Ưu tiên mục hợp 2D platformer/action và kiểm được bằng test hành vi trong trình duyệt headless (theo dõi trạng thái game, thời gian ảo). Các mục còn lại vẫn có giá trị cho glossary rộng (thể loại khác, thiết kế, chế độ chơi) nhưng khó test tự động.",
+  "version": "v1-proposal",
+  "shortlist_platformer_testable": [
+    "triple-jump", "charge-shot", "parry", "analog-dead-zone", "pause", "lives", "continue",
+    "game-over", "save-point", "power-up", "extra-life", "stamina", "critical-hit",
+    "damage-over-time", "status-effect", "splash-damage", "enemy-wave", "score-multiplier",
+    "time-attack", "flip-screen", "auto-aim", "health"
+  ],
+  "clarify_only": [
+    "quality-of-life", "bullet-sponge", "compulsion-loop"
+  ],
+  "broad_glossary_only": [
+    "boss-fight", "superboss", "bullet-hell", "metroidvania", "roguelike", "permadeath",
+    "procedural-generation", "fog-of-war", "fast-travel", "split-screen", "drop-in-drop-out",
+    "emergent-gameplay", "power-creep", "snowballing", "frame-advantage", "footsies", "zoning"
+  ]
+}

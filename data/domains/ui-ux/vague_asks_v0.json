@@ -1,0 +1,252 @@
+{
+  "_about": "Từ ô dù về giao diện ('hiện đại', 'sạch', 'sang', 'chuyên nghiệp', 'đẹp hơn'): không phải thuật ngữ, không cài đặt trực tiếp. Agent nên hỏi lại hoặc nói rõ cách hiểu, rồi chuyển sang thuật ngữ cụ thể. Giống mục clarify-only 'game-feel' của glossary game. Mục có dấu (#9) nằm trong candidates_v0.json của PR #9.",
+  "version": "v0",
+  "asks": [
+    {
+      "id": "modern",
+      "phrases": {
+        "vi": [
+          "làm cho hiện đại hơn",
+          "trông cũ quá",
+          "hien dai len",
+          "nhìn cho trendy"
+        ],
+        "en": [
+          "make it look modern",
+          "it looks dated",
+          "make it sleek"
+        ]
+      },
+      "why_ambiguous": "'Hiện đại' trỏ tới nhiều phong cách trái ngược nhau; đoán sai sẽ ra đúng giao diện mẫu mà người dùng muốn tránh.",
+      "options": [
+        {
+          "term_ids": [
+            "swiss-style",
+            "grid-system",
+            "type-scale"
+          ],
+          "label": "chữ và lưới rõ ràng, ít trang trí"
+        },
+        {
+          "term_ids": [
+            "flat-design",
+            "color-scheme"
+          ],
+          "label": "phẳng, mảng màu đơn giản"
+        },
+        {
+          "term_ids": [
+            "glassmorphism"
+          ],
+          "label": "lớp kính mờ, chỉ cho lớp nổi"
+        },
+        {
+          "term_ids": [
+            "neumorphism"
+          ],
+          "label": "nút nổi mềm cùng màu nền"
+        }
+      ],
+      "ask": "Hiện đại theo kiểu nào: chữ và lưới rõ ràng ít trang trí, phẳng với mảng màu đơn giản, hay có lớp kính mờ? Có trang nào bạn thấy đúng ý không?",
+      "safe_defaults": [
+        "type-scale",
+        "grid-system"
+      ]
+    },
+    {
+      "id": "clean",
+      "phrases": {
+        "vi": [
+          "làm cho gọn gàng sạch sẽ",
+          "rối quá",
+          "thoáng hơn",
+          "nhin roi mat",
+          "nhìn rối mắt"
+        ],
+        "en": [
+          "make it cleaner",
+          "it's cluttered",
+          "less busy"
+        ]
+      },
+      "why_ambiguous": "Rối có thể do quá nhiều cỡ chữ, quá nhiều màu, thiếu khoảng trống hoặc lệch hàng; mỗi nguyên nhân sửa khác nhau.",
+      "options": [
+        {
+          "term_ids": [
+            "whitespace (#9)"
+          ],
+          "label": "thêm khoảng trống"
+        },
+        {
+          "term_ids": [
+            "type-scale"
+          ],
+          "label": "bớt số cỡ chữ"
+        },
+        {
+          "term_ids": [
+            "color-scheme"
+          ],
+          "label": "bớt số màu"
+        },
+        {
+          "term_ids": [
+            "grid-system",
+            "typographic-alignment"
+          ],
+          "label": "cho các khối thẳng hàng"
+        }
+      ],
+      "ask": "Chỗ nào làm bạn thấy rối nhất: chữ nhiều cỡ, nhiều màu, các khối sát nhau hay lệch hàng?",
+      "safe_defaults": [
+        "type-scale",
+        "grid-system"
+      ]
+    },
+    {
+      "id": "premium",
+      "phrases": {
+        "vi": [
+          "làm cho sang hơn",
+          "trông rẻ tiền quá",
+          "xịn xò lên",
+          "cao cap hon"
+        ],
+        "en": [
+          "make it look premium",
+          "it looks cheap",
+          "more high-end"
+        ]
+      },
+      "why_ambiguous": "'Sang' phụ thuộc thương hiệu và người xem; thường là do kiềm chế (ít màu, chữ tinh chỉnh, ảnh thật) hơn là thêm hiệu ứng.",
+      "options": [
+        {
+          "term_ids": [
+            "color-scheme",
+            "tint-shade"
+          ],
+          "label": "ít màu, một màu nhấn"
+        },
+        {
+          "term_ids": [
+            "letter-spacing",
+            "line-length",
+            "widows-orphans"
+          ],
+          "label": "tinh chỉnh chữ"
+        },
+        {
+          "term_ids": [
+            "stock-photography"
+          ],
+          "label": "ảnh thật thay ảnh kho"
+        },
+        {
+          "term_ids": [
+            "whitespace (#9)"
+          ],
+          "label": "nhiều khoảng trống"
+        }
+      ],
+      "ask": "Bạn có ảnh thật của sản phẩm hoặc nơi chốn không? Thương hiệu đã có màu và font riêng chưa?",
+      "safe_defaults": [
+        "letter-spacing",
+        "line-length",
+        "widows-orphans"
+      ]
+    },
+    {
+      "id": "professional",
+      "phrases": {
+        "vi": [
+          "làm cho chuyên nghiệp hơn",
+          "nhìn nghiệp dư quá",
+          "trông không đáng tin",
+          "chuyen nghiep hon"
+        ],
+        "en": [
+          "make it look professional",
+          "it looks amateur",
+          "make it trustworthy"
+        ]
+      },
+      "why_ambiguous": "Thường do thiếu nhất quán hoặc nội dung giả; ít khi do phong cách.",
+      "options": [
+        {
+          "term_ids": [
+            "design-system",
+            "design-token"
+          ],
+          "label": "nhất quán thành phần"
+        },
+        {
+          "term_ids": [
+            "filler-text"
+          ],
+          "label": "bỏ nội dung giữ chỗ"
+        },
+        {
+          "term_ids": [
+            "typographic-alignment",
+            "grid-system"
+          ],
+          "label": "thẳng hàng, căn chữ đúng"
+        }
+      ],
+      "ask": "Có nội dung thật (số liệu, đánh giá, ảnh) để thay phần đang giữ chỗ không?",
+      "safe_defaults": [
+        "design-system",
+        "filler-text"
+      ]
+    },
+    {
+      "id": "less-ai-looking",
+      "phrases": {
+        "vi": [
+          "nhìn là biết AI làm",
+          "bớt giống AI đi",
+          "trông như mẫu có sẵn",
+          "dep hon di"
+        ],
+        "en": [
+          "it looks AI-generated",
+          "make it look less generic",
+          "make it prettier"
+        ]
+      },
+      "why_ambiguous": "Không nói điều gì cụ thể sai; cần chỉ ra dấu hiệu nào người dùng thấy (xem slop_signs_v0.json).",
+      "options": [
+        {
+          "term_ids": [
+            "color-scheme"
+          ],
+          "label": "gradient tím, nhiều màu"
+        },
+        {
+          "term_ids": [
+            "type-scale",
+            "letter-spacing"
+          ],
+          "label": "chữ mặc định, không có nhịp"
+        },
+        {
+          "term_ids": [
+            "filler-text",
+            "stock-photography"
+          ],
+          "label": "nội dung, hình ảnh giả"
+        },
+        {
+          "term_ids": [
+            "glassmorphism"
+          ],
+          "label": "kính mờ khắp nơi"
+        }
+      ],
+      "ask": "Điều gì làm bạn thấy nó giống AI nhất: màu, chữ, bố cục ba thẻ giống nhau, hay nội dung và hình ảnh?",
+      "safe_defaults": [
+        "filler-text"
+      ]
+    }
+  ]
+}

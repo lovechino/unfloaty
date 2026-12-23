@@ -1,0 +1,2 @@
+# coyote case manifest v1 — sha256 của nội dung (CRLF→LF, bỏ BOM; case.json bỏ trường status)
+747459b2a305f175657eddc38ba259b29917cc992ef75d2772000ce8e0e2a516  case.json

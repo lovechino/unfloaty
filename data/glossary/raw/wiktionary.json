@@ -1,0 +1,872 @@
+{
+  "_license": "Nội dung trích từ Wiktionary tiếng Anh, CC BY-SA 4.0. Xem provenance của từng mục.",
+  "sense_filter": [
+    "video games",
+    "video game",
+    "video gaming",
+    "gaming",
+    "computer games",
+    "computing",
+    "computer graphics",
+    "animation",
+    "programming",
+    "fighting games",
+    "graphical user interface",
+    "physics",
+    "cinematography",
+    "film"
+  ],
+  "entries": [
+    {
+      "title": "hitstop",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "hitstop",
+        "url": "https://en.wiktionary.org/w/index.php?title=hitstop&oldid=92376945",
+        "revid": 92376945,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:53:58.058Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "animation"
+          ],
+          "gloss": "The technique of briefly pausing an animation when one character strikes another, typically done to make the hit feel more impactful."
+        }
+      ]
+    },
+    {
+      "title": "coyote time",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "coyote time",
+        "url": "https://en.wiktionary.org/w/index.php?title=coyote_time&oldid=88203458",
+        "revid": 88203458,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:53:58.787Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "animation",
+            "video games"
+          ],
+          "gloss": "A brief delay between an action and the consequences of that action that has no physical cause and exists only for comedic or gameplay purposes."
+        },
+        {
+          "pos": "noun",
+          "depth": 2,
+          "labels": [
+            "animation",
+            "video games",
+            "specifically"
+          ],
+          "gloss": "A brief period after walking off a ledge or platform during which a character is still able to jump."
+        }
+      ]
+    },
+    {
+      "title": "short hop",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "short hop",
+        "url": "https://en.wiktionary.org/w/index.php?title=short_hop&oldid=95864045",
+        "revid": 95864045,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:53:59.899Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A shorter jump from tapping instead of holding the jump button."
+        }
+      ]
+    },
+    {
+      "title": "buffer",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "buffer",
+        "url": "https://en.wiktionary.org/w/index.php?title=buffer&oldid=94548856",
+        "revid": 94548856,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:01.205Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 2,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "To queue up (an input) so that it is performed immediately once it is possible."
+        },
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "transitive",
+            "intransitive",
+            "computing"
+          ],
+          "gloss": "To store (data) in memory temporarily while it is awaiting processing."
+        }
+      ]
+    },
+    {
+      "title": "double jump",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "double jump",
+        "url": "https://en.wiktionary.org/w/index.php?title=double_jump&oldid=81008813",
+        "revid": 81008813,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:02.140Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "To execute a second jump while still in midair from the first jump."
+        },
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A second jump executed while still in midair from the first jump."
+        }
+      ]
+    },
+    {
+      "title": "wall jump",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "wall jump",
+        "url": "https://en.wiktionary.org/w/index.php?title=wall_jump&oldid=93733736",
+        "revid": 93733736,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:03.653Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A move in which a character jumps into a wall or similar barrier and executes a further jump by pushing away from it in the opposite direction."
+        }
+      ]
+    },
+    {
+      "title": "hitbox",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "hitbox",
+        "url": "https://en.wiktionary.org/w/index.php?title=hitbox&oldid=96333692",
+        "revid": 96333692,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:04.343Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "computer graphics"
+          ],
+          "gloss": "An invisible shape bounding all or part of a model (in a video game, etc.) used in collision detection to determine whether another object collides with the model."
+        }
+      ]
+    },
+    {
+      "title": "hurtbox",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "hurtbox",
+        "url": "https://en.wiktionary.org/w/index.php?title=hurtbox&oldid=96198391",
+        "revid": 96198391,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:06.476Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "The area (hitbox) around a character in a fighting game such that, if an attack impinges upon it, the character will take damage."
+        }
+      ]
+    },
+    {
+      "title": "hitstun",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "hitstun",
+        "url": "https://en.wiktionary.org/w/index.php?title=hitstun&oldid=93699802",
+        "revid": 93699802,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:07.209Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video game",
+            "fighting games"
+          ],
+          "gloss": "A brief state after being hit by an attack during which a character is unable to move (\"stunned\")."
+        }
+      ]
+    },
+    {
+      "title": "invincibility frame",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "invincibility frame",
+        "url": "https://en.wiktionary.org/w/index.php?title=invincibility_frame&oldid=89096216",
+        "revid": 89096216,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:07.890Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video game"
+          ],
+          "gloss": "A single frame, or some other brief window of time, during which a player character is invincible."
+        }
+      ]
+    },
+    {
+      "title": "respawn",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "respawn",
+        "url": "https://en.wiktionary.org/w/index.php?title=respawn&oldid=94569849",
+        "revid": 94569849,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:11.218Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games",
+            "of a collected item, weapon or other [[pickup]], or enemy"
+          ],
+          "gloss": "To reappear at its spawn point."
+        },
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games",
+            "of a character"
+          ],
+          "gloss": "To re-enter play after being killed, often where the game was last saved."
+        },
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "The reappearance of an item or enemy; the situation where something is respawned."
+        }
+      ]
+    },
+    {
+      "title": "spawn",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "spawn",
+        "url": "https://en.wiktionary.org/w/index.php?title=spawn&oldid=96314902",
+        "revid": 96314902,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:12.504Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "ergative",
+            "video games"
+          ],
+          "gloss": "To appear, or cause (something or someone) to appear, spontaneously in a game world at a particular place and time."
+        }
+      ]
+    },
+    {
+      "title": "checkpoint",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "checkpoint",
+        "url": "https://en.wiktionary.org/w/index.php?title=checkpoint&oldid=91218444",
+        "revid": 91218444,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:13.420Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "computing"
+          ],
+          "gloss": "A situation, often represented by a point in time, at which the state of a database system is known to be valid, and to which it can be returned in the event of a crisis by using a combination of backups and logs; the data stored at this event."
+        },
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A predetermined point in a map, level or scenario that the player may resume from if they die or restart."
+        }
+      ]
+    },
+    {
+      "title": "bunny hop",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "bunny hop",
+        "url": "https://en.wiktionary.org/w/index.php?title=bunny_hop&oldid=95420010",
+        "revid": 95420010,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:15.106Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "To jump repeatedly while making contact with ground for as little time as possible, often combined with air strafing, especially in first-person shooters."
+        }
+      ]
+    },
+    {
+      "title": "cooldown",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "cooldown",
+        "url": "https://en.wiktionary.org/w/index.php?title=cooldown&oldid=92517940",
+        "revid": 92517940,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:15.991Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 2,
+          "labels": [
+            "by extension",
+            "video games"
+          ],
+          "gloss": "The minimum length of time that the player needs to wait after using an ability or item before it can be used again."
+        }
+      ]
+    },
+    {
+      "title": "combo",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "combo",
+        "url": "https://en.wiktionary.org/w/index.php?title=combo&oldid=96085825",
+        "revid": 96085825,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:16.767Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 2,
+          "labels": [
+            "slang",
+            "video games"
+          ],
+          "gloss": "An action composed of a sequence of simpler actions, especially a composite attacking move in a fighting game."
+        },
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games",
+            "transitive"
+          ],
+          "gloss": "To perform a combo attack on."
+        }
+      ]
+    },
+    {
+      "title": "frame rate",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "frame rate",
+        "url": "https://en.wiktionary.org/w/index.php?title=frame_rate&oldid=93382291",
+        "revid": 93382291,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:17.889Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "computer graphics"
+          ],
+          "gloss": "The measurement of how quickly an imaging device can produce unique consecutive images called frames, most often expressed in frames per second (often abbreviated \"fps\") or, equivalently, hertz (Hz)."
+        }
+      ]
+    },
+    {
+      "title": "clipping",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "clipping",
+        "url": "https://en.wiktionary.org/w/index.php?title=clipping&oldid=93685086",
+        "revid": 93685086,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:19.845Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "uncountable",
+            "computer graphics"
+          ],
+          "gloss": "The use of a mask to hide part of an object or image."
+        }
+      ]
+    },
+    {
+      "title": "noclip",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "noclip",
+        "url": "https://en.wiktionary.org/w/index.php?title=noclip&oldid=96384103",
+        "revid": 96384103,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:20.138Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "To navigate through a game environment with the ability to walk through certain hitboxes, as to explore out of the normal bounds."
+        },
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games",
+            "uncommon"
+          ],
+          "gloss": "In platformers, to pass through obstacles without obtaining their negative effects."
+        },
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A hack which allows you to perform the act of noclipping, usually accessed via a mod."
+        }
+      ]
+    },
+    {
+      "title": "tween",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "tween",
+        "url": "https://en.wiktionary.org/w/index.php?title=tween&oldid=96348751",
+        "revid": 96348751,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:24.134Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "animation"
+          ],
+          "gloss": "An action of tweening (inserting frames for continuity); a sequence of frames generated by tweening."
+        },
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "cinematography"
+          ],
+          "gloss": "To generate intermediate frames in an animated sequence so as to give the appearance of smooth movement."
+        }
+      ]
+    },
+    {
+      "title": "tweening",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "tweening",
+        "url": "https://en.wiktionary.org/w/index.php?title=tweening&oldid=96214639",
+        "revid": 96214639,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:24.665Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "animation"
+          ],
+          "gloss": "A technique in film animation for generating intermediate frames such that one image evolves smoothly into the next."
+        }
+      ]
+    },
+    {
+      "title": "bullet time",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "bullet time",
+        "url": "https://en.wiktionary.org/w/index.php?title=bullet_time&oldid=92523465",
+        "revid": 92523465,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:26.796Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "film",
+            "video games"
+          ],
+          "gloss": "A visual effect in which the camera pans around a slowed-down object, such as a flying bullet."
+        },
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A mode in which gameplay slows down to allow the player to observe and maneuver around bullets or other fast moving objects."
+        }
+      ]
+    },
+    {
+      "title": "telegraph",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "telegraph",
+        "url": "https://en.wiktionary.org/w/index.php?title=telegraph&oldid=96371907",
+        "revid": 96371907,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:30.811Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A visible or audible cue that indicates to an opponent the action that a character is about to take."
+        }
+      ]
+    },
+    {
+      "title": "stunlock",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "stunlock",
+        "url": "https://en.wiktionary.org/w/index.php?title=stunlock&oldid=93644884",
+        "revid": 93644884,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:31.118Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "video games",
+            "transitive"
+          ],
+          "gloss": "To render (a character) unable to move or react by repeatedly hitting them and keeping them in a stunned state."
+        },
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A stunned state of this kind."
+        }
+      ]
+    },
+    {
+      "title": "frame-perfect",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "frame-perfect",
+        "url": "https://en.wiktionary.org/w/index.php?title=frame-perfect&oldid=93515400",
+        "revid": 93515400,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:32.457Z"
+      },
+      "senses": [
+        {
+          "pos": "adjective",
+          "depth": 1,
+          "labels": [
+            "speedrunning",
+            "video games"
+          ],
+          "gloss": "Of an input, trick etc., performed accurate to the duration of a single frame."
+        }
+      ]
+    },
+    {
+      "title": "pixel-perfect",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "pixel-perfect",
+        "url": "https://en.wiktionary.org/w/index.php?title=pixel-perfect&oldid=91580443",
+        "revid": 91580443,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:33.729Z"
+      },
+      "senses": [
+        {
+          "pos": "adjective",
+          "depth": 1,
+          "labels": [
+            "video games",
+            "design"
+          ],
+          "gloss": "Involving precision at the pixel level."
+        },
+        {
+          "pos": "adjective",
+          "depth": 1,
+          "labels": [
+            "computing",
+            "design"
+          ],
+          "gloss": "Having precise dimension ratios in all aspects on well-defined drawing glyphs."
+        }
+      ]
+    },
+    {
+      "title": "dead zone",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "dead zone",
+        "url": "https://en.wiktionary.org/w/index.php?title=dead_zone&oldid=93688348",
+        "revid": 93688348,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:35.048Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "A region within the player's viewpoint that is less sensitive to small movements, aiding accurate firing of weapons etc."
+        }
+      ]
+    },
+    {
+      "title": "delta time",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "delta time",
+        "url": "https://en.wiktionary.org/w/index.php?title=delta_time&oldid=89973967",
+        "revid": 89973967,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:36.660Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "programming"
+          ],
+          "gloss": "The actual time between two events occurring in a system, used to adjust a process (such as the frame rate of graphics, or the transmission of data over a network) so that it is not biased by the internal speed of execution."
+        }
+      ]
+    },
+    {
+      "title": "autorun",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "autorun",
+        "url": "https://en.wiktionary.org/w/index.php?title=autorun&oldid=93143672",
+        "revid": 93143672,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:40.520Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "computing"
+          ],
+          "gloss": "Any feature that runs a program, etc. automatically."
+        },
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "computing",
+            "transitive"
+          ],
+          "gloss": "To run (a program, etc.) automatically."
+        }
+      ]
+    },
+    {
+      "title": "tank controls",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "tank controls",
+        "url": "https://en.wiktionary.org/w/index.php?title=tank_controls&oldid=87684342",
+        "revid": 87684342,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:41.096Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "gaming",
+            "first-person games"
+          ],
+          "gloss": "A control scheme where the player character can move forward (relative to the character's angle), backward and turn, but that does not allow for direct sideways movement (strafing) or necessarily for the player to move while turning."
+        }
+      ]
+    },
+    {
+      "title": "hitmarker",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "hitmarker",
+        "url": "https://en.wiktionary.org/w/index.php?title=hitmarker&oldid=94558107",
+        "revid": 94558107,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:42.185Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games"
+          ],
+          "gloss": "An audiovisual cue indicating that an enemy has been hit."
+        }
+      ]
+    },
+    {
+      "title": "collision detection",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "collision detection",
+        "url": "https://en.wiktionary.org/w/index.php?title=collision_detection&oldid=82406994",
+        "revid": 82406994,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:43.293Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "computing",
+            "chiefly",
+            "video games"
+          ],
+          "gloss": "The process or mechanism of determining whether two shapes are partially occupying the same space."
+        }
+      ]
+    },
+    {
+      "title": "bottomless pit",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "bottomless pit",
+        "url": "https://en.wiktionary.org/w/index.php?title=bottomless_pit&oldid=95801643",
+        "revid": 95801643,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:44.997Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video gaming"
+          ],
+          "gloss": "An in-game hazard made up of a deep hole or void with no visible bottom, falling into which typically costs the player a life."
+        }
+      ]
+    },
+    {
+      "title": "platformer",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "platformer",
+        "url": "https://en.wiktionary.org/w/index.php?title=platformer&oldid=96310896",
+        "revid": 96310896,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-19T03:54:45.509Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "video games",
+            "rare",
+            "dated"
+          ],
+          "gloss": "A player of platform games."
+        }
+      ]
+    }
+  ]
+}

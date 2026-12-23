@@ -1,0 +1,32 @@
+{
+  "case_id": "coyote-time-ledge",
+  "version": 3,
+  "gates": {
+    "structure": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "pii": {
+      "status": "pass"
+    },
+    "duplicate": {
+      "status": "pass"
+    },
+    "leak": {
+      "status": "pass"
+    },
+    "manifest": {
+      "status": "pass"
+    },
+    "mutation": {
+      "status": "not-run"
+    }
+  },
+  "decision": {
+    "verdict": "rejected",
+    "reason": "Không có starter: từ 2026-12-19 case implement bắt buộc có starter/game.html để test chạy trên màn chơi cố định và kiểm được starter fail. Thay bằng v4.",
+    "decided_at": "2026-12-19"
+  }
+}

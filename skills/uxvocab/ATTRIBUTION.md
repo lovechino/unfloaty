@@ -1,0 +1,44 @@
+# Attribution
+
+Vocabulary data in this skill was written by the unfloaty project (https://github.com/lovechino/unfloaty) and adapts material from the sources below. The definitions are Vietnamese paraphrases; sources marked CC BY-SA require attribution and share-alike. Sources that are not CC were used only as evidence (URL), and none of their content is included.
+
+- :focus-visible — https://developer.mozilla.org/docs/Web/CSS/:focus-visible — not CC: URL used as evidence only, no content included — used for: focus-indicator
+- prefers-reduced-motion — https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion — not CC: URL used as evidence only, no content included — used for: reduced-motion
+- Debounce (MDN Glossary) — https://developer.mozilla.org/en-US/docs/Glossary/Debounce — not CC: URL used as evidence only, no content included — used for: debounce
+- Autosave — https://en.wikipedia.org/wiki/Autosave — CC BY-SA 4.0 — used for: autosave
+- Characters per line — https://en.wikipedia.org/wiki/Characters_per_line — CC BY-SA 4.0 — used for: line-length
+- Color scheme — https://en.wikipedia.org/wiki/Color_scheme — CC BY-SA 4.0 — used for: color-scheme
+- Dark pattern — https://en.wikipedia.org/wiki/Dark_pattern — CC BY-SA 4.0 — used for: dark-pattern
+- Design system — https://en.wikipedia.org/wiki/Design_system — CC BY-SA 4.0 — used for: design-system
+- Filler text — https://en.wikipedia.org/wiki/Filler_text — CC BY-SA 4.0 — used for: filler-text
+- Fitts's law — https://en.wikipedia.org/wiki/Fitts's_law — CC BY-SA 4.0 — used for: touch-target-size
+- Flat design — https://en.wikipedia.org/wiki/Flat_design — CC BY-SA 4.0 — used for: flat-design
+- Glassmorphism — https://en.wikipedia.org/wiki/Glassmorphism — CC BY-SA 4.0 — used for: glassmorphism
+- Grid (graphic design) — https://en.wikipedia.org/wiki/Grid_(graphic_design) — CC BY-SA 4.0 — used for: grid-system
+- International Typographic Style — https://en.wikipedia.org/wiki/International_Typographic_Style — CC BY-SA 4.0 — used for: grid-system, swiss-style
+- Leading — https://en.wikipedia.org/wiki/Leading — CC BY-SA 4.0 — used for: leading
+- Letter spacing — https://en.wikipedia.org/wiki/Letter_spacing — CC BY-SA 4.0 — used for: letter-spacing
+- Line length — https://en.wikipedia.org/wiki/Line_length — CC BY-SA 4.0 — used for: line-length
+- Lorem ipsum — https://en.wikipedia.org/wiki/Lorem_ipsum — CC BY-SA 4.0 — used for: filler-text
+- Modal window — https://en.wikipedia.org/wiki/Modal_window — CC BY-SA 4.0 — used for: modal-dialog
+- Neumorphism — https://en.wikipedia.org/wiki/Neumorphism — CC BY-SA 4.0 — used for: neumorphism
+- Pop-up notification — https://en.wikipedia.org/wiki/Pop-up_notification — CC BY-SA 4.0 — used for: toast
+- Responsive web design — https://en.wikipedia.org/wiki/Responsive_web_design — CC BY-SA 4.0 — used for: responsive-design
+- Stock photography — https://en.wikipedia.org/wiki/Stock_photography — CC BY-SA 4.0 — used for: stock-photography
+- Tint, shade and tone — https://en.wikipedia.org/wiki/Tint%2C_shade_and_tone — CC BY-SA 4.0 — used for: tint-shade
+- Tooltip — https://en.wikipedia.org/wiki/Tooltip — CC BY-SA 4.0 — used for: tooltip
+- Typographic alignment — https://en.wikipedia.org/wiki/Typographic_alignment — CC BY-SA 4.0 — used for: typographic-alignment
+- Visual hierarchy — https://en.wikipedia.org/wiki/Visual_hierarchy — CC BY-SA 4.0 — used for: visual-hierarchy
+- Web Content Accessibility Guidelines — https://en.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines — CC BY-SA 4.0 — used for: touch-target-size, color-contrast
+- White space (visual arts) — https://en.wikipedia.org/wiki/White_space_(visual_arts) — CC BY-SA 4.0 — used for: whitespace
+- Widows and orphans — https://en.wikipedia.org/wiki/Widows_and_orphans — CC BY-SA 4.0 — used for: widows-orphans
+- debounce — https://en.wiktionary.org/w/index.php?title=debounce&oldid=93688438 — CC BY-SA 4.0 — used for: debounce
+- leading — https://en.wiktionary.org/w/index.php?title=leading&oldid=92985294 — CC BY-SA 4.0 — used for: leading
+- toast — https://en.wiktionary.org/w/index.php?title=toast&oldid=96372072 — CC BY-SA 4.0 — used for: toast
+- undo — https://en.wiktionary.org/w/index.php?title=undo&oldid=95937589 — CC BY-SA 4.0 — used for: undo
+- useOptimistic — https://react.dev/reference/react/useOptimistic — not CC: URL used as evidence only, no content included — used for: optimistic-ui
+- Type Scale (Spec) — https://spec.fm/specifics/type-scale — not CC: URL used as evidence only, no content included — used for: type-scale
+- Design Tokens Format Module 2025.10 — https://w3c.github.io/cg-reports/design-tokens/CG-FINAL-format-20251028/ — not CC: URL used as evidence only, no content included — used for: design-token
+- Cumulative Layout Shift (CLS) — https://web.dev/articles/cls — not CC: URL used as evidence only, no content included — used for: layout-shift
+- Optimistic mutation results — https://www.apollographql.com/docs/react/performance/optimistic-ui — not CC: URL used as evidence only, no content included — used for: optimistic-ui
+- Skeleton Screens 101 — https://www.nngroup.com/articles/skeleton-screens/ — not CC: URL used as evidence only, no content included — used for: skeleton-screen

@@ -1,0 +1,52 @@
+# Optimistic UI
+
+id: `optimistic-ui` · category: feedback · aliases: optimistic update, optimistic response
+
+## Definition
+
+Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.
+
+## Definition (vi)
+
+Cập nhật giao diện ngay khi người dùng thao tác, giả định yêu cầu gửi lên máy chủ sẽ thành công; nếu máy chủ báo lỗi thì hoàn lại trạng thái cũ và thông báo.
+
+## What users say
+
+Tiếng Việt:
+
+- "bấm thích phải chờ một lúc mới đổi màu"
+- "app phản hồi chậm dù mạng nhanh"
+- "gửi tin nhắn mà nó cứ quay quay"
+- "bam like cho lau moi hien"
+
+English:
+
+- "the like button takes a second to respond"
+- "the app feels slow even on fast internet"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Save the previous state, apply the change on screen, then send the request.
+2. On failure, restore the previous state and say what went wrong, with a way to retry.
+3. On success, reconcile with the server's value.
+
+## Common pitfalls
+
+- No rollback: the screen says it worked when it did not.
+- Rapid toggling can apply responses out of order; keep only the latest intent.
+
+## When to ask the user
+
+- The action is hard to reverse or involves money: confirm before showing success early.
+
+## Related terms
+
+- `undo` (references/terms/undo.md)
+- `toast` (references/terms/toast.md)
+
+## Sources
+
+- Optimistic mutation results: https://www.apollographql.com/docs/react/performance/optimistic-ui (not CC: URL used as evidence only, no content included)
+- useOptimistic: https://react.dev/reference/react/useOptimistic (not CC: URL used as evidence only, no content included)

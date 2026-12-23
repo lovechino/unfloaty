@@ -1,0 +1,167 @@
+{
+  "_license": "Nội dung trích từ Wiktionary tiếng Anh, CC BY-SA 4.0. Xem provenance của từng mục.",
+  "sense_filter": [
+    "programming",
+    "computing",
+    "graphical user interface",
+    "human-machine interaction",
+    "web design",
+    "typography",
+    "Internet",
+    "design"
+  ],
+  "entries": [
+    {
+      "title": "affordance",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "affordance",
+        "url": "https://en.wiktionary.org/w/index.php?title=affordance&oldid=91931378",
+        "revid": 91931378,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-23T13:21:01.537Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "human-machine interaction"
+          ],
+          "gloss": "A potential transaction or operation that is made possible by a given object or environment; especially, one that is made easily discoverable."
+        }
+      ]
+    },
+    {
+      "title": "breadcrumb",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "breadcrumb",
+        "url": "https://en.wiktionary.org/w/index.php?title=breadcrumb&oldid=96454683",
+        "revid": 96454683,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-23T13:21:01.874Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "programming",
+            "chiefly",
+            "in the plural"
+          ],
+          "gloss": "A fragment of data that serves to log the actions taken by a program, used in debugging."
+        }
+      ]
+    },
+    {
+      "title": "debounce",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "debounce",
+        "url": "https://en.wiktionary.org/w/index.php?title=debounce&oldid=93688438",
+        "revid": 93688438,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-23T13:21:04.059Z"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "depth": 1,
+          "labels": [
+            "programming",
+            "by extension"
+          ],
+          "gloss": "To discard events or signals that should not be processed because they occurred too close together."
+        }
+      ]
+    },
+    {
+      "title": "infinite scroll",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "infinite scroll",
+        "url": "https://en.wiktionary.org/w/index.php?title=infinite_scroll&oldid=93701713",
+        "revid": 93701713,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-23T13:21:05.172Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "web design"
+          ],
+          "gloss": "A web design technique that loads more content as the user scrolls towards the end of the loaded content. This prevents the browser scroll bar from scrolling to the bottom of the page, causing the page to grow with additional content instead, until there are no more results to be displayed."
+        }
+      ]
+    },
+    {
+      "title": "leading",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "leading",
+        "url": "https://en.wiktionary.org/w/index.php?title=leading&oldid=92985294",
+        "revid": 92985294,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-23T13:21:06.280Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "typography"
+          ],
+          "gloss": "Vertical space added between lines; line spacing."
+        }
+      ]
+    },
+    {
+      "title": "toast",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "toast",
+        "url": "https://en.wiktionary.org/w/index.php?title=toast&oldid=96372072",
+        "revid": 96372072,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-23T13:21:07.412Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "countable",
+            "computing",
+            "GUI"
+          ],
+          "gloss": "A transient, informational pop-up overlay, less interactive than a snackbar."
+        }
+      ]
+    },
+    {
+      "title": "undo",
+      "provenance": {
+        "source": "wiktionary",
+        "title": "undo",
+        "url": "https://en.wiktionary.org/w/index.php?title=undo&oldid=95937589",
+        "revid": 95937589,
+        "license": "CC BY-SA 4.0",
+        "retrieved_at": "2026-12-23T13:21:08.486Z"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "depth": 1,
+          "labels": [
+            "computing"
+          ],
+          "gloss": "An operation that reverses a previous action."
+        }
+      ]
+    }
+  ]
+}

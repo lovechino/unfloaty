@@ -1,0 +1,603 @@
+{
+  "_about": "Ứng viên thuật ngữ UI design chống 'AI slop' (bản v0, chưa duyệt). Cùng định dạng candidates_v0.json của PR #9 và data/glossary/. Không trùng 28 mục của #9; mục liên quan của #9 được nhắc trong notes. 'sources' là tham chiếu, chưa qua collector. Định nghĩa viết lại bằng tiếng Việt, không chép nguồn.",
+  "version": "v0",
+  "domain": "ui-ux",
+  "candidates": [
+    {
+      "id": "type-scale",
+      "term": "Type scale",
+      "aliases": [
+        "typographic scale",
+        "modular scale"
+      ],
+      "category": "typography",
+      "definition": "Một bộ cỡ chữ cố định cho cả trang, các cỡ cách nhau theo cùng một tỉ lệ (ví dụ mỗi bậc lớn hơn bậc dưới 1,25 lần). Mọi tiêu đề, đoạn văn, chú thích chỉ được dùng cỡ trong bộ này.",
+      "vague_phrases": {
+        "vi": [
+          "chữ chỗ to chỗ nhỏ lung tung",
+          "tiêu đề với chữ thường nhìn không ăn nhập",
+          "co chu lon nho lon xon",
+          "nhìn rối mắt vì chữ nhiều cỡ quá"
+        ],
+        "en": [
+          "font sizes are all over the place",
+          "the headings don't feel related to the text"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "ratio": "1.2–1.333",
+        "steps": "5–7 cỡ"
+      },
+      "notes": "Khác visual-hierarchy (#9): visual-hierarchy là mục tiêu (người đọc thấy gì trước), type-scale là một cách cài đặt cụ thể cho phần chữ. Nguồn chỉ lưu URL (không phải CC, Spec Network giữ bản quyền); chưa đọc robots.txt, collector sẽ kiểm.",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://spec.fm/specifics/type-scale",
+          "term": "modular scale"
+        }
+      ]
+    },
+    {
+      "id": "line-length",
+      "term": "Line length",
+      "aliases": [
+        "measure",
+        "characters per line"
+      ],
+      "category": "typography",
+      "definition": "Số ký tự trên một dòng của khối văn bản. Dòng quá dài khiến mắt khó tìm đầu dòng kế tiếp, dòng quá ngắn làm nhịp đọc bị ngắt liên tục; văn bản đọc liền thường giữ khoảng vài chục ký tự mỗi dòng.",
+      "vague_phrases": {
+        "vi": [
+          "đọc bài dài mỏi mắt quá",
+          "chữ chạy tràn hết màn hình",
+          "dong chu dai qua doc bi lac dong",
+          "màn to là chữ kéo dài một mạch"
+        ],
+        "en": [
+          "reading long text is tiring",
+          "the text stretches across the whole screen"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "chars_per_line": "45–75 (đoạn văn), tối đa ~90"
+      },
+      "notes": "",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "line length",
+          "title": "Line length"
+        },
+        {
+          "kind": "page",
+          "phrase": "characters per line",
+          "title": "Characters per line"
+        }
+      ]
+    },
+    {
+      "id": "letter-spacing",
+      "term": "Letter spacing",
+      "aliases": [
+        "tracking",
+        "letterspacing"
+      ],
+      "category": "typography",
+      "definition": "Khoảng cách đều giữa các ký tự trong cả một đoạn chữ (khác kerning là chỉnh từng cặp). Chữ in hoa và chữ rất nhỏ thường cần nới thêm; chữ tiêu đề rất lớn thường cần siết lại.",
+      "vague_phrases": {
+        "vi": [
+          "chữ in hoa ở menu dính vào nhau",
+          "tiêu đề to mà chữ thưa thớt",
+          "chu in hoa nhin chat choi",
+          "nhãn nhỏ đọc không ra"
+        ],
+        "en": [
+          "the all-caps labels look cramped",
+          "the big headline looks loose"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "uppercase_small": "+0.05em đến +0.12em",
+        "display_large": "−0.01em đến −0.03em"
+      },
+      "notes": "",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "letter spacing",
+          "title": "Letter spacing"
+        }
+      ]
+    },
+    {
+      "id": "typographic-alignment",
+      "term": "Typographic alignment",
+      "aliases": [
+        "text alignment",
+        "flush left",
+        "ragged right"
+      ],
+      "category": "typography",
+      "definition": "Cách xếp mép các dòng chữ: căn trái (mép phải lởm chởm), căn giữa, căn phải hoặc căn đều hai bên. Văn bản nhiều dòng đọc dễ nhất khi căn theo đầu dòng; căn giữa hợp với đoạn rất ngắn.",
+      "vague_phrases": {
+        "vi": [
+          "chỗ nào cũng căn giữa nhìn lơ lửng",
+          "đọc đoạn văn căn giữa khó theo dõi",
+          "trang nhìn không có trục",
+          "can giua het nhin loan"
+        ],
+        "en": [
+          "everything is centered and floating",
+          "centered paragraphs are hard to read"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "centered_max_lines": "2–3 dòng"
+      },
+      "notes": "",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "typographic alignment",
+          "title": "Typographic alignment"
+        }
+      ]
+    },
+    {
+      "id": "grid-system",
+      "term": "Grid system",
+      "aliases": [
+        "layout grid",
+        "typographic grid",
+        "column grid"
+      ],
+      "category": "layout",
+      "definition": "Khung cột và khoảng cách cố định mà mọi khối nội dung bám vào. Nhờ lưới, mép các khối thẳng hàng với nhau và khoảng trống lặp lại có quy luật thay vì đặt theo cảm tính.",
+      "vague_phrases": {
+        "vi": [
+          "các khối lệch nhau một chút nhìn khó chịu",
+          "bố cục lộn xộn không thẳng hàng",
+          "moi khoi mot kieu le",
+          "nhìn không có trật tự"
+        ],
+        "en": [
+          "things don't line up",
+          "the layout feels random"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "columns": "12 (desktop), 4–6 (mobile)",
+        "gutter": "16–32 px"
+      },
+      "notes": "",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "grid graphic design",
+          "title": "Grid (graphic design)"
+        },
+        {
+          "kind": "page",
+          "phrase": "Swiss style",
+          "title": "International Typographic Style"
+        }
+      ]
+    },
+    {
+      "id": "color-scheme",
+      "term": "Color scheme",
+      "aliases": [
+        "colour scheme",
+        "color palette",
+        "palette"
+      ],
+      "category": "color",
+      "definition": "Bộ màu được chọn có chủ đích cho cả giao diện: thường một màu nền trung tính, một màu chữ, một màu nhấn và vài sắc độ của chúng. Mọi màu xuất hiện trên trang đều thuộc bộ này.",
+      "vague_phrases": {
+        "vi": [
+          "màu mè quá",
+          "nhìn như cầu vồng",
+          "mau sac lung tung",
+          "trông như mẫu AI, tím tím xanh xanh"
+        ],
+        "en": [
+          "too many colors",
+          "it looks like every AI template, purple everywhere"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "accent_hues": "1 (tối đa 2)",
+        "neutrals": "3–6 sắc độ"
+      },
+      "notes": "Màu tím/chàm làm gradient là dấu hiệu 'AI slop' hay gặp (mặc định indigo của nhiều bộ mẫu). Xem slop_signs_v0.json.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "color scheme",
+          "title": "Color scheme"
+        }
+      ]
+    },
+    {
+      "id": "tint-shade",
+      "term": "Tint and shade",
+      "aliases": [
+        "tint",
+        "shade",
+        "tone",
+        "tonal scale"
+      ],
+      "category": "color",
+      "definition": "Biến thể của một màu: pha với trắng (tint), với đen (shade) hoặc với xám (tone). Dùng các biến thể của chính màu nhấn cho nền, viền, trạng thái hover thay vì thêm màu mới.",
+      "vague_phrases": {
+        "vi": [
+          "muốn có nền nhạt hơn mà thêm màu khác vào nhìn lạc tông",
+          "hover đổi sang màu khác hẳn",
+          "mau nen voi mau nut khong ton nhau"
+        ],
+        "en": [
+          "the hover color doesn't match",
+          "the light background clashes with the button"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "steps": "9–11 bậc từ nhạt tới đậm"
+      },
+      "notes": "",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "tints and shades",
+          "title": "Tint, shade and tone"
+        }
+      ]
+    },
+    {
+      "id": "design-system",
+      "term": "Design system",
+      "aliases": [
+        "design language",
+        "component library",
+        "UI kit"
+      ],
+      "category": "system",
+      "definition": "Bộ quy tắc và thành phần dùng chung (màu, chữ, khoảng cách, bo góc, nút, ô nhập...) để mọi màn hình nhìn và hoạt động nhất quán. Thành phần mới được ghép từ bộ có sẵn thay vì tự chế từng chỗ.",
+      "vague_phrases": {
+        "vi": [
+          "nút chỗ này bo tròn chỗ kia vuông",
+          "mỗi trang một kiểu",
+          "nhìn chắp vá",
+          "moi cho mot style"
+        ],
+        "en": [
+          "every page looks different",
+          "the buttons don't match"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Giá trị cụ thể của design system thường ghi thành design token (biến CSS).",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "design tokens",
+          "title": "Design system"
+        }
+      ]
+    },
+    {
+      "id": "design-token",
+      "term": "Design token",
+      "aliases": [
+        "design tokens",
+        "CSS custom properties for design"
+      ],
+      "category": "system",
+      "definition": "Tên đặt cho một giá trị thiết kế (màu nhấn, cỡ chữ bậc 3, khoảng cách 16 px, bo góc nhỏ) để code dùng tên thay vì gõ số. Đổi một token là đổi đồng loạt mọi chỗ dùng nó.",
+      "vague_phrases": {
+        "vi": [
+          "muốn đổi màu chủ đạo mà phải sửa cả trăm chỗ",
+          "khoảng cách mỗi chỗ một số lẻ",
+          "so le 13px 17px khap noi"
+        ],
+        "en": [
+          "changing the brand color means editing everything",
+          "spacing values are all different"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "spacing_scale": "bội số của 4 hoặc 8 px"
+      },
+      "notes": "Nguồn: Design Tokens Format Module 2025.10 của W3C Design Tokens Community Group, chỉ lưu URL (giấy phép W3C Community Final Specification Agreement, không phải CC); chưa đọc robots.txt, collector sẽ kiểm.",
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://w3c.github.io/cg-reports/design-tokens/CG-FINAL-format-20251028/",
+          "term": "design token"
+        }
+      ]
+    },
+    {
+      "id": "swiss-style",
+      "term": "International Typographic Style",
+      "aliases": [
+        "Swiss style",
+        "Swiss design"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách thiết kế đồ hoạ lấy lưới chặt chẽ, chữ không chân, căn trái mép phải lởm chởm và khoảng trống làm nền tảng; trang trí rất ít, chữ và bố cục tự tạo nhịp.",
+      "vague_phrases": {
+        "vi": [
+          "muốn kiểu hiện đại mà nghiêm túc, nhiều chữ",
+          "kiểu tối giản như poster châu Âu",
+          "hien dai nhung khong phai kieu kinh mo"
+        ],
+        "en": [
+          "modern but serious, typography-led",
+          "a clean European poster look"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Một trong các hướng khi người dùng nói 'hiện đại' (xem vague_asks_v0.json).",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "Swiss style",
+          "title": "International Typographic Style"
+        }
+      ]
+    },
+    {
+      "id": "flat-design",
+      "term": "Flat design",
+      "aliases": [],
+      "category": "visual-style",
+      "definition": "Phong cách giao diện bỏ bóng đổ, chuyển sắc và hiệu ứng nổi khối; dùng mảng màu phẳng, hình đơn giản và chữ rõ. Cần dấu hiệu khác (màu, viền) để người dùng vẫn nhận ra cái gì bấm được.",
+      "vague_phrases": {
+        "vi": [
+          "bỏ hết bóng đổ cho phẳng",
+          "nhìn sạch kiểu app điện thoại mới",
+          "phang phang thoi, dung noi khoi"
+        ],
+        "en": [
+          "make it flat",
+          "no shadows, simple shapes"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Rủi ro: nút phẳng quá mất affordance (#9).",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "flat design",
+          "title": "Flat design"
+        }
+      ]
+    },
+    {
+      "id": "skeuomorphism",
+      "term": "Skeuomorphism",
+      "aliases": [
+        "skeuomorph",
+        "skeuomorphic design"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách mô phỏng vật thật (da, gỗ, nút bấm nổi, giấy) trong giao diện để gợi cách dùng quen thuộc. Thường là hướng ngược với flat design.",
+      "vague_phrases": {
+        "vi": [
+          "làm cho giống đồ thật",
+          "nút nhìn như nút bấm thật",
+          "kiểu iOS ngày xưa"
+        ],
+        "en": [
+          "make it look like the real thing",
+          "old-school iOS look"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "skeuomorph",
+          "title": "Skeuomorph"
+        }
+      ]
+    },
+    {
+      "id": "neumorphism",
+      "term": "Neumorphism",
+      "aliases": [
+        "soft UI",
+        "neomorphism"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách nút và thẻ trông như nổi lên hoặc lõm vào cùng mặt nền, nhờ cặp bóng sáng và tối nhẹ, gần như không có viền hay màu tương phản. Dễ có độ tương phản thấp.",
+      "vague_phrases": {
+        "vi": [
+          "kiểu nút nổi mềm mềm cùng màu nền",
+          "nhìn như nặn từ đất sét",
+          "noi mem cung mau nen"
+        ],
+        "en": [
+          "soft extruded buttons",
+          "everything the same color but raised"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Hay hỏng độ tương phản (color-contrast, #9) và khó nhận ra nút đang bấm.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "neumorphism",
+          "title": "Neumorphism"
+        }
+      ]
+    },
+    {
+      "id": "glassmorphism",
+      "term": "Glassmorphism",
+      "aliases": [
+        "frosted glass UI"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách lớp kính mờ: khung bán trong suốt, làm nhoè phần phía sau, viền sáng mảnh. Đẹp khi có nền nhiều màu phía sau và dùng ít; dùng khắp nơi thì chữ trên nền nhoè khó đọc.",
+      "vague_phrases": {
+        "vi": [
+          "chỗ nào cũng mờ mờ trong suốt đọc không ra",
+          "kiểu kính mờ của Apple",
+          "nen mo mo doc khong duoc chu"
+        ],
+        "en": [
+          "everything is blurry and translucent",
+          "frosted glass everywhere"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "blur": "8–24 px",
+        "dùng cho": "lớp nổi (menu, hộp thoại), không cho cả trang"
+      },
+      "notes": "Dùng tràn lan là dấu hiệu 'AI slop' (slop_signs_v0.json).",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "glassmorphism",
+          "title": "Glassmorphism"
+        }
+      ]
+    },
+    {
+      "id": "filler-text",
+      "term": "Filler text",
+      "aliases": [
+        "placeholder text",
+        "lorem ipsum",
+        "dummy content"
+      ],
+      "category": "content",
+      "definition": "Nội dung tạm để giữ chỗ khi chưa có nội dung thật: lorem ipsum, tên giả, số liệu và lời khen bịa. Để lại trên trang thật làm trang trông giả và có thể gây hiểu lầm.",
+      "vague_phrases": {
+        "vi": [
+          "trang nhìn giả quá, như trang mẫu",
+          "còn mấy chữ tiếng La-tinh",
+          "so lieu voi danh gia nhin bia",
+          "toàn John Doe với example.com"
+        ],
+        "en": [
+          "it looks like a template",
+          "there's still placeholder text"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Không thay bằng nội dung bịa khác; thay bằng nội dung thật hoặc chỗ trống được đánh dấu rõ.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "lorem ipsum",
+          "title": "Lorem ipsum"
+        },
+        {
+          "kind": "page",
+          "phrase": "filler text",
+          "title": "Filler text"
+        }
+      ]
+    },
+    {
+      "id": "stock-photography",
+      "term": "Stock photography",
+      "aliases": [
+        "stock photo",
+        "stock image"
+      ],
+      "category": "content",
+      "definition": "Ảnh mua sẵn hoặc lấy từ kho chung, không phải ảnh của chính sản phẩm, con người hay địa điểm. Dùng thay cho ảnh thật làm trang trông chung chung và có thể khiến người xem hiểu sai.",
+      "vague_phrases": {
+        "vi": [
+          "ảnh nhìn chung chung như ảnh mạng",
+          "người trong ảnh không phải nhân viên mình",
+          "anh minh hoa nhin gia tran"
+        ],
+        "en": [
+          "the photos look generic",
+          "those people don't work here"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {},
+      "notes": "Hình 3D trừu tượng, khối trôi nổi do AI vẽ cũng thuộc nhóm hình minh hoạ chung chung.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "stock photography",
+          "title": "Stock photography"
+        }
+      ]
+    },
+    {
+      "id": "widows-orphans",
+      "term": "Widows and orphans",
+      "aliases": [
+        "widow",
+        "orphan",
+        "runt"
+      ],
+      "category": "typography",
+      "definition": "Dòng cuối của đoạn hoặc tiêu đề chỉ còn trơ một từ, hoặc một dòng lẻ bị tách sang cột/trang khác. Với tiêu đề trên web, thường xử lý bằng chia dòng cân bằng hoặc gắn hai từ cuối với nhau.",
+      "vague_phrases": {
+        "vi": [
+          "tiêu đề xuống dòng còn trơ một chữ",
+          "dòng cuối lẻ loi một từ",
+          "tieu de bi rot 1 chu"
+        ],
+        "en": [
+          "the headline wraps with one word alone",
+          "a single word on the last line"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "min_words_last_line": "2"
+      },
+      "notes": "",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "widows and orphans",
+          "title": "Widows and orphans"
+        }
+      ]
+    }
+  ]
+}

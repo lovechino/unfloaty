@@ -1,0 +1,1909 @@
+{
+  "_license": "Dữ liệu từ Wikidata, CC0 1.0 (public domain). Xem provenance của từng item.",
+  "searches": [
+    {
+      "query": "debounce",
+      "ids": [
+        "Q117049422",
+        "Q123996887"
+      ]
+    },
+    {
+      "query": "throttling",
+      "ids": [
+        "Q2027240",
+        "Q16969414",
+        "Q118179680",
+        "Q137168445",
+        "Q117460527"
+      ]
+    },
+    {
+      "query": "optimistic UI",
+      "ids": []
+    },
+    {
+      "query": "skeleton screen",
+      "ids": []
+    },
+    {
+      "query": "throbber",
+      "ids": [
+        "Q1447854",
+        "Q116186484"
+      ]
+    },
+    {
+      "query": "progress bar",
+      "ids": [
+        "Q762308",
+        "Q135080537",
+        "Q6510395"
+      ]
+    },
+    {
+      "query": "pop-up notification",
+      "ids": [
+        "Q3530119"
+      ]
+    },
+    {
+      "query": "tooltip",
+      "ids": [
+        "Q1071454",
+        "Q5412927",
+        "Q6033557",
+        "Q16930718",
+        "Q52872928"
+      ]
+    },
+    {
+      "query": "modal window",
+      "ids": [
+        "Q776657"
+      ]
+    },
+    {
+      "query": "focus",
+      "ids": [
+        "Q288918",
+        "Q15548282",
+        "Q1435071",
+        "Q1435055",
+        "Q27723897"
+      ]
+    },
+    {
+      "query": "undo",
+      "ids": [
+        "Q105634015",
+        "Q25906875",
+        "Q109819553",
+        "Q7878482",
+        "Q142345450"
+      ]
+    },
+    {
+      "query": "autosave",
+      "ids": [
+        "Q112578358",
+        "Q2872501",
+        "Q141103641"
+      ]
+    },
+    {
+      "query": "lazy loading",
+      "ids": [
+        "Q6506159"
+      ]
+    },
+    {
+      "query": "infinite scrolling",
+      "ids": [
+        "Q18615321",
+        "Q109316840"
+      ]
+    },
+    {
+      "query": "cumulative layout shift",
+      "ids": []
+    },
+    {
+      "query": "flash of unstyled content",
+      "ids": [
+        "Q558687"
+      ]
+    },
+    {
+      "query": "affordance",
+      "ids": [
+        "Q531136",
+        "Q112947781",
+        "Q133280453",
+        "Q141905323",
+        "Q142745039"
+      ]
+    },
+    {
+      "query": "progressive disclosure",
+      "ids": [
+        "Q4845034",
+        "Q90345934"
+      ]
+    },
+    {
+      "query": "Fitts's law",
+      "ids": [
+        "Q1137548",
+        "Q48209501",
+        "Q42414819",
+        "Q48411347",
+        "Q51939773"
+      ]
+    },
+    {
+      "query": "visual hierarchy",
+      "ids": [
+        "Q7936602",
+        "Q125263160"
+      ]
+    },
+    {
+      "query": "white space",
+      "ids": [
+        "Q3575765",
+        "Q1544004",
+        "Q104015389",
+        "Q3835865",
+        "Q256313"
+      ]
+    },
+    {
+      "query": "leading",
+      "ids": [
+        "Q871232",
+        "Q484275",
+        "Q1340655",
+        "Q215972",
+        "Q119684099"
+      ]
+    },
+    {
+      "query": "contrast ratio",
+      "ids": [
+        "Q353268",
+        "Q50860675",
+        "Q74383078",
+        "Q46015896",
+        "Q87718667"
+      ]
+    },
+    {
+      "query": "responsive web design",
+      "ids": [
+        "Q420295",
+        "Q95622999",
+        "Q58605196"
+      ]
+    },
+    {
+      "query": "breadcrumb navigation",
+      "ids": [
+        "Q846205"
+      ]
+    },
+    {
+      "query": "principles of grouping",
+      "ids": [
+        "Q2162559"
+      ]
+    },
+    {
+      "query": "dark pattern",
+      "ids": [
+        "Q30325366",
+        "Q110816097",
+        "Q142312262",
+        "Q59563094",
+        "Q138024447"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "Q117049422",
+      "labels": {
+        "en": "debounce"
+      },
+      "descriptions": {
+        "en": "JavaScript library"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q117049422",
+        "url": "https://www.wikidata.org/w/index.php?title=Q117049422&oldid=2569797791",
+        "revid": 2569797791,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q123996887",
+      "labels": {
+        "en": "Debounce circuit with noise immunity and glitch event tracking"
+      },
+      "descriptions": {
+        "en": "US patent 11177799"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q123996887",
+        "url": "https://www.wikidata.org/w/index.php?title=Q123996887&oldid=2432280804",
+        "revid": 2432280804,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q2027240",
+      "labels": {
+        "en": "dynamic frequency scaling"
+      },
+      "descriptions": {
+        "en": "technique in computer architecture whereby the frequency of a microprocessor can be automatically adjusted \"on the fly\", either to conserve power or to reduce the amount of generated heat"
+      },
+      "aliases": {
+        "en": [
+          "throttling",
+          "CPU throttling",
+          "automatic underclocking",
+          "automatic overclocking"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Dynamic frequency scaling"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q2027240",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2027240&oldid=2552345909",
+        "revid": 2552345909,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q16969414",
+      "labels": {
+        "en": "Throttling process"
+      },
+      "descriptions": {
+        "en": "software speed control"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Throttling process (computing)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q16969414",
+        "url": "https://www.wikidata.org/w/index.php?title=Q16969414&oldid=1775214719",
+        "revid": 1775214719,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q118179680",
+      "labels": {
+        "en": "Throttling based on phone call durations"
+      },
+      "descriptions": {
+        "en": "US patent 11212395"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q118179680",
+        "url": "https://www.wikidata.org/w/index.php?title=Q118179680&oldid=2432378074",
+        "revid": 2432378074,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q137168445",
+      "labels": {
+        "en": "Throttling client requests for web scraping"
+      },
+      "descriptions": {
+        "en": "US patent 11372937"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q137168445",
+        "url": "https://www.wikidata.org/w/index.php?title=Q137168445&oldid=2436685834",
+        "revid": 2436685834,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q117460527",
+      "labels": {
+        "en": "Throttling queue for a request scheduling and processing system"
+      },
+      "descriptions": {
+        "en": "US patent 11509596"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q117460527",
+        "url": "https://www.wikidata.org/w/index.php?title=Q117460527&oldid=2433526824",
+        "revid": 2433526824,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q1447854",
+      "labels": {
+        "en": "throbber"
+      },
+      "descriptions": {
+        "en": "animated graphic to indicate background action is being performed"
+      },
+      "aliases": {
+        "en": [
+          "loading icon",
+          "loading icons",
+          "spinner",
+          "spinners",
+          "beach ball",
+          "wheel of death"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Throbber"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1447854",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1447854&oldid=2556242493",
+        "revid": 2556242493,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q116186484",
+      "labels": {
+        "en": "erect human penis"
+      },
+      "descriptions": {},
+      "aliases": {
+        "en": [
+          "babymaker",
+          "bone",
+          "bonny",
+          "chubby",
+          "erection",
+          "fatty",
+          "hard-on",
+          "lumber",
+          "pocket rocket",
+          "prong",
+          "rager",
+          "schlong",
+          "shaft",
+          "surgation",
+          "wood",
+          "woody",
+          "throbber"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q116186484",
+        "url": "https://www.wikidata.org/w/index.php?title=Q116186484&oldid=2581013529",
+        "revid": 2581013529,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q762308",
+      "labels": {
+        "en": "progress bar",
+        "vi": "Thanh tiến trình"
+      },
+      "descriptions": {
+        "en": "user interface element"
+      },
+      "aliases": {
+        "en": [
+          "gauge"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Progress bar",
+        "viwiki": "Thanh tiến trình"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q762308",
+        "url": "https://www.wikidata.org/w/index.php?title=Q762308&oldid=2547784777",
+        "revid": 2547784777,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q135080537",
+      "labels": {
+        "en": "Progress Bar Simulator"
+      },
+      "descriptions": {
+        "en": "2019 video game developed by SpielmannSpiel and bison"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q135080537",
+        "url": "https://www.wikidata.org/w/index.php?title=Q135080537&oldid=2570652190",
+        "revid": 2570652190,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q6510395",
+      "labels": {
+        "en": "Template:Progress bar",
+        "vi": "Bản mẫu:Tiến trình"
+      },
+      "descriptions": {
+        "en": "Wikimedia template",
+        "vi": "bản mẫu Wikimedia"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Template:Progress bar",
+        "viwiki": "Bản mẫu:Tiến trình"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q6510395",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6510395&oldid=2522726147",
+        "revid": 2522726147,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q3530119",
+      "labels": {
+        "en": "pop-up notification"
+      },
+      "descriptions": {
+        "en": "graphical notification on a computer"
+      },
+      "aliases": {
+        "en": [
+          "desktop notification",
+          "notification bubble",
+          "app notification",
+          "passive pop-up",
+          "snackbar",
+          "notification",
+          "toast"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Pop-up notification"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q3530119",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3530119&oldid=2478330326",
+        "revid": 2478330326,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q1071454",
+      "labels": {
+        "en": "tooltip"
+      },
+      "descriptions": {
+        "en": "user interface widget"
+      },
+      "aliases": {
+        "en": [
+          "infotip",
+          "hint"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Tooltip"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1071454",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1071454&oldid=2553311117",
+        "revid": 2553311117,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q5412927",
+      "labels": {
+        "en": "Template:Abbr",
+        "vi": "Bản mẫu:Abbr"
+      },
+      "descriptions": {
+        "en": "Wikimedia template",
+        "vi": "bản mẫu Wikimedia"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Template:Abbreviation",
+        "viwiki": "Bản mẫu:Abbr",
+        "enwiktionary": "Template:abbr",
+        "viwiktionary": "Bản mẫu:abbr"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q5412927",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5412927&oldid=2575490715",
+        "revid": 2575490715,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q6033557",
+      "labels": {
+        "en": "Page Previews"
+      },
+      "descriptions": {
+        "en": "MediaWiki beta feature, provides a short summary of the page within a popup"
+      },
+      "aliases": {
+        "en": [
+          "Hovercards"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q6033557",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6033557&oldid=2353063745",
+        "revid": 2353063745,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q16930718",
+      "labels": {
+        "en": "hoverbox"
+      },
+      "descriptions": {
+        "en": "user interface element"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Hoverbox"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q16930718",
+        "url": "https://www.wikidata.org/w/index.php?title=Q16930718&oldid=2569900058",
+        "revid": 2569900058,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q52872928",
+      "labels": {
+        "en": "Tooltip to the Rescue"
+      },
+      "descriptions": {
+        "en": "scientific article published on November 1, 2014",
+        "vi": "bài báo khoa học xuất bản ngày 1 tháng 11, 2014"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q52872928",
+        "url": "https://www.wikidata.org/w/index.php?title=Q52872928&oldid=2412622576",
+        "revid": 2412622576,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q776657",
+      "labels": {
+        "en": "modal window"
+      },
+      "descriptions": {
+        "en": "user interface element"
+      },
+      "aliases": {
+        "en": [
+          "modal dialogue",
+          "modal dialog box"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Modal window"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q776657",
+        "url": "https://www.wikidata.org/w/index.php?title=Q776657&oldid=2326629979",
+        "revid": 2326629979,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q288918",
+      "labels": {
+        "en": "Focus"
+      },
+      "descriptions": {
+        "en": "Dutch rock band"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Focus (band)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q288918",
+        "url": "https://www.wikidata.org/w/index.php?title=Q288918&oldid=2563752277",
+        "revid": 2563752277,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q15548282",
+      "labels": {
+        "en": "Focus",
+        "vi": "Thánh lừa"
+      },
+      "descriptions": {
+        "en": "2015 film directed by Glenn Ficarra and John Requa"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Focus (2015 film)",
+        "viwiki": "Thánh lừa (phim 2015)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q15548282",
+        "url": "https://www.wikidata.org/w/index.php?title=Q15548282&oldid=2582820594",
+        "revid": 2582820594,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q1435071",
+      "labels": {
+        "en": "Focus"
+      },
+      "descriptions": {
+        "en": "1993 studio album by Cynic"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Focus (Cynic album)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1435071",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1435071&oldid=2542039494",
+        "revid": 2542039494,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q1435055",
+      "labels": {
+        "en": "Focus"
+      },
+      "descriptions": {
+        "en": "jazz album recorded in 1961, featuring Stan Getz"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Focus (Stan Getz album)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1435055",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1435055&oldid=2542039414",
+        "revid": 2542039414,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q27723897",
+      "labels": {
+        "en": "Focus (American Psychiatric Publishing)"
+      },
+      "descriptions": {
+        "en": "scientific journal"
+      },
+      "aliases": {
+        "en": [
+          "Focus (Am Psychiatr Publ)",
+          "Focus",
+          "Focus (Arlington, 2003)",
+          "Focus (Arlington, 2003): the journal of lifelong learning in psychiatry"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q27723897",
+        "url": "https://www.wikidata.org/w/index.php?title=Q27723897&oldid=2580979366",
+        "revid": 2580979366,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q105634015",
+      "labels": {
+        "en": "Undo"
+      },
+      "descriptions": {
+        "en": "vocal track by Sanna Nielsen; 2014 studio recording"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q105634015",
+        "url": "https://www.wikidata.org/w/index.php?title=Q105634015&oldid=2470728800",
+        "revid": 2470728800,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q25906875",
+      "labels": {
+        "en": "Undo"
+      },
+      "descriptions": {
+        "en": "village in Nduga Regency, Highland Papua, Indonesia"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q25906875",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25906875&oldid=2536561024",
+        "revid": 2536561024,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q109819553",
+      "labels": {
+        "en": "Undo"
+      },
+      "descriptions": {
+        "en": "2014 single by Sanna Nielsen"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q109819553",
+        "url": "https://www.wikidata.org/w/index.php?title=Q109819553&oldid=2482989650",
+        "revid": 2482989650,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q7878482",
+      "labels": {
+        "en": "Ukrainian National Democratic Alliance"
+      },
+      "descriptions": {
+        "en": "Ukrainian political party in the Second Polish Republic"
+      },
+      "aliases": {
+        "en": [
+          "UNDO"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Ukrainian National Democratic Alliance"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q7878482",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7878482&oldid=2380001884",
+        "revid": 2380001884,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q142345450",
+      "labels": {
+        "en": "Undo"
+      },
+      "descriptions": {
+        "en": "2024 song by John Summit and KOATES"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q142345450",
+        "url": "https://www.wikidata.org/w/index.php?title=Q142345450&oldid=2576512248",
+        "revid": 2576512248,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q112578358",
+      "labels": {
+        "en": "autosave"
+      },
+      "descriptions": {
+        "en": "Atom editor package"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q112578358",
+        "url": "https://www.wikidata.org/w/index.php?title=Q112578358&oldid=2172420612",
+        "revid": 2172420612,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q2872501",
+      "labels": {
+        "en": "autosave"
+      },
+      "descriptions": {
+        "en": "software feature of automatically saving application state without an explicit command"
+      },
+      "aliases": {
+        "en": [
+          "auto-save",
+          "autosaving",
+          "auto-saving",
+          "automatic saving"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Autosave"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q2872501",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2872501&oldid=2479746577",
+        "revid": 2479746577,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q141103641",
+      "labels": {
+        "en": "Autosave"
+      },
+      "descriptions": {
+        "en": "Singaporean automotive community and media company"
+      },
+      "aliases": {
+        "en": [
+          "Autosave Club",
+          "Autosave Pte. Ltd."
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q141103641",
+        "url": "https://www.wikidata.org/w/index.php?title=Q141103641&oldid=2538040921",
+        "revid": 2538040921,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q6506159",
+      "labels": {
+        "en": "lazy loading"
+      },
+      "descriptions": {
+        "en": "design pattern in computer programming"
+      },
+      "aliases": {
+        "en": [
+          "lazy load",
+          "infinite scroll"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Lazy loading"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q6506159",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6506159&oldid=2568021414",
+        "revid": 2568021414,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q18615321",
+      "labels": {
+        "en": "Infinite Scrolling",
+        "vi": "Infinite Scrolling"
+      },
+      "descriptions": {
+        "en": "1309th strip of the webcomic xkcd"
+      },
+      "aliases": {
+        "en": [
+          "xkcd 1309"
+        ],
+        "vi": [
+          "xkcd 1309"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q18615321",
+        "url": "https://www.wikidata.org/w/index.php?title=Q18615321&oldid=2531458521",
+        "revid": 2531458521,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q109316840",
+      "labels": {
+        "en": "infinite scrolling",
+        "vi": "Cuộn vô hạn"
+      },
+      "descriptions": {
+        "en": "approach to web design"
+      },
+      "aliases": {
+        "en": [
+          "endless scrolling"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Infinite scrolling",
+        "viwiki": "Cuộn vô hạn"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q109316840",
+        "url": "https://www.wikidata.org/w/index.php?title=Q109316840&oldid=2550376912",
+        "revid": 2550376912,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q558687",
+      "labels": {
+        "en": "flash of unstyled content"
+      },
+      "descriptions": {
+        "en": "brief display of a web page with the browser default styles before the external CSS loads"
+      },
+      "aliases": {
+        "en": [
+          "FOUC"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Flash of unstyled content"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q558687",
+        "url": "https://www.wikidata.org/w/index.php?title=Q558687&oldid=2565389483",
+        "revid": 2565389483,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q531136",
+      "labels": {
+        "en": "affordance"
+      },
+      "descriptions": {
+        "en": "the possibility of an action on an object or environment"
+      },
+      "aliases": {
+        "en": [
+          "Affordance"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Affordance"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q531136",
+        "url": "https://www.wikidata.org/w/index.php?title=Q531136&oldid=2567939501",
+        "revid": 2567939501,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q112947781",
+      "labels": {
+        "en": "Affordances as Self-Extension: Conceptualising the affordances of online communication features (OCFs) for Consumer Complaints"
+      },
+      "descriptions": {
+        "en": "2019 doctoral thesis by Y Beh at University of Auckland"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q112947781",
+        "url": "https://www.wikidata.org/w/index.php?title=Q112947781&oldid=2541071954",
+        "revid": 2541071954,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q133280453",
+      "labels": {
+        "en": "Affordances"
+      },
+      "descriptions": {
+        "en": "encyclopedia entry from 'Open Encyclopedia of Cognitive Science' published in 2024"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q133280453",
+        "url": "https://www.wikidata.org/w/index.php?title=Q133280453&oldid=2463239799",
+        "revid": 2463239799,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q141905323",
+      "labels": {
+        "en": "Affordances of longitudinal and latitudinal case studies in Indigenous STEAM (ISTEAM) education"
+      },
+      "descriptions": {
+        "en": "chapter by Nikki Barry and Megan Bang in the Research Handbook on the Anthropology of Education (2026)"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q141905323",
+        "url": "https://www.wikidata.org/w/index.php?title=Q141905323&oldid=2561771866",
+        "revid": 2561771866,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q142745039",
+      "labels": {},
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q142745039",
+        "url": "https://www.wikidata.org/w/index.php?title=Q142745039&oldid=2584342255",
+        "revid": 2584342255,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q4845034",
+      "labels": {
+        "en": "progressive disclosure"
+      },
+      "descriptions": {
+        "en": "interaction design"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Progressive disclosure"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q4845034",
+        "url": "https://www.wikidata.org/w/index.php?title=Q4845034&oldid=2568116808",
+        "revid": 2568116808,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q90345934",
+      "labels": {
+        "en": "Progressive disclosure cases: The design and evaluation of use in multiple therapeutics courses"
+      },
+      "descriptions": {
+        "en": "scientific article published on 26 May 2018"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q90345934",
+        "url": "https://www.wikidata.org/w/index.php?title=Q90345934&oldid=2419140963",
+        "revid": 2419140963,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q1137548",
+      "labels": {
+        "en": "Fitts's law"
+      },
+      "descriptions": {
+        "en": "predictive model of human movement"
+      },
+      "aliases": {
+        "en": [
+          "Fitts' law"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Fitts's law"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1137548",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1137548&oldid=2572328497",
+        "revid": 2572328497,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q48209501",
+      "labels": {
+        "en": "Fitts's law holds for action perception"
+      },
+      "descriptions": {
+        "en": "scientific article",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q48209501",
+        "url": "https://www.wikidata.org/w/index.php?title=Q48209501&oldid=2446834064",
+        "revid": 2446834064,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q42414819",
+      "labels": {
+        "en": "Fitts's Law and speed/accuracy trade-offs during sequences of saccades: Implications for strategies of saccadic planning"
+      },
+      "descriptions": {
+        "en": "scientific article published on 13 August 2010",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q42414819",
+        "url": "https://www.wikidata.org/w/index.php?title=Q42414819&oldid=1944396046",
+        "revid": 1944396046,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q48411347",
+      "labels": {
+        "en": "Fitts's Law violation and motor imagery: are imagined movements truthful or lawful?"
+      },
+      "descriptions": {
+        "en": "scientific article published on 11 November 2009",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q48411347",
+        "url": "https://www.wikidata.org/w/index.php?title=Q48411347&oldid=2410445746",
+        "revid": 2410445746,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q51939773",
+      "labels": {
+        "en": "Fitts's law in a selective reaching task: the proximity-to-hand effect of action-centered attention revisited"
+      },
+      "descriptions": {
+        "en": "scientific article published in January 2009",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q51939773",
+        "url": "https://www.wikidata.org/w/index.php?title=Q51939773&oldid=2285858825",
+        "revid": 2285858825,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q7936602",
+      "labels": {
+        "en": "Visual hierarchy"
+      },
+      "descriptions": {
+        "en": "visual arrangement of elements so that the elements that are supposed to be more important are in places that attract more attention"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Visual hierarchy"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q7936602",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7936602&oldid=2520754954",
+        "revid": 2520754954,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q125263160",
+      "labels": {
+        "en": "Visual Hierarchy Employed in Learning Videos: Gender Preferences"
+      },
+      "descriptions": {
+        "en": "scientific article published in 2022",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q125263160",
+        "url": "https://www.wikidata.org/w/index.php?title=Q125263160&oldid=2117107425",
+        "revid": 2117107425,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:39.626Z"
+      }
+    },
+    {
+      "id": "Q3575765",
+      "labels": {
+        "en": "dead zone"
+      },
+      "descriptions": {
+        "en": "area not covered by telecommunications networks"
+      },
+      "aliases": {
+        "en": [
+          "white space",
+          "zero-coverage area",
+          "no-coverage area",
+          "out-of-coverage area"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q3575765",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3575765&oldid=2343708808",
+        "revid": 2343708808,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q1544004",
+      "labels": {
+        "en": "white space"
+      },
+      "descriptions": {
+        "en": "portion of a page left unmarked"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "White space (visual arts)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1544004",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1544004&oldid=2470580306",
+        "revid": 2470580306,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q104015389",
+      "labels": {
+        "en": "White Space"
+      },
+      "descriptions": {
+        "en": "painting by Hans Hofmann"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q104015389",
+        "url": "https://www.wikidata.org/w/index.php?title=Q104015389&oldid=2268594467",
+        "revid": 2268594467,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q3835865",
+      "labels": {
+        "en": "The White Space"
+      },
+      "descriptions": {
+        "en": "2009 film by Francesca Comencini"
+      },
+      "aliases": {
+        "en": [
+          "White Space"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "The White Space"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q3835865",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3835865&oldid=2572965246",
+        "revid": 2572965246,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q256313",
+      "labels": {
+        "en": "white spaces"
+      },
+      "descriptions": {
+        "en": "frequencies allocated to a broadcasting service but not used locally"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "White spaces (radio)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q256313",
+        "url": "https://www.wikidata.org/w/index.php?title=Q256313&oldid=2536714744",
+        "revid": 2536714744,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q871232",
+      "labels": {
+        "en": "editorial",
+        "vi": "xã luận"
+      },
+      "descriptions": {
+        "en": "article expressing a newspaper's or publication's institutional views on current issues",
+        "vi": "Dòng báo trong cộng đồng"
+      },
+      "aliases": {
+        "en": [
+          "leading article",
+          "leader article",
+          "editorial article"
+        ],
+        "vi": [
+          "leading article"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Editorial",
+        "viwiki": "Xã luận"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q871232",
+        "url": "https://www.wikidata.org/w/index.php?title=Q871232&oldid=2578452781",
+        "revid": 2578452781,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q484275",
+      "labels": {
+        "en": "leadership",
+        "vi": "lãnh đạo"
+      },
+      "descriptions": {
+        "en": "ability or activity of an individual or organization to guide other individuals, teams, or entire organizations"
+      },
+      "aliases": {
+        "en": [
+          "leading"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Leadership",
+        "viwiki": "Lãnh đạo"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q484275",
+        "url": "https://www.wikidata.org/w/index.php?title=Q484275&oldid=2582221236",
+        "revid": 2582221236,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q1340655",
+      "labels": {
+        "en": "lead climbing"
+      },
+      "descriptions": {
+        "en": "type of climbing in which the climber progresses along the route by placing quickdraws and passing the rope through the anchors as they ascend, assuming the risk of falling beyond the last secured point"
+      },
+      "aliases": {
+        "en": [
+          "leading"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Lead climbing"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q1340655",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1340655&oldid=2561173396",
+        "revid": 2561173396,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q215972",
+      "labels": {
+        "en": "protagonist",
+        "vi": "nhân vật chính"
+      },
+      "descriptions": {
+        "en": "main character of a creative work",
+        "vi": "một nhân vật đóng vai trò trung tâm, xuyên suốt, chủ đạo trong một tác phẩm"
+      },
+      "aliases": {
+        "en": [
+          "leading protagonist",
+          "main protagonist"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Protagonist",
+        "viwiki": "Nhân vật chính"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q215972",
+        "url": "https://www.wikidata.org/w/index.php?title=Q215972&oldid=2574455124",
+        "revid": 2574455124,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q119684099",
+      "labels": {
+        "en": "Leading"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Leading (podcast)"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q119684099",
+        "url": "https://www.wikidata.org/w/index.php?title=Q119684099&oldid=2551062996",
+        "revid": 2551062996,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q353268",
+      "labels": {
+        "en": "contrast ratio"
+      },
+      "descriptions": {
+        "en": "property of a display system"
+      },
+      "aliases": {},
+      "sitelinks": {
+        "enwiki": "Contrast ratio"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q353268",
+        "url": "https://www.wikidata.org/w/index.php?title=Q353268&oldid=2487852747",
+        "revid": 2487852747,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q50860675",
+      "labels": {
+        "en": "Contrast ratios and masking ability of three types of ceramic veneers"
+      },
+      "descriptions": {
+        "en": "scientific article",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q50860675",
+        "url": "https://www.wikidata.org/w/index.php?title=Q50860675&oldid=2262142191",
+        "revid": 2262142191,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q74383078",
+      "labels": {
+        "en": "Contrast ratio of veneering and core ceramics as a function of thickness"
+      },
+      "descriptions": {
+        "en": "scientific article published on 01 July 2001"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q74383078",
+        "url": "https://www.wikidata.org/w/index.php?title=Q74383078&oldid=1678188738",
+        "revid": 1678188738,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q46015896",
+      "labels": {
+        "en": "Contrast Ratio and Masking Ability of Three Ceramic Veneering Materials"
+      },
+      "descriptions": {
+        "en": "scientific article published on February 16, 2012",
+        "vi": "bài báo khoa học xuất bản ngày 16 tháng 2, 2012"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q46015896",
+        "url": "https://www.wikidata.org/w/index.php?title=Q46015896&oldid=2291190837",
+        "revid": 2291190837,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q87718667",
+      "labels": {
+        "en": "Contrast Ratio of Six Zirconia‐Based Dental Ceramics"
+      },
+      "descriptions": {
+        "en": "scientific article published on April 19, 2014",
+        "vi": "bài báo khoa học xuất bản ngày 19 tháng 4, 2014"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q87718667",
+        "url": "https://www.wikidata.org/w/index.php?title=Q87718667&oldid=2405452121",
+        "revid": 2405452121,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q420295",
+      "labels": {
+        "en": "responsive web design",
+        "vi": "Thiết kế web đáp ứng"
+      },
+      "descriptions": {
+        "en": "approach to web design for making web pages render well on a variety of devices"
+      },
+      "aliases": {
+        "en": [
+          "RWD",
+          "responsive design"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Responsive web design",
+        "viwiki": "Thiết kế web đáp ứng"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q420295",
+        "url": "https://www.wikidata.org/w/index.php?title=Q420295&oldid=2515866316",
+        "revid": 2515866316,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q95622999",
+      "labels": {
+        "en": "Responsive web design: online marketing mobility"
+      },
+      "descriptions": {
+        "en": "scientific article published on November 1, 2014",
+        "vi": "bài báo khoa học xuất bản ngày 1 tháng 11, 2014"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q95622999",
+        "url": "https://www.wikidata.org/w/index.php?title=Q95622999&oldid=2381178533",
+        "revid": 2381178533,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q58605196",
+      "labels": {
+        "en": "Responsive Web Design for Libraries: A LITA Guideby Matthew Reidsma"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q58605196",
+        "url": "https://www.wikidata.org/w/index.php?title=Q58605196&oldid=2436468830",
+        "revid": 2436468830,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q846205",
+      "labels": {
+        "en": "breadcrumb navigation"
+      },
+      "descriptions": {
+        "en": "navigational aid in user interfaces"
+      },
+      "aliases": {
+        "en": [
+          "breadcrumb trail",
+          "breadcrumb schema",
+          "schema breadcrumbs"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Breadcrumb navigation"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q846205",
+        "url": "https://www.wikidata.org/w/index.php?title=Q846205&oldid=2577173453",
+        "revid": 2577173453,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q2162559",
+      "labels": {
+        "en": "principles of grouping"
+      },
+      "descriptions": {
+        "en": "set of principles in psychology to account for the observation that humans naturally perceive objects as organized patterns and objects"
+      },
+      "aliases": {
+        "en": [
+          "Gestalt laws",
+          "Gestalt laws of grouping",
+          "Gestalt principles of perceptual organization"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Principles of grouping"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q2162559",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2162559&oldid=2344115027",
+        "revid": 2344115027,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q30325366",
+      "labels": {
+        "en": "dark pattern"
+      },
+      "descriptions": {
+        "en": "user interface designed for a user to make choices without being aware of them"
+      },
+      "aliases": {
+        "en": [
+          "dark UX pattern",
+          "deceptive design"
+        ]
+      },
+      "sitelinks": {
+        "enwiki": "Dark pattern"
+      },
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q30325366",
+        "url": "https://www.wikidata.org/w/index.php?title=Q30325366&oldid=2582383670",
+        "revid": 2582383670,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q110816097",
+      "labels": {
+        "en": "Dark Patterns Games"
+      },
+      "descriptions": {
+        "en": "online video game database"
+      },
+      "aliases": {
+        "en": [
+          "DarkPatterns.games"
+        ]
+      },
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q110816097",
+        "url": "https://www.wikidata.org/w/index.php?title=Q110816097&oldid=2183852861",
+        "revid": 2183852861,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q142312262",
+      "labels": {
+        "en": "Dark Patterns"
+      },
+      "descriptions": {
+        "en": "2026 book by Sotiris Spyrou"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q142312262",
+        "url": "https://www.wikidata.org/w/index.php?title=Q142312262&oldid=2583623354",
+        "revid": 2583623354,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q59563094",
+      "labels": {
+        "en": "Dark patterns in proxemic interactions"
+      },
+      "descriptions": {},
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q59563094",
+        "url": "https://www.wikidata.org/w/index.php?title=Q59563094&oldid=2390707802",
+        "revid": 2390707802,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    },
+    {
+      "id": "Q138024447",
+      "labels": {
+        "en": "Dark Patterns and Addictive Designs"
+      },
+      "descriptions": {
+        "en": "scholarly article published 2025 in Weizenbaum Journal of the Digital Society",
+        "vi": "bài báo khoa học"
+      },
+      "aliases": {},
+      "sitelinks": {},
+      "provenance": {
+        "source": "wikidata",
+        "title": "Q138024447",
+        "url": "https://www.wikidata.org/w/index.php?title=Q138024447&oldid=2462038712",
+        "revid": 2462038712,
+        "license": "CC0 1.0",
+        "retrieved_at": "2026-12-23T13:21:40.409Z"
+      }
+    }
+  ]
+}

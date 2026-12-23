@@ -1,0 +1,8 @@
+# coyote case manifest v1 — sha256 của nội dung (CRLF→LF, bỏ BOM; case.json bỏ trường status)
+177b80a9214df18e5eabceef9acb07abf767a99f16278dc229bf613771e9b94d  case.json
+db542b7540d81c741a9adc3d9f27a62fa2f9eefeef2b8ba409fa439338c6cf5b  mutants/coyote-after-jump.html
+2402ddf9ceaff5bf5273c9f892bc1f244dd906835a7765966c98c0093683d9ad  mutants/coyote-never-expires.html
+bb5f590461dc71f6409b23ae598b54e6e12419c1e3ac2ae175d0b2c5295792d5  mutants/mutants.json
+6c55a236c5ea5f0b574f6a39302afe32e2a7ecd6fa1128d6c38fc36de1a994a6  mutants/no-coyote.html
+3e0c743ebfbcd49fcc9380997ba255da58e90ac7cacfb572681c39ce26556bdd  reference/game.html
+628f3c9b82bdc534390ab2022156ecfe69ea62fcad2deeb8aa474fbf1dca86ad  test.mjs

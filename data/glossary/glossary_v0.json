@@ -1,0 +1,2915 @@
+{
+  "version": "v0",
+  "license": "CC BY-SA 4.0",
+  "genre": "2d-platformer",
+  "built_from": [
+    "data/glossary/candidates_v0.json",
+    "data/glossary/selection_v0.json"
+  ],
+  "counts": {
+    "total": 48,
+    "sourced": 48,
+    "needs_source": 0,
+    "url_only": 1,
+    "review_status": {
+      "candidate": 32,
+      "accepted": 12,
+      "reserve": 3,
+      "clarify-only": 1
+    }
+  },
+  "terms": [
+    {
+      "id": "coyote-time",
+      "term": "Coyote time",
+      "aliases": [
+        "coyote jump",
+        "grace jump"
+      ],
+      "category": "movement",
+      "definition": "Khoảng thời gian rất ngắn sau khi nhân vật đã rời khỏi mép nền mà người chơi vẫn được phép nhảy, như thể vẫn còn đứng trên nền. Giúp bù cho việc mắt và tay người chơi phản ứng chậm hơn khung hình.",
+      "vague_phrases": {
+        "vi": [
+          "chạy tới mép bấm nhảy mà không nhảy",
+          "nhảy hụt mép oan",
+          "game nuốt nút nhảy ở mép",
+          "rớt xuống dù đã bấm nhảy rồi",
+          "nhay o mep k an"
+        ],
+        "en": [
+          "jump doesn't work at the edge",
+          "I pressed jump but fell off",
+          "edge jumps feel unfair"
+        ]
+      },
+      "reference_games": [
+        "Celeste",
+        "Katana Zero"
+      ],
+      "typical_params": {
+        "window_ms": "60–150",
+        "window_frames_60fps": "4–9"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Coyote time",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Celeste (video game)",
+          "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.431Z",
+          "evidence": "search hit for \"coyote time\"",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "coyote time",
+          "url": "https://en.wiktionary.org/w/index.php?title=coyote_time&oldid=88203458",
+          "revid": 88203458,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:53:58.787Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q138680700",
+          "url": "https://www.wikidata.org/w/index.php?title=Q138680700&oldid=2476225644",
+          "revid": 2476225644,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: coyote time",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Flynn: Advanced Jump Mechanics",
+          "publisher": "GameMaker (blog chính thức)",
+          "url": "https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:38.178Z",
+          "content_sha256": "7c1191234d5b70a008b2aa0d62896069a31e2f544a39b32c605f655aafc8a528",
+          "evidence": "term \"coyote time\" found on page (URL only)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Celeste & Forgiveness",
+          "publisher": "Maddy Makes Games (bài của Maddy Thorson, đạo diễn Celeste)",
+          "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T12:17:10.379Z",
+          "content_sha256": "96d4d35396e2a0c13e5ece12406555b7ba1d268dc88748f7a59c1c3104291eb4",
+          "evidence": "term \"coyote time\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "jump-buffer",
+      "term": "Jump buffer",
+      "aliases": [
+        "input buffer (jump)",
+        "jump buffering"
+      ],
+      "category": "movement",
+      "definition": "Ghi nhớ lần bấm nhảy xảy ra hơi sớm (khi nhân vật còn trên không, sắp chạm đất) và thực hiện cú nhảy ngay khi nhân vật chạm đất, thay vì bỏ qua lần bấm đó.",
+      "vague_phrases": {
+        "vi": [
+          "bấm nhảy liên tục mà lúc được lúc không",
+          "vừa đáp đất bấm nhảy không ăn",
+          "điều khiển bị lì",
+          "nhảy không nhạy",
+          "bam nhay som ti la k nhay"
+        ],
+        "en": [
+          "jump feels unresponsive",
+          "jump input gets eaten when landing",
+          "controls feel sluggish"
+        ]
+      },
+      "reference_games": [
+        "Celeste"
+      ],
+      "typical_params": {
+        "window_ms": "80–150"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "buffer",
+          "url": "https://en.wiktionary.org/w/index.php?title=buffer&oldid=94548856",
+          "revid": 94548856,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:01.205Z",
+          "evidence": "wiktionary sense (video games, verb)",
+          "match": "related"
+        },
+        {
+          "source": "external",
+          "title": "Flynn: Advanced Jump Mechanics",
+          "publisher": "GameMaker (blog chính thức)",
+          "url": "https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:38.178Z",
+          "content_sha256": "7c1191234d5b70a008b2aa0d62896069a31e2f544a39b32c605f655aafc8a528",
+          "evidence": "term \"jump buffering\" found on page (URL only)",
+          "match": "alias"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Celeste (video game)",
+          "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T12:17:05.872Z",
+          "evidence": "search hit for \"slightly before touching the ground\"",
+          "match": "related"
+        },
+        {
+          "source": "external",
+          "title": "Celeste & Forgiveness",
+          "publisher": "Maddy Makes Games (bài của Maddy Thorson, đạo diễn Celeste)",
+          "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T12:17:10.379Z",
+          "content_sha256": "96d4d35396e2a0c13e5ece12406555b7ba1d268dc88748f7a59c1c3104291eb4",
+          "evidence": "term \"jump buffering\" found on page (URL only)",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "variable-jump-height",
+      "term": "Variable jump height",
+      "aliases": [
+        "short hop",
+        "variable-height jump"
+      ],
+      "category": "movement",
+      "definition": "Độ cao cú nhảy phụ thuộc vào thời gian giữ nút: nhả sớm thì nhảy thấp, giữ lâu thì nhảy cao tới mức tối đa. Thường làm bằng cách giảm vận tốc đi lên khi người chơi nhả nút.",
+      "vague_phrases": {
+        "vi": [
+          "nhảy lúc nào cũng cao như nhau",
+          "không nhảy thấp được",
+          "muốn nhảy nhẹ nhẹ thôi",
+          "nhảy cứng đơ"
+        ],
+        "en": [
+          "every jump is the same height",
+          "can't do small hops",
+          "jump feels stiff"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros."
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wiktionary",
+          "title": "short hop",
+          "url": "https://en.wiktionary.org/w/index.php?title=short_hop&oldid=95864045",
+          "revid": 95864045,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:53:59.899Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "alias"
+        },
+        {
+          "source": "external",
+          "title": "Variable-height platformer jumps",
+          "publisher": "blog cá nhân của dev (spindlebink)",
+          "url": "https://spindlebink.github.io/post/02-02-23/variable-height-jumps",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:41.970Z",
+          "content_sha256": "f112ebbbfea6792abc0f1eaac3d86cb42acbd62913c3fa5852ad4dc8808ec78f",
+          "evidence": "term \"variable-height jump\" found on page (URL only)",
+          "match": "alias"
+        },
+        {
+          "source": "wikipedia",
+          "title": "World 1-1",
+          "url": "https://en.wikipedia.org/wiki/World_1-1",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T12:19:33.174Z",
+          "evidence": "search hit for \"holding the jump button longer\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "double-jump",
+      "term": "Double jump",
+      "aliases": [
+        "air jump"
+      ],
+      "category": "movement",
+      "definition": "Cho phép nhân vật nhảy thêm một lần nữa khi đang ở trên không mà không cần chạm vào nền hay tường; thường hồi lại khi chạm đất.",
+      "vague_phrases": {
+        "vi": [
+          "cho nhảy thêm lần nữa trên không",
+          "nhảy 2 lần",
+          "nhay 2 phat"
+        ],
+        "en": [
+          "jump again in the air",
+          "jump twice"
+        ]
+      },
+      "reference_games": [
+        "Hollow Knight"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Double jump",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "double jump",
+          "url": "https://en.wiktionary.org/w/index.php?title=double_jump&oldid=81008813",
+          "revid": 81008813,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:02.140Z",
+          "evidence": "wiktionary sense (video games, verb)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q107648782",
+          "url": "https://www.wikidata.org/w/index.php?title=Q107648782&oldid=2522395959",
+          "revid": 2522395959,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: double jump",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "reserve"
+    },
+    {
+      "id": "wall-jump",
+      "term": "Wall jump",
+      "aliases": [
+        "wall kick"
+      ],
+      "category": "movement",
+      "definition": "Nhảy bật ra khỏi một bề mặt thẳng đứng, đẩy nhân vật lên cao và về phía ngược với bức tường; có thể lặp lại giữa hai bức tường gần nhau để leo lên.",
+      "vague_phrases": {
+        "vi": [
+          "bám tường rồi bật ra",
+          "đạp tường nhảy lên",
+          "leo lên giữa hai bức tường"
+        ],
+        "en": [
+          "bounce off walls",
+          "kick off the wall"
+        ]
+      },
+      "reference_games": [
+        "Super Metroid",
+        "Mega Man X",
+        "Celeste"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Wall jump",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "wall jump",
+          "url": "https://en.wiktionary.org/w/index.php?title=wall_jump&oldid=93733736",
+          "revid": 93733736,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:03.653Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q7962646",
+          "url": "https://www.wikidata.org/w/index.php?title=Q7962646&oldid=2522629180",
+          "revid": 2522629180,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: wall jump",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Celeste & Forgiveness",
+          "publisher": "Maddy Makes Games (bài của Maddy Thorson, đạo diễn Celeste)",
+          "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T12:17:10.379Z",
+          "content_sha256": "96d4d35396e2a0c13e5ece12406555b7ba1d268dc88748f7a59c1c3104291eb4",
+          "evidence": "term \"wall-jump\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "wall-climb",
+      "term": "Wall climb",
+      "aliases": [
+        "wall cling"
+      ],
+      "category": "movement",
+      "definition": "Khả năng bám và di chuyển lên xuống trên bề mặt thẳng đứng; nhiều game giới hạn bằng thể lực để người chơi không bám mãi.",
+      "vague_phrases": {
+        "vi": [
+          "bám tường leo lên",
+          "dính vào tường"
+        ],
+        "en": [
+          "stick to walls",
+          "climb walls"
+        ]
+      },
+      "reference_games": [
+        "Celeste"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Wall climb",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "wall-run",
+      "term": "Wall run",
+      "aliases": [],
+      "category": "movement",
+      "definition": "Nhân vật chạy ngang dọc theo bức tường trong một quãng ngắn mà không rơi, rồi thường kết thúc bằng một cú nhảy.",
+      "vague_phrases": {
+        "vi": [
+          "chạy trên tường",
+          "chạy ngang tường như ninja"
+        ],
+        "en": [
+          "run along walls"
+        ]
+      },
+      "reference_games": [
+        "Prince of Persia: The Sands of Time",
+        "Titanfall 2"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Wall run",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "ledge-grab",
+      "term": "Ledge grab",
+      "aliases": [
+        "ledge hang"
+      ],
+      "category": "movement",
+      "definition": "Khi nhảy hơi thiếu độ cao, nhân vật tự bám vào mép nền và có thể leo lên, thay vì trượt xuống.",
+      "vague_phrases": {
+        "vi": [
+          "nhảy thiếu chút là rớt",
+          "cho bám mép rồi leo lên",
+          "hụt mép tí xíu mà rơi"
+        ],
+        "en": [
+          "I barely missed the ledge and fell",
+          "grab the edge"
+        ]
+      },
+      "reference_games": [
+        "Super Smash Bros.",
+        "Pseudoregalia",
+        "Tomb Raider (1996)"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Pseudoregalia",
+          "url": "https://en.wikipedia.org/wiki/Pseudoregalia",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:40.616Z",
+          "evidence": "search hit for \"ledge grab\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Consortium: The Tower",
+          "url": "https://en.wikipedia.org/wiki/Consortium%3A_The_Tower",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:40.616Z",
+          "evidence": "search hit for \"ledge grab\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Tomb Raider (1996 video game)",
+          "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(1996_video_game)",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T12:17:07.718Z",
+          "evidence": "search hit for \"grabbing onto ledges\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "bunny-hop",
+      "term": "Bunny hopping",
+      "aliases": [
+        "b-hopping",
+        "bhop"
+      ],
+      "category": "movement",
+      "definition": "Nhảy liên tục ngay khi vừa chạm đất để giữ hoặc tăng đà di chuyển; ban đầu là lỗi vật lý nhưng sau thành kỹ năng.",
+      "vague_phrases": {
+        "vi": [
+          "nhảy liên tục cho nhanh hơn",
+          "nhảy giữ được tốc độ"
+        ],
+        "en": [
+          "jumping keeps my speed",
+          "hop to go faster"
+        ]
+      },
+      "reference_games": [
+        "Quake",
+        "Counter-Strike"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: B-hopping",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "bunny hop",
+          "url": "https://en.wiktionary.org/w/index.php?title=bunny_hop&oldid=95420010",
+          "revid": 95420010,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:15.106Z",
+          "evidence": "wiktionary sense (video games, verb)",
+          "match": "related"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q965513",
+          "url": "https://www.wikidata.org/w/index.php?title=Q965513&oldid=2348882294",
+          "revid": 2348882294,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:08.444Z",
+          "evidence": "wikidata item: Bunny hopping",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "auto-run",
+      "term": "Auto-run",
+      "aliases": [
+        "endless runner movement"
+      ],
+      "category": "movement",
+      "definition": "Nhân vật tự chạy về phía trước mà không cần người chơi bấm; người chơi chỉ điều khiển nhảy hoặc hành động khác.",
+      "vague_phrases": {
+        "vi": [
+          "nhân vật tự chạy",
+          "chỉ cần bấm nhảy thôi"
+        ],
+        "en": [
+          "character runs by itself",
+          "one-button runner"
+        ]
+      },
+      "reference_games": [
+        "Canabalt",
+        "Geometry Dash"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Auto-run",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Endless runner",
+          "match": "related"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q57775833",
+          "url": "https://www.wikidata.org/w/index.php?title=Q57775833&oldid=2535720373",
+          "revid": 2535720373,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:08.444Z",
+          "evidence": "wikidata item: endless runner game / vi: Trò chơi chạy vô tận",
+          "match": "related"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Trò chơi platform",
+          "url": "https://vi.wikipedia.org/wiki/Tr%C3%B2_ch%C6%A1i_platform",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:34.345Z",
+          "evidence": "search hit for \"chạy tự động\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "frame-perfect",
+      "term": "Frame-perfect",
+      "aliases": [],
+      "category": "tech",
+      "definition": "Thao tác phải thực hiện đúng trong một khung hình duy nhất mới thành công. Với game cho người chơi thường, đây thường là dấu hiệu cửa sổ thời gian quá hẹp.",
+      "vague_phrases": {
+        "vi": [
+          "phải bấm chuẩn từng li",
+          "khó quá không ai bấm kịp",
+          "căn giờ bấm gắt quá"
+        ],
+        "en": [
+          "timing is way too strict",
+          "impossible timing"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Frame-perfect",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "frame-perfect",
+          "url": "https://en.wiktionary.org/w/index.php?title=frame-perfect&oldid=93515400",
+          "revid": 93515400,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:32.457Z",
+          "evidence": "wiktionary sense (video games, adjective)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "pixel-perfect",
+      "term": "Pixel-perfect",
+      "aliases": [
+        "precision platforming"
+      ],
+      "category": "level",
+      "definition": "Yêu cầu nhân vật phải đứng hoặc đi qua đúng một vị trí rất hẹp (cỡ một pixel) mới vượt qua được.",
+      "vague_phrases": {
+        "vi": [
+          "lệch tí là chết",
+          "chỗ này hẹp quá",
+          "khó vô lý"
+        ],
+        "en": [
+          "one pixel off and I die",
+          "unfairly precise"
+        ]
+      },
+      "reference_games": [
+        "Super Meat Boy"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Pixel-perfect",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "pixel-perfect",
+          "url": "https://en.wiktionary.org/w/index.php?title=pixel-perfect&oldid=91580443",
+          "revid": 91580443,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:33.729Z",
+          "evidence": "wiktionary sense (video games, adjective)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "animation-priority",
+      "term": "Animation priority",
+      "aliases": [
+        "animation commitment",
+        "animation lock"
+      ],
+      "category": "combat",
+      "definition": "Hoạt ảnh của nhân vật được ưu tiên hơn lệnh mới: đã ra đòn thì phải chờ hoạt ảnh xong mới làm được việc khác, kể cả khi bấm né.",
+      "vague_phrases": {
+        "vi": [
+          "bấm né mà nhân vật không né",
+          "đánh xong bị đứng hình",
+          "điều khiển bị trễ khi đánh",
+          "nhân vật lì"
+        ],
+        "en": [
+          "I pressed dodge and nothing happened",
+          "stuck in attack animation",
+          "controls feel delayed"
+        ]
+      },
+      "reference_games": [
+        "Dark Souls",
+        "Monster Hunter"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Animation priority",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Monster Hunter",
+          "url": "https://en.wikipedia.org/wiki/Monster_Hunter",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:22.398Z",
+          "evidence": "search hit for \"animation priority\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Soulslike",
+          "url": "https://en.wikipedia.org/wiki/Soulslike",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:22.398Z",
+          "evidence": "search hit for \"animation priority\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "tank-controls",
+      "term": "Tank controls",
+      "aliases": [],
+      "category": "movement",
+      "definition": "Kiểu điều khiển mà lên/xuống là tiến/lùi theo hướng nhân vật đang nhìn, còn trái/phải là xoay tại chỗ, thay vì đi thẳng theo hướng bấm trên màn hình.",
+      "vague_phrases": {
+        "vi": [
+          "bấm trái mà nhân vật xoay vòng",
+          "đi lại khó chịu như xe tăng"
+        ],
+        "en": [
+          "character turns instead of moving",
+          "movement feels clunky"
+        ]
+      },
+      "reference_games": [
+        "Resident Evil (1996)"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Tank controls",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "tank controls",
+          "url": "https://en.wiktionary.org/w/index.php?title=tank_controls&oldid=87684342",
+          "revid": 87684342,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:41.096Z",
+          "evidence": "wiktionary sense (gaming, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q55634690",
+          "url": "https://www.wikidata.org/w/index.php?title=Q55634690&oldid=2522581047",
+          "revid": 2522581047,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:08.444Z",
+          "evidence": "wikidata item: tank controls",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "camera-dead-zone",
+      "term": "Camera dead zone",
+      "aliases": [
+        "camera window"
+      ],
+      "category": "camera",
+      "definition": "Vùng ở giữa màn hình trong đó nhân vật di chuyển mà camera không đi theo; camera chỉ cuộn khi nhân vật ra khỏi vùng này, giúp hình không bị rung theo từng chuyển động nhỏ.",
+      "vague_phrases": {
+        "vi": [
+          "camera giật theo nhân vật",
+          "màn hình lắc lư chóng mặt",
+          "camera bám sát quá"
+        ],
+        "en": [
+          "camera is jittery",
+          "camera follows too tightly",
+          "screen makes me dizzy"
+        ]
+      },
+      "reference_games": [],
+      "notes": "Đã bỏ nguồn glossary \"Dead zone\" của Wikipedia: mục đó nói về free look bằng chuột và deadzone của cần analog, không phải vùng camera đi theo nhân vật. Bỏ alias \"dead zone\" vì trùng nghĩa với deadzone của cần analog. Nguồn hiện có chỉ là URL (không phải CC), xác nhận thuật ngữ \"camera window\".",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+          "publisher": "Game Developer (Gamasutra), bài của Itay Keren",
+          "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T08:34:54.506Z",
+          "content_sha256": "a5332ef97dc7f7c994847b60f44fecc05d15fad9bfdcef3ac7d822bc87082fae",
+          "evidence": "term \"camera window\" found on page (URL only)",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "candidate"
+    },
+    {
+      "id": "side-scrolling",
+      "term": "Side-scrolling",
+      "aliases": [
+        "side-scroller"
+      ],
+      "category": "camera",
+      "definition": "Góc nhìn ngang, màn hình cuộn theo nhân vật khi di chuyển trái/phải.",
+      "vague_phrases": {
+        "vi": [
+          "màn hình chạy theo nhân vật",
+          "game kiểu Mario"
+        ],
+        "en": [
+          "screen follows the player sideways"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros.",
+        "Sonic the Hedgehog"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: side-scrolling video game",
+          "match": "alias"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q1223895",
+          "url": "https://www.wikidata.org/w/index.php?title=Q1223895&oldid=2581934877",
+          "revid": 2581934877,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: side-scrolling video game / vi: Trò chơi cuộn cảnh màn hình ngang",
+          "match": "alias"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Trò chơi cuộn cảnh màn hình ngang",
+          "url": "https://vi.wikipedia.org/wiki/Tr%C3%B2_ch%C6%A1i_cu%E1%BB%99n_c%E1%BA%A3nh_m%C3%A0n_h%C3%ACnh_ngang",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:16.563Z",
+          "evidence": "search hit for \"cuộn cảnh\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "parallax-scrolling",
+      "term": "Parallax scrolling",
+      "aliases": [],
+      "category": "camera",
+      "definition": "Các lớp nền cuộn với tốc độ khác nhau — lớp xa chậm hơn lớp gần — để tạo cảm giác chiều sâu trong game 2D.",
+      "vague_phrases": {
+        "vi": [
+          "nền nhìn phẳng lì",
+          "cho background có chiều sâu",
+          "nen dung yen nhin chan"
+        ],
+        "en": [
+          "background looks flat",
+          "add depth to the background"
+        ]
+      },
+      "reference_games": [
+        "Moon Patrol",
+        "Sonic the Hedgehog"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Parallax scrolling",
+          "url": "https://en.wikipedia.org/wiki/Parallax_scrolling",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:50:12.712Z",
+          "evidence": "search hit for \"parallax scrolling\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Moon Patrol",
+          "url": "https://en.wikipedia.org/wiki/Moon_Patrol",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:50:12.712Z",
+          "evidence": "search hit for \"parallax scrolling\"",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q119906",
+          "url": "https://www.wikidata.org/w/index.php?title=Q119906&oldid=2581934626",
+          "revid": 2581934626,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: parallax scrolling",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Đồ họa trò chơi điện tử",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%93_h%E1%BB%8Da_tr%C3%B2_ch%C6%A1i_%C4%91i%E1%BB%87n_t%E1%BB%AD",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:15.437Z",
+          "evidence": "search hit for \"cuộn thị sai\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "collision-detection",
+      "term": "Collision detection",
+      "aliases": [],
+      "category": "physics",
+      "definition": "Phần tính toán xem hai đối tượng trong game có đang chạm hay giao nhau hay không, làm cơ sở để chặn di chuyển hoặc kích hoạt sự kiện.",
+      "vague_phrases": {
+        "vi": [
+          "nhân vật đi xuyên tường",
+          "đứng lơ lửng trên nền",
+          "chạm mà không tính"
+        ],
+        "en": [
+          "player walks through walls",
+          "hits don't register"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Collision detection",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "collision detection",
+          "url": "https://en.wiktionary.org/w/index.php?title=collision_detection&oldid=82406994",
+          "revid": 82406994,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:43.293Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q1550329",
+          "url": "https://www.wikidata.org/w/index.php?title=Q1550329&oldid=2498215783",
+          "revid": 2498215783,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: collision detection",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Game engine",
+          "url": "https://vi.wikipedia.org/wiki/Game_engine",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:13.230Z",
+          "evidence": "search hit for \"phát hiện va chạm\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "clipping",
+      "term": "Clipping",
+      "aliases": [
+        "clip through"
+      ],
+      "category": "physics",
+      "definition": "Khi đối tượng lọt xuyên qua vật thể lẽ ra phải chặn nó (ví dụ rơi xuyên sàn), thường do va chạm bị bỏ sót khi di chuyển quá nhanh trong một khung hình.",
+      "vague_phrases": {
+        "vi": [
+          "rơi xuyên sàn",
+          "lọt qua tường khi chạy nhanh",
+          "bị kẹt trong tường"
+        ],
+        "en": [
+          "fell through the floor",
+          "stuck inside a wall"
+        ]
+      },
+      "reference_games": [],
+      "notes": "Glossary Wikipedia dùng 'clipping' theo cả nghĩa ranh giới vật lý lẫn nghĩa đồ hoạ; ở đây chỉ giữ nghĩa lỗi xuyên vật thể.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Clipping",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Noclip mode",
+          "match": "related"
+        },
+        {
+          "source": "wiktionary",
+          "title": "noclip",
+          "url": "https://en.wiktionary.org/w/index.php?title=noclip&oldid=96384103",
+          "revid": 96384103,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:20.138Z",
+          "evidence": "wiktionary sense (video games, verb)",
+          "match": "related"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q2660367",
+          "url": "https://www.wikidata.org/w/index.php?title=Q2660367&oldid=2174721630",
+          "revid": 2174721630,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:08.444Z",
+          "evidence": "wikidata item: noclip mode",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "invisible-wall",
+      "term": "Invisible wall",
+      "aliases": [],
+      "category": "level",
+      "definition": "Vật cản không nhìn thấy chặn người chơi đi tiếp dù phía trước vẫn có cảnh vật.",
+      "vague_phrases": {
+        "vi": [
+          "bị chặn mà không thấy gì",
+          "không đi tiếp được dù có đường"
+        ],
+        "en": [
+          "blocked by nothing",
+          "can't go there for no reason"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Invisible wall",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q6061275",
+          "url": "https://www.wikidata.org/w/index.php?title=Q6061275&oldid=2522637596",
+          "revid": 2522637596,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:08.444Z",
+          "evidence": "wikidata item: invisible wall",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Thế giới mở",
+          "url": "https://vi.wikipedia.org/wiki/Th%E1%BA%BF_gi%E1%BB%9Bi_m%E1%BB%9F",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:37.668Z",
+          "evidence": "search hit for \"bức tường vô hình\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "bottomless-pit",
+      "term": "Bottomless pit",
+      "aliases": [
+        "death pit"
+      ],
+      "category": "level",
+      "definition": "Hố không thấy đáy; rơi xuống đồng nghĩa với mất mạng hoặc quay lại điểm hồi sinh.",
+      "vague_phrases": {
+        "vi": [
+          "rớt xuống hố là chết",
+          "hố sâu"
+        ],
+        "en": [
+          "falling in the hole kills you"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros."
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Bottomless pit",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "bottomless pit",
+          "url": "https://en.wiktionary.org/w/index.php?title=bottomless_pit&oldid=95801643",
+          "revid": 95801643,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:44.997Z",
+          "evidence": "wiktionary sense (video gaming, noun)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "checkpoint",
+      "term": "Checkpoint",
+      "aliases": [],
+      "category": "level",
+      "definition": "Điểm trong màn chơi mà khi chết người chơi sẽ bắt đầu lại từ đó, không phải chơi lại từ đầu màn.",
+      "vague_phrases": {
+        "vi": [
+          "chết là phải chơi lại từ đầu",
+          "chơi lại xa quá nản",
+          "cho lưu giữa chừng"
+        ],
+        "en": [
+          "dying sends me back too far",
+          "restart from the middle"
+        ]
+      },
+      "reference_games": [
+        "Celeste",
+        "Super Mario Bros."
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Checkpoint",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "checkpoint",
+          "url": "https://en.wiktionary.org/w/index.php?title=checkpoint&oldid=91218444",
+          "revid": 91218444,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:13.420Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "reserve"
+    },
+    {
+      "id": "respawn",
+      "term": "Respawn",
+      "aliases": [
+        "instant respawn"
+      ],
+      "category": "level",
+      "definition": "Nhân vật hoặc đối tượng xuất hiện trở lại sau khi bị tiêu diệt. Trong platformer khó, hồi sinh gần như tức thì giúp giảm cảm giác bực bội khi chết nhiều.",
+      "vague_phrases": {
+        "vi": [
+          "chết xong chờ lâu quá",
+          "hồi sinh chậm",
+          "chet xong load lau"
+        ],
+        "en": [
+          "respawn takes too long",
+          "waiting after death"
+        ]
+      },
+      "reference_games": [
+        "Super Meat Boy"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Respawn",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Spawn",
+          "match": "related"
+        },
+        {
+          "source": "wiktionary",
+          "title": "respawn",
+          "url": "https://en.wiktionary.org/w/index.php?title=respawn&oldid=94569849",
+          "revid": 94569849,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:11.218Z",
+          "evidence": "wiktionary sense (video games, verb)",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "spawn",
+          "url": "https://en.wiktionary.org/w/index.php?title=spawn&oldid=96314902",
+          "revid": 96314902,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:12.504Z",
+          "evidence": "wiktionary sense (video games, verb)",
+          "match": "related"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q2164003",
+          "url": "https://www.wikidata.org/w/index.php?title=Q2164003&oldid=2552346834",
+          "revid": 2552346834,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: spawning / vi: Spawn (trò chơi điện tử)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "input-lag",
+      "term": "Input lag",
+      "aliases": [
+        "lag",
+        "input latency"
+      ],
+      "category": "tech",
+      "definition": "Độ trễ giữa lúc người chơi bấm nút và lúc kết quả hiện ra trên màn hình.",
+      "vague_phrases": {
+        "vi": [
+          "bấm xong một lúc mới chạy",
+          "điều khiển bị delay",
+          "game bị lag"
+        ],
+        "en": [
+          "controls feel laggy",
+          "delay after pressing"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Lag",
+          "match": "alias"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q6036791",
+          "url": "https://www.wikidata.org/w/index.php?title=Q6036791&oldid=2549142383",
+          "revid": 2549142383,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: input lag",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Nintendo Switch Online",
+          "url": "https://vi.wikipedia.org/wiki/Nintendo_Switch_Online",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:25.450Z",
+          "evidence": "search hit for \"độ trễ đầu vào\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "frame-rate",
+      "term": "Frame rate",
+      "aliases": [
+        "FPS",
+        "frames per second"
+      ],
+      "category": "tech",
+      "definition": "Số khung hình game vẽ ra mỗi giây. Khung hình thấp hoặc không đều làm chuyển động trông giật.",
+      "vague_phrases": {
+        "vi": [
+          "game bị giật",
+          "chạy không mượt",
+          "khựng khựng"
+        ],
+        "en": [
+          "game stutters",
+          "not smooth",
+          "choppy"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Frame rate",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Performance",
+          "match": "related"
+        },
+        {
+          "source": "wiktionary",
+          "title": "frame rate",
+          "url": "https://en.wiktionary.org/w/index.php?title=frame_rate&oldid=93382291",
+          "revid": 93382291,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:17.889Z",
+          "evidence": "wiktionary sense (computer graphics, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q119565",
+          "url": "https://www.wikidata.org/w/index.php?title=Q119565&oldid=2577813067",
+          "revid": 2577813067,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: frame rate / vi: tốc độ khung hình",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Tốc độ khung hình",
+          "url": "https://vi.wikipedia.org/wiki/T%E1%BB%91c_%C4%91%E1%BB%99_khung_h%C3%ACnh",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:14.353Z",
+          "evidence": "search hit for \"tốc độ khung hình\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "delta-time",
+      "term": "Delta time",
+      "aliases": [
+        "frame-rate independence",
+        "delta timing"
+      ],
+      "category": "tech",
+      "definition": "Thời gian trôi qua giữa hai khung hình, dùng để nhân với vận tốc sao cho nhân vật di chuyển cùng tốc độ dù máy chạy nhanh hay chậm.",
+      "vague_phrases": {
+        "vi": [
+          "máy mạnh thì nhân vật chạy nhanh hơn",
+          "màn hình 144Hz nhảy cao hơn",
+          "tốc độ thay đổi theo máy"
+        ],
+        "en": [
+          "game runs faster on a fast PC",
+          "speed depends on frame rate"
+        ]
+      },
+      "reference_games": [
+        "Dark Souls II"
+      ],
+      "reference_games_note": "Phản ví dụ, không phải game dùng đúng kỹ thuật: Dark Souls II từng có lỗi độ bền vũ khí giảm theo tốc độ khung hình (chạy nhiều khung hình mỗi giây hơn thì vũ khí hỏng nhanh hơn), được vá vào tháng 4/2015.",
+      "notes": "Dark Souls II là ví dụ lỗi khi gắn logic game với framerate (tính theo khung hình thay vì theo thời gian thực); delta time là cách tránh loại lỗi này. Đừng trình bày Dark Souls II như game minh hoạ delta time.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Delta timing",
+          "url": "https://en.wikipedia.org/wiki/Delta_timing",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:19.122Z",
+          "evidence": "search hit for \"delta time\"",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "delta time",
+          "url": "https://en.wiktionary.org/w/index.php?title=delta_time&oldid=89973967",
+          "revid": 89973967,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:36.660Z",
+          "evidence": "wiktionary sense (programming, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q5254802",
+          "url": "https://www.wikidata.org/w/index.php?title=Q5254802&oldid=2583467894",
+          "revid": 2583467894,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: Delta time",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Fix Your Timestep!",
+          "publisher": "Gaffer On Games",
+          "url": "https://gafferongames.com/post/fix_your_timestep/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:51.646Z",
+          "content_sha256": "268e6593cc04cfab3c428b3f6f69a9b3e6f70c6f63bbeae13df7d5c08b362f4a",
+          "evidence": "term \"delta time\" found on page (URL only)",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Dark Souls II",
+          "url": "https://en.wikipedia.org/wiki/Dark_Souls_II",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T12:17:06.634Z",
+          "evidence": "search hit for \"frame rate-dependent weapon degradation\"",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "game-loop",
+      "term": "Game loop",
+      "aliases": [
+        "update loop",
+        "fixed timestep"
+      ],
+      "category": "tech",
+      "definition": "Vòng lặp trung tâm chạy liên tục: đọc input, cập nhật trạng thái game, rồi vẽ khung hình. Cập nhật vật lý theo bước thời gian cố định giúp kết quả ổn định.",
+      "vague_phrases": {
+        "vi": [
+          "vật lý lúc được lúc không",
+          "nhảy mỗi lần một khác"
+        ],
+        "en": [
+          "physics is inconsistent",
+          "jumps vary randomly"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Video game programming",
+          "url": "https://en.wikipedia.org/wiki/Video_game_programming",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:20.079Z",
+          "evidence": "search hit for \"game loop\"",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q26836266",
+          "url": "https://www.wikidata.org/w/index.php?title=Q26836266&oldid=2348552276",
+          "revid": 2348552276,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: game loop",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Game Loop (Game Programming Patterns)",
+          "publisher": "Robert Nystrom, Game Programming Patterns",
+          "url": "https://gameprogrammingpatterns.com/game-loop.html",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:50.126Z",
+          "content_sha256": "4dd8865ff59a5d244e08407037d8c8ac7775ed600d956a1f6346b6622180b5c4",
+          "evidence": "term \"game loop\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "hitbox",
+      "term": "Hitbox",
+      "aliases": [
+        "attack box"
+      ],
+      "category": "combat",
+      "definition": "Vùng của đòn tấn công có thể gây sát thương hoặc hiệu ứng lên đối tượng khác.",
+      "vague_phrases": {
+        "vi": [
+          "chém trúng mà không mất máu",
+          "đánh hụt dù chạm rồi",
+          "kiếm dài mà trúng ngắn"
+        ],
+        "en": [
+          "my hit didn't connect",
+          "attack range feels wrong"
+        ]
+      },
+      "reference_games": [
+        "Street Fighter II",
+        "Super Smash Bros."
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Hitbox",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "hitbox",
+          "url": "https://en.wiktionary.org/w/index.php?title=hitbox&oldid=96333692",
+          "revid": 96333692,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:04.343Z",
+          "evidence": "wiktionary sense (computer graphics, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q384997",
+          "url": "https://www.wikidata.org/w/index.php?title=Q384997&oldid=2581443510",
+          "revid": 2581443510,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: hitbox",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Touhou Project",
+          "url": "https://vi.wikipedia.org/wiki/Touhou_Project",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:22.115Z",
+          "evidence": "search hit for \"hitbox\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "hurtbox",
+      "term": "Hurtbox",
+      "aliases": [],
+      "category": "combat",
+      "definition": "Vùng trên nhân vật mà nếu bị hitbox chạm vào thì tính là trúng đòn. Hurtbox nhỏ hơn hình vẽ giúp người chơi thấy 'né sát' công bằng hơn.",
+      "vague_phrases": {
+        "vi": [
+          "chưa chạm mà đã chết",
+          "đạn sượt qua mà vẫn mất máu",
+          "bị trúng oan"
+        ],
+        "en": [
+          "I got hit without touching",
+          "unfair hits"
+        ]
+      },
+      "reference_games": [
+        "Super Smash Bros."
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Hurtbox",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "hurtbox",
+          "url": "https://en.wiktionary.org/w/index.php?title=hurtbox&oldid=96198391",
+          "revid": 96198391,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:06.476Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "hitstun",
+      "term": "Hitstun",
+      "aliases": [],
+      "category": "combat",
+      "definition": "Khoảng thời gian ngắn nhân vật bị khoá không hành động được sau khi trúng đòn.",
+      "vague_phrases": {
+        "vi": [
+          "trúng đòn xong vẫn đánh lại được ngay",
+          "quái bị đánh mà không phản ứng"
+        ],
+        "en": [
+          "enemies don't react to hits",
+          "no stagger"
+        ]
+      },
+      "reference_games": [
+        "Street Fighter II"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Hitstun",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "hitstun",
+          "url": "https://en.wiktionary.org/w/index.php?title=hitstun&oldid=93699802",
+          "revid": 93699802,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:07.209Z",
+          "evidence": "wiktionary sense (fighting games, noun)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "reserve"
+    },
+    {
+      "id": "hitstop",
+      "term": "Hitstop",
+      "aliases": [
+        "hitlag",
+        "hit pause",
+        "freeze frame"
+      ],
+      "category": "feedback",
+      "definition": "Khi đòn đánh trúng, cả người đánh và người bị đánh (hoặc cả game) đứng khựng vài khung hình, làm cú đánh có cảm giác nặng và có lực.",
+      "vague_phrases": {
+        "vi": [
+          "đánh không có lực",
+          "chém như chém gió",
+          "đánh không đã tay",
+          "danh k co luc"
+        ],
+        "en": [
+          "hits feel weak",
+          "attacks have no impact",
+          "combat feels floaty"
+        ]
+      },
+      "reference_games": [
+        "Street Fighter II",
+        "Super Smash Bros."
+      ],
+      "typical_params": {
+        "duration_ms": "30–120"
+      },
+      "notes": "Bằng chứng Wikipedia yếu (chỉ một trang nhắc 'hitlag'). Nên tìm thêm nguồn.",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Super Smash Flash",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Flash",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:50.549Z",
+          "evidence": "search hit for \"hitlag\"",
+          "match": "alias"
+        },
+        {
+          "source": "wiktionary",
+          "title": "hitstop",
+          "url": "https://en.wiktionary.org/w/index.php?title=hitstop&oldid=92376945",
+          "revid": 92376945,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:53:58.058Z",
+          "evidence": "wiktionary sense (animation, noun)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Thoughts on Hitstop (Sakurai's Famitsu column vol. 490)",
+          "publisher": "Source Gaming (bản dịch)",
+          "url": "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:45.362Z",
+          "content_sha256": "fb2c40e3b39081eac76b1f3d738248026ddb07a79865b8a8e68e5593c9ca3530",
+          "evidence": "term \"hitstop\" found on page (URL only)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Hitstop/Hitfreeze/Hitlag/Hitpause/Hitshit",
+          "publisher": "Critical Points (blog thiết kế game)",
+          "url": "https://critpoints.net/2017/05/17/hitstophitfreezehitlaghitpausehitshit/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:46.456Z",
+          "content_sha256": "bc1024b16e092fedc78fb05f49c6c80e48f5ca920437cca21582db3f92a03377",
+          "evidence": "term \"hitstop\" found on page (URL only)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Sakurai talks about the term hitstop used in fighting games",
+          "publisher": "My Nintendo News",
+          "url": "https://mynintendonews.com/2015/11/12/sakurai-talks-about-the-term-hitstop-used-in-fighting-games/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T03:57:48.163Z",
+          "content_sha256": "842aee25ba29b28c0e3fe2f39912049888f4527bfe3001bc26d4017df6eb2c65",
+          "evidence": "term \"hitstop\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "knockback",
+      "term": "Knockback",
+      "aliases": [
+        "knock-back"
+      ],
+      "category": "combat",
+      "definition": "Nhân vật bị đẩy lùi bởi lực của đòn đánh; thường mất điều khiển trong lúc bị đẩy.",
+      "vague_phrases": {
+        "vi": [
+          "đánh trúng mà quái đứng im",
+          "bị đánh không văng ra",
+          "cho bị bật lùi lại"
+        ],
+        "en": [
+          "enemies don't get pushed back",
+          "add pushback on hit"
+        ]
+      },
+      "reference_games": [
+        "Hollow Knight",
+        "Super Smash Bros."
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Knock-back",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Super Smash Bros.",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Bros.",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T12:17:08.812Z",
+          "evidence": "search hit for \"more knockback from attacks\"",
+          "match": "related"
+        },
+        {
+          "source": "external",
+          "title": "Knockback (Digital Game Mechanic Index)",
+          "publisher": "Digital Game Mechanic Index (WPI)",
+          "url": "https://dgmiwiki.wpi.edu/mechanic/knockback",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T12:17:39.052Z",
+          "content_sha256": "313882c93a12265800d459bb8bb032182d090aa46f44e841982684818c24c031",
+          "evidence": "term \"knockback\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "invincibility-frames",
+      "term": "Invincibility frames",
+      "aliases": [
+        "i-frames",
+        "iframes"
+      ],
+      "category": "combat",
+      "definition": "Khoảng thời gian ngắn nhân vật không nhận sát thương, thường gắn với một hành động như lăn né.",
+      "vague_phrases": {
+        "vi": [
+          "né mà vẫn bị trúng",
+          "lăn qua đòn vẫn mất máu"
+        ],
+        "en": [
+          "dodge doesn't avoid damage",
+          "rolling through attacks still hurts"
+        ]
+      },
+      "reference_games": [
+        "Dark Souls"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Invincibility frames",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Iframes",
+          "match": "alias"
+        },
+        {
+          "source": "wiktionary",
+          "title": "invincibility frame",
+          "url": "https://en.wiktionary.org/w/index.php?title=invincibility_frame&oldid=89096216",
+          "revid": 89096216,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:07.890Z",
+          "evidence": "wiktionary sense (video game, noun)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "mercy-invincibility",
+      "term": "Mercy invincibility",
+      "aliases": [
+        "flashing invulnerability",
+        "invulnerability period"
+      ],
+      "category": "combat",
+      "definition": "Sau khi bị trúng đòn, nhân vật nhấp nháy và miễn sát thương trong một lúc, để không bị mất nhiều máu liên tiếp vì cùng một nguồn.",
+      "vague_phrases": {
+        "vi": [
+          "chạm quái một cái mất sạch máu",
+          "bị trừ máu liên tục khi đứng gần quái",
+          "cham quai la chet luon"
+        ],
+        "en": [
+          "touching an enemy drains all my health",
+          "taking damage every frame"
+        ]
+      },
+      "reference_games": [
+        "Super Mario Bros.",
+        "Mega Man"
+      ],
+      "notes": "Hai nguồn Wikipedia là phản ví dụ: Bangai-O ghi rõ game không có khoảng bất tử ngắn sau khi trúng đòn, Mega Man (1990, bản DOS, không phải Mega Man trên NES trong reference_games) có bài đánh giá chê game có quá ít khoảng bất tử đó. Trang DGMI nói về bất tử nói chung (gồm cả i-frame khi lướt), nhưng có nêu bất tử ngắn sau khi trúng đòn và ví dụ Super Mario Bros.",
+      "typical_params": {
+        "duration_ms": "1000–2000"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Flashing invulnerability",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Bangai-O",
+          "url": "https://en.wikipedia.org/wiki/Bangai-O",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:23.423Z",
+          "evidence": "search hit for \"invulnerability period\"",
+          "match": "alias"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Mega Man (1990 video game)",
+          "url": "https://en.wikipedia.org/wiki/Mega_Man_(1990_video_game)",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:24.545Z",
+          "evidence": "search hit for \"mercy invincibility\"",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Invincibility (Digital Game Mechanic Index)",
+          "publisher": "Digital Game Mechanic Index (WPI)",
+          "url": "https://dgmiwiki.wpi.edu/mechanic/invincibility",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-19T12:17:35.787Z",
+          "content_sha256": "8a29af2b672dad433785bc0d295b77121df67ce9fedc9cfb0c7904bd4759e75b",
+          "evidence": "term \"invincibility\" found on page (URL only)",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "stun-lock",
+      "term": "Stun lock",
+      "aliases": [],
+      "category": "combat",
+      "definition": "Nhân vật bị choáng liên tục, không thể hành động trong thời gian dài vì bị trúng đòn nối tiếp.",
+      "vague_phrases": {
+        "vi": [
+          "bị đánh liên tục không làm gì được",
+          "bị kẹt trong combo của quái"
+        ],
+        "en": [
+          "can't do anything while being hit",
+          "trapped in enemy attacks"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Stun lock",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "stunlock",
+          "url": "https://en.wiktionary.org/w/index.php?title=stunlock&oldid=93644884",
+          "revid": 93644884,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:31.118Z",
+          "evidence": "wiktionary sense (video games, verb)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "blockstun",
+      "term": "Blockstun",
+      "aliases": [],
+      "category": "combat",
+      "definition": "Khoảng thời gian sau khi đỡ đòn mà nhân vật chưa thể quay về trạng thái bình thường.",
+      "vague_phrases": {
+        "vi": [
+          "đỡ đòn xong bị khựng",
+          "đỡ đòn không có cảm giác"
+        ],
+        "en": [
+          "blocking feels sticky"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Blockstun",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "telegraphing",
+      "term": "Telegraphing",
+      "aliases": [
+        "wind-up",
+        "tell"
+      ],
+      "category": "combat",
+      "definition": "Tín hiệu hình ảnh hoặc âm thanh báo trước đòn đánh của đối thủ, cho người chơi đủ thời gian phản ứng.",
+      "vague_phrases": {
+        "vi": [
+          "boss đánh bất ngờ không né kịp",
+          "không biết khi nào quái tấn công",
+          "chết oan vì không thấy trước"
+        ],
+        "en": [
+          "boss attacks come out of nowhere",
+          "can't tell when enemies attack"
+        ]
+      },
+      "reference_games": [
+        "Dark Souls",
+        "Cuphead"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Telegraphing",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "telegraph",
+          "url": "https://en.wiktionary.org/w/index.php?title=telegraph&oldid=96371907",
+          "revid": 96371907,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:30.811Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "cooldown",
+      "term": "Cooldown",
+      "aliases": [],
+      "category": "combat",
+      "definition": "Thời gian tối thiểu phải chờ sau khi dùng một kỹ năng trước khi dùng lại được.",
+      "vague_phrases": {
+        "vi": [
+          "spam kỹ năng liên tục được",
+          "dash hoài không giới hạn"
+        ],
+        "en": [
+          "I can spam the ability",
+          "dash has no limit"
+        ]
+      },
+      "reference_games": [
+        "Dead Cells",
+        "World of Warcraft"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Cooldown",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "cooldown",
+          "url": "https://en.wiktionary.org/w/index.php?title=cooldown&oldid=92517940",
+          "revid": 92517940,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:15.991Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Cookie Run: Kingdom",
+          "url": "https://vi.wikipedia.org/wiki/Cookie_Run%3A_Kingdom",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:35.432Z",
+          "evidence": "search hit for \"thời gian hồi chiêu\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "accepted"
+    },
+    {
+      "id": "combo",
+      "term": "Combo",
+      "aliases": [
+        "attack chain",
+        "attack string"
+      ],
+      "category": "combat",
+      "definition": "Chuỗi đòn đánh nối nhanh với nhau, thường khi đối thủ còn đang trong trạng thái bị trúng đòn từ đòn trước.",
+      "vague_phrases": {
+        "vi": [
+          "bấm đánh liên tục cho ra chiêu liên hoàn",
+          "đánh nối đòn"
+        ],
+        "en": [
+          "chain attacks together"
+        ]
+      },
+      "reference_games": [
+        "Devil May Cry",
+        "Street Fighter II"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Combo",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "combo",
+          "url": "https://en.wiktionary.org/w/index.php?title=combo&oldid=96085825",
+          "revid": 96085825,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:16.767Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Trò chơi điện tử đối kháng",
+          "url": "https://vi.wikipedia.org/wiki/Tr%C3%B2_ch%C6%A1i_%C4%91i%E1%BB%87n_t%E1%BB%AD_%C4%91%E1%BB%91i_kh%C3%A1ng",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:23.200Z",
+          "evidence": "search hit for \"combo\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "hit-marker",
+      "term": "Hit marker",
+      "aliases": [
+        "hit confirm"
+      ],
+      "category": "feedback",
+      "definition": "Hiệu ứng hình ảnh (và thường cả âm thanh) xuất hiện mỗi khi đòn đánh trúng, xác nhận cho người chơi là đã trúng.",
+      "vague_phrases": {
+        "vi": [
+          "không biết đã đánh trúng chưa",
+          "bắn mà không thấy gì xảy ra"
+        ],
+        "en": [
+          "no feedback when I hit",
+          "can't tell if I hit"
+        ]
+      },
+      "reference_games": [
+        "Call of Duty"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Hit marker",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "hitmarker",
+          "url": "https://en.wiktionary.org/w/index.php?title=hitmarker&oldid=94558107",
+          "revid": 94558107,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:42.185Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "game-feel",
+      "term": "Game feel",
+      "aliases": [],
+      "category": "feedback",
+      "definition": "Cảm giác 'sờ được' khi điều khiển game: mức độ phản hồi nhanh, chuyển động có trọng lượng, và các hiệu ứng phụ (rung màn hình, hạt, âm thanh) làm hành động có cảm giác thoả mãn. Không có định nghĩa thống nhất.",
+      "vague_phrases": {
+        "vi": [
+          "chơi không đã",
+          "thiếu cảm giác",
+          "làm cho mượt hơn",
+          "game nhạt",
+          "choi k phe"
+        ],
+        "en": [
+          "make it feel better",
+          "game feels flat",
+          "needs more juice"
+        ]
+      },
+      "reference_games": [
+        "Celeste",
+        "Super Meat Boy"
+      ],
+      "notes": "Từ ô dù; thường cần hỏi lại người dùng muốn cụ thể phần nào.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Game feel",
+          "url": "https://en.wikipedia.org/wiki/Game_feel",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:46.144Z",
+          "evidence": "search hit for \"game feel\"",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q25339898",
+          "url": "https://www.wikidata.org/w/index.php?title=Q25339898&oldid=2568731063",
+          "revid": 2568731063,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:08.444Z",
+          "evidence": "wikidata item: Game feel",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "clarify-only"
+    },
+    {
+      "id": "screen-shake",
+      "term": "Screen shake",
+      "aliases": [
+        "camera shake",
+        "screenshake"
+      ],
+      "category": "feedback",
+      "definition": "Rung camera ngắn khi có va chạm mạnh, nổ hoặc đòn đánh lớn để nhấn mạnh lực tác động. Nên có tuỳ chọn tắt vì lý do tiếp cận.",
+      "vague_phrases": {
+        "vi": [
+          "nổ mà không thấy đã",
+          "cho màn hình rung lên",
+          "đòn mạnh mà nhìn nhẹ hều"
+        ],
+        "en": [
+          "explosions feel weak",
+          "add some shake"
+        ]
+      },
+      "reference_games": [
+        "Nuclear Throne"
+      ],
+      "typical_params": {
+        "duration_ms": "80–250",
+        "intensity_px": "2–8"
+      },
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Game feel",
+          "url": "https://en.wikipedia.org/wiki/Game_feel",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:52.802Z",
+          "evidence": "search hit for \"screen shake\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Glitch (Minnesota company)",
+          "url": "https://en.wikipedia.org/wiki/Glitch_(Minnesota_company)",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:52.802Z",
+          "evidence": "search hit for \"screen shake\"",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "motion-blur",
+      "term": "Motion blur",
+      "aliases": [],
+      "category": "feedback",
+      "definition": "Hiệu ứng làm mờ theo hướng chuyển động để nhấn mạnh tốc độ.",
+      "vague_phrases": {
+        "vi": [
+          "chạy nhanh mà nhìn không thấy nhanh",
+          "cho có cảm giác tốc độ"
+        ],
+        "en": [
+          "doesn't feel fast",
+          "add a sense of speed"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Motion blur",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q852589",
+          "url": "https://www.wikidata.org/w/index.php?title=Q852589&oldid=2582078545",
+          "revid": 2582078545,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: motion blur / vi: Motion blur",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Motion blur",
+          "url": "https://vi.wikipedia.org/wiki/Motion_blur",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:27.666Z",
+          "evidence": "search hit for \"làm mờ chuyển động\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "bullet-time",
+      "term": "Bullet time",
+      "aliases": [
+        "slow motion",
+        "slow-mo"
+      ],
+      "category": "feedback",
+      "definition": "Làm chậm thời gian trong game (toàn bộ hoặc một phần) để nhấn mạnh khoảnh khắc hoặc cho người chơi thêm thời gian phản ứng.",
+      "vague_phrases": {
+        "vi": [
+          "cho chậm lại lúc hạ boss",
+          "quay chậm như phim",
+          "slow mo khi né"
+        ],
+        "en": [
+          "slow down time",
+          "dramatic slow-mo"
+        ]
+      },
+      "reference_games": [
+        "Max Payne",
+        "Katana Zero"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Bullet time",
+          "url": "https://en.wikipedia.org/wiki/Bullet_time",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:50:28.331Z",
+          "evidence": "search hit for \"bullet time\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Max Payne 2: The Fall of Max Payne",
+          "url": "https://en.wikipedia.org/wiki/Max_Payne_2%3A_The_Fall_of_Max_Payne",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:50:28.331Z",
+          "evidence": "search hit for \"bullet time\"",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "bullet time",
+          "url": "https://en.wiktionary.org/w/index.php?title=bullet_time&oldid=92523465",
+          "revid": 92523465,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:26.796Z",
+          "evidence": "wiktionary sense (video games, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q126449936",
+          "url": "https://www.wikidata.org/w/index.php?title=Q126449936&oldid=2294563857",
+          "revid": 2294563857,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: bullet time",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q1004422",
+          "url": "https://www.wikidata.org/w/index.php?title=Q1004422&oldid=2538033448",
+          "revid": 2538033448,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: bullet time / vi: Bullet time",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "Bullet time",
+          "url": "https://vi.wikipedia.org/wiki/Bullet_time",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:24.341Z",
+          "evidence": "search hit for \"bullet time\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "squash-and-stretch",
+      "term": "Squash and stretch",
+      "aliases": [],
+      "category": "animation",
+      "definition": "Nguyên lý hoạt hình: đối tượng bị nén lại khi va chạm và kéo dài khi tăng tốc, tạo cảm giác trọng lượng và đàn hồi.",
+      "vague_phrases": {
+        "vi": [
+          "nhân vật cứng như tượng",
+          "đáp đất nhìn không có lực",
+          "cho nhân vật nảy nảy"
+        ],
+        "en": [
+          "character looks stiff",
+          "landing has no weight"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Squash and stretch",
+          "url": "https://en.wikipedia.org/wiki/Squash_and_stretch",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:50:09.389Z",
+          "evidence": "search hit for \"squash and stretch\"",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia",
+          "title": "Twelve basic principles of animation",
+          "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:50:09.389Z",
+          "evidence": "search hit for \"squash and stretch\"",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q7582111",
+          "url": "https://www.wikidata.org/w/index.php?title=Q7582111&oldid=1517436280",
+          "revid": 1517436280,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: Squash and stretch",
+          "match": "term"
+        },
+        {
+          "source": "wikipedia-vi",
+          "title": "12 nguyên tắc hoạt hình cơ bản",
+          "url": "https://vi.wikipedia.org/wiki/12_nguy%C3%AAn_t%E1%BA%AFc_ho%E1%BA%A1t_h%C3%ACnh_c%C6%A1_b%E1%BA%A3n",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:57:28.776Z",
+          "evidence": "search hit for \"nén và giãn\"",
+          "match": "vi_phrase"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "easing",
+      "term": "Easing",
+      "aliases": [
+        "easing function",
+        "ease-in/ease-out"
+      ],
+      "category": "animation",
+      "definition": "Hàm quy định một giá trị thay đổi từ điểm đầu tới điểm cuối như thế nào theo thời gian (nhanh dần, chậm dần...), thay vì đều tuyến tính.",
+      "vague_phrases": {
+        "vi": [
+          "chuyển động nhìn máy móc",
+          "menu bật ra cứng đơ",
+          "di chuyển không tự nhiên",
+          "lam muot hon"
+        ],
+        "en": [
+          "movement looks robotic",
+          "transitions feel stiff"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Easing function",
+          "url": "https://en.wikipedia.org/wiki/Easing_function",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:17.875Z",
+          "evidence": "search hit for \"easing function\"",
+          "match": "alias"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q142564792",
+          "url": "https://www.wikidata.org/w/index.php?title=Q142564792&oldid=2582615189",
+          "revid": 2582615189,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: Easing function",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "tweening",
+      "term": "Tweening",
+      "aliases": [
+        "inbetweening",
+        "interpolation"
+      ],
+      "category": "animation",
+      "definition": "Tự động tạo các trạng thái trung gian giữa hai trạng thái chính (vị trí, kích thước, màu...) để chuyển động liền mạch.",
+      "vague_phrases": {
+        "vi": [
+          "vật nhảy cóc từ chỗ này sang chỗ kia",
+          "cho nó trượt từ từ tới"
+        ],
+        "en": [
+          "object teleports instead of moving",
+          "animate between positions"
+        ]
+      },
+      "reference_games": [],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Inbetweening",
+          "url": "https://en.wikipedia.org/wiki/Inbetweening",
+          "revid": null,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:51:16.786Z",
+          "evidence": "search hit for \"inbetweening\"",
+          "match": "alias"
+        },
+        {
+          "source": "wiktionary",
+          "title": "tweening",
+          "url": "https://en.wiktionary.org/w/index.php?title=tweening&oldid=96214639",
+          "revid": 96214639,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:24.665Z",
+          "evidence": "wiktionary sense (animation, noun)",
+          "match": "term"
+        },
+        {
+          "source": "wiktionary",
+          "title": "tween",
+          "url": "https://en.wiktionary.org/w/index.php?title=tween&oldid=96348751",
+          "revid": 96348751,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T03:54:24.134Z",
+          "evidence": "wiktionary sense (cinematography, verb)",
+          "match": "related"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q2002674",
+          "url": "https://www.wikidata.org/w/index.php?title=Q2002674&oldid=2579160783",
+          "revid": 2579160783,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:07.437Z",
+          "evidence": "wikidata item: inbetweening / vi: xen khung",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    },
+    {
+      "id": "idle-animation",
+      "term": "Idle animation",
+      "aliases": [],
+      "category": "animation",
+      "definition": "Hoạt ảnh chạy khi người chơi không điều khiển, giúp nhân vật trông sống động thay vì đứng yên.",
+      "vague_phrases": {
+        "vi": [
+          "đứng yên nhìn chết trân",
+          "nhân vật như cục gỗ khi không bấm"
+        ],
+        "en": [
+          "character looks dead when idle"
+        ]
+      },
+      "reference_games": [
+        "Sonic the Hedgehog"
+      ],
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "wikipedia",
+          "title": "Glossary of video game terms",
+          "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835",
+          "revid": 1390474835,
+          "license": "CC BY-SA 4.0",
+          "retrieved_at": "2026-12-19T02:49:28.002Z",
+          "evidence": "glossary entry: Idle animation",
+          "match": "term"
+        },
+        {
+          "source": "wikidata",
+          "title": "Q5989129",
+          "url": "https://www.wikidata.org/w/index.php?title=Q5989129&oldid=2583467376",
+          "revid": 2583467376,
+          "license": "CC0 1.0",
+          "retrieved_at": "2026-12-19T03:57:08.444Z",
+          "evidence": "wikidata item: idle animation",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "cc",
+      "review_status": "candidate"
+    }
+  ]
+}

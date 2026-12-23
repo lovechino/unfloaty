@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>coyote-time-ledge v4 — mutant coyote-after-jump (mẫu)</title>
+<!-- Mẫu minh hoạ định dạng: starter/game.html + coyote time. Chạy bằng npm run dataset:mutation. -->
+<script src="phaser.min.js"></script>
+</head>
+<body style="margin:0">
+<script>
+// ---- Tuning ----
+const GRAVITY_Y = 1200;            // px/s2
+const RUN_SPEED = 160;             // px/s
+const JUMP_SPEED = 420;            // px/s
+const COYOTE_FRAMES = 6;           // spec.params.coyote_frames
+const PLAYER_START = { x: 64, y: 360 };
+const ENEMY_HP = 3;
+const ATTACK_ACTIVE_FRAMES = 6;    // frames the swing can hit
+const ATTACK_COOLDOWN_FRAMES = 18; // frames from one swing to the next
+const ATTACK_DAMAGE = 1;           // hp removed per hit; one swing hits each enemy at most once
+const ATTACK_REACH = 28;           // px in front of the player
+const ATTACK_HEIGHT = 24;          // px
+const DOWN_ATTACK_DEPTH = 28;      // px below the player's feet
+
+// ---- Level (fixed layout, tile = 32 px) ----
+const TILE = 32;
+const PLATFORMS = [
+  { x0: 0, x1: 320, y: 400 },   // left platform, the player starts here
+  { x0: 480, x1: 640, y: 400 }, // right platform; between them a deep gap
+];
+const ENEMIES = [{ name: 'e1', x: 560, y: 360 }];
+
+class Main extends Phaser.Scene {
+  constructor() { super('main'); }
+
+  create() {
+    const g = this.add.graphics();
+    g.fillStyle(0xffcc33).fillRect(0, 0, 24, 32).generateTexture('player', 24, 32);
+    g.clear().fillStyle(0xdd4444).fillRect(0, 0, 24, 24).generateTexture('enemy', 24, 24);
+    g.clear().fillStyle(0x557755).fillRect(0, 0, TILE, TILE).generateTexture('tile', TILE, TILE);
+    g.destroy();
+
+    this.ground = this.physics.add.staticGroup();
+    for (const p of PLATFORMS)
+      for (let x = p.x0 + TILE / 2; x < p.x1; x += TILE) this.ground.create(x, p.y, 'tile');
+
+    this.player = this.physics.add.sprite(PLAYER_START.x, PLAYER_START.y, 'player');
+    this.physics.add.collider(this.player, this.ground);
+    this.facing = 1; // 1 = right, -1 = left
+    this.coyote = 0;      // số khung còn được nhảy sau khi rơi khỏi mép
+    this.jumped = false;  // đã nhảy kể từ lần chạm nền gần nhất
+
+    this.enemies = this.physics.add.group();
+    for (const e of ENEMIES) {
+      const enemy = this.enemies.create(e.x, e.y, 'enemy');
+      enemy.name = e.name;
+      enemy.hp = ENEMY_HP;
+    }
+    this.physics.add.collider(this.enemies, this.ground);
+
+    this.keys = this.input.keyboard.addKeys({ left: 'LEFT', right: 'RIGHT', up: 'UP', down: 'DOWN', jump: 'SPACE', attack: 'X', dash: 'C' });
+    this.attack = null;       // { frames, down, hit: Set } while a swing is active
+    this.attackCooldown = 0;
+    this.swing = this.add.graphics();
+  }
+
+  update() {
+    const body = this.player.body;
+    const onGround = body.blocked.down;
+
+    const dir = (this.keys.right.isDown ? 1 : 0) - (this.keys.left.isDown ? 1 : 0);
+    this.player.setVelocityX(dir * RUN_SPEED);
+    if (dir !== 0) { this.facing = dir; this.player.setFlipX(dir < 0); }
+
+    if (onGround) {
+      this.coyote = COYOTE_FRAMES;
+      this.jumped = false;
+    }
+    const canJump = onGround || (this.coyote > 0 && !this.jumped); // MUTATION-POINT: can-jump
+    if (Phaser.Input.Keyboard.JustDown(this.keys.jump) && canJump) {
+      this.player.setVelocityY(-JUMP_SPEED);
+      // MUTANT: nhảy không tiêu cửa sổ coyote
+    }
+    // Giảm sau khi xét nhảy: nhảy được ở khung 1..COYOTE_FRAMES kể từ khung đầu tiên không chạm nền.
+    if (!onGround && this.coyote > 0) this.coyote--; // MUTATION-POINT: decay
+
+    this.updateAttack(onGround);
+  }
+
+  // X attacks on the ground and in the air; in the air, Down + X strikes below the feet.
+  updateAttack(onGround) {
+    if (this.attackCooldown > 0) this.attackCooldown--;
+    if (Phaser.Input.Keyboard.JustDown(this.keys.attack) && this.attackCooldown === 0) {
+      this.attack = { frames: ATTACK_ACTIVE_FRAMES, down: !onGround && this.keys.down.isDown, hit: new Set() };
+      this.attackCooldown = ATTACK_COOLDOWN_FRAMES;
+    }
+    this.swing.clear();
+    if (!this.attack) return;
+
+    const area = this.attackArea(this.attack.down);
+    this.swing.fillStyle(0xffffff, 0.4).fillRect(area.x, area.y, area.width, area.height);
+    for (const enemy of this.enemies.getChildren()) {
+      if (!enemy.active || this.attack.hit.has(enemy)) continue;
+      const b = enemy.body;
+      if (!Phaser.Geom.Rectangle.Overlaps(area, new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height))) continue;
+      this.attack.hit.add(enemy);
+      enemy.hp -= ATTACK_DAMAGE;
+      if (enemy.hp <= 0) enemy.disableBody(true, true);
+    }
+    if (--this.attack.frames <= 0) this.attack = null;
+  }
+
+  attackArea(down) {
+    const b = this.player.body;
+    if (down) return new Phaser.Geom.Rectangle(b.x - 4, b.bottom, b.width + 8, DOWN_ATTACK_DEPTH);
+    const x = this.facing > 0 ? b.right : b.x - ATTACK_REACH;
+    return new Phaser.Geom.Rectangle(x, b.y + (b.height - ATTACK_HEIGHT) / 2, ATTACK_REACH, ATTACK_HEIGHT);
+  }
+}
+
+window.__game = new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 640,
+  height: 480,
+  physics: { default: 'arcade', arcade: { gravity: { y: GRAVITY_Y } } },
+  scene: [Main],
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+// Tra thuật ngữ theo câu mô tả mơ hồ (ví dụ "nhảy hụt mép oan quá"). Không gọi mạng, không dependency.
+// File này được chép nguyên vào skills/<skill>/scripts/lookup.mjs; nó đọc ../assets/glossary.json.
+// Dùng:  node scripts/lookup.mjs "<câu của người dùng>" [--top=3] [--json]
+//        node scripts/lookup.mjs --id=coyote-time
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Chữ thường, bỏ dấu câu, gộp khoảng trắng; `strip` = bỏ luôn dấu tiếng Việt (đ → d). */
+export function normalize(s, strip = true) {
+  let t = String(s).normalize('NFC').toLowerCase();
+  if (strip) t = t.normalize('NFD').replace(/\p{M}+/gu, '').replace(/đ/g, 'd');
+  return t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+/** Câu không dấu (kiểu "nhay o mep k an") thì so không dấu; câu có dấu thì so giữ dấu, để "nhảy" không trùng "nhạy". */
+const hasMarks = s => normalize(s, false) !== normalize(s, true);
+
+/** Từ quá phổ biến, không tính khi khớp từng phần (vẫn tính khi cả cụm nằm nguyên trong câu). */
+const STOP = new Set(['nhân', 'vật', 'nhan', 'vat', 'game', 'không', 'khong', 'ko', 'bị', 'bi', 'mà', 'ma', 'thì', 'thi', 'là', 'la',
+  'có', 'co', 'được', 'duoc', 'quá', 'qua', 'the', 'it', 'is', 'my', 'and', 'to', 'of', 'too', 'feels', 'feel']);
+
+/**
+ * Điểm khớp giữa câu hỏi và một cụm: cụm nằm nguyên trong câu = 1; nếu không, cần ít nhất 2 từ của cụm có trong câu
+ * và điểm là tỉ lệ từ khớp. Từ một chữ cái bị bỏ qua.
+ */
+function phraseScore(q, phrase, strip) {
+  const p = normalize(phrase, strip);
+  if (!p) return 0;
+  if (` ${q.norm} `.includes(` ${p} `)) return 1;
+  const pt = [...new Set(p.split(' ').filter(t => t.length > 1 && !STOP.has(t)))];
+  const hit = pt.filter(t => q.tokens.has(t)).length;
+  return hit >= 2 ? hit / pt.length : 0;
+}
+
+/** Trả về các mục khớp nhất: [{id, term, score, matched, file, clarify}]. Mục clarify_only (từ ô dù) có clarify = true. */
+export function lookup(glossary, query, top = 3) {
+  const strip = !hasMarks(query);
+  const norm = normalize(query, strip);
+  const q = { norm, tokens: new Set(norm.split(' ').filter(t => t.length > 1)) };
+  const out = [];
+  const entries = [...glossary.terms.map(t => [t, false]), ...(glossary.clarify_only || []).map(t => [t, true])];
+  for (const [t, clarify] of entries) {
+    const phrases = [t.term, ...(t.aliases || []), ...(t.triggers?.vi || []), ...(t.triggers?.en || [])];
+    let best = { score: 0, matched: null };
+    for (const p of phrases) {
+      const sc = phraseScore(q, p, strip);
+      if (sc > best.score) best = { score: sc, matched: p };
+    }
+    if (best.score >= 0.6) out.push({ id: t.id, term: t.term, score: Number(best.score.toFixed(2)), matched: best.matched,
+      file: clarify ? 'references/clarify.md' : `references/terms/${t.id}.md`, clarify });
+  }
+  return out.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, top);
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isMain) {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const glossary = JSON.parse(readFileSync(join(root, 'assets', 'glossary.json'), 'utf8'));
+  const args = process.argv.slice(2);
+  const json = args.includes('--json');
+  const topArg = args.find(a => a.startsWith('--top='));
+  const idArg = args.find(a => a.startsWith('--id='));
+  const query = args.filter(a => !a.startsWith('--')).join(' ');
+  if (idArg) {
+    const t = glossary.terms.find(x => x.id === idArg.slice(5));
+    if (!t) { console.error(`No entry "${idArg.slice(5)}"`); process.exit(1); }
+    console.log(JSON.stringify(t, null, 2));
+  } else if (!query) {
+    console.error('Usage: node scripts/lookup.mjs "<user sentence>" [--top=3] [--json]  |  --id=<id>');
+    process.exit(2);
+  } else {
+    const hits = lookup(glossary, query, topArg ? Number(topArg.slice(6)) : 3);
+    if (json) console.log(JSON.stringify({ query, hits }, null, 2));
+    else if (!hits.length) console.log('No term matched. You may need to ask the user what they mean (see references/clarify.md).');
+    else for (const h of hits) console.log(`${h.score.toFixed(2)}  ${h.id}  (${h.term})${h.clarify ? '  [too broad: ask back]' : ''}  match: "${h.matched}"  → ${h.file}`);
+  }
+}

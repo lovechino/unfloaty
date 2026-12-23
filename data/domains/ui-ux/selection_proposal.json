@@ -1,0 +1,30 @@
+{
+  "_about": "ĐỀ XUẤT của Claude, chưa phải lựa chọn của người duyệt. Cùng cấu trúc với data/glossary/selection_v0.json để người duyệt sửa rồi đổi tên thành selection_v0.json. Tiêu chí: xem README.md mục 'Tiêu chí chọn'.",
+  "version": "v0-proposal",
+  "accepted": [
+    "debounce",
+    "optimistic-ui",
+    "skeleton-screen",
+    "toast",
+    "tooltip",
+    "modal-dialog",
+    "focus-indicator",
+    "undo",
+    "autosave",
+    "layout-shift",
+    "touch-target-size",
+    "color-contrast",
+    "leading",
+    "reduced-motion"
+  ],
+  "reserve": [
+    "throttle",
+    "responsive-design",
+    "lazy-loading",
+    "infinite-scroll"
+  ],
+  "clarify_only": [
+    "visual-hierarchy",
+    "dark-pattern"
+  ]
+}

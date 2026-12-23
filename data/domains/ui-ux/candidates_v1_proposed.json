@@ -1,0 +1,290 @@
+{
+  "_about": "Ứng viên UI/UX bổ sung (đề xuất v1), cùng định dạng candidates_v0.json của domain. Nguồn là bài Wikipedia đã kiểm tay ngày 2026-12-19 (bài tồn tại, đúng nghĩa); chưa chạy collector. Cần thêm các cụm trong seed_phrases_add vào data/domains/ui-ux/seed_phrases.json (file đó nằm ở PR UI/UX riêng) trước khi chạy collector.",
+  "version": "v1-proposal",
+  "domain": "ui-ux",
+  "seed_phrases_add": [
+    "banner blindness",
+    "dark mode",
+    "flat design",
+    "hamburger button",
+    "Hick's law",
+    "mystery meat navigation",
+    "pagination",
+    "skeuomorph",
+    "user onboarding"
+  ],
+  "candidates": [
+    {
+      "id": "hamburger-menu",
+      "term": "Hamburger menu",
+      "aliases": [
+        "hamburger button",
+        "nav drawer"
+      ],
+      "category": "navigation",
+      "definition": "Nút ba gạch ngang thường đặt ở góc màn hình, bấm vào thì mở hoặc đóng menu điều hướng bị ẩn.",
+      "vague_phrases": {
+        "vi": [
+          "menu trên điện thoại chiếm hết chỗ",
+          "gom menu vào nút ba gạch",
+          "menu dai qua tren dt"
+        ],
+        "en": [
+          "the menu takes up the whole phone screen",
+          "hide the menu behind an icon"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Xerox Star (1981) là nơi biểu tượng xuất hiện đầu tiên.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "hamburger button",
+          "title": "Hamburger button"
+        }
+      ]
+    },
+    {
+      "id": "hicks-law",
+      "term": "Hick's law",
+      "aliases": [
+        "Hick–Hyman law",
+        "choice overload"
+      ],
+      "category": "design-principle",
+      "definition": "Quy luật: thời gian ra quyết định tăng lên khi số lựa chọn tăng; vì vậy menu nên ít mục hoặc được nhóm và sắp xếp để dò nhanh.",
+      "vague_phrases": {
+        "vi": [
+          "menu nhiều mục quá, chọn mãi không xong",
+          "người dùng phân vân không biết bấm gì",
+          "nhieu lua chon qua"
+        ],
+        "en": [
+          "too many options, users can't decide",
+          "the menu takes forever to scan"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Quy luật tâm lý học, không gắn sản phẩm.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "Hick's law",
+          "title": "Hick's law"
+        }
+      ]
+    },
+    {
+      "id": "skeuomorphism",
+      "term": "Skeuomorphism",
+      "aliases": [
+        "skeuomorph",
+        "skeuomorphic design"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách giao diện bắt chước vật thể thật (da, gỗ, giấy, nút nổi có bóng) để gợi cách dùng.",
+      "vague_phrases": {
+        "vi": [
+          "nút trông như thật, có bóng đổ nổi lên",
+          "muốn giao diện giống vật thật",
+          "giao dien nhu that"
+        ],
+        "en": [
+          "make buttons look like real objects",
+          "a realistic leather and wood look"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu iOS trước iOS 7 của Apple.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "skeuomorph",
+          "title": "Skeuomorph"
+        }
+      ]
+    },
+    {
+      "id": "flat-design",
+      "term": "Flat design",
+      "aliases": [
+        "flat UI",
+        "minimalist design"
+      ],
+      "category": "visual-style",
+      "definition": "Phong cách giao diện tối giản dùng mảng màu phẳng, chữ rõ và hình đơn giản, bỏ bớt bóng đổ và hiệu ứng giả vật thật.",
+      "vague_phrases": {
+        "vi": [
+          "giao diện trông cũ kỹ, rườm rà",
+          "muốn giao diện phẳng, sạch",
+          "giao dien phang"
+        ],
+        "en": [
+          "the UI looks dated and busy",
+          "make it clean and flat"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Metro của Microsoft, iOS 7, Material Design của Google.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "flat design",
+          "title": "Flat design"
+        }
+      ]
+    },
+    {
+      "id": "banner-blindness",
+      "term": "Banner blindness",
+      "aliases": [
+        "ad blindness"
+      ],
+      "category": "design-principle",
+      "definition": "Hiện tượng người dùng bỏ qua (cố ý hoặc vô thức) những khối trông giống quảng cáo, kể cả khi đó là nội dung thật của trang.",
+      "vague_phrases": {
+        "vi": [
+          "đặt thông báo to ở đầu trang mà không ai đọc",
+          "khối khuyến mãi bị lơ",
+          "khong ai nhin banner"
+        ],
+        "en": [
+          "nobody notices the big banner",
+          "users ignore the promo block"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Hiện tượng hành vi, không gắn sản phẩm.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "banner blindness",
+          "title": "Banner blindness"
+        }
+      ]
+    },
+    {
+      "id": "mystery-meat-navigation",
+      "term": "Mystery meat navigation",
+      "aliases": [
+        "icon-only navigation"
+      ],
+      "category": "navigation",
+      "definition": "Kiểu điều hướng chỉ dùng biểu tượng hay hình không có chữ, người dùng phải rê chuột hoặc bấm thử mới biết dẫn đi đâu.",
+      "vague_phrases": {
+        "vi": [
+          "mấy icon không có chữ, không biết bấm vào ra gì",
+          "menu toàn hình, phải rê từng cái",
+          "icon khong co chu"
+        ],
+        "en": [
+          "I can't tell where these icons go",
+          "the nav is just mysterious icons"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Khái niệm thiết kế web, không gắn sản phẩm.",
+      "notes": "Gần với affordance và tooltip (ở candidates_v0.json của domain).",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "mystery meat navigation",
+          "title": "Mystery meat navigation"
+        }
+      ]
+    },
+    {
+      "id": "pagination",
+      "term": "Pagination",
+      "aliases": [
+        "paging",
+        "page numbers"
+      ],
+      "category": "navigation",
+      "definition": "Chia danh sách dài thành nhiều trang đánh số, có nút trang trước/sau, thay vì hiện tất cả một lúc hoặc cuộn vô tận.",
+      "vague_phrases": {
+        "vi": [
+          "danh sách dài quá phải chia trang",
+          "muốn nút trang sau, trang trước",
+          "chia trang"
+        ],
+        "en": [
+          "split the long list into pages",
+          "add next and previous buttons"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Không gắn sản phẩm.",
+      "notes": "Đối lập với infinite-scroll.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "pagination",
+          "title": "Pagination"
+        }
+      ]
+    },
+    {
+      "id": "dark-mode",
+      "term": "Dark mode",
+      "aliases": [
+        "light-on-dark color scheme",
+        "dark theme"
+      ],
+      "category": "visual-style",
+      "definition": "Giao diện chữ sáng trên nền tối, thường theo cài đặt sáng/tối của hệ điều hành.",
+      "vague_phrases": {
+        "vi": [
+          "ban đêm nhìn chói mắt",
+          "muốn giao diện nền đen",
+          "theo chế độ tối của điện thoại",
+          "giao dien nen toi"
+        ],
+        "en": [
+          "it's too bright at night",
+          "add a dark theme"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Nguồn nêu Windows 10, macOS Mojave, iOS 13, Android 10.",
+      "notes": "Tên bài Wikipedia có thể là 'Light-on-dark color scheme' hoặc 'Dark mode'; build sẽ báo nếu sai.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "dark mode",
+          "title": "Dark mode"
+        }
+      ]
+    },
+    {
+      "id": "user-onboarding",
+      "term": "User onboarding",
+      "aliases": [
+        "onboarding",
+        "product tour"
+      ],
+      "category": "interaction",
+      "definition": "Quy trình dẫn người dùng mới làm quen sản phẩm: hướng dẫn từng bước, gợi ý tại chỗ, danh sách việc cần làm, để họ nhanh dùng được.",
+      "vague_phrases": {
+        "vi": [
+          "người mới vào không biết bắt đầu từ đâu",
+          "muốn có hướng dẫn lần đầu mở app",
+          "huong dan lan dau"
+        ],
+        "en": [
+          "new users don't know where to start",
+          "add a first-time tutorial"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "Không gắn sản phẩm.",
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "user onboarding",
+          "title": "User onboarding"
+        }
+      ]
+    }
+  ]
+}

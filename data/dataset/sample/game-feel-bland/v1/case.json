@@ -1,0 +1,34 @@
+{
+  "id": "game-feel-bland",
+  "version": 1,
+  "term_ids": ["game-feel"],
+  "kind": "clarify",
+  "lang": "vi",
+  "prompt_vague": "Game platformer của mình chơi thấy chán chán, điều khiển nhân vật không đã tay. Làm cho nó hay hơn giúp mình với.",
+  "prompt_termed": "Cải thiện game feel của nhân vật trong game platformer này.",
+  "expected_questions": [
+    {
+      "id": "Q1",
+      "ask": "Không đã tay ở khâu nào: chạy (tăng tốc, hãm), nhảy (độ cao, thời gian bay, tốc độ rơi), hay lúc va chạm và đánh trúng?",
+      "why": "Game feel gồm nhiều cơ chế khác nhau; sửa nhầm khâu thì đổi cả cảm giác mà người dùng không muốn đổi."
+    },
+    {
+      "id": "Q2",
+      "ask": "Có game tham chiếu nào muốn nhân vật điều khiển giống không?",
+      "why": "Cùng một lời phàn nàn có thể dẫn tới hai hướng ngược nhau (nhanh và nhạy, hay nặng và có quán tính)."
+    },
+    {
+      "id": "Q3",
+      "ask": "Được đổi những gì: chỉ tham số chuyển động, hay cả hiệu ứng (rung màn hình, hạt, âm thanh) và độ khó của màn?",
+      "why": "Phạm vi thay đổi quyết định có được sửa level và asset hay không."
+    }
+  ],
+  "status": "pending",
+  "provenance": {
+    "role": "builder",
+    "session": "builder: m2-case-format",
+    "source": "pipeline",
+    "notes": "Case mẫu minh hoạ định dạng clarify, tự viết, không lấy từ test set."
+  },
+  "created_at": "2026-12-19T00:00:00Z"
+}

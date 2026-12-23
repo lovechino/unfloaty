@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lovechino/unfloaty/lab/dataset/case.schema.json",
+  "title": "coyote golden dataset case (case.json)",
+  "description": "Định dạng case.json của một phiên bản case: <case_id>/v<N>/case.json. Tài liệu: docs/case-format.md. $defs.review là schema của review.json, $defs.mutants là schema của mutants/mutants.json. Bộ kiểm tra lab/dataset/json-schema.mjs chỉ hỗ trợ tập con từ khoá dùng trong file này.",
+  "type": "object",
+  "required": ["id", "version", "term_ids", "kind", "prompt_vague", "prompt_termed", "status", "provenance", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80, "description": "slug, trùng tên thư mục case" },
+    "version": { "type": "integer", "minimum": 1, "description": "trùng tên thư mục v<N>" },
+    "term_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "description": "id mục glossary: accepted; case clarify được dùng thêm mục clarify-only (game-feel)"
+    },
+    "kind": { "enum": ["implement", "clarify"] },
+    "lang": { "enum": ["vi", "en", "mixed"], "description": "ngôn ngữ của prompt_vague (tuỳ chọn)" },
+    "prompt_vague": { "type": "string", "minLength": 1, "maxLength": 2000, "description": "lời người dùng thật, không chứa thuật ngữ hay alias của term_ids" },
+    "prompt_termed": { "type": "string", "minLength": 1, "maxLength": 2000, "description": "cùng yêu cầu, viết lại có thuật ngữ đúng" },
+    "spec": { "$ref": "#/$defs/spec" },
+    "expected_questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "ask", "why"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^Q[0-9]+$" },
+          "ask": { "type": "string", "minLength": 1, "description": "điểm model phải hỏi lại" },
+          "why": { "type": "string", "minLength": 1, "description": "vì sao không tự đoán được" }
+        }
+      }
+    },
+    "starter": { "type": "string", "pattern": "^starter/[A-Za-z0-9._-]+$", "description": "game khởi đầu đưa cho model, nằm trong v<N>/starter/. Case implement (chưa rejected): bắt buộc và là starter/game.html (lab/harness/game-contract.md §Starter)" },
+    "status": { "enum": ["pending", "accepted", "rejected"] },
+    "provenance": {
+      "type": "object",
+      "required": ["role", "session", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "enum": ["proposer", "builder", "human"], "description": "vai viết case.json" },
+        "session": { "type": "string", "minLength": 1, "description": "tên session tạo case, ví dụ 'proposer: lô 1'" },
+        "source": { "enum": ["human", "pipeline", "reported"], "description": "khớp cột cases.source trong SQLite" },
+        "model": { "type": "string" },
+        "parent_version": { "type": "integer", "minimum": 1, "description": "phiên bản trước mà bản này sửa từ đó" },
+        "notes": { "type": "string" }
+      }
+    },
+    "created_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "implement" } }, "required": ["kind"] },
+      "then": { "required": ["spec"], "not": { "required": ["expected_questions"] } }
+    },
+    {
+      "description": "Từ 2026-12-19 case implement bắt buộc có starter/game.html. Phiên bản đã rejected là lịch sử, không bắt theo quy tắc mới.",
+      "if": { "properties": { "kind": { "const": "implement" }, "status": { "not": { "const": "rejected" } } }, "required": ["kind", "status"] },
+      "then": { "required": ["starter"], "properties": { "starter": { "const": "starter/game.html" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "clarify" } }, "required": ["kind"] },
+      "then": { "required": ["expected_questions"] }
+    }
+  ],
+  "$defs": {
+    "spec": {
+      "type": "object",
+      "required": ["summary", "fps", "tolerance_frames", "behaviors"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "fps": { "const": 60, "description": "harness step cố định 1000/60 ms (PLAN §7 mục 8)" },
+        "tolerance_frames": { "type": "integer", "minimum": 0, "maximum": 3, "description": "dung sai thời gian, mặc định 1 khung" },
+        "params": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value", "unit"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "number" },
+              "unit": { "enum": ["frames", "ms", "px", "px/s", "px/s2", "count", "ratio"] },
+              "min": { "type": "number" },
+              "max": { "type": "number" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "behaviors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "given", "when", "then"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^B[0-9]+$" },
+              "given": { "type": "string", "minLength": 1 },
+              "when": { "type": "string", "minLength": 1 },
+              "then": { "type": "string", "minLength": 1 },
+              "boundary": { "type": "boolean", "description": "hành vi biên: kiểm giới hạn hay điều không được xảy ra, hoặc hành vi starter vốn đã đúng. Starter fail chỉ ở hành vi biên thì không tính là starter_fails" }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["pass", "fail", "skipped", "not-run"] },
+        "checked_at": { "type": "string" },
+        "tool_version": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["case_id", "version", "decision"],
+      "additionalProperties": false,
+      "properties": {
+        "case_id": { "type": "string" },
+        "version": { "type": "integer", "minimum": 1 },
+        "critic": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["round", "session", "issues"],
+            "additionalProperties": false,
+            "properties": {
+              "round": { "enum": [1, 2] },
+              "session": { "type": "string", "minLength": 1 },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["kind", "severity", "message"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": { "enum": ["ambiguous", "duplicate", "wrong-term", "leak", "untestable", "other"] },
+                    "severity": { "enum": ["blocker", "major", "minor"] },
+                    "message": { "type": "string", "minLength": 1 },
+                    "resolution": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "structure": { "$ref": "#/$defs/gate" },
+            "schema": { "$ref": "#/$defs/gate" },
+            "pii": { "$ref": "#/$defs/gate" },
+            "duplicate": { "$ref": "#/$defs/gate" },
+            "leak": { "$ref": "#/$defs/gate" },
+            "manifest": { "$ref": "#/$defs/gate" },
+            "mutation": { "$ref": "#/$defs/gate" }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "required": ["verdict", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "verdict": { "enum": ["pending", "accepted", "rejected", "returned"] },
+            "reason": { "type": "string" },
+            "arbiter_session": { "type": "string" },
+            "decided_at": { "type": "string" }
+          }
+        },
+        "human_review": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "enum": ["pending", "approved", "rejected"] },
+            "reviewed_at": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "mutants": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description", "breaks"],
+        "additionalProperties": false,
+        "properties": {
+          "description": { "type": "string", "minLength": 15, "description": "một dòng: sai thế nào về ngữ nghĩa" },
+          "breaks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^B[0-9]+$" }, "description": "id hành vi trong spec.behaviors mà mutant làm sai" }
+        }
+      }
+    }
+  }
+}

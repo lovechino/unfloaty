@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>coyote-time-ledge v2 — reference (mẫu)</title>
+<!-- Mẫu minh hoạ định dạng: harness (lab/harness/) sẽ chạy file này sau khi nối cổng mutation. -->
+<script src="phaser.min.js"></script>
+</head>
+<body>
+<script>
+const COYOTE_FRAMES = 6; // spec.params.coyote_frames
+const RUN_SPEED = 160;
+const JUMP_SPEED = 420;
+
+class Main extends Phaser.Scene {
+  constructor() { super('main'); }
+
+  create() {
+    const g = this.add.graphics();
+    g.fillStyle(0xffcc33).fillRect(0, 0, 24, 32).generateTexture('player', 24, 32);
+    g.clear().fillStyle(0x557755).fillRect(0, 0, 32, 32).generateTexture('tile', 32, 32);
+    g.destroy();
+
+    // Bục nền bên trái (x 0..320), bên phải là khoảng trống sâu.
+    this.ground = this.physics.add.staticGroup();
+    for (let x = 16; x < 320; x += 32) this.ground.create(x, 400, 'tile');
+
+    this.player = this.physics.add.sprite(64, 360, 'player');
+    this.physics.add.collider(this.player, this.ground);
+
+    this.keys = this.input.keyboard.addKeys({ left: 'LEFT', right: 'RIGHT', jump: 'SPACE' });
+    this.coyote = 0;      // số khung còn được nhảy sau khi rơi khỏi mép
+    this.jumped = false;  // đã nhảy kể từ lần chạm nền gần nhất
+  }
+
+  update() {
+    const body = this.player.body;
+    const onGround = body.blocked.down;
+
+    if (onGround) {
+      this.coyote = COYOTE_FRAMES;
+      this.jumped = false;
+    } else if (this.coyote > 0) {
+      this.coyote--; // MUTATION-POINT: decay
+    }
+
+    const dir = (this.keys.right.isDown ? 1 : 0) - (this.keys.left.isDown ? 1 : 0);
+    this.player.setVelocityX(dir * RUN_SPEED);
+
+    const canJump = onGround || (this.coyote > 0 && !this.jumped); // MUTATION-POINT: can-jump
+    if (Phaser.Input.Keyboard.JustDown(this.keys.jump) && canJump) {
+      this.player.setVelocityY(-JUMP_SPEED);
+      this.jumped = true; this.coyote = 0; // MUTATION-POINT: consume
+    }
+  }
+}
+
+window.__game = new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 640,
+  height: 480,
+  physics: { default: 'arcade', arcade: { gravity: { y: 1200 } } },
+  scene: [Main],
+});
+</script>
+</body>
+</html>

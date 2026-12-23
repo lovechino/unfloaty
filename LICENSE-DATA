@@ -1,0 +1,25 @@
+Licence for the vocabulary data
+===============================
+
+The vocabulary data in this repository is licensed under Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+SPDX identifier: CC-BY-SA-4.0
+
+It covers:
+
+- data/glossary/ and data/domains/
+  (exception: raw/wikidata.json files hold Wikidata content, which is CC0 1.0)
+- skills/*/ except skills/*/scripts/
+- pack/
+
+Everything else, including skills/*/scripts/, is code or documentation under the
+Apache License 2.0; see LICENSE.
+
+Attribution: "unfloaty vocabulary, https://github.com/lovechino/unfloaty". Definitions
+adapt material from Wikipedia and Wiktionary; the sources of each entry are listed in
+skills/<skill>/ATTRIBUTION.md. Sources that are not under a Creative Commons licence are
+cited by URL only and none of their content is included.
