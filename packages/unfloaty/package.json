@@ -1,9 +1,8 @@
 {
   "name": "unfloaty",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Game-feel vocabulary for coding agents: an MCP server (and, later, an installer) for the unfloaty skill",
-  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "description": "Vocabulary skills for coding agents (UI/UX design and 2D game feel): installer and MCP server",
+  "license": "Apache-2.0 AND CC-BY-SA-4.0",
   "type": "module",
   "bin": {
     "unfloaty": "bin/unfloaty.mjs"
@@ -12,7 +11,9 @@
     "node": ">=24.2"
   },
   "scripts": {
-    "test": "node --test --test-reporter=spec \"test/**/*.test.mjs\""
+    "test": "node --test --test-reporter=spec \"test/**/*.test.mjs\"",
+    "prepack": "node scripts/bundle.mjs",
+    "postpack": "node scripts/bundle.mjs --clean"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
@@ -20,5 +21,26 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovechino/unfloaty.git",
+    "directory": "packages/unfloaty"
+  },
+  "keywords": [
+    "agent-skills",
+    "ui",
+    "ux",
+    "design",
+    "game-feel",
+    "mcp"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "pack/",
+    "LICENSE",
+    "LICENSE-DATA"
+  ]
 }

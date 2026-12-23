@@ -11,7 +11,7 @@ Work on a branch, open a pull request, never commit private data, and don't edit
 - [~] M2: behaviour-test harness and case format are in place; the dataset is being built in the private repo
 - [ ] M3–M5: eval runner, judge calibration, improvement loop (the runner is in place in `lab/eval/`, not yet run)
 - [~] M6: MCP server in `packages/unfloaty/`, not yet published or tried in real clients
-- [~] M7: both skills are generated (`npm run build:pack`) and installable with the skills CLI, `gh skill` or as a Claude Code plugin; the UI term selection still needs review
+- [~] M7: both skills are generated (`npm run build:pack`) and installable with the skills CLI, `gh skill`, as a Claude Code plugin or with `unfloaty init`; the npm package is ready but not published, and the UI term selection still needs review
 
 ## Running
 
@@ -49,7 +49,7 @@ The glossary commands accept `--dir`, `--version`, `--candidates` and `--selecti
 | [lab/harness/game-contract.md](lab/harness/game-contract.md) | Contract a game must follow so the harness can test it |
 | [lab/eval/README.md](lab/eval/README.md) | A/B eval runner |
 | [lab/dataset/case.schema.json](lab/dataset/case.schema.json) | Dataset case format |
-| [packages/unfloaty/README.md](packages/unfloaty/README.md) | MCP server |
+| [packages/unfloaty/README.md](packages/unfloaty/README.md) | Installer and MCP server |
 | [data/dataset/sample/README.md](data/dataset/sample/README.md) | Sample cases illustrating the format |
 
 ## Glossary limitations

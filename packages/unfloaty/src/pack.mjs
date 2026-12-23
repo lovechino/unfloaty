@@ -4,8 +4,14 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** Trong repo: <repo>/skills. Khi đóng gói npm (M7), pack được chép vào gói; đổi bằng UNFLOATY_SKILLS_DIR. */
-export const DEFAULT_SKILLS_DIR = resolve(import.meta.dirname, '..', '..', '..', 'skills');
+/**
+ * Gói npm kèm skills/ và pack/ ngay trong gói (scripts/bundle.mjs chép lúc npm pack); trong repo thì dùng bản ở gốc repo.
+ * Bản trong gói được ưu tiên: khi cài vào node_modules, "gốc repo" sẽ là thư mục của người dùng. Đổi bằng UNFLOATY_SKILLS_DIR.
+ */
+const bundled = resolve(import.meta.dirname, '..');
+const base = existsSync(join(bundled, 'skills')) ? bundled : resolve(bundled, '..', '..');
+export const DEFAULT_SKILLS_DIR = join(base, 'skills');
+export const DEFAULT_PACK_DIR = join(base, 'pack');
 
 export async function loadPack(skillsDir = process.env.UNFLOATY_SKILLS_DIR || DEFAULT_SKILLS_DIR) {
   if (!existsSync(skillsDir)) throw new Error(`Không thấy thư mục skill: ${skillsDir}`);

@@ -55,6 +55,18 @@ As a Claude Code plugin with both skills:
 ```
 
 <details>
+<summary>With the installer in this repository (update, uninstall, MCP server)</summary>
+
+From a clone, with Node 24.2 or newer:
+
+```
+node unfloaty/packages/unfloaty/bin/unfloaty.mjs init --dir your-project
+```
+
+`update` and `uninstall` work the same way, and it never overwrites your own files. The npm version (`npx unfloaty init`) is not published yet. Options: [packages/unfloaty/README.md](packages/unfloaty/README.md).
+</details>
+
+<details>
 <summary>By hand</summary>
 
 Copy `skills/uxvocab/` or `skills/unfloaty/` into your project:

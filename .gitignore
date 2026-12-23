@@ -32,3 +32,9 @@ coverage/
 
 # --- Private planning and design notes ---
 /docs/
+
+# --- Copied into the npm package by scripts/bundle.mjs ---
+/packages/unfloaty/skills/
+/packages/unfloaty/pack/
+/packages/unfloaty/LICENSE
+/packages/unfloaty/LICENSE-DATA

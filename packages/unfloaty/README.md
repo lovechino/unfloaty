@@ -1,21 +1,36 @@
-# unfloaty (npm package, not published yet)
+# unfloaty
 
-MCP server for the unfloaty skill: it turns a vague game-feel complaint into precise terms by looking them up in the glossary shipped with the pack. It never calls an LLM or the network and needs no API key.
+Two vocabulary skills for coding agents. They turn vague requests into precise techniques with sensible defaults, in English and Vietnamese.
 
+- **uxvocab**: create and fix web or app interfaces that don't look like a generic AI template ("make it look modern", "the text jumps while I read").
+- **unfloaty**: 2D platformer and action game feel ("the jump misses at the edge", "hits feel weak").
 
+This package installs the skills and contains an optional MCP server. Neither calls a model or the network, and no API key is needed. Requires Node 24.2 or newer.
 
-## Run (from this repository)
+## Install into a project
 
 ```
-npm ci --prefix packages/unfloaty
-node packages/unfloaty/bin/unfloaty.mjs mcp
+npx unfloaty init
 ```
 
-It speaks MCP over stdio and serves both 2025-era clients (`initialize`) and 2026-07-28 clients (`server/discover`, per-request `_meta`). Logs go to stderr.
+By default this adds both skills to `.agents/skills/` (Codex, Cursor, Gemini CLI, OpenCode and others) and `.claude/skills/` (Claude Code), and a short marked block to `AGENTS.md` or `CLAUDE.md`.
 
-Data comes from `skills/*/assets/glossary.json` (set `UNFLOATY_SKILLS_DIR` to point elsewhere). Publishing will copy the pack into the package (M7); until then `npx unfloaty mcp` does not exist.
+| Option | Effect |
+|---|---|
+| `--agent claude,codex,...` | only these agents: `claude`, `codex`, `cursor`, `gemini`, `opencode`, `other`. `other` writes one file per skill in `docs/<skill>/` for agents without skill support |
+| `--skill uxvocab` | only this skill |
+| `--with-mcp` | also register the MCP server for Claude Code, Cursor and Codex |
+| `--dry-run` | show what would change |
 
-## Tools
+`npx unfloaty@latest update` refreshes the skills; `npx unfloaty uninstall` removes what `init` added. Your own files are never overwritten: if something is in the way, or you edited an installed file, the command stops and changes nothing.
+
+## MCP server
+
+```
+npx unfloaty mcp
+```
+
+It speaks MCP over stdio and serves both 2025-era clients (`initialize`) and 2026-07-28 clients (`server/discover`, per-request `_meta`). Logs go to stderr. Set `UNFLOATY_SKILLS_DIR` to read the skills from another folder.
 
 | Tool | What it does |
 |---|---|
@@ -27,10 +42,16 @@ Data comes from `skills/*/assets/glossary.json` (set `UNFLOATY_SKILLS_DIR` to po
 
 Also: resources `glossary://<domain>` and `term://<domain>/<id>`, and the prompt `clarify-feel-request`.
 
-## Test
+## Develop
+
+From a clone of https://github.com/lovechino/unfloaty:
 
 ```
+npm ci --prefix packages/unfloaty
 npm test --prefix packages/unfloaty
+node packages/unfloaty/bin/unfloaty.mjs init --dir ../my-project
 ```
 
-Tests spawn the real server over stdio and run each check with a 2025 client and a pinned 2026-07-28 client, with and without elicitation.
+## Licence
+
+Code: Apache-2.0. Vocabulary in `skills/` and `pack/`: CC BY-SA 4.0 (see `LICENSE-DATA`), with sources in each skill's `ATTRIBUTION.md`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // unfloaty mcp      chạy MCP server qua stdio (log ra stderr, không bao giờ ra stdout)
+// unfloaty init | update | uninstall   cài, cập nhật, gỡ skill trong dự án (src/install.mjs)
 // unfloaty --version
-// (unfloaty init / update / uninstall: M7, chưa có)
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -19,6 +19,8 @@ if (cmd === 'mcp') {
 } else if (cmd === '--version' || cmd === '-v') {
   console.log(pkg.version);
 } else {
-  console.error('Usage: unfloaty mcp    (start the MCP server on stdio)\n       unfloaty --version');
-  process.exit(cmd ? 2 : 0);
+  const { runInstall, HELP } = await import('../src/install.mjs');
+  if (['init', 'update', 'uninstall'].includes(cmd)) process.exitCode = runInstall(process.argv.slice(2));
+  else if (!cmd || cmd === '--help' || cmd === '-h') console.log(HELP);
+  else { console.error(`Unknown command ${cmd}\n\n${HELP}`); process.exitCode = 2; }
 }
