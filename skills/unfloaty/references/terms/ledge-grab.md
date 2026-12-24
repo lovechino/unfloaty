@@ -30,12 +30,14 @@ General guidance, not a reference implementation.
 1. While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.
 2. If so, stop movement and snap the character to a hanging position at the edge.
 3. Offer clear inputs to climb up or drop down, and play a short climb before control returns.
+4. In Phaser 3 Arcade Physics, hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
 
 ## Common pitfalls
 
 - A detection band that is too large makes the character teleport up ledges.
 - Grabbing while moving upward feels wrong; usually only grab while falling.
 - Forgetting a way to let go traps the player.
+- Grabbing the same ledge again right after letting go: ignore ledges until the character has landed.
 
 ## When to ask the user
 

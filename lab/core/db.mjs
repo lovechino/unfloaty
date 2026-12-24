@@ -16,6 +16,8 @@ const SCHEMA = readFileSync(join(import.meta.dirname, 'schema.sql'), 'utf8');
 export function openDb(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
+  // Tiến trình khác đang đọc hoặc ghi cùng file: chờ tối đa 15 s thay vì báo "database is locked" ngay.
+  db.exec('PRAGMA busy_timeout = 15000;');
   // node:sqlite đã bật khoá ngoại mặc định; vẫn bật tường minh để không phụ thuộc mặc định của driver.
   // Test kiểm hành vi (INSERT với run_id không tồn tại phải lỗi), không kiểm dòng này.
   db.exec('PRAGMA foreign_keys = ON;');

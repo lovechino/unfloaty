@@ -560,3 +560,20 @@ describe('harness trình duyệt', { skip }, () => {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
+
+test('launchBrowser: không khởi động kịp thì thử lại với hạn chờ gấp đôi; lỗi khác thì báo ngay', async () => {
+  const fake = (code, failures) => {
+    const timeouts = [];
+    const launch = async ({ launchTimeout }) => { timeouts.push(launchTimeout); if (timeouts.length <= failures) throw new HarnessError('x', { code }); return 'browser'; };
+    return { launch, timeouts };
+  };
+  const ok = fake('launch', 2);
+  assert.equal(await launchBrowser({ launch: ok.launch, launchTimeout: 10, retryDelayMs: 0 }), 'browser');
+  assert.deepEqual(ok.timeouts, [10, 20, 40]);
+  const down = fake('launch', 9);
+  await assert.rejects(launchBrowser({ launch: down.launch, launchTimeout: 10, retryDelayMs: 0 }), { code: 'launch' });
+  assert.equal(down.timeouts.length, 3);
+  const missing = fake('no-browser', 9);
+  await assert.rejects(launchBrowser({ launch: missing.launch, retryDelayMs: 0 }), { code: 'no-browser' });
+  assert.equal(missing.timeouts.length, 1);
+});

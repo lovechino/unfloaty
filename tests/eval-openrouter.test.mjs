@@ -175,6 +175,6 @@ test('CLI: --dry-run với openrouter ghi body chat completions, không cần ke
   await main(args, { COYOTE_EVAL_PROVIDER: 'anthropic' });
   assert.ok(JSON.parse(readFileSync(file, 'utf8').split('\n')[0]).params.output_config, 'đường Anthropic giữ nguyên');
   await main([...args, '--provider', 'openrouter'], {});
-  assert.equal(JSON.parse(readFileSync(file, 'utf8').split('\n')[0]).body.model, 'anthropic/claude-haiku-5.5');
+  assert.equal(JSON.parse(readFileSync(file, 'utf8').split('\n')[0]).body.model, 'minimax/minimax-m3.1-flash');
   await assert.rejects(main([...args, '--provider', 'khac'], {}), /anthropic hoặc openrouter/);
 });

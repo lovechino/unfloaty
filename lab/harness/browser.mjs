@@ -64,10 +64,23 @@ export const BROWSER_ARGS = [
 ];
 
 /**
- * Khởi động trình duyệt. Trả về { send(method, params, sessionId, {timeout}), on(fn), close(), kill(), alive }.
+ * Khởi động trình duyệt; không khởi động kịp (máy thiếu RAM, hay gặp khi chạy lâu) thì đóng hẳn rồi thử lại với hạn chờ
+ * gấp đôi. Chỉ thử lại lỗi 'launch'; thiếu trình duyệt thì báo ngay. `launch` truyền vào được để test.
+ */
+export async function launchBrowser({ attempts = 3, launchTimeout = 20000, retryDelayMs = 2000, launch = launchOnce, ...opts } = {}) {
+  for (let i = 1; ; i++) {
+    try { return await launch({ ...opts, launchTimeout: launchTimeout * 2 ** (i - 1) }); } catch (e) {
+      if (e.code !== 'launch' || i >= attempts) throw e;
+      await new Promise(r => setTimeout(r, retryDelayMs));
+    }
+  }
+}
+
+/**
+ * Một lần khởi động trình duyệt. Trả về { send(method, params, sessionId, {timeout}), on(fn), close(), kill(), alive }.
  * Watchdog: lệnh CDP quá `timeout` ms thì reject bằng HarnessError code 'timeout'.
  */
-export async function launchBrowser({ executablePath, extraArgs = [], launchTimeout = 20000 } = {}) {
+async function launchOnce({ executablePath, extraArgs = [], launchTimeout = 20000 } = {}) {
   const exe = executablePath ?? findBrowser();
   if (!exe) throw new HarnessError('Không tìm thấy Chrome hoặc Edge. Cài một trong hai, hoặc đặt COYOTE_BROWSER=<đường dẫn>.', { code: 'no-browser' });
   const userDir = mkdtempSync(join(tmpdir(), 'coyote-harness-'));

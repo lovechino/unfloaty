@@ -84,9 +84,10 @@ export class GameSession {
 
   async _open() {
     const t0 = performance.now();
-    this._deadline = t0 + this.deadlineMs;
     if (!phaserB64) phaserB64 = loadPhaser().toString('base64');
     if (!this.browser) this.browser = await launchBrowser();
+    // Tính hạn từ lúc trình duyệt đã sẵn sàng: máy mở trình duyệt chậm không được tính là game treo.
+    this._deadline = performance.now() + this.deadlineMs;
     const b = this.browser;
     const { browserContextId } = await b.send('Target.createBrowserContext', { disposeOnDetach: true });
     this.contextId = browserContextId;

@@ -38,12 +38,14 @@ General guidance, not a reference implementation.
 1. On a successful hit, pause the affected objects' movement and animation for a short duration.
 2. Scale the duration with the strength of the hit.
 3. Resume exactly where they stopped; do not drop the knockback or damage that the hit applies.
+4. In Phaser 3 Arcade Physics, either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
 
 ## Common pitfalls
 
 - Freezing with real-time timers while the game is paused can desynchronise animations.
 - Too long a freeze makes combat feel sluggish.
 - Freezing the whole game also freezes unrelated objects, which may or may not be wanted.
+- Losing the attacker's own speed: after a hit in mid-air, the jump or fall must continue with the speed it had before the freeze.
 
 ## When to ask the user
 
