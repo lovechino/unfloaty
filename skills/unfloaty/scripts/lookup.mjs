@@ -34,16 +34,40 @@ function phraseScore(q, phrase, strip) {
   return hit >= 2 ? hit / pt.length : 0;
 }
 
+/** Một cách nói có trong câu không: so theo từ nguyên vẹn; từ kết thúc bằng * thì khớp đầu từ. */
+function says(words, phrase, strip) {
+  const p = phrase.split(' ').map(w => ({ w: normalize(w, strip), prefix: w.endsWith('*') }));
+  const same = (x, { w, prefix }) => (prefix ? x.startsWith(w) : x === w);
+  return words.some((_, i) => i + p.length <= words.length && p.every((t, j) => same(words[i + j], t)));
+}
+
+/**
+ * Điểm theo ý (glossary.cues): câu dài hiếm khi chứa nguyên một câu mẫu, nhưng thường có đủ vài ý ("mép" + "nhảy" + "rớt").
+ * Tổ hợp 2 ý = 0.65, 3 ý = 0.8; mỗi tổ hợp khớp thêm +0.05, tối đa 0.95 (luôn dưới một câu mẫu nằm nguyên trong câu).
+ */
+function cueScores(cues, words, strip) {
+  const out = new Map();
+  if (!cues) return out;
+  const found = new Map(Object.entries(cues.concepts).map(([k, ps]) => [k, ps.find(p => says(words, p, strip))]));
+  for (const [id, rules] of Object.entries(cues.rules)) {
+    const hit = rules.filter(r => r.every(k => found.get(k))).sort((a, b) => b.length - a.length);
+    if (!hit.length) continue;
+    out.set(id, { score: Math.min(0.95, 0.35 + 0.15 * hit[0].length + 0.05 * (hit.length - 1)), matched: hit[0].map(k => found.get(k)).join(' + ') });
+  }
+  return out;
+}
+
 /** Trả về các mục khớp nhất: [{id, term, score, matched, file, clarify}]. Mục clarify_only (từ ô dù) có clarify = true. */
 export function lookup(glossary, query, top = 3) {
   const strip = !hasMarks(query);
   const norm = normalize(query, strip);
   const q = { norm, tokens: new Set(norm.split(' ').filter(t => t.length > 1)) };
+  const byCue = cueScores(glossary.cues, norm.split(' '), strip);
   const out = [];
   const entries = [...glossary.terms.map(t => [t, false]), ...(glossary.clarify_only || []).map(t => [t, true])];
   for (const [t, clarify] of entries) {
     const phrases = [t.term, ...(t.aliases || []), ...(t.triggers?.vi || []), ...(t.triggers?.en || [])];
-    let best = { score: 0, matched: null };
+    let best = byCue.get(t.id) ?? { score: 0, matched: null };
     for (const p of phrases) {
       const sc = phraseScore(q, p, strip);
       if (sc > best.score) best = { score: sc, matched: p };

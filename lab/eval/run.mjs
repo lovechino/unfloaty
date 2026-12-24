@@ -1,6 +1,7 @@
 // Một vòng A/B: dựng request cho hai biến thể × mọi case × N lần, gửi một Message Batch, lưu kết quả vào SQLite
 // ngay khi batch xong, chấm tầng 1–2 bằng harness, rồi trả số liệu cho báo cáo.
 // Mọi phụ thuộc bên ngoài (client batch, grader, sleep) truyền vào, để test chạy bằng dữ liệu giả.
+import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { buildParams, promptVersion, systemText, assertVariant, GEN_PARAMS } from './prompts.mjs';
 import { waitForBatch, API_VERSION } from './batch.mjs';
@@ -20,14 +21,24 @@ function ensurePrompt(db, variant, version, blocks, pack) {
   return `gen-${variant}`;
 }
 
-/** Dựng toàn bộ request; trả kèm ánh xạ custom_id → {run, case, attempt, meta}. */
+const promptHash = p => createHash('sha256').update(JSON.stringify([p.system, p.messages])).digest('hex').slice(0, 12);
+
+/**
+ * Dựng toàn bộ request; trả kèm ánh xạ custom_id → {run, case, attempt, meta}.
+ * Hai biến thể xen kẽ nhau (đổi bên đi trước theo case và lần thử), để giờ chạy hay provider không lệch về một bên.
+ * meta.prompt_hash cho báo cáo biết case nào hai biến thể gửi prompt giống hệt nhau.
+ */
 export function buildRequests({ runs, cases, attempts, blocks, pack, model, genParams = GEN_PARAMS }) {
   const requests = [];
   const index = new Map();
-  for (const run of runs) {
+  const built = cases.map(c => runs.map(run => {
+    const { params, meta } = buildParams(run.variant, c, { blocks, pack, model, genParams });
+    return { run, params, meta: { ...meta, prompt_hash: promptHash(params) } };
+  }));
+  for (let a = 1; a <= attempts; a++) {
     cases.forEach((c, ci) => {
-      const { params, meta } = buildParams(run.variant, c, { blocks, pack, model, genParams });
-      for (let a = 1; a <= attempts; a++) {
+      const pair = (ci + a) % 2 ? built[ci] : [...built[ci]].reverse();
+      for (const { run, params, meta } of pair) {
         const id = customId(run.id, ci, a);
         requests.push({ custom_id: id, params });
         index.set(id, { run, c, attempt: a, meta });
@@ -60,6 +71,7 @@ export async function runAB({
     if (sentVia !== provider || runs[0].model !== model) throw new Error(`Batch ${resumeBatchId} chạy bằng ${runs[0].model} (${sentVia}), không phải ${model} (${provider}); đặt lại đúng model để tiếp tục`);
     const want = runs[0].params.cases.map(x => `${x.id}@${x.version}`).join(',');
     if (cases.map(c => `${c.id}@${c.version}`).join(',') !== want) throw new Error('Dataset khác lúc gửi batch (danh sách case hoặc phiên bản đã đổi); không tiếp tục được');
+    for (const r of runs) if (r.params.pack && JSON.stringify(r.params.pack) !== JSON.stringify(pack.hashes)) throw new Error('Pack (glossary hoặc lookup) đã đổi từ lúc gửi batch; không tiếp tục được, hãy chạy vòng mới');
     attempts = runs[0].params.attempts;
   } else {
     runs = [va, vb].map(variant => ({ id: 0, variant, version: promptVersion(variant, blocks, pack) }));

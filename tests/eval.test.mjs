@@ -235,3 +235,26 @@ test('runAB: dry run chỉ ghi file request, không gọi API; trần chi phí c
   await assert.rejects(runAB({ db, cases, variants: ['A', 'A'], model: MODEL, blocks, pack: null, client, grader: fakeGrader }), /khác nhau/);
   db.close();
 });
+
+test('runAB: A và D gửi xen kẽ; báo cáo tách case có prompt giống hệt nhau; pack đổi thì không tiếp tục batch', async () => {
+  const db = openDb(':memory:');
+  const { cases } = loadEvalCases(fakeDataset());
+  const blocks = loadContractBlocks();
+  // D chỉ tra được mục cho case đầu; ở case thứ hai prompt của D giống hệt A.
+  const pack = { hashes: { g: '1' }, retrieve: t => (t === cases[0].prompt_vague ? [{ id: 'coyote-time', md: '# Coyote time' }] : []) };
+  const client = fakeClient(() => okMessage('<html>FIX</html>'));
+  const common = { db, cases, variants: ['A', 'D'], attempts: 2, model: MODEL, blocks, client, grader: fakeGrader, datasetVersion: 'fake', split: 'dev', waitOptions: { intervalMs: 1, sleep: async () => {} } };
+  const { batchId, runs } = await runAB({ ...common, pack });
+  const order = client.calls.created[0].map(r => r.custom_id.split('-').map(Number));
+  for (let i = 0; i < order.length; i += 2) {
+    assert.deepEqual(order[i].slice(1), order[i + 1].slice(1), 'hai biến thể của cùng case và lần thử đi liền nhau');
+    assert.notEqual(order[i][0], order[i + 1][0]);
+  }
+  const first = order.filter((_, i) => i % 2 === 0).map(x => x[0]);
+  assert.equal(first.filter(x => x === runs[0].id).length, first.length / 2, 'mỗi bên đi trước một nửa');
+  const analysis = analyze({ rowsA: loadRunResults(db, runs[0].id), rowsB: loadRunResults(db, runs[1].id), cases, bootstrap: { iterations: 200 } });
+  assert.deepEqual([analysis.byPrompt.same.n, analysis.byPrompt.different.n], [1, 1]);
+  assert.match(formatReport({ variants: ['A', 'D'], model: MODEL, batchId, analysis }), /Ở 1 case, A và D gửi prompt giống hệt nhau/);
+  await assert.rejects(runAB({ ...common, pack: { ...pack, hashes: { g: '2' } }, resumeBatchId: batchId }), /đã đổi/);
+  db.close();
+});

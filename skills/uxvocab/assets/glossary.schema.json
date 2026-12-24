@@ -37,6 +37,21 @@
       "items": {
         "$ref": "#/$defs/term"
       }
+    },
+    "cues": {
+      "type": "object",
+      "required": [
+        "concepts",
+        "rules"
+      ],
+      "properties": {
+        "concepts": {
+          "type": "object"
+        },
+        "rules": {
+          "type": "object"
+        }
+      }
     }
   },
   "$defs": {

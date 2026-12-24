@@ -13,6 +13,11 @@ export function analyze({ rowsA, rowsB, cases, bootstrap = {} }) {
   const rb = perCaseRates(withGroups(rowsB));
   const boot = pairedBootstrap(ra, rb, bootstrap);
   const groups = byGroup(ra, rb);
+  // Case mà hai biến thể gửi prompt giống hệt nhau: chênh lệch ở đó chỉ là nhiễu. Run cũ không có prompt_hash thì bỏ qua phần này.
+  const hashes = rows => new Map(rows.filter(r => r.meta?.prompt_hash).map(r => [`${r.case_id}@${r.case_version}`, r.meta.prompt_hash]));
+  const ha = hashes(rowsA), hb = hashes(rowsB);
+  const subset = f => pairedBootstrap(new Map([...ra].filter(([k]) => ha.has(k) && hb.has(k) && f(ha.get(k) === hb.get(k)))), rb, bootstrap);
+  const byPrompt = { same: subset(eq => eq), different: subset(eq => !eq) };
   const sum = (rows, f) => rows.reduce((s, r) => s + (f(r) ?? 0), 0);
   const share = (num, den) => (den ? (num / den) * 100 : null);
   const side = (rows, rates) => {
@@ -38,7 +43,7 @@ export function analyze({ rowsA, rowsB, cases, bootstrap = {} }) {
       key: x.k, prompt: info.get(x.k)?.prompt_vague ?? '', a: x.a.rate * 100, b: x.b.rate * 100,
       failsA: failedBehaviors(rowsA, x.k), failsB: failedBehaviors(rowsB, x.k),
     }));
-  return { boot, groups, verdict: verdict(boot, groups), a: side(rowsA, ra), b: side(rowsB, rb), better: examples(1), worse: examples(-1) };
+  return { boot, byPrompt, groups, verdict: verdict(boot, groups), a: side(rowsA, ra), b: side(rowsB, rb), better: examples(1), worse: examples(-1) };
 }
 
 export function formatReport({ variants: [va, vb], model, batchId, analysis: x, skipped = [] }) {
@@ -56,6 +61,12 @@ export function formatReport({ variants: [va, vb], model, batchId, analysis: x, 
   L.push(`| Chi phí (USD, theo usage) | ${x.a.costUsd.toFixed(2)} | ${x.b.costUsd.toFixed(2)} |`);
   L.push(`| Token đọc cache | ${x.a.cacheRead} | ${x.b.cacheRead} |`, '');
   L.push(`**Chênh ${vb} − ${va}:** ${pct(x.boot.diff)} điểm %, CI 95% bootstrap cặp [${pct(x.boot.ci[0])}, ${pct(x.boot.ci[1])}]. Tốt lên ${x.boot.better}, tệ đi ${x.boot.worse}, như nhau ${x.boot.same}.`, '');
+  if (x.byPrompt.same.n) {
+    L.push('## Prompt giống hệt và khác nhau', '', `Ở ${x.byPrompt.same.n} case, ${va} và ${vb} gửi prompt giống hệt nhau: chênh lệch ở đó chỉ là nhiễu, đọc kết luận ở trên cùng với bảng này.`, '');
+    L.push('| Nhóm | Số case | Chênh (điểm %) | CI 95% | Tốt lên / tệ đi |', '|---|---|---|---|---|');
+    for (const [name, b] of [['Prompt giống hệt (nhiễu)', x.byPrompt.same], ['Prompt khác nhau', x.byPrompt.different]]) L.push(`| ${name} | ${b.n} | ${pct(b.diff)} | [${pct(b.ci[0])}, ${pct(b.ci[1])}] | ${b.better} / ${b.worse} |`);
+    L.push('');
+  }
   if (x.groups.length) {
     L.push('## Theo thuật ngữ', '', `| Nhóm | Số case | ${va} (%) | ${vb} (%) | Chênh |`, '|---|---|---|---|---|');
     for (const g of x.groups) L.push(`| ${g.group} | ${g.n} | ${pct(g.a)} | ${pct(g.b)} | ${pct(g.diff)} |`);

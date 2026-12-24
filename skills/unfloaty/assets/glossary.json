@@ -886,5 +886,642 @@
         }
       ]
     }
-  ]
+  ],
+  "cues": {
+    "concepts": {
+      "jump": [
+        "nhảy",
+        "jump*",
+        "hop*",
+        "leap*"
+      ],
+      "edge": [
+        "mép",
+        "rìa",
+        "bờ vực",
+        "gờ",
+        "edge*",
+        "ledge*",
+        "cliff*",
+        "brink"
+      ],
+      "fall": [
+        "rớt",
+        "rơi",
+        "tụt",
+        "té",
+        "ngã",
+        "fall*",
+        "fell",
+        "drop*",
+        "plummet*"
+      ],
+      "ignored": [
+        "không ăn",
+        "chẳng ăn",
+        "chả ăn",
+        "k ăn",
+        "ko ăn",
+        "không nhảy",
+        "chẳng nhảy",
+        "chả nhảy",
+        "k nhảy",
+        "ko nhảy",
+        "không nhận",
+        "nuốt",
+        "lờ đi",
+        "không phản hồi",
+        "nothing happen*",
+        "doesn t work",
+        "doesn t register",
+        "doesn t jump",
+        "won t jump",
+        "didn t jump",
+        "ignore*",
+        "eats",
+        "eaten",
+        "swallow*",
+        "unresponsive"
+      ],
+      "late": [
+        "trễ",
+        "muộn",
+        "late"
+      ],
+      "early": [
+        "sớm",
+        "sắp chạm đất",
+        "chưa chạm đất",
+        "gần chạm đất",
+        "vừa chạm đất",
+        "early",
+        "right before",
+        "just before",
+        "before landing",
+        "before i land"
+      ],
+      "land": [
+        "đáp",
+        "chạm đất",
+        "tiếp đất",
+        "xuống đất",
+        "land",
+        "lands",
+        "landing",
+        "landed",
+        "touch* down",
+        "hit* the ground",
+        "touch* the ground"
+      ],
+      "sometimes": [
+        "lúc được lúc không",
+        "lúc ăn lúc không",
+        "nhiều lúc",
+        "có lúc",
+        "lâu lâu",
+        "half the time",
+        "sometimes",
+        "randomly"
+      ],
+      "hold": [
+        "giữ",
+        "đè",
+        "bấm nhẹ",
+        "nhấn nhẹ",
+        "gõ nhẹ",
+        "hold*",
+        "held",
+        "tap*",
+        "long press"
+      ],
+      "height": [
+        "cao",
+        "thấp",
+        "height",
+        "high*",
+        "low",
+        "lower",
+        "short",
+        "tall"
+      ],
+      "same": [
+        "như nhau",
+        "y chang",
+        "y hệt",
+        "giống nhau",
+        "lúc nào cũng",
+        "same",
+        "always",
+        "every",
+        "identical",
+        "no matter"
+      ],
+      "wall": [
+        "tường",
+        "vách",
+        "wall*"
+      ],
+      "climb": [
+        "leo",
+        "trèo",
+        "đạp",
+        "bật",
+        "climb*",
+        "kick*",
+        "bounce*",
+        "push off"
+      ],
+      "grab": [
+        "bám",
+        "níu",
+        "đu",
+        "vịn",
+        "với tay",
+        "grab*",
+        "hang",
+        "hangs",
+        "hanging",
+        "catch*",
+        "cling*",
+        "pull* up"
+      ],
+      "near": [
+        "suýt",
+        "thiếu chút",
+        "thiếu tí",
+        "thiếu một chút",
+        "thiếu xíu",
+        "xíu nữa",
+        "chút nữa",
+        "tí nữa",
+        "hụt",
+        "barely",
+        "almost",
+        "nearly",
+        "just short",
+        "so close",
+        "few pixels"
+      ],
+      "attack": [
+        "chém",
+        "đánh",
+        "đấm",
+        "vung",
+        "kiếm",
+        "ra đòn",
+        "attack*",
+        "hit",
+        "hits",
+        "hitting",
+        "slash*",
+        "sword*",
+        "punch*",
+        "swing*",
+        "strike*"
+      ],
+      "enemy": [
+        "quái",
+        "địch",
+        "kẻ thù",
+        "boss*",
+        "enemy",
+        "enemies",
+        "monster*",
+        "mob",
+        "mobs",
+        "bad guy*",
+        "slime*"
+      ],
+      "evade": [
+        "né",
+        "lướt",
+        "lăn",
+        "quay",
+        "đổi hướng",
+        "chạy",
+        "di chuyển",
+        "dodg*",
+        "dash*",
+        "roll*",
+        "turn*",
+        "run*",
+        "move*",
+        "walk*"
+      ],
+      "locked": [
+        "đứng hình",
+        "khựng",
+        "giữa chừng",
+        "đang chém",
+        "đang đánh",
+        "đang vung",
+        "chém xong",
+        "đánh xong",
+        "vung xong",
+        "hủy",
+        "ngắt",
+        "stuck",
+        "lock*",
+        "commit*",
+        "cancel*",
+        "interrupt*",
+        "mid swing",
+        "mid attack",
+        "until the swing",
+        "until the attack"
+      ],
+      "ability": [
+        "lướt",
+        "chiêu",
+        "kỹ năng",
+        "bắn",
+        "lao",
+        "húc",
+        "dash*",
+        "skill*",
+        "abilit*",
+        "shoot*",
+        "fire*",
+        "lunge*",
+        "charge*"
+      ],
+      "spam": [
+        "spam*",
+        "liên tục",
+        "liên tiếp",
+        "hoài",
+        "mãi",
+        "lia lịa",
+        "không giới hạn",
+        "không ngừng",
+        "mash*",
+        "over and over",
+        "nonstop",
+        "non stop",
+        "infinite*",
+        "no limit",
+        "as fast as i"
+      ],
+      "wait": [
+        "đợi",
+        "chờ",
+        "hồi chiêu",
+        "nghỉ",
+        "wait*",
+        "recharg*"
+      ],
+      "machine": [
+        "máy",
+        "fps",
+        "hz",
+        "60hz",
+        "120hz",
+        "144hz",
+        "165hz",
+        "240hz",
+        "màn hình",
+        "laptop",
+        "frame rate",
+        "framerate",
+        "pc",
+        "computer*",
+        "monitor*"
+      ],
+      "speed": [
+        "nhanh",
+        "chậm",
+        "tốc độ",
+        "xa hơn",
+        "cao hơn",
+        "fast*",
+        "slow*",
+        "speed*",
+        "farther",
+        "further",
+        "higher"
+      ],
+      "reach": [
+        "trúng",
+        "chạm",
+        "xuyên",
+        "cắm",
+        "tầm đánh",
+        "tầm chém",
+        "range",
+        "reach*",
+        "connect*",
+        "goes through",
+        "go through",
+        "pass* through"
+      ],
+      "nodamage": [
+        "không mất máu",
+        "chẳng mất máu",
+        "không giảm",
+        "chẳng giảm",
+        "không tính",
+        "không dính",
+        "không trúng",
+        "đánh hụt",
+        "chém hụt",
+        "no damage",
+        "doesn t count",
+        "doesn t connect",
+        "didn t connect",
+        "doesn t hurt",
+        "miss",
+        "misses",
+        "missed"
+      ],
+      "weak": [
+        "không có lực",
+        "không lực",
+        "không đã",
+        "không có cảm giác",
+        "nhẹ hều",
+        "nhẹ tênh",
+        "như gió",
+        "chém gió",
+        "không khí",
+        "lực",
+        "đã tay",
+        "weak*",
+        "impact*",
+        "weight*",
+        "floaty",
+        "punchy",
+        "crunch*",
+        "oomph"
+      ],
+      "pushed": [
+        "văng",
+        "bật lùi",
+        "bật ngược",
+        "đẩy lùi",
+        "lùi lại",
+        "giật lùi",
+        "đẩy",
+        "hất",
+        "knock*",
+        "push*",
+        "shove*",
+        "fly back",
+        "flies back",
+        "sent flying"
+      ],
+      "still": [
+        "đứng im",
+        "đứng yên",
+        "trơ trơ",
+        "không nhúc nhích",
+        "stand* there",
+        "stand* still",
+        "doesn t move",
+        "don t move",
+        "doesn t budge",
+        "don t react",
+        "doesn t react"
+      ],
+      "hurt": [
+        "mất máu",
+        "trừ máu",
+        "tụt máu",
+        "hết máu",
+        "mất mạng",
+        "mất tim",
+        "thanh máu",
+        "cây máu",
+        "chết",
+        "health",
+        "hp",
+        "lives",
+        "hearts",
+        "die",
+        "dies",
+        "dead",
+        "damage*",
+        "kill*"
+      ],
+      "contact": [
+        "chạm",
+        "đụng",
+        "va vào",
+        "dính",
+        "đứng gần",
+        "đứng trên",
+        "gai",
+        "touch*",
+        "bump*",
+        "spike*",
+        "contact",
+        "stand* on",
+        "stand* in",
+        "run* into"
+      ],
+      "drain": [
+        "liên tục",
+        "một phát",
+        "một cái",
+        "sạch",
+        "ngay",
+        "luôn",
+        "nhiều lần",
+        "lập tức",
+        "all my",
+        "instant*",
+        "every frame",
+        "at once",
+        "drain*",
+        "melt*",
+        "again and again",
+        "in a second",
+        "one touch"
+      ],
+      "blink": [
+        "nhấp nháy",
+        "chớp",
+        "bất tử",
+        "blink*",
+        "flash*",
+        "invinc*",
+        "invuln*",
+        "immun*"
+      ]
+    },
+    "rules": {
+      "coyote-time": [
+        [
+          "edge",
+          "jump",
+          "fall"
+        ],
+        [
+          "edge",
+          "jump",
+          "ignored"
+        ],
+        [
+          "edge",
+          "jump",
+          "late"
+        ],
+        [
+          "jump",
+          "late",
+          "fall"
+        ],
+        [
+          "jump",
+          "fall",
+          "ignored"
+        ]
+      ],
+      "jump-buffer": [
+        [
+          "jump",
+          "land",
+          "ignored"
+        ],
+        [
+          "jump",
+          "land",
+          "sometimes"
+        ],
+        [
+          "jump",
+          "early"
+        ],
+        [
+          "jump",
+          "sometimes"
+        ],
+        [
+          "jump",
+          "ignored"
+        ]
+      ],
+      "variable-jump-height": [
+        [
+          "jump",
+          "hold"
+        ],
+        [
+          "jump",
+          "height",
+          "same"
+        ]
+      ],
+      "wall-jump": [
+        [
+          "wall",
+          "jump"
+        ],
+        [
+          "wall",
+          "climb"
+        ]
+      ],
+      "ledge-grab": [
+        [
+          "edge",
+          "grab"
+        ],
+        [
+          "edge",
+          "climb"
+        ],
+        [
+          "edge",
+          "near"
+        ],
+        [
+          "jump",
+          "near",
+          "fall"
+        ]
+      ],
+      "animation-priority": [
+        [
+          "attack",
+          "evade",
+          "locked"
+        ],
+        [
+          "attack",
+          "locked"
+        ]
+      ],
+      "cooldown": [
+        [
+          "ability",
+          "spam"
+        ],
+        [
+          "ability",
+          "wait"
+        ],
+        [
+          "attack",
+          "spam"
+        ]
+      ],
+      "delta-time": [
+        [
+          "machine",
+          "speed"
+        ]
+      ],
+      "hitbox": [
+        [
+          "attack",
+          "nodamage"
+        ],
+        [
+          "attack",
+          "enemy",
+          "reach"
+        ]
+      ],
+      "hitstop": [
+        [
+          "attack",
+          "weak"
+        ]
+      ],
+      "knockback": [
+        [
+          "attack",
+          "pushed"
+        ],
+        [
+          "enemy",
+          "pushed"
+        ],
+        [
+          "attack",
+          "still"
+        ],
+        [
+          "enemy",
+          "still"
+        ]
+      ],
+      "mercy-invincibility": [
+        [
+          "contact",
+          "hurt",
+          "drain"
+        ],
+        [
+          "enemy",
+          "hurt",
+          "drain"
+        ],
+        [
+          "hurt",
+          "blink"
+        ]
+      ]
+    }
+  }
 }
