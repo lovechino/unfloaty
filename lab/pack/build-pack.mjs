@@ -49,13 +49,17 @@ export const packLicense = p => p.source === 'external' ? 'not CC: URL used as e
 const uniq = a => [...new Set(a)];
 
 /** Hàm thuần: glossary + selection → dữ liệu gọn cho người dùng (bỏ trường chỉ pipeline cần). */
-export function toPackGlossary(cfg, glossary, selection, packNotes = null, vagueAsks = null) {
+export function toPackGlossary(cfg, glossary, selection, packNotes = null, vagueAsks = null, cues = null) {
   const notes = packNotes?.notes ?? {};
   const accepted = new Set(selection.accepted ?? []);
   const clarify = new Set(selection.clarify_only ?? []);
   const byId = new Map(glossary.terms.map(t => [t.id, t]));
   for (const id of [...accepted, ...clarify]) if (!byId.has(id)) throw new Error(`${cfg.domain}: selection có "${id}" nhưng glossary không có`);
   for (const id of Object.keys(notes)) if (!accepted.has(id)) throw new Error(`${cfg.domain}: pack_notes có "${id}" nhưng mục này không accepted`);
+  for (const [id, rules] of Object.entries(cues?.rules ?? {})) {
+    if (!accepted.has(id)) throw new Error(`${cfg.domain}: lookup_cues có "${id}" nhưng mục này không accepted`);
+    for (const k of rules.flat()) if (!cues.concepts[k]) throw new Error(`${cfg.domain}: lookup_cues ${id} dùng ý "${k}" chưa khai báo`);
+  }
   const en = id => notes[id]?.definition_en ?? packNotes?.clarify_en?.[id]?.why;
   const params = t => packNotes?.params_en?.[t.id] ?? t.typical_params;
   const slim = t => {
@@ -101,6 +105,7 @@ export function toPackGlossary(cfg, glossary, selection, packNotes = null, vague
     license: 'CC BY-SA 4.0',
     terms: glossary.terms.filter(t => accepted.has(t.id)).map(slim),
     clarify_only: [...umbrella, ...glossary.terms.filter(t => clarify.has(t.id)).map(slim)],
+    ...(cues ? { cues: { concepts: cues.concepts, rules: cues.rules } } : {}), // chỉ scripts/lookup.mjs dùng
   };
 }
 
@@ -117,6 +122,7 @@ export const GLOSSARY_SCHEMA = {
     license: { type: 'string' },
     terms: { type: 'array', items: { $ref: '#/$defs/term' } },
     clarify_only: { type: 'array', items: { $ref: '#/$defs/term' } },
+    cues: { type: 'object', required: ['concepts', 'rules'], properties: { concepts: { type: 'object' }, rules: { type: 'object' } } },
   },
   $defs: {
     term: {
@@ -349,7 +355,8 @@ export function buildPackFiles(root = ROOT) {
     if (!existsSync(gf) || !existsSync(sf)) { skipped.push(`${cfg.domain}: thiếu ${relative(root, existsSync(gf) ? sf : gf)}`); continue; }
     const nf = join(root, cfg.dir, 'pack_notes_v0.json');
     const notes = existsSync(nf) ? read(nf) : null;
-    const g = toPackGlossary(cfg, read(gf), read(sf), notes, cfg.ui ? read(join(root, cfg.dir, 'vague_asks_v0.json')) : null);
+    const cf = join(root, cfg.dir, 'lookup_cues_v0.json');
+    const g = toPackGlossary(cfg, read(gf), read(sf), notes, cfg.ui ? read(join(root, cfg.dir, 'vague_asks_v0.json')) : null, existsSync(cf) ? read(cf) : null);
     if (!g.terms.length) { skipped.push(`${cfg.domain}: chưa có mục accepted`); continue; }
     const base = `skills/${cfg.skill}`;
     files[`${base}/SKILL.md`] = skillMarkdown(cfg, g);

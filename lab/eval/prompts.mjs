@@ -48,7 +48,7 @@ export async function loadPack({ packDir = join(ROOT, 'pack'), skillsDir = join(
   const md = readFileSync(glossaryMd, 'utf8');
   return {
     glossaryMd: md,
-    hashes: { 'glossary-game.md': sha12(md), 'glossary.json': sha12(JSON.stringify(glossary)) },
+    hashes: { 'glossary-game.md': sha12(md), 'glossary.json': sha12(JSON.stringify(glossary)), 'lookup.mjs': sha12(readFileSync(lookupFile, 'utf8')) },
     retrieve(text, top = 3) {
       const hits = lookup(glossary, text, top);
       return hits.map(h => ({ id: h.id, score: h.score, clarify: h.clarify, md: readFileSync(join(skillDir, h.file), 'utf8') }));
