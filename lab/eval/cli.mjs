@@ -40,7 +40,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   if (values.concurrency && !viaOpenRouter) throw new Error('--concurrency chỉ dùng với --provider openrouter');
   const concurrency = values.concurrency ? Number(values.concurrency) : DEFAULT_CONCURRENCY;
   if (!(Number.isInteger(concurrency) && concurrency >= 1 && concurrency <= 10)) throw new Error('--concurrency phải là số nguyên 1–10');
-  if (viaOpenRouter && !cfg.openrouter.model) throw new Error('Thiếu OPENROUTER_MODEL (id model trên openrouter.ai/models). Xem .env.example');
   const model = viaOpenRouter ? cfg.openrouter.model : (cfg.genModel ?? 'claude-sonnet-5-5');
   const blocks = loadContractBlocks();
   const pack = [values.a, values.b].some(v => assertVariant(v).needsPack) ? await loadPack() : null;

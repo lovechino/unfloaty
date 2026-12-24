@@ -14,7 +14,7 @@ npm run eval -- --a A --b T --split sample --include-pending --dry-run req.jsonl
 
 ### Dùng OpenRouter thay cho API của Anthropic
 
-Điền `OPENROUTER_API_KEY` và `OPENROUTER_MODEL` trong `.env`, rồi thêm `--provider openrouter` (hoặc đặt `COYOTE_EVAL_PROVIDER=openrouter`):
+Điền `OPENROUTER_API_KEY` trong `.env` (model mặc định: `anthropic/claude-haiku-5.5`, đổi bằng `OPENROUTER_MODEL`), rồi thêm `--provider openrouter` (hoặc đặt `COYOTE_EVAL_PROVIDER=openrouter`):
 
 ```
 npm run eval -- --a A --b D --split sample --include-pending --attempts 1 --provider openrouter   # thử nhanh trên case mẫu
@@ -26,6 +26,7 @@ npm run eval -- --a A --b D --split dev --provider openrouter --resume openroute
 - **Model miễn phí (`:free`):** OpenRouter giới hạn 20 request/phút, và 50 request/ngày nếu tài khoản đã mua dưới 10 credit. Số request = số case × 2 biến thể × `--attempts`. Hết hạn mức thì runner dừng và in lệnh `--resume` để chạy tiếp hôm sau.
 - **Dữ liệu private:** dev set nằm trong repo private, nên mặc định `OPENROUTER_DATA_COLLECTION=deny` (chỉ provider không thu thập dữ liệu). Model nào chỉ chạy được với `allow` thì provider có thể lưu prompt và dùng để huấn luyện.
 - **So sánh:** điểm giữa các model không so được với nhau; hai biến thể trong một vòng luôn dùng cùng model. OpenRouter có thể chuyển request giữa các provider; provider thật được ghi trong `results.meta`.
+- **Model mặc định:** giá ngày 2026-12-24 là $0,10 / $0,50 mỗi triệu token vào / ra. Ước tính cho 36 case, `--attempts 1` (72 request): khoảng $0,4 nếu mỗi output 10k token, tối đa khoảng $1,2.
 - **Chi phí:** lấy từ `usage.cost`; trần `--max-usd` tính theo giá công khai của model trước khi gửi.
 
 Tuỳ chọn: `--attempts` (mặc định 3), `--max-usd` (mặc định 50: chặn trước khi gửi nếu cận trên ước tính vượt), `--out <file>` (ghi báo cáo), `--db <file>` (DB khác `$COYOTE_LAB_DATA/db/lab.sqlite`), `--dir <thư mục dataset>`.
