@@ -12,6 +12,22 @@ npm run eval -- --a A --b D --split dev --resume msgbatch_…  # tiếp tục ba
 npm run eval -- --a A --b T --split sample --include-pending --dry-run req.jsonl   # chỉ ghi request, không gọi API
 ```
 
+### Dùng OpenRouter thay cho API của Anthropic
+
+Điền `OPENROUTER_API_KEY` và `OPENROUTER_MODEL` trong `.env`, rồi thêm `--provider openrouter` (hoặc đặt `COYOTE_EVAL_PROVIDER=openrouter`):
+
+```
+npm run eval -- --a A --b D --split sample --include-pending --attempts 1 --provider openrouter   # thử nhanh trên case mẫu
+npm run eval -- --a A --b D --split dev --provider openrouter
+npm run eval -- --a A --b D --split dev --provider openrouter --resume openrouter_…   # chỉ gọi phần chưa có kết quả
+```
+
+- **Không phải batch:** gọi từng request, tối đa `--concurrency` cùng lúc (mặc định 3), lưu từng kết quả ngay khi xong.
+- **Model miễn phí (`:free`):** OpenRouter giới hạn 20 request/phút, và 50 request/ngày nếu tài khoản đã mua dưới 10 credit. Số request = số case × 2 biến thể × `--attempts`. Hết hạn mức thì runner dừng và in lệnh `--resume` để chạy tiếp hôm sau.
+- **Dữ liệu private:** dev set nằm trong repo private, nên mặc định `OPENROUTER_DATA_COLLECTION=deny` (chỉ provider không thu thập dữ liệu). Model nào chỉ chạy được với `allow` thì provider có thể lưu prompt và dùng để huấn luyện.
+- **So sánh:** điểm giữa các model không so được với nhau; hai biến thể trong một vòng luôn dùng cùng model. OpenRouter có thể chuyển request giữa các provider; provider thật được ghi trong `results.meta`.
+- **Chi phí:** lấy từ `usage.cost`; trần `--max-usd` tính theo giá công khai của model trước khi gửi.
+
 Tuỳ chọn: `--attempts` (mặc định 3), `--max-usd` (mặc định 50: chặn trước khi gửi nếu cận trên ước tính vượt), `--out <file>` (ghi báo cáo), `--db <file>` (DB khác `$COYOTE_LAB_DATA/db/lab.sqlite`), `--dir <thư mục dataset>`.
 
 ## Có gì
@@ -21,6 +37,7 @@ Tuỳ chọn: `--attempts` (mặc định 3), `--max-usd` (mặc định 50: ch�
 | `prompts.mjs` | khung prompt chung; hợp đồng đọc nguyên văn từ `lab/harness/game-contract.md`; biến thể T, A, C, D; system có `cache_control` TTL 1 giờ; `effort: medium`, `max_tokens: 32000`, không gửi nhiệt độ |
 | `dataset.mjs` | nạp phiên bản `accepted` mới nhất của mỗi case; bỏ case `clarify` (cần judge); từ chối test set |
 | `batch.mjs` | client Message Batches bằng HTTP thuần (lab không dependency), `anthropic-version: 2026-10-21` |
+| `openrouter.mjs` | client OpenRouter (chat completions, stream), cùng giao diện với `batch.mjs`; thử lại khi bị giới hạn tốc độ |
 | `extract.mjs` | kiểm `stop_reason` trước; lấy khối ```html đầu tiên; tách refusal / không có khối / bị cắt / lỗi API |
 | `grade.mjs` | chạy test của case trên output qua `lab/dataset/case-harness.mjs` |
 | `stats.mjs` | điểm theo case (trung bình N lần), bootstrap cặp có seed, theo thuật ngữ, điều kiện dừng tạm (PLAN §7 mục 4) |
@@ -38,4 +55,4 @@ Refusal, lỗi API, batch hết hạn: lưu với `tests_pass = NULL`, không t�
 - Ảnh chụp và báo cáo lỗi chi tiết khi case fail: harness đã có `reportDir`, runner chưa nối.
 - Kiểm S8 (model đổi màn chơi/`Tuning`) bằng diff.
 
-Test (`tests/eval.test.mjs`) chỉ dùng dữ liệu giả: client batch giả, grader giả, không gọi API, không mở trình duyệt. Chạy thật trên dataset cần `coyote-lab` và API key.
+Test (`tests/eval.test.mjs`) chỉ dùng dữ liệu giả: client giả, grader giả, không gọi API, không mở trình duyệt. Chạy thật trên dataset cần `coyote-lab` và API key.

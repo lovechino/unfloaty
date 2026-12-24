@@ -26,6 +26,12 @@ export function getConfig(env = process.env) {
     genModel: env.COYOTE_GEN_MODEL || null,
     judgeModel: env.COYOTE_JUDGE_MODEL || null,
     hasApiKey: Boolean(env.ANTHROPIC_API_KEY),
+    evalProvider: env.COYOTE_EVAL_PROVIDER || 'anthropic',
+    openrouter: {
+      baseUrl: env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
+      model: env.OPENROUTER_MODEL || null,
+      dataCollection: env.OPENROUTER_DATA_COLLECTION || 'deny',
+    },
   };
 }
 
