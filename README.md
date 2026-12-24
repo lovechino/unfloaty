@@ -20,7 +20,8 @@ Behind each skill is a lookup script. For `unfloaty`:
 
 ```
 $ node scripts/lookup.mjs "vừa rơi khỏi mép bấm nhảy mà không nhảy"
-0.60  coyote-time  (Coyote time)  match: "chạy tới mép bấm nhảy mà không nhảy"  → references/terms/coyote-time.md
+0.90  coyote-time  (Coyote time)  match: "mép + nhảy + rơi"  → references/terms/coyote-time.md
+0.65  jump-buffer  (Jump buffer)  match: "nhảy + không nhảy"  → references/terms/jump-buffer.md
 
 $ node scripts/lookup.mjs "hits feel weak"
 1.00  hitstop  (Hitstop)  match: "hits feel weak"  → references/terms/hitstop.md
