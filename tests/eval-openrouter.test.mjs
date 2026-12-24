@@ -163,7 +163,7 @@ test('runAB: hết hạn mức giữa chừng thì giữ kết quả đã xong; 
   db.close();
 });
 
-test('CLI: --dry-run với openrouter ghi body chat completions, không cần key; thiếu model hoặc provider lạ thì báo lỗi', async t => {
+test('CLI: --dry-run với openrouter ghi body chat completions, không cần key; không đặt model thì dùng model mặc định; provider lạ thì báo lỗi', async t => {
   t.mock.method(console, 'log', () => {});
   const file = join(mkdtempSync(join(tmpdir(), 'coyote-eval-or-')), 'req.jsonl');
   const args = ['--a', 'A', '--b', 'T', '--split', 'sample', '--include-pending', '--attempts', '1', '--dry-run', file];
@@ -174,6 +174,7 @@ test('CLI: --dry-run với openrouter ghi body chat completions, không cần ke
   assert.equal(lines[0].body.messages[0].role, 'system');
   await main(args, { COYOTE_EVAL_PROVIDER: 'anthropic' });
   assert.ok(JSON.parse(readFileSync(file, 'utf8').split('\n')[0]).params.output_config, 'đường Anthropic giữ nguyên');
-  await assert.rejects(main([...args, '--provider', 'openrouter'], {}), /OPENROUTER_MODEL/);
+  await main([...args, '--provider', 'openrouter'], {});
+  assert.equal(JSON.parse(readFileSync(file, 'utf8').split('\n')[0]).body.model, 'anthropic/claude-haiku-5.5');
   await assert.rejects(main([...args, '--provider', 'khac'], {}), /anthropic hoặc openrouter/);
 });

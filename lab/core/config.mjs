@@ -29,7 +29,7 @@ export function getConfig(env = process.env) {
     evalProvider: env.COYOTE_EVAL_PROVIDER || 'anthropic',
     openrouter: {
       baseUrl: env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
-      model: env.OPENROUTER_MODEL || null,
+      model: env.OPENROUTER_MODEL || 'anthropic/claude-haiku-5.5', // rẻ, có mức effort medium; bản :free hay bị 429
       dataCollection: env.OPENROUTER_DATA_COLLECTION || 'deny',
     },
   };
