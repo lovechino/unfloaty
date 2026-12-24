@@ -38,6 +38,27 @@ General guidance, not a reference implementation.
 2. Define each component's states: default, hover, focus, disabled, loading and error.
 3. Vary corner radius and shadow by role instead of applying one value to everything.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.buy-now { background: #2f6b45; padding: 11px 19px; border-radius: 9px; }
+.checkout-btn { background: #2e6a46; padding: 12px 22px; border-radius: 24px; }
+```
+
+After:
+
+```css
+.button { padding: 12px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #ffffff; }
+.button:hover { background: var(--accent-strong); }
+.button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.button:disabled { background: var(--border); color: var(--text-muted); }
+.button[aria-busy="true"] { cursor: progress; }
+```
+
 ## Common pitfalls
 
 - Adding a second button style next to the existing one.

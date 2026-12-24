@@ -32,6 +32,34 @@ General guidance, not a reference implementation.
 2. Give it a visible title and connect it with aria-labelledby.
 3. Return focus to the control that opened it, and scroll long content inside the dialog.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<div class="overlay"><div class="box">Delete this file?</div></div>
+```
+
+After:
+
+```html
+<button id="delete-file">Delete file</button>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete this file?</h2>
+  <form method="dialog">
+    <button value="cancel">Cancel</button>
+    <button value="delete">Delete</button>
+  </form>
+</dialog>
+<script>
+  const dialog = document.querySelector('#confirm');
+  document.querySelector('#delete-file').onclick = () => { dialog.returnValue = ''; dialog.showModal(); };
+  dialog.onclose = () => { if (dialog.returnValue === 'delete') deleteFile(); };
+</script>
+```
+
 ## Common pitfalls
 
 - Tab reaching controls behind the dialog.

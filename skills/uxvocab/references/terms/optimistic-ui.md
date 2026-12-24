@@ -32,6 +32,35 @@ General guidance, not a reference implementation.
 2. On failure, restore the previous state and say what went wrong, with a way to retry.
 3. On success, reconcile with the server's value.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+likeButton.onclick = async () => {
+  await api.setLiked(!liked); // nothing changes until the server answers
+  render(liked = !liked);
+};
+```
+
+After:
+
+```js
+let saved = liked; // last value the server confirmed
+likeButton.onclick = async () => {
+  const next = !liked;
+  render(liked = next);
+  try { await api.setLiked(next); saved = next; }
+  catch {
+    if (liked !== next) return; // a newer click decides
+    render(liked = saved);
+    showError('Could not save your like. Try again.');
+  }
+};
+```
+
 ## Common pitfalls
 
 - No rollback: the screen says it worked when it did not.

@@ -264,6 +264,33 @@ General guidance, not a reference implementation.
 2. For search, also cancel or ignore the previous request so an older response cannot overwrite a newer one.
 3. Run immediately on explicit submit (Enter), without waiting for the timer.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+input.addEventListener('input', () => search(input.value));
+```
+
+After:
+
+```js
+let timer, request;
+function run() {
+  clearTimeout(timer);
+  request?.abort(); // an older answer must not replace a newer one
+  request = new AbortController();
+  search(input.value, request.signal);
+}
+input.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(run, 300);
+});
+input.form.addEventListener('submit', e => { e.preventDefault(); run(); });
+```
+
 #### Common pitfalls
 
 - Recreating the debounced function on every render resets the timer, so nothing is debounced.
@@ -315,6 +342,35 @@ General guidance, not a reference implementation.
 1. Save the previous state, apply the change on screen, then send the request.
 2. On failure, restore the previous state and say what went wrong, with a way to retry.
 3. On success, reconcile with the server's value.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+likeButton.onclick = async () => {
+  await api.setLiked(!liked); // nothing changes until the server answers
+  render(liked = !liked);
+};
+```
+
+After:
+
+```js
+let saved = liked; // last value the server confirmed
+likeButton.onclick = async () => {
+  const next = !liked;
+  render(liked = next);
+  try { await api.setLiked(next); saved = next; }
+  catch {
+    if (liked !== next) return; // a newer click decides
+    render(liked = saved);
+    showError('Could not save your like. Try again.');
+  }
+};
+```
 
 #### Common pitfalls
 
@@ -368,6 +424,31 @@ General guidance, not a reference implementation.
 1. Give the placeholder the same dimensions as the real content, so nothing moves when it arrives.
 2. Mark the loading region with aria-busy and hide the placeholder shapes from screen readers.
 3. Replace the placeholder with an error or empty state when loading fails or returns nothing.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<section class="order">Loading...</section>
+```
+
+After:
+
+```html
+<section class="order" aria-busy="true" aria-label="Your order">
+  <div class="skeleton" aria-hidden="true"></div>
+</section>
+<style>
+  .skeleton { height: 88px; border-radius: 8px; background: #e3e5e8; } /* same height as the loaded order */
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: pulse 1.2s ease-in-out infinite alternate; }
+  }
+  @keyframes pulse { to { opacity: 0.5; } }
+</style>
+```
 
 #### Common pitfalls
 
@@ -424,6 +505,35 @@ General guidance, not a reference implementation.
 2. Pause the timer while the toast is hovered or focused, and offer a close button.
 3. Stack or queue several messages instead of overlapping them.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+alert('Changes saved');
+```
+
+After:
+
+```js
+const region = document.querySelector('[role="status"]'); // empty element, already in the page
+function toast(text, ms = 5000) {
+  const el = document.createElement('div');
+  const close = Object.assign(document.createElement('button'), { textContent: 'Close' });
+  el.append(text, ' ', close);
+  let timer;
+  const pause = () => clearTimeout(timer);
+  const start = () => { pause(); timer = setTimeout(() => el.remove(), ms); };
+  for (const type of ['mouseenter', 'focusin']) el.addEventListener(type, pause);
+  for (const type of ['mouseleave', 'focusout']) el.addEventListener(type, start);
+  close.onclick = () => { pause(); el.remove(); };
+  region.append(el);
+  start();
+}
+```
+
 #### Common pitfalls
 
 - Using a toast for errors the user must act on: it vanishes before they read it.
@@ -479,6 +589,31 @@ General guidance, not a reference implementation.
 2. Let Escape close it, and keep it open while the pointer is over the tooltip itself.
 3. Flip or shift it to stay inside the viewport.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<button title="Moves it out of the inbox"><svg><!-- icon --></svg></button>
+```
+
+After:
+
+```html
+<span class="tip">
+  <button aria-label="Archive" aria-describedby="archive-tip"><svg><!-- icon --></svg></button>
+  <span role="tooltip" id="archive-tip">Moves it out of the inbox</span>
+</span>
+<style>
+  .tip { position: relative; }
+  .tip [role="tooltip"] { position: absolute; top: 100%; left: 0; width: max-content; visibility: hidden; }
+  .tip:hover [role="tooltip"], .tip:focus-within [role="tooltip"] { visibility: visible; transition: visibility 0s 0.4s; }
+  /* Still needed in script: Escape hides it, and it flips when it would leave the viewport. */
+</style>
+```
+
 #### Common pitfalls
 
 - Putting essential information or buttons in a tooltip: touch users may never see it.
@@ -526,6 +661,34 @@ General guidance, not a reference implementation.
 1. Prefer the native dialog element with showModal(), which handles the backdrop, Escape and making the page behind inert.
 2. Give it a visible title and connect it with aria-labelledby.
 3. Return focus to the control that opened it, and scroll long content inside the dialog.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<div class="overlay"><div class="box">Delete this file?</div></div>
+```
+
+After:
+
+```html
+<button id="delete-file">Delete file</button>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete this file?</h2>
+  <form method="dialog">
+    <button value="cancel">Cancel</button>
+    <button value="delete">Delete</button>
+  </form>
+</dialog>
+<script>
+  const dialog = document.querySelector('#confirm');
+  document.querySelector('#delete-file').onclick = () => { dialog.returnValue = ''; dialog.showModal(); };
+  dialog.onclose = () => { if (dialog.returnValue === 'delete') deleteFile(); };
+</script>
+```
 
 #### Common pitfalls
 
@@ -579,6 +742,25 @@ General guidance, not a reference implementation.
 1. Style :focus-visible with a clear outline and a small offset, so it appears for keyboard use but not on every mouse click.
 2. Give the outline at least 3:1 contrast against the colours around it.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+button:focus { outline: none; }
+```
+
+After:
+
+```css
+:focus-visible {
+  outline: 3px solid #1d4ed8; /* at least 3:1 against the colours around it */
+  outline-offset: 2px;
+}
+```
+
 #### Common pitfalls
 
 - outline: none with no replacement leaves keyboard users lost.
@@ -626,6 +808,30 @@ General guidance, not a reference implementation.
 
 1. Apply the action, then show an Undo button for several seconds.
 2. Keep the data needed to restore the item, including its position, until the undo period ends.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+if (confirm('Delete this task?')) { tasks.splice(index, 1); render(); }
+```
+
+After:
+
+```js
+const [task] = tasks.splice(index, 1);
+render();
+showToast('Task deleted', {
+  action: 'Undo',
+  onAction() {
+    tasks.splice(index, 0, task); // back in the same place
+    render();
+  },
+});
+```
 
 #### Common pitfalls
 
@@ -685,6 +891,34 @@ General guidance, not a reference implementation.
 2. Show a quiet status: Saving, Saved, or Not saved with a retry.
 3. Keep a local copy when offline and send it once the connection returns.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+saveButton.onclick = () => save(editor.value);
+```
+
+After:
+
+```js
+let timer, edits = 0;
+async function saveNow() {
+  clearTimeout(timer);
+  const current = edits;
+  statusText.textContent = 'Saving...';
+  try {
+    await save(editor.value);
+    if (current === edits) statusText.textContent = 'Saved';
+  } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }
+}
+retryButton.onclick = () => { retryButton.hidden = true; saveNow(); };
+editor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+```
+
 #### Common pitfalls
 
 - Saying Saved before the save has succeeded.
@@ -733,6 +967,28 @@ General guidance, not a reference implementation.
 2. Reserve space for banners and late content, or insert it below what the user is reading.
 3. Use a fallback font with similar metrics while the web font loads.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<img src="market.jpg" alt="Stalls at the night market">
+<div class="notice"></div>
+```
+
+After:
+
+```html
+<img src="market.jpg" alt="Stalls at the night market" width="1200" height="800">
+<div class="notice"></div>
+<style>
+  img { max-width: 100%; height: auto; } /* width and height reserve the right shape */
+  .notice { min-height: 48px; } /* space kept for the message that loads later */
+</style>
+```
+
 #### Common pitfalls
 
 - Animating top, height or margin instead of transform.
@@ -779,6 +1035,28 @@ General guidance, not a reference implementation.
 1. Put large movement inside @media (prefers-reduced-motion: no-preference), or switch it off in the reduce query.
 2. Replace movement with a short fade or an instant change, keeping the information it carried.
 3. Check the same setting for animations driven by JavaScript.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { animation: slide-up 600ms ease-out; }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }
+```
+
+After:
+
+```css
+.card { animation: fade-in 200ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: slide-up 600ms ease-out; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }
+```
 
 #### Common pitfalls
 
@@ -827,6 +1105,23 @@ General guidance, not a reference implementation.
 2. Enlarge the area with padding on the button itself, keeping the icon the same size.
 3. Make the whole label or row clickable for checkboxes and list items.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.icon-button { width: 20px; height: 20px; padding: 0; margin: 12px; }
+```
+
+After:
+
+```css
+.icon-button { padding: 12px; margin: 0; border: 0; } /* 20 + 12 + 12 = 44px to tap */
+.icon-button svg { display: block; width: 20px; height: 20px; } /* the icon looks the same */
+```
+
 #### Common pitfalls
 
 - Adding margin instead of padding: it moves neighbours away but does not enlarge the target.
@@ -874,6 +1169,24 @@ General guidance, not a reference implementation.
 1. Use less space inside a group than between groups, so the grouping is visible without boxes.
 2. Take every gap from one spacing scale.
 3. Give the most important element the most room.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.form * { margin-bottom: 16px; } /* the same gap everywhere */
+```
+
+After:
+
+```css
+.field { display: grid; gap: 4px; } /* label and its input */
+.group { display: grid; gap: 16px; } /* fields that belong together */
+.form { display: grid; gap: 40px; } /* separate groups */
+```
 
 #### Common pitfalls
 
@@ -935,6 +1248,23 @@ General guidance, not a reference implementation.
 2. Increase it slightly for longer lines.
 3. Vietnamese stacks accents above and below letters, so check headings with accented capitals before tightening.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+body { line-height: 24px; }
+```
+
+After:
+
+```css
+body { line-height: 1.5; }
+h1, h2 { line-height: 1.2; } /* leaves room for stacked accents, as in "Ổ", "Ẫ" */
+```
+
 #### Common pitfalls
 
 - One line-height for everything: headings look loose or body text looks cramped.
@@ -984,6 +1314,22 @@ General guidance, not a reference implementation.
 2. Compute the ratio for each text and background pair, including hover, disabled-looking and placeholder text.
 3. Fix it by changing lightness within the same hue, so the palette stays consistent.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.meta { color: #a3a3a3; background: #ffffff; } /* 2.5:1 */
+```
+
+After:
+
+```css
+.meta { color: #595959; background: #ffffff; } /* 7:1, AA needs 4.5:1 */
+```
+
 #### Common pitfalls
 
 - Light grey secondary text on white.
@@ -1032,6 +1378,27 @@ General guidance, not a reference implementation.
 1. Start with the narrow layout and add columns when the content has room, not at specific device sizes.
 2. Use minmax(), clamp() and max-width instead of fixed widths.
 3. Check at about 360, 768 and 1280 px: no horizontal scrolling and nothing cut off.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.products { display: grid; grid-template-columns: 380px 380px 380px; }
+```
+
+After:
+
+```css
+.products {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.products > * { min-width: 0; overflow-wrap: anywhere; } /* long words cannot widen the page */
+```
 
 #### Common pitfalls
 
@@ -1089,6 +1456,34 @@ General guidance, not a reference implementation.
 2. Assign each size a role (caption, body, subheading, heading, display) and use only those.
 3. Use weight and colour to separate levels before adding another size.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+h1 { font-size: 26px; }
+h2 { font-size: 23px; }
+p { font-size: 17px; }
+.caption { font-size: 15px; }
+```
+
+After:
+
+```css
+:root { /* 16px base, ratio 1.25 */
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-lg: 1.5625rem;
+  --text-xl: clamp(1.953rem, 1.4rem + 2.5vw, 3.052rem);
+}
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); }
+p { font-size: var(--text-base); }
+.caption { font-size: var(--text-sm); }
+```
+
 #### Common pitfalls
 
 - One-off sizes such as 15 px or 17 px next to 16 px.
@@ -1142,6 +1537,23 @@ General guidance, not a reference implementation.
 
 1. Limit reading text with max-width of about 60 to 70ch.
 2. Limit the text block, not the whole section, so images and tables can stay wide.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.article { width: 100%; }
+```
+
+After:
+
+```css
+.article { width: 100%; }
+.article :is(p, ul, ol) { max-width: 65ch; } /* images and tables can stay wide */
+```
 
 #### Common pitfalls
 
@@ -1199,6 +1611,24 @@ General guidance, not a reference implementation.
 2. Open up small uppercase labels a little; tighten very large headings slightly.
 3. Use em units so the spacing follows the font size.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.label { font-size: 12px; text-transform: uppercase; }
+.display { font-size: 64px; }
+```
+
+After:
+
+```css
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.display { font-size: 64px; letter-spacing: -0.02em; }
+```
+
 #### Common pitfalls
 
 - Small uppercase text with no extra spacing.
@@ -1252,6 +1682,24 @@ General guidance, not a reference implementation.
 1. Align paragraphs, lists and form labels to the start edge.
 2. Keep centring for very short text, two or three lines at most.
 3. Align numbers in tables to the end edge with tabular figures.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+section { text-align: center; }
+```
+
+After:
+
+```css
+section { text-align: start; }
+.short-title { text-align: center; } /* two or three lines at most */
+td.amount { text-align: end; font-variant-numeric: tabular-nums; }
+```
 
 #### Common pitfalls
 
@@ -1307,6 +1755,34 @@ General guidance, not a reference implementation.
 1. Define one container width and side margin, and reuse them in every section.
 2. Use CSS grid with a consistent gap; let blocks span different numbers of columns to match their importance.
 3. Check that the left edges of headings, text and images line up.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.intro { width: 1100px; margin: 0 auto; }
+.features { width: 1180px; margin: 0 auto; }
+```
+
+After:
+
+```css
+.container {
+  width: min(100% - 2 * 24px, 1120px); /* every section uses this */
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.container > * { grid-column: span 12; }
+@media (min-width: 800px) {
+  .main { grid-column: span 8; }
+  .aside { grid-column: span 4; }
+}
+```
 
 #### Common pitfalls
 
@@ -1366,6 +1842,31 @@ General guidance, not a reference implementation.
 2. Assign roles: background, surface, text, muted text, border, accent, and success, warning and error.
 3. Keep the accent for the main action and key highlights, so it still stands out.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }
+```
+
+After:
+
+```css
+:root { /* a tea shop: accent taken from the leaves */
+  --background: #faf8f3;
+  --surface: #ffffff;
+  --text: #22251f;
+  --text-muted: #5b6155;
+  --border: #dcd8cc;
+  --accent: #2f6b45;
+}
+.hero { background: var(--background); color: var(--text); }
+.hero .buy { background: var(--accent); color: #ffffff; }
+```
+
 #### Common pitfalls
 
 - Falling back to a violet or indigo gradient because no colour was specified.
@@ -1424,6 +1925,32 @@ General guidance, not a reference implementation.
 2. Use pale steps for backgrounds, middle ones for borders, dark ones for text.
 3. Move one or two steps for hover and pressed states.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.button { background: #2f6b45; }
+.button:hover { opacity: 0.8; }
+.badge { background: #7bdcb5; }
+```
+
+After:
+
+```css
+:root {
+  --green-100: oklch(95% 0.03 155);
+  --green-300: oklch(82% 0.07 155);
+  --green-600: oklch(48% 0.09 155);
+  --green-700: oklch(40% 0.08 155);
+}
+.button { background: var(--green-600); color: #ffffff; }
+.button:hover { background: var(--green-700); }
+.badge { background: var(--green-100); border: 1px solid var(--green-300); color: var(--green-700); }
+```
+
 #### Common pitfalls
 
 - Middle steps used for text without checking contrast.
@@ -1478,6 +2005,27 @@ General guidance, not a reference implementation.
 2. Define each component's states: default, hover, focus, disabled, loading and error.
 3. Vary corner radius and shadow by role instead of applying one value to everything.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.buy-now { background: #2f6b45; padding: 11px 19px; border-radius: 9px; }
+.checkout-btn { background: #2e6a46; padding: 12px 22px; border-radius: 24px; }
+```
+
+After:
+
+```css
+.button { padding: 12px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #ffffff; }
+.button:hover { background: var(--accent-strong); }
+.button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.button:disabled { background: var(--border); color: var(--text-muted); }
+.button[aria-busy="true"] { cursor: progress; }
+```
+
 #### Common pitfalls
 
 - Adding a second button style next to the existing one.
@@ -1530,6 +2078,32 @@ General guidance, not a reference implementation.
 1. Declare tokens as CSS custom properties on :root, named by purpose.
 2. Base spacing on multiples of 4 or 8 px.
 3. Switch themes by changing token values, not component rules.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { padding: 17px; color: #22251f; background: #ffffff; }
+.panel { padding: 15px; color: #23261f; background: #fefefe; }
+```
+
+After:
+
+```css
+:root {
+  --space-md: 16px;
+  --text: #22251f;
+  --surface: #ffffff;
+}
+[data-theme="dark"] {
+  --text: #eceae4;
+  --surface: #1b1d19;
+}
+.card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }
+```
 
 #### Common pitfalls
 
@@ -1584,6 +2158,32 @@ General guidance, not a reference implementation.
 2. Create contrast with size and position rather than boxes, shadows or gradients.
 3. Use black, white and one strong accent.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.poster { text-align: center; border-radius: 24px; box-shadow: 0 20px 40px #00000033; }
+.poster h1 { font-size: 32px; }
+```
+
+After:
+
+```css
+.poster {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+  font-family: Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+.poster h1 { grid-column: 1 / -1; font-size: clamp(3rem, 12vw, 9rem); line-height: 1.05; }
+.poster p { grid-column: 3 / -1; } /* offset, still on the grid */
+.poster .key { color: #d6001c; } /* the only accent */
+```
+
 #### Common pitfalls
 
 - Removing decoration without adding structure, which only looks empty.
@@ -1637,6 +2237,26 @@ General guidance, not a reference implementation.
 1. Separate surfaces with colour or a thin border.
 2. Keep clickable things recognisable through fill, underline or border, plus clear hover and focus states.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.button { background: linear-gradient(#4f9d6c, #2f6b45); box-shadow: 0 4px 8px #00000055; }
+.link-button { background: none; border: 0; }
+```
+
+After:
+
+```css
+.button { background: #2f6b45; color: #ffffff; border: 0; }
+.button:hover { background: #24543a; }
+.link-button { background: none; border: 0; color: #2f6b45; text-decoration: underline; } /* still looks clickable */
+.card { border: 1px solid #dcd8cc; } /* a border instead of a shadow */
+```
+
 #### Common pitfalls
 
 - Buttons that look like plain labels.
@@ -1688,6 +2308,33 @@ General guidance, not a reference implementation.
 
 1. Use it on a few large controls, not on text or dense forms.
 2. Add a border, icon or colour change so the pressed and focused states are clear.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.toggle { background: #e6e9ee; box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff; }
+.toggle[aria-pressed="true"] { box-shadow: 5px 5px 11px #c3c6ca, -5px -5px 11px #ffffff; }
+```
+
+After:
+
+```css
+.toggle {
+  background: #e6e9ee;
+  color: #2b3038;
+  border: 1px solid #7d8590; /* the edge is visible without the shadow */
+  box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff;
+}
+.toggle[aria-pressed="true"] {
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: inset 4px 4px 8px #c3c6ca, inset -4px -4px 8px #ffffff;
+}
+```
 
 #### Common pitfalls
 
@@ -1747,6 +2394,29 @@ General guidance, not a reference implementation.
 2. Combine backdrop-filter: blur() with a fairly opaque background colour, so text stays readable.
 3. Provide a solid background where backdrop-filter is not supported.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { background: #ffffff1a; backdrop-filter: blur(4px); } /* every card, text hard to read */
+```
+
+After:
+
+```css
+.player-bar { background: #ffffff; color: #1c1c1c; border: 1px solid #ffffff99; } /* one floating layer */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .player-bar {
+    background: #ffffffc7;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+```
+
 #### Common pitfalls
 
 - Glass on every card: text becomes hard to read and scrolling can slow down.
@@ -1798,6 +2468,25 @@ General guidance, not a reference implementation.
 
 1. Write copy about the user's actual subject from what they told you.
 2. Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<h1>Elevate your experience</h1>
+<p>Trusted by 10,000+ happy customers.</p>
+```
+
+After:
+
+```html
+<h1>Bánh mì baked at 5 am, gone by noon</h1>
+<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
+<!-- To ask the owner: closing time, address -->
+```
 
 #### Common pitfalls
 
@@ -1855,6 +2544,31 @@ General guidance, not a reference implementation.
 1. Use the user's own images when they exist.
 2. Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio.
 
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<img src="https://images.example.com/smiling-team.jpg" alt="Team">
+```
+
+After:
+
+```html
+<div class="image-slot">Photo needed: the shop front, 3:2</div>
+<style>
+  .image-slot {
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-items: center;
+    border: 1px dashed #767676;
+    color: #595959;
+  }
+</style>
+```
+
 #### Common pitfalls
 
 - Abstract 3D shapes or blobs standing in for a real product.
@@ -1909,6 +2623,26 @@ General guidance, not a reference implementation.
 
 1. Use text-wrap: balance on headings and text-wrap: pretty on paragraphs.
 2. Check headings at phone and desktop widths.
+
+#### Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<h2>Fresh coffee, roasted<br>every morning</h2>
+```
+
+After:
+
+```html
+<h2>Fresh coffee, roasted every morning</h2>
+<style>
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+</style>
+```
 
 #### Common pitfalls
 

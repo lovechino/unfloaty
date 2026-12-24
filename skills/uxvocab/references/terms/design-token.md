@@ -37,6 +37,32 @@ General guidance, not a reference implementation.
 2. Base spacing on multiples of 4 or 8 px.
 3. Switch themes by changing token values, not component rules.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { padding: 17px; color: #22251f; background: #ffffff; }
+.panel { padding: 15px; color: #23261f; background: #fefefe; }
+```
+
+After:
+
+```css
+:root {
+  --space-md: 16px;
+  --text: #22251f;
+  --surface: #ffffff;
+}
+[data-theme="dark"] {
+  --text: #eceae4;
+  --surface: #1b1d19;
+}
+.card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }
+```
+
 ## Common pitfalls
 
 - Raw hex colours and odd px values scattered through components.

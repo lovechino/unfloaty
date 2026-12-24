@@ -32,6 +32,28 @@ General guidance, not a reference implementation.
 2. Replace movement with a short fade or an instant change, keeping the information it carried.
 3. Check the same setting for animations driven by JavaScript.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { animation: slide-up 600ms ease-out; }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }
+```
+
+After:
+
+```css
+.card { animation: fade-in 200ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: slide-up 600ms ease-out; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }
+```
+
 ## Common pitfalls
 
 - Content that stays invisible because its reveal animation never runs.

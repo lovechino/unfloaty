@@ -32,6 +32,27 @@ General guidance, not a reference implementation.
 2. Use minmax(), clamp() and max-width instead of fixed widths.
 3. Check at about 360, 768 and 1280 px: no horizontal scrolling and nothing cut off.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.products { display: grid; grid-template-columns: 380px 380px 380px; }
+```
+
+After:
+
+```css
+.products {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.products > * { min-width: 0; overflow-wrap: anywhere; } /* long words cannot widen the page */
+```
+
 ## Common pitfalls
 
 - Shrinking the desktop layout instead of rearranging it.

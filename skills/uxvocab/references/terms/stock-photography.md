@@ -36,6 +36,31 @@ General guidance, not a reference implementation.
 1. Use the user's own images when they exist.
 2. Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<img src="https://images.example.com/smiling-team.jpg" alt="Team">
+```
+
+After:
+
+```html
+<div class="image-slot">Photo needed: the shop front, 3:2</div>
+<style>
+  .image-slot {
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-items: center;
+    border: 1px dashed #767676;
+    color: #595959;
+  }
+</style>
+```
+
 ## Common pitfalls
 
 - Abstract 3D shapes or blobs standing in for a real product.

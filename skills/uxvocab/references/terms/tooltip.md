@@ -38,6 +38,31 @@ General guidance, not a reference implementation.
 2. Let Escape close it, and keep it open while the pointer is over the tooltip itself.
 3. Flip or shift it to stay inside the viewport.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<button title="Moves it out of the inbox"><svg><!-- icon --></svg></button>
+```
+
+After:
+
+```html
+<span class="tip">
+  <button aria-label="Archive" aria-describedby="archive-tip"><svg><!-- icon --></svg></button>
+  <span role="tooltip" id="archive-tip">Moves it out of the inbox</span>
+</span>
+<style>
+  .tip { position: relative; }
+  .tip [role="tooltip"] { position: absolute; top: 100%; left: 0; width: max-content; visibility: hidden; }
+  .tip:hover [role="tooltip"], .tip:focus-within [role="tooltip"] { visibility: visible; transition: visibility 0s 0.4s; }
+  /* Still needed in script: Escape hides it, and it flips when it would leave the viewport. */
+</style>
+```
+
 ## Common pitfalls
 
 - Putting essential information or buttons in a tooltip: touch users may never see it.

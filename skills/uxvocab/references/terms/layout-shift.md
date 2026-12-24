@@ -32,6 +32,28 @@ General guidance, not a reference implementation.
 2. Reserve space for banners and late content, or insert it below what the user is reading.
 3. Use a fallback font with similar metrics while the web font loads.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<img src="market.jpg" alt="Stalls at the night market">
+<div class="notice"></div>
+```
+
+After:
+
+```html
+<img src="market.jpg" alt="Stalls at the night market" width="1200" height="800">
+<div class="notice"></div>
+<style>
+  img { max-width: 100%; height: auto; } /* width and height reserve the right shape */
+  .notice { min-height: 48px; } /* space kept for the message that loads later */
+</style>
+```
+
 ## Common pitfalls
 
 - Animating top, height or margin instead of transform.

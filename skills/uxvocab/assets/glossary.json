@@ -62,7 +62,12 @@
           "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "js",
+        "before": "input.addEventListener('input', () => search(input.value));",
+        "after": "let timer, request;\nfunction run() {\n  clearTimeout(timer);\n  request?.abort(); // an older answer must not replace a newer one\n  request = new AbortController();\n  search(input.value, request.signal);\n}\ninput.addEventListener('input', () => {\n  clearTimeout(timer);\n  timer = setTimeout(run, 300);\n});\ninput.form.addEventListener('submit', e => { e.preventDefault(); run(); });"
+      }
     },
     {
       "id": "optimistic-ui",
@@ -117,7 +122,12 @@
           "url": "https://react.dev/reference/react/useOptimistic",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "js",
+        "before": "likeButton.onclick = async () => {\n  await api.setLiked(!liked); // nothing changes until the server answers\n  render(liked = !liked);\n};",
+        "after": "let saved = liked; // last value the server confirmed\nlikeButton.onclick = async () => {\n  const next = !liked;\n  render(liked = next);\n  try { await api.setLiked(next); saved = next; }\n  catch {\n    if (liked !== next) return; // a newer click decides\n    render(liked = saved);\n    showError('Could not save your like. Try again.');\n  }\n};"
+      }
     },
     {
       "id": "skeleton-screen",
@@ -165,7 +175,12 @@
           "url": "https://www.nngroup.com/articles/skeleton-screens/",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "html",
+        "before": "<section class=\"order\">Loading...</section>",
+        "after": "<section class=\"order\" aria-busy=\"true\" aria-label=\"Your order\">\n  <div class=\"skeleton\" aria-hidden=\"true\"></div>\n</section>\n<style>\n  .skeleton { height: 88px; border-radius: 8px; background: #e3e5e8; } /* same height as the loaded order */\n  @media (prefers-reduced-motion: no-preference) {\n    .skeleton { animation: pulse 1.2s ease-in-out infinite alternate; }\n  }\n  @keyframes pulse { to { opacity: 0.5; } }\n</style>"
+      }
     },
     {
       "id": "toast",
@@ -223,7 +238,12 @@
           "url": "https://en.wikipedia.org/wiki/Pop-up_notification",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "js",
+        "before": "alert('Changes saved');",
+        "after": "const region = document.querySelector('[role=\"status\"]'); // empty element, already in the page\nfunction toast(text, ms = 5000) {\n  const el = document.createElement('div');\n  const close = Object.assign(document.createElement('button'), { textContent: 'Close' });\n  el.append(text, ' ', close);\n  let timer;\n  const pause = () => clearTimeout(timer);\n  const start = () => { pause(); timer = setTimeout(() => el.remove(), ms); };\n  for (const type of ['mouseenter', 'focusin']) el.addEventListener(type, pause);\n  for (const type of ['mouseleave', 'focusout']) el.addEventListener(type, start);\n  close.onclick = () => { pause(); el.remove(); };\n  region.append(el);\n  start();\n}"
+      }
     },
     {
       "id": "tooltip",
@@ -276,7 +296,12 @@
           "url": "https://en.wikipedia.org/wiki/Tooltip",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "html",
+        "before": "<button title=\"Moves it out of the inbox\"><svg><!-- icon --></svg></button>",
+        "after": "<span class=\"tip\">\n  <button aria-label=\"Archive\" aria-describedby=\"archive-tip\"><svg><!-- icon --></svg></button>\n  <span role=\"tooltip\" id=\"archive-tip\">Moves it out of the inbox</span>\n</span>\n<style>\n  .tip { position: relative; }\n  .tip [role=\"tooltip\"] { position: absolute; top: 100%; left: 0; width: max-content; visibility: hidden; }\n  .tip:hover [role=\"tooltip\"], .tip:focus-within [role=\"tooltip\"] { visibility: visible; transition: visibility 0s 0.4s; }\n  /* Still needed in script: Escape hides it, and it flips when it would leave the viewport. */\n</style>"
+      }
     },
     {
       "id": "modal-dialog",
@@ -327,7 +352,12 @@
           "url": "https://en.wikipedia.org/wiki/Modal_window",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "html",
+        "before": "<div class=\"overlay\"><div class=\"box\">Delete this file?</div></div>",
+        "after": "<button id=\"delete-file\">Delete file</button>\n<dialog id=\"confirm\" aria-labelledby=\"confirm-title\">\n  <h2 id=\"confirm-title\">Delete this file?</h2>\n  <form method=\"dialog\">\n    <button value=\"cancel\">Cancel</button>\n    <button value=\"delete\">Delete</button>\n  </form>\n</dialog>\n<script>\n  const dialog = document.querySelector('#confirm');\n  document.querySelector('#delete-file').onclick = () => { dialog.returnValue = ''; dialog.showModal(); };\n  dialog.onclose = () => { if (dialog.returnValue === 'delete') deleteFile(); };\n</script>"
+      }
     },
     {
       "id": "focus-indicator",
@@ -375,7 +405,12 @@
           "url": "https://developer.mozilla.org/docs/Web/CSS/:focus-visible",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": "button:focus { outline: none; }",
+        "after": ":focus-visible {\n  outline: 3px solid #1d4ed8; /* at least 3:1 against the colours around it */\n  outline-offset: 2px;\n}"
+      }
     },
     {
       "id": "undo",
@@ -423,7 +458,12 @@
           "url": "https://en.wiktionary.org/w/index.php?title=undo&oldid=95937589",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "js",
+        "before": "if (confirm('Delete this task?')) { tasks.splice(index, 1); render(); }",
+        "after": "const [task] = tasks.splice(index, 1);\nrender();\nshowToast('Task deleted', {\n  action: 'Undo',\n  onAction() {\n    tasks.splice(index, 0, task); // back in the same place\n    render();\n  },\n});"
+      }
     },
     {
       "id": "autosave",
@@ -476,7 +516,12 @@
           "url": "https://en.wikipedia.org/wiki/Autosave",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "js",
+        "before": "saveButton.onclick = () => save(editor.value);",
+        "after": "let timer, edits = 0;\nasync function saveNow() {\n  clearTimeout(timer);\n  const current = edits;\n  statusText.textContent = 'Saving...';\n  try {\n    await save(editor.value);\n    if (current === edits) statusText.textContent = 'Saved';\n  } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }\n}\nretryButton.onclick = () => { retryButton.hidden = true; saveNow(); };\neditor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });\ndocument.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });"
+      }
     },
     {
       "id": "layout-shift",
@@ -522,7 +567,12 @@
           "url": "https://web.dev/articles/cls",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "html",
+        "before": "<img src=\"market.jpg\" alt=\"Stalls at the night market\">\n<div class=\"notice\"></div>",
+        "after": "<img src=\"market.jpg\" alt=\"Stalls at the night market\" width=\"1200\" height=\"800\">\n<div class=\"notice\"></div>\n<style>\n  img { max-width: 100%; height: auto; } /* width and height reserve the right shape */\n  .notice { min-height: 48px; } /* space kept for the message that loads later */\n</style>"
+      }
     },
     {
       "id": "reduced-motion",
@@ -567,7 +617,12 @@
           "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".card { animation: slide-up 600ms ease-out; }\n@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }",
+        "after": ".card { animation: fade-in 200ms ease-out; }\n@media (prefers-reduced-motion: no-preference) {\n  .card { animation: slide-up 600ms ease-out; }\n}\n@keyframes fade-in { from { opacity: 0; } }\n@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }"
+      }
     },
     {
       "id": "touch-target-size",
@@ -619,7 +674,12 @@
           "url": "https://en.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".icon-button { width: 20px; height: 20px; padding: 0; margin: 12px; }",
+        "after": ".icon-button { padding: 12px; margin: 0; border: 0; } /* 20 + 12 + 12 = 44px to tap */\n.icon-button svg { display: block; width: 20px; height: 20px; } /* the icon looks the same */"
+      }
     },
     {
       "id": "whitespace",
@@ -670,7 +730,12 @@
           "url": "https://en.wikipedia.org/wiki/White_space_(visual_arts)",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".form * { margin-bottom: 16px; } /* the same gap everywhere */",
+        "after": ".field { display: grid; gap: 4px; } /* label and its input */\n.group { display: grid; gap: 16px; } /* fields that belong together */\n.form { display: grid; gap: 40px; } /* separate groups */"
+      }
     },
     {
       "id": "leading",
@@ -732,7 +797,12 @@
           "url": "https://en.wikipedia.org/wiki/Leading",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": "body { line-height: 24px; }",
+        "after": "body { line-height: 1.5; }\nh1, h2 { line-height: 1.2; } /* leaves room for stacked accents, as in \"Ổ\", \"Ẫ\" */"
+      }
     },
     {
       "id": "color-contrast",
@@ -780,7 +850,12 @@
           "url": "https://en.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".meta { color: #a3a3a3; background: #ffffff; } /* 2.5:1 */",
+        "after": ".meta { color: #595959; background: #ffffff; } /* 7:1, AA needs 4.5:1 */"
+      }
     },
     {
       "id": "responsive-design",
@@ -828,7 +903,12 @@
           "url": "https://en.wikipedia.org/wiki/Responsive_web_design",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".products { display: grid; grid-template-columns: 380px 380px 380px; }",
+        "after": ".products {\n  display: grid;\n  gap: 24px;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));\n}\n.products > * { min-width: 0; overflow-wrap: anywhere; } /* long words cannot widen the page */"
+      }
     },
     {
       "id": "type-scale",
@@ -886,7 +966,12 @@
           "url": "https://spec.fm/specifics/type-scale",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": "h1 { font-size: 26px; }\nh2 { font-size: 23px; }\np { font-size: 17px; }\n.caption { font-size: 15px; }",
+        "after": ":root { /* 16px base, ratio 1.25 */\n  --text-sm: 0.8rem;\n  --text-base: 1rem;\n  --text-lg: 1.5625rem;\n  --text-xl: clamp(1.953rem, 1.4rem + 2.5vw, 3.052rem);\n}\nh1 { font-size: var(--text-xl); }\nh2 { font-size: var(--text-lg); }\np { font-size: var(--text-base); }\n.caption { font-size: var(--text-sm); }"
+      }
     },
     {
       "id": "line-length",
@@ -943,7 +1028,12 @@
           "url": "https://en.wikipedia.org/wiki/Characters_per_line",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".article { width: 100%; }",
+        "after": ".article { width: 100%; }\n.article :is(p, ul, ol) { max-width: 65ch; } /* images and tables can stay wide */"
+      }
     },
     {
       "id": "letter-spacing",
@@ -1000,7 +1090,12 @@
           "url": "https://en.wikipedia.org/wiki/Letter_spacing",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".label { font-size: 12px; text-transform: uppercase; }\n.display { font-size: 64px; }",
+        "after": ".label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }\n.display { font-size: 64px; letter-spacing: -0.02em; }"
+      }
     },
     {
       "id": "typographic-alignment",
@@ -1054,7 +1149,12 @@
           "url": "https://en.wikipedia.org/wiki/Typographic_alignment",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": "section { text-align: center; }",
+        "after": "section { text-align: start; }\n.short-title { text-align: center; } /* two or three lines at most */\ntd.amount { text-align: end; font-variant-numeric: tabular-nums; }"
+      }
     },
     {
       "id": "grid-system",
@@ -1119,7 +1219,12 @@
           "url": "https://en.wikipedia.org/wiki/International_Typographic_Style",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".intro { width: 1100px; margin: 0 auto; }\n.features { width: 1180px; margin: 0 auto; }",
+        "after": ".container {\n  width: min(100% - 2 * 24px, 1120px); /* every section uses this */\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: repeat(12, minmax(0, 1fr));\n  gap: 24px;\n}\n.container > * { grid-column: span 12; }\n@media (min-width: 800px) {\n  .main { grid-column: span 8; }\n  .aside { grid-column: span 4; }\n}"
+      }
     },
     {
       "id": "color-scheme",
@@ -1181,7 +1286,12 @@
           "url": "https://en.wikipedia.org/wiki/Color_scheme",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }",
+        "after": ":root { /* a tea shop: accent taken from the leaves */\n  --background: #faf8f3;\n  --surface: #ffffff;\n  --text: #22251f;\n  --text-muted: #5b6155;\n  --border: #dcd8cc;\n  --accent: #2f6b45;\n}\n.hero { background: var(--background); color: var(--text); }\n.hero .buy { background: var(--accent); color: #ffffff; }"
+      }
     },
     {
       "id": "tint-shade",
@@ -1235,7 +1345,12 @@
           "url": "https://en.wikipedia.org/wiki/Tint%2C_shade_and_tone",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".button { background: #2f6b45; }\n.button:hover { opacity: 0.8; }\n.badge { background: #7bdcb5; }",
+        "after": ":root {\n  --green-100: oklch(95% 0.03 155);\n  --green-300: oklch(82% 0.07 155);\n  --green-600: oklch(48% 0.09 155);\n  --green-700: oklch(40% 0.08 155);\n}\n.button { background: var(--green-600); color: #ffffff; }\n.button:hover { background: var(--green-700); }\n.badge { background: var(--green-100); border: 1px solid var(--green-300); color: var(--green-700); }"
+      }
     },
     {
       "id": "design-system",
@@ -1284,7 +1399,12 @@
           "url": "https://en.wikipedia.org/wiki/Design_system",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".buy-now { background: #2f6b45; padding: 11px 19px; border-radius: 9px; }\n.checkout-btn { background: #2e6a46; padding: 12px 22px; border-radius: 24px; }",
+        "after": ".button { padding: 12px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #ffffff; }\n.button:hover { background: var(--accent-strong); }\n.button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }\n.button:disabled { background: var(--border); color: var(--text-muted); }\n.button[aria-busy=\"true\"] { cursor: progress; }"
+      }
     },
     {
       "id": "design-token",
@@ -1336,7 +1456,12 @@
           "url": "https://w3c.github.io/cg-reports/design-tokens/CG-FINAL-format-20251028/",
           "license": "not CC: URL used as evidence only, no content included"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".card { padding: 17px; color: #22251f; background: #ffffff; }\n.panel { padding: 15px; color: #23261f; background: #fefefe; }",
+        "after": ":root {\n  --space-md: 16px;\n  --text: #22251f;\n  --surface: #ffffff;\n}\n[data-theme=\"dark\"] {\n  --text: #eceae4;\n  --surface: #1b1d19;\n}\n.card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }"
+      }
     },
     {
       "id": "swiss-style",
@@ -1384,7 +1509,12 @@
           "url": "https://en.wikipedia.org/wiki/International_Typographic_Style",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".poster { text-align: center; border-radius: 24px; box-shadow: 0 20px 40px #00000033; }\n.poster h1 { font-size: 32px; }",
+        "after": ".poster {\n  display: grid;\n  grid-template-columns: repeat(6, 1fr);\n  gap: 24px;\n  font-family: Helvetica, Arial, sans-serif;\n  text-align: left;\n}\n.poster h1 { grid-column: 1 / -1; font-size: clamp(3rem, 12vw, 9rem); line-height: 1.05; }\n.poster p { grid-column: 3 / -1; } /* offset, still on the grid */\n.poster .key { color: #d6001c; } /* the only accent */"
+      }
     },
     {
       "id": "flat-design",
@@ -1427,7 +1557,12 @@
           "url": "https://en.wikipedia.org/wiki/Flat_design",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".button { background: linear-gradient(#4f9d6c, #2f6b45); box-shadow: 0 4px 8px #00000055; }\n.link-button { background: none; border: 0; }",
+        "after": ".button { background: #2f6b45; color: #ffffff; border: 0; }\n.button:hover { background: #24543a; }\n.link-button { background: none; border: 0; color: #2f6b45; text-decoration: underline; } /* still looks clickable */\n.card { border: 1px solid #dcd8cc; } /* a border instead of a shadow */"
+      }
     },
     {
       "id": "neumorphism",
@@ -1476,7 +1611,12 @@
           "url": "https://en.wikipedia.org/wiki/Neumorphism",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".toggle { background: #e6e9ee; box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff; }\n.toggle[aria-pressed=\"true\"] { box-shadow: 5px 5px 11px #c3c6ca, -5px -5px 11px #ffffff; }",
+        "after": ".toggle {\n  background: #e6e9ee;\n  color: #2b3038;\n  border: 1px solid #7d8590; /* the edge is visible without the shadow */\n  box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff;\n}\n.toggle[aria-pressed=\"true\"] {\n  color: #1d4ed8;\n  border-color: #1d4ed8;\n  box-shadow: inset 4px 4px 8px #c3c6ca, inset -4px -4px 8px #ffffff;\n}"
+      }
     },
     {
       "id": "glassmorphism",
@@ -1530,7 +1670,12 @@
           "url": "https://en.wikipedia.org/wiki/Glassmorphism",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "css",
+        "before": ".card { background: #ffffff1a; backdrop-filter: blur(4px); } /* every card, text hard to read */",
+        "after": ".player-bar { background: #ffffff; color: #1c1c1c; border: 1px solid #ffffff99; } /* one floating layer */\n@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {\n  .player-bar {\n    background: #ffffffc7;\n    -webkit-backdrop-filter: blur(16px);\n    backdrop-filter: blur(16px);\n  }\n}"
+      }
     },
     {
       "id": "filler-text",
@@ -1585,7 +1730,12 @@
           "url": "https://en.wikipedia.org/wiki/Filler_text",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "html",
+        "before": "<h1>Elevate your experience</h1>\n<p>Trusted by 10,000+ happy customers.</p>",
+        "after": "<h1>Bánh mì baked at 5 am, gone by noon</h1>\n<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>\n<!-- To ask the owner: closing time, address -->"
+      }
     },
     {
       "id": "stock-photography",
@@ -1633,7 +1783,12 @@
           "url": "https://en.wikipedia.org/wiki/Stock_photography",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "html",
+        "before": "<img src=\"https://images.example.com/smiling-team.jpg\" alt=\"Team\">",
+        "after": "<div class=\"image-slot\">Photo needed: the shop front, 3:2</div>\n<style>\n  .image-slot {\n    aspect-ratio: 3 / 2;\n    display: grid;\n    place-items: center;\n    border: 1px dashed #767676;\n    color: #595959;\n  }\n</style>"
+      }
     },
     {
       "id": "widows-orphans",
@@ -1683,7 +1838,12 @@
           "url": "https://en.wikipedia.org/wiki/Widows_and_orphans",
           "license": "CC BY-SA 4.0"
         }
-      ]
+      ],
+      "example": {
+        "lang": "html",
+        "before": "<h2>Fresh coffee, roasted<br>every morning</h2>",
+        "after": "<h2>Fresh coffee, roasted every morning</h2>\n<style>\n  h1, h2, h3 { text-wrap: balance; }\n  p { text-wrap: pretty; }\n</style>"
+      }
     }
   ],
   "clarify_only": [

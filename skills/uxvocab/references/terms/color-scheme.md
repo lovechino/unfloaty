@@ -39,6 +39,31 @@ General guidance, not a reference implementation.
 2. Assign roles: background, surface, text, muted text, border, accent, and success, warning and error.
 3. Keep the accent for the main action and key highlights, so it still stands out.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }
+```
+
+After:
+
+```css
+:root { /* a tea shop: accent taken from the leaves */
+  --background: #faf8f3;
+  --surface: #ffffff;
+  --text: #22251f;
+  --text-muted: #5b6155;
+  --border: #dcd8cc;
+  --accent: #2f6b45;
+}
+.hero { background: var(--background); color: var(--text); }
+.hero .buy { background: var(--accent); color: #ffffff; }
+```
+
 ## Common pitfalls
 
 - Falling back to a violet or indigo gradient because no colour was specified.

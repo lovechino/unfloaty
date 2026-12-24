@@ -38,6 +38,33 @@ General guidance, not a reference implementation.
 2. For search, also cancel or ignore the previous request so an older response cannot overwrite a newer one.
 3. Run immediately on explicit submit (Enter), without waiting for the timer.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+input.addEventListener('input', () => search(input.value));
+```
+
+After:
+
+```js
+let timer, request;
+function run() {
+  clearTimeout(timer);
+  request?.abort(); // an older answer must not replace a newer one
+  request = new AbortController();
+  search(input.value, request.signal);
+}
+input.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(run, 300);
+});
+input.form.addEventListener('submit', e => { e.preventDefault(); run(); });
+```
+
 ## Common pitfalls
 
 - Recreating the debounced function on every render resets the timer, so nothing is debounced.

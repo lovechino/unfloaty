@@ -109,6 +109,34 @@ export function toPackGlossary(cfg, glossary, selection, packNotes = null, vague
   };
 }
 
+export const MAX_SNIPPET_LINES = 15;
+
+/** Đọc snippets_v0.md: id → {lang, before, after}. Báo lỗi khi sai quy ước ghi ở đầu file đó. */
+export function parseSnippets(md) {
+  const out = {};
+  for (const sec of md.replace(/\r\n/g, '\n').split(/^## /m).slice(1)) {
+    const id = sec.slice(0, sec.indexOf('\n')).trim();
+    const blocks = [...sec.matchAll(/^```(html|css|js) (before|after)\n([\s\S]*?)\n```$/gm)].map(([, lang, side, code]) => ({ lang, side, code }));
+    if (out[id]) throw new Error(`snippets: "${id}" bị lặp`);
+    if (blocks.map(b => b.side).join() !== 'before,after' || blocks[0].lang !== blocks[1].lang) throw new Error(`snippets: "${id}" cần một khối before rồi một khối after, cùng ngôn ngữ`);
+    const lines = blocks.flatMap(b => b.code.split('\n'));
+    if (lines.length > MAX_SNIPPET_LINES) throw new Error(`snippets: "${id}" dài ${lines.length} > ${MAX_SNIPPET_LINES} dòng`);
+    if (lines.some(l => l.startsWith('#'))) throw new Error(`snippets: "${id}" có dòng bắt đầu bằng #`);
+    out[id] = { lang: blocks[0].lang, before: blocks[0].code, after: blocks[1].code };
+  }
+  return out;
+}
+
+/** Gắn ví dụ vào từng thuật ngữ; đã có file snippets thì mọi mục đều phải có ví dụ. */
+export function addExamples(g, snippets) {
+  const ids = new Set(g.terms.map(t => t.id));
+  for (const id of Object.keys(snippets)) if (!ids.has(id)) throw new Error(`${g.domain}: snippets có "${id}" nhưng mục này không accepted`);
+  for (const t of g.terms) {
+    if (!snippets[t.id]) throw new Error(`${g.domain}: thiếu snippet cho "${t.id}"`);
+    t.example = snippets[t.id];
+  }
+}
+
 export const GLOSSARY_SCHEMA = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   title: 'unfloaty pack glossary',
@@ -142,6 +170,7 @@ export const GLOSSARY_SCHEMA = {
         notes: { type: 'string' },
         how_to: { type: 'array', items: { type: 'string' } },
         pitfalls: { type: 'array', items: { type: 'string' } },
+        example: { type: 'object', required: ['lang', 'before', 'after'], properties: { lang: { enum: ['html', 'css', 'js'] }, before: { type: 'string' }, after: { type: 'string' } } },
         ask_when: { type: 'array', items: { type: 'string' } },
         related: { type: 'array', items: { type: 'string' } },
         ask: { type: 'object', properties: { vi: { type: 'string' }, en: { type: 'string' } } },
@@ -167,6 +196,10 @@ export function termMarkdown(t) {
     parts.push(bullets(Object.entries(t.params).map(([k, v]) => `\`${k}\`: ${v.range}`)), '');
   }
   if (t.how_to) parts.push('## How to implement', '', 'General guidance, not a reference implementation.', '', t.how_to.map((x, i) => `${i + 1}. ${x}`).join('\n'), '');
+  if (t.example) {
+    const code = s => ['```' + t.example.lang, s, '```'].join('\n');
+    parts.push('## Example', '', 'Shows the change only. Adapt names and values to the project.', '', 'Before:', '', code(t.example.before), '', 'After:', '', code(t.example.after), '');
+  }
   if (t.pitfalls) parts.push('## Common pitfalls', '', bullets(t.pitfalls), '');
   if (t.ask_when) parts.push('## When to ask the user', '', bullets(t.ask_when), '');
   if (t.related) parts.push('## Related terms', '', bullets(t.related.map(r => `\`${r}\` (references/terms/${r}.md)`)), '');
@@ -358,6 +391,8 @@ export function buildPackFiles(root = ROOT) {
     const cf = join(root, cfg.dir, 'lookup_cues_v0.json');
     const g = toPackGlossary(cfg, read(gf), read(sf), notes, cfg.ui ? read(join(root, cfg.dir, 'vague_asks_v0.json')) : null, existsSync(cf) ? read(cf) : null);
     if (!g.terms.length) { skipped.push(`${cfg.domain}: chưa có mục accepted`); continue; }
+    const xf = join(root, cfg.dir, 'snippets_v0.md');
+    if (existsSync(xf)) addExamples(g, parseSnippets(readFileSync(xf, 'utf8')));
     const base = `skills/${cfg.skill}`;
     files[`${base}/SKILL.md`] = skillMarkdown(cfg, g);
     files[`${base}/references/INDEX.md`] = indexMarkdown(cfg, g);

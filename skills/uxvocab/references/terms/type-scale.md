@@ -39,6 +39,34 @@ General guidance, not a reference implementation.
 2. Assign each size a role (caption, body, subheading, heading, display) and use only those.
 3. Use weight and colour to separate levels before adding another size.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+h1 { font-size: 26px; }
+h2 { font-size: 23px; }
+p { font-size: 17px; }
+.caption { font-size: 15px; }
+```
+
+After:
+
+```css
+:root { /* 16px base, ratio 1.25 */
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-lg: 1.5625rem;
+  --text-xl: clamp(1.953rem, 1.4rem + 2.5vw, 3.052rem);
+}
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); }
+p { font-size: var(--text-base); }
+.caption { font-size: var(--text-sm); }
+```
+
 ## Common pitfalls
 
 - One-off sizes such as 15 px or 17 px next to 16 px.

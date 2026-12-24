@@ -38,6 +38,29 @@ General guidance, not a reference implementation.
 2. Combine backdrop-filter: blur() with a fairly opaque background colour, so text stays readable.
 3. Provide a solid background where backdrop-filter is not supported.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { background: #ffffff1a; backdrop-filter: blur(4px); } /* every card, text hard to read */
+```
+
+After:
+
+```css
+.player-bar { background: #ffffff; color: #1c1c1c; border: 1px solid #ffffff99; } /* one floating layer */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .player-bar {
+    background: #ffffffc7;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+```
+
 ## Common pitfalls
 
 - Glass on every card: text becomes hard to read and scrolling can slow down.

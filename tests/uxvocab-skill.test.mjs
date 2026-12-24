@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { buildPackFiles } from '../lab/pack/build-pack.mjs';
+import { buildPackFiles, parseSnippets, addExamples, MAX_SNIPPET_LINES } from '../lab/pack/build-pack.mjs';
 import { lookup } from '../lab/pack/lookup.mjs';
 
 const { files, skipped } = buildPackFiles();
@@ -24,6 +24,29 @@ test('mọi liên kết và id nhắc trong SKILL.md, slop-signs, related đều
 
 test('mỗi thuật ngữ có định nghĩa tiếng Anh, cách cài, lỗi hay gặp và nguồn', () => {
   for (const t of g.terms) assert.ok(t.definition.en && t.how_to?.length && t.pitfalls?.length && t.sources.length, t.id);
+});
+
+test('ví dụ trước/sau: mục nào cũng có, ngắn, nằm trong file thuật ngữ và bản một file; không phải mẫu cả trang', () => {
+  for (const t of g.terms) {
+    const { before, after } = t.example;
+    assert.ok((before + '\n' + after).split('\n').length <= MAX_SNIPPET_LINES, t.id);
+    assert.notEqual(before, after, t.id);
+    assert.doesNotMatch(before + after, /<(!doctype|html|head|body)\b/i, t.id);
+    for (const f of [`${base}/references/terms/${t.id}.md`, 'pack/glossary-ui-ux.md']) for (const code of [before, after]) assert.ok(files[f].includes(code), `${t.id} trong ${f}`);
+  }
+  assert.ok(!files[`${base}/SKILL.md`].includes('```'), 'SKILL.md không chứa ví dụ');
+});
+
+test('parseSnippets, addExamples: sai quy ước thì báo lỗi', () => {
+  const block = (side, code) => '```css ' + side + '\n' + code + '\n```\n';
+  const ok = '## a\n' + block('before', 'a {}') + block('after', 'b {}');
+  assert.deepEqual(parseSnippets(ok), { a: { lang: 'css', before: 'a {}', after: 'b {}' } });
+  assert.throws(() => parseSnippets('## a\n' + block('after', 'b {}')), /before/);
+  assert.throws(() => parseSnippets(ok + ok), /lặp/);
+  assert.throws(() => parseSnippets('## a\n' + block('before', 'a {}') + block('after', Array(15).fill('b {}').join('\n'))), /dài/);
+  assert.throws(() => parseSnippets('## a\n' + block('before', '#x {}') + block('after', 'b {}')), /bắt đầu bằng #/);
+  assert.throws(() => addExamples({ domain: 'd', terms: [{ id: 'b' }] }, {}), /thiếu/);
+  assert.throws(() => addExamples({ domain: 'd', terms: [] }, parseSnippets(ok)), /không accepted/);
 });
 
 test('tra cứu: lời than phiền ra đúng thuật ngữ, từ ô dù thì hỏi lại', () => {

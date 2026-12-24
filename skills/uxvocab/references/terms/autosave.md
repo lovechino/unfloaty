@@ -38,6 +38,34 @@ General guidance, not a reference implementation.
 2. Show a quiet status: Saving, Saved, or Not saved with a retry.
 3. Keep a local copy when offline and send it once the connection returns.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+saveButton.onclick = () => save(editor.value);
+```
+
+After:
+
+```js
+let timer, edits = 0;
+async function saveNow() {
+  clearTimeout(timer);
+  const current = edits;
+  statusText.textContent = 'Saving...';
+  try {
+    await save(editor.value);
+    if (current === edits) statusText.textContent = 'Saved';
+  } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }
+}
+retryButton.onclick = () => { retryButton.hidden = true; saveNow(); };
+editor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+```
+
 ## Common pitfalls
 
 - Saying Saved before the save has succeeded.
