@@ -9,7 +9,7 @@ import { loadEvalCases } from '../lab/eval/dataset.mjs';
 import { loadContractBlocks, loadPack, buildParams, promptVersion, assertVariant } from '../lab/eval/prompts.mjs';
 import { createBatchClient, waitForBatch, API_VERSION } from '../lab/eval/batch.mjs';
 import { extractResult, firstHtmlBlock } from '../lab/eval/extract.mjs';
-import { summarize } from '../lab/eval/grade.mjs';
+import { createHarnessGrader, summarize } from '../lab/eval/grade.mjs';
 import { perCaseRates, pairedBootstrap, byGroup, verdict } from '../lab/eval/stats.mjs';
 import { runAB, loadRunResults } from '../lab/eval/run.mjs';
 import { analyze, formatReport } from '../lab/eval/report.mjs';
@@ -256,5 +256,25 @@ test('runAB: A và D gửi xen kẽ; báo cáo tách case có prompt giống h�
   assert.deepEqual([analysis.byPrompt.same.n, analysis.byPrompt.different.n], [1, 1]);
   assert.match(formatReport({ variants: ['A', 'D'], model: MODEL, batchId, analysis }), /Ở 1 case, A và D gửi prompt giống hệt nhau/);
   await assert.rejects(runAB({ ...common, pack: { ...pack, hashes: { g: '2' } }, resumeBatchId: batchId }), /đã đổi/);
+  db.close();
+});
+
+test('grader: harness hỏng một lần thì chấm lại; hỏng hai lần liền thì báo lỗi', async () => {
+  const c = { testFile: 'test.mjs', caseJson: {} };
+  const graderFailing = async n => {
+    let calls = 0;
+    const runTest = async () => { if (++calls <= n) throw new Error('trình duyệt đã thoát'); return { pass: true, scenarios: [], failures: [], errors: [] }; };
+    return { grader: await createHarnessGrader({ createHarness: async () => ({ runTest }) }), calls: () => calls };
+  };
+  const once = await graderFailing(1);
+  assert.equal((await once.grader.grade(c, '<html>')).tests_pass, 1);
+  assert.equal(once.calls(), 2);
+  const twice = await graderFailing(2);
+  await assert.rejects(twice.grader.grade(c, '<html>'), /đã thoát/);
+});
+
+test('openDb: chờ khi DB đang bị khoá thay vì lỗi ngay', () => {
+  const db = openDb(':memory:');
+  assert.equal(db.prepare('PRAGMA busy_timeout').get().timeout, 15000);
   db.close();
 });

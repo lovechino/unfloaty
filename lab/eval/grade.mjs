@@ -17,8 +17,9 @@ export async function createHarnessGrader({ createHarness } = {}) {
       try {
         const gameFile = join(dir, 'game.html');
         writeFileSync(gameFile, html);
-        const r = await harness.runTest({ testFile: c.testFile, gameFile, caseJson: c.caseJson });
-        return summarize(r);
+        const run = () => harness.runTest({ testFile: c.testFile, gameFile, caseJson: c.caseJson });
+        // runTest chỉ ném lỗi khi harness hoặc trình duyệt hỏng, không phải khi game sai: chấm lại một lần trên trình duyệt mới.
+        return summarize(await run().catch(run));
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

@@ -32,6 +32,7 @@ General guidance, not a reference implementation.
 1. Give each action a committed phase during which new commands are ignored or queued.
 2. Decide per action which commands may cancel it and when (for example a dodge may cancel only the end of an attack).
 3. Make the committed phase visible through animation so players can read it.
+4. Decide what the committed phase locks: facing, movement or both. Locking only the facing lets the character slide backwards during the action.
 
 ## Common pitfalls
 

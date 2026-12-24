@@ -32,12 +32,14 @@ General guidance, not a reference implementation.
 1. When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.
 2. Only react to the release while rising; releasing on the way down should change nothing.
 3. Keep the full-height jump unchanged so existing level design still works.
+4. In Phaser 3 Arcade Physics, read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
 
 ## Common pitfalls
 
 - Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.
 - Applying the cut while falling causes a sudden stop in mid-air.
 - Reading the button state only on press events misses the release.
+- Reading `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.
 
 ## When to ask the user
 

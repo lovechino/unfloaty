@@ -29,6 +29,7 @@ General guidance, not a reference implementation.
 1. Store the time when the ability becomes available again, and refuse to use it before then.
 2. Show the remaining time in the interface (an icon that fills or a number).
 3. Count the time in game time so pausing does not end cooldowns.
+4. Start with the ability ready and begin the wait when it is used, so the first use is not delayed unless the user asks for it.
 
 ## Common pitfalls
 

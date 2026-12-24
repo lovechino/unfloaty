@@ -178,12 +178,14 @@ General guidance, not a reference implementation.
 1. When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.
 2. Only react to the release while rising; releasing on the way down should change nothing.
 3. Keep the full-height jump unchanged so existing level design still works.
+4. In Phaser 3 Arcade Physics, read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
 
 ### Common pitfalls
 
 - Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.
 - Applying the cut while falling causes a sudden stop in mid-air.
 - Reading the button state only on press events misses the release.
+- Reading `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.
 
 ### When to ask the user
 
@@ -295,12 +297,14 @@ General guidance, not a reference implementation.
 1. While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.
 2. If so, stop movement and snap the character to a hanging position at the edge.
 3. Offer clear inputs to climb up or drop down, and play a short climb before control returns.
+4. In Phaser 3 Arcade Physics, hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
 
 ### Common pitfalls
 
 - A detection band that is too large makes the character teleport up ledges.
 - Grabbing while moving upward feels wrong; usually only grab while falling.
 - Forgetting a way to let go traps the player.
+- Grabbing the same ledge again right after letting go: ignore ledges until the character has landed.
 
 ### When to ask the user
 
@@ -356,6 +360,7 @@ General guidance, not a reference implementation.
 1. Give each action a committed phase during which new commands are ignored or queued.
 2. Decide per action which commands may cancel it and when (for example a dodge may cancel only the end of an attack).
 3. Make the committed phase visible through animation so players can read it.
+4. Decide what the committed phase locks: facing, movement or both. Locking only the facing lets the character slide backwards during the action.
 
 ### Common pitfalls
 
@@ -476,12 +481,14 @@ General guidance, not a reference implementation.
 1. Create a separate area for each attack, active only during the frames when the attack should hit.
 2. Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.
 3. Draw hitboxes in a debug mode so their size and timing can be tuned.
+4. In Phaser 3, compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.
 
 ### Common pitfalls
 
 - Leaving the hitbox active for the whole animation makes attacks hit before or after they visibly connect.
 - Not tracking which targets were already hit causes one swing to deal damage every frame.
 - Hitboxes that do not follow the character's facing direction.
+- Calling `Phaser.Geom.Rectangle.Intersects` or `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack.
 
 ### When to ask the user
 
@@ -544,12 +551,14 @@ General guidance, not a reference implementation.
 1. On a successful hit, pause the affected objects' movement and animation for a short duration.
 2. Scale the duration with the strength of the hit.
 3. Resume exactly where they stopped; do not drop the knockback or damage that the hit applies.
+4. In Phaser 3 Arcade Physics, either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
 
 ### Common pitfalls
 
 - Freezing with real-time timers while the game is paused can desynchronise animations.
 - Too long a freeze makes combat feel sluggish.
 - Freezing the whole game also freezes unrelated objects, which may or may not be wanted.
+- Losing the attacker's own speed: after a hit in mid-air, the jump or fall must continue with the speed it had before the freeze.
 
 ### When to ask the user
 
@@ -609,12 +618,15 @@ General guidance, not a reference implementation.
 1. On hit, set a velocity away from the attacker, often with a small upward component.
 2. Disable or reduce player control for a short time so the push is visible.
 3. Scale the force with the attack's strength.
+4. While the push lasts, skip the code that sets horizontal speed from the movement keys, otherwise it cancels the push on the next frame.
 
 ### Common pitfalls
 
 - Direction computed from the wrong position (for example the attack's origin instead of the attacker) pushes the wrong way.
 - Knockback into a pit can feel unfair; consider level design.
 - Applying knockback every frame of overlap launches the target off screen.
+- Pushing the wrong character: the one who takes the hit is pushed. If the player gets hurt by touching an enemy, push the player away from the enemy.
+- Adding a solid collision between characters that hurt each other on overlap: they are kept apart, so the overlap that deals the damage may never happen.
 
 ### When to ask the user
 
@@ -736,6 +748,7 @@ General guidance, not a reference implementation.
 1. Store the time when the ability becomes available again, and refuse to use it before then.
 2. Show the remaining time in the interface (an icon that fills or a number).
 3. Count the time in game time so pausing does not end cooldowns.
+4. Start with the ability ready and begin the wait when it is used, so the first use is not delayed unless the user asks for it.
 
 ### Common pitfalls
 

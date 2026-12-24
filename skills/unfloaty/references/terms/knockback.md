@@ -30,12 +30,15 @@ General guidance, not a reference implementation.
 1. On hit, set a velocity away from the attacker, often with a small upward component.
 2. Disable or reduce player control for a short time so the push is visible.
 3. Scale the force with the attack's strength.
+4. While the push lasts, skip the code that sets horizontal speed from the movement keys, otherwise it cancels the push on the next frame.
 
 ## Common pitfalls
 
 - Direction computed from the wrong position (for example the attack's origin instead of the attacker) pushes the wrong way.
 - Knockback into a pit can feel unfair; consider level design.
 - Applying knockback every frame of overlap launches the target off screen.
+- Pushing the wrong character: the one who takes the hit is pushed. If the player gets hurt by touching an enemy, push the player away from the enemy.
+- Adding a solid collision between characters that hurt each other on overlap: they are kept apart, so the overlap that deals the damage may never happen.
 
 ## When to ask the user
 

@@ -30,12 +30,14 @@ General guidance, not a reference implementation.
 1. Create a separate area for each attack, active only during the frames when the attack should hit.
 2. Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.
 3. Draw hitboxes in a debug mode so their size and timing can be tuned.
+4. In Phaser 3, compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.
 
 ## Common pitfalls
 
 - Leaving the hitbox active for the whole animation makes attacks hit before or after they visibly connect.
 - Not tracking which targets were already hit causes one swing to deal damage every frame.
 - Hitboxes that do not follow the character's facing direction.
+- Calling `Phaser.Geom.Rectangle.Intersects` or `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack.
 
 ## When to ask the user
 
