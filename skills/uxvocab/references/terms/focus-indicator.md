@@ -31,6 +31,25 @@ General guidance, not a reference implementation.
 1. Style :focus-visible with a clear outline and a small offset, so it appears for keyboard use but not on every mouse click.
 2. Give the outline at least 3:1 contrast against the colours around it.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+button:focus { outline: none; }
+```
+
+After:
+
+```css
+:focus-visible {
+  outline: 3px solid #1d4ed8; /* at least 3:1 against the colours around it */
+  outline-offset: 2px;
+}
+```
+
 ## Common pitfalls
 
 - outline: none with no replacement leaves keyboard users lost.

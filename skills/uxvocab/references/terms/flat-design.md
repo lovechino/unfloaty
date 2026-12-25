@@ -36,6 +36,26 @@ General guidance, not a reference implementation.
 1. Separate surfaces with colour or a thin border.
 2. Keep clickable things recognisable through fill, underline or border, plus clear hover and focus states.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.button { background: linear-gradient(#4f9d6c, #2f6b45); box-shadow: 0 4px 8px #00000055; }
+.link-button { background: none; border: 0; }
+```
+
+After:
+
+```css
+.button { background: #2f6b45; color: #ffffff; border: 0; }
+.button:hover { background: #24543a; }
+.link-button { background: none; border: 0; color: #2f6b45; text-decoration: underline; } /* still looks clickable */
+.card { border: 1px solid #dcd8cc; } /* a border instead of a shadow */
+```
+
 ## Common pitfalls
 
 - Buttons that look like plain labels.

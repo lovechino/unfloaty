@@ -39,6 +39,24 @@ General guidance, not a reference implementation.
 2. Open up small uppercase labels a little; tighten very large headings slightly.
 3. Use em units so the spacing follows the font size.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.label { font-size: 12px; text-transform: uppercase; }
+.display { font-size: 64px; }
+```
+
+After:
+
+```css
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.display { font-size: 64px; letter-spacing: -0.02em; }
+```
+
 ## Common pitfalls
 
 - Small uppercase text with no extra spacing.

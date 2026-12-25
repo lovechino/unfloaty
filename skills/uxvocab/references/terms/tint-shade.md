@@ -37,6 +37,32 @@ General guidance, not a reference implementation.
 2. Use pale steps for backgrounds, middle ones for borders, dark ones for text.
 3. Move one or two steps for hover and pressed states.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.button { background: #2f6b45; }
+.button:hover { opacity: 0.8; }
+.badge { background: #7bdcb5; }
+```
+
+After:
+
+```css
+:root {
+  --green-100: oklch(95% 0.03 155);
+  --green-300: oklch(82% 0.07 155);
+  --green-600: oklch(48% 0.09 155);
+  --green-700: oklch(40% 0.08 155);
+}
+.button { background: var(--green-600); color: #ffffff; }
+.button:hover { background: var(--green-700); }
+.badge { background: var(--green-100); border: 1px solid var(--green-300); color: var(--green-700); }
+```
+
 ## Common pitfalls
 
 - Middle steps used for text without checking contrast.

@@ -32,6 +32,23 @@ General guidance, not a reference implementation.
 2. Enlarge the area with padding on the button itself, keeping the icon the same size.
 3. Make the whole label or row clickable for checkboxes and list items.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.icon-button { width: 20px; height: 20px; padding: 0; margin: 12px; }
+```
+
+After:
+
+```css
+.icon-button { padding: 12px; margin: 0; border: 0; } /* 20 + 12 + 12 = 44px to tap */
+.icon-button svg { display: block; width: 20px; height: 20px; } /* the icon looks the same */
+```
+
 ## Common pitfalls
 
 - Adding margin instead of padding: it moves neighbours away but does not enlarge the target.

@@ -39,6 +39,23 @@ General guidance, not a reference implementation.
 2. Increase it slightly for longer lines.
 3. Vietnamese stacks accents above and below letters, so check headings with accented capitals before tightening.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+body { line-height: 24px; }
+```
+
+After:
+
+```css
+body { line-height: 1.5; }
+h1, h2 { line-height: 1.2; } /* leaves room for stacked accents, as in "Ổ", "Ẫ" */
+```
+
 ## Common pitfalls
 
 - One line-height for everything: headings look loose or body text looks cramped.

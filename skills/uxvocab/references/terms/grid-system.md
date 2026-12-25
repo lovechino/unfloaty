@@ -39,6 +39,34 @@ General guidance, not a reference implementation.
 2. Use CSS grid with a consistent gap; let blocks span different numbers of columns to match their importance.
 3. Check that the left edges of headings, text and images line up.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.intro { width: 1100px; margin: 0 auto; }
+.features { width: 1180px; margin: 0 auto; }
+```
+
+After:
+
+```css
+.container {
+  width: min(100% - 2 * 24px, 1120px); /* every section uses this */
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.container > * { grid-column: span 12; }
+@media (min-width: 800px) {
+  .main { grid-column: span 8; }
+  .aside { grid-column: span 4; }
+}
+```
+
 ## Common pitfalls
 
 - Three identical cards in a row as the default answer to every section.

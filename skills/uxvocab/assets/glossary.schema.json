@@ -165,6 +165,29 @@
             "type": "string"
           }
         },
+        "example": {
+          "type": "object",
+          "required": [
+            "lang",
+            "before",
+            "after"
+          ],
+          "properties": {
+            "lang": {
+              "enum": [
+                "html",
+                "css",
+                "js"
+              ]
+            },
+            "before": {
+              "type": "string"
+            },
+            "after": {
+              "type": "string"
+            }
+          }
+        },
         "ask_when": {
           "type": "array",
           "items": {

@@ -32,6 +32,31 @@ General guidance, not a reference implementation.
 2. Mark the loading region with aria-busy and hide the placeholder shapes from screen readers.
 3. Replace the placeholder with an error or empty state when loading fails or returns nothing.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<section class="order">Loading...</section>
+```
+
+After:
+
+```html
+<section class="order" aria-busy="true" aria-label="Your order">
+  <div class="skeleton" aria-hidden="true"></div>
+</section>
+<style>
+  .skeleton { height: 88px; border-radius: 8px; background: #e3e5e8; } /* same height as the loaded order */
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: pulse 1.2s ease-in-out infinite alternate; }
+  }
+  @keyframes pulse { to { opacity: 0.5; } }
+</style>
+```
+
 ## Common pitfalls
 
 - A skeleton that does not match the final layout causes a layout shift.

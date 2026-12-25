@@ -37,6 +37,25 @@ General guidance, not a reference implementation.
 1. Write copy about the user's actual subject from what they told you.
 2. Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<h1>Elevate your experience</h1>
+<p>Trusted by 10,000+ happy customers.</p>
+```
+
+After:
+
+```html
+<h1>Bánh mì baked at 5 am, gone by noon</h1>
+<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
+<!-- To ask the owner: closing time, address -->
+```
+
 ## Common pitfalls
 
 - Inventing statistics, customer quotes or logos: it can mislead visitors.

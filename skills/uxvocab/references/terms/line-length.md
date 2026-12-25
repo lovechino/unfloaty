@@ -37,6 +37,23 @@ General guidance, not a reference implementation.
 1. Limit reading text with max-width of about 60 to 70ch.
 2. Limit the text block, not the whole section, so images and tables can stay wide.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.article { width: 100%; }
+```
+
+After:
+
+```css
+.article { width: 100%; }
+.article :is(p, ul, ol) { max-width: 65ch; } /* images and tables can stay wide */
+```
+
 ## Common pitfalls
 
 - Paragraphs stretching across a wide desktop screen.

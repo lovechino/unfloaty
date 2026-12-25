@@ -31,6 +31,30 @@ General guidance, not a reference implementation.
 1. Apply the action, then show an Undo button for several seconds.
 2. Keep the data needed to restore the item, including its position, until the undo period ends.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+if (confirm('Delete this task?')) { tasks.splice(index, 1); render(); }
+```
+
+After:
+
+```js
+const [task] = tasks.splice(index, 1);
+render();
+showToast('Task deleted', {
+  action: 'Undo',
+  onAction() {
+    tasks.splice(index, 0, task); // back in the same place
+    render();
+  },
+});
+```
+
 ## Common pitfalls
 
 - Undo that restores the item but in a different place.

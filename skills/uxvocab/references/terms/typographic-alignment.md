@@ -38,6 +38,24 @@ General guidance, not a reference implementation.
 2. Keep centring for very short text, two or three lines at most.
 3. Align numbers in tables to the end edge with tabular figures.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+section { text-align: center; }
+```
+
+After:
+
+```css
+section { text-align: start; }
+.short-title { text-align: center; } /* two or three lines at most */
+td.amount { text-align: end; font-variant-numeric: tabular-nums; }
+```
+
 ## Common pitfalls
 
 - Centring every section, which leaves no shared edge for the eye to follow.

@@ -38,6 +38,35 @@ General guidance, not a reference implementation.
 2. Pause the timer while the toast is hovered or focused, and offer a close button.
 3. Stack or queue several messages instead of overlapping them.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+alert('Changes saved');
+```
+
+After:
+
+```js
+const region = document.querySelector('[role="status"]'); // empty element, already in the page
+function toast(text, ms = 5000) {
+  const el = document.createElement('div');
+  const close = Object.assign(document.createElement('button'), { textContent: 'Close' });
+  el.append(text, ' ', close);
+  let timer;
+  const pause = () => clearTimeout(timer);
+  const start = () => { pause(); timer = setTimeout(() => el.remove(), ms); };
+  for (const type of ['mouseenter', 'focusin']) el.addEventListener(type, pause);
+  for (const type of ['mouseleave', 'focusout']) el.addEventListener(type, start);
+  close.onclick = () => { pause(); el.remove(); };
+  region.append(el);
+  start();
+}
+```
+
 ## Common pitfalls
 
 - Using a toast for errors the user must act on: it vanishes before they read it.

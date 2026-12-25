@@ -36,6 +36,26 @@ General guidance, not a reference implementation.
 1. Use text-wrap: balance on headings and text-wrap: pretty on paragraphs.
 2. Check headings at phone and desktop widths.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<h2>Fresh coffee, roasted<br>every morning</h2>
+```
+
+After:
+
+```html
+<h2>Fresh coffee, roasted every morning</h2>
+<style>
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+</style>
+```
+
 ## Common pitfalls
 
 - Manual line breaks that look right at one width and wrong at another.

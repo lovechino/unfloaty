@@ -37,6 +37,32 @@ General guidance, not a reference implementation.
 2. Create contrast with size and position rather than boxes, shadows or gradients.
 3. Use black, white and one strong accent.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.poster { text-align: center; border-radius: 24px; box-shadow: 0 20px 40px #00000033; }
+.poster h1 { font-size: 32px; }
+```
+
+After:
+
+```css
+.poster {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+  font-family: Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+.poster h1 { grid-column: 1 / -1; font-size: clamp(3rem, 12vw, 9rem); line-height: 1.05; }
+.poster p { grid-column: 3 / -1; } /* offset, still on the grid */
+.poster .key { color: #d6001c; } /* the only accent */
+```
+
 ## Common pitfalls
 
 - Removing decoration without adding structure, which only looks empty.

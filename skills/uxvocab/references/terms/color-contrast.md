@@ -32,6 +32,22 @@ General guidance, not a reference implementation.
 2. Compute the ratio for each text and background pair, including hover, disabled-looking and placeholder text.
 3. Fix it by changing lightness within the same hue, so the palette stays consistent.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.meta { color: #a3a3a3; background: #ffffff; } /* 2.5:1 */
+```
+
+After:
+
+```css
+.meta { color: #595959; background: #ffffff; } /* 7:1, AA needs 4.5:1 */
+```
+
 ## Common pitfalls
 
 - Light grey secondary text on white.

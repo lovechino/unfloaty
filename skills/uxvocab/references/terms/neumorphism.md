@@ -36,6 +36,33 @@ General guidance, not a reference implementation.
 1. Use it on a few large controls, not on text or dense forms.
 2. Add a border, icon or colour change so the pressed and focused states are clear.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.toggle { background: #e6e9ee; box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff; }
+.toggle[aria-pressed="true"] { box-shadow: 5px 5px 11px #c3c6ca, -5px -5px 11px #ffffff; }
+```
+
+After:
+
+```css
+.toggle {
+  background: #e6e9ee;
+  color: #2b3038;
+  border: 1px solid #7d8590; /* the edge is visible without the shadow */
+  box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff;
+}
+.toggle[aria-pressed="true"] {
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: inset 4px 4px 8px #c3c6ca, inset -4px -4px 8px #ffffff;
+}
+```
+
 ## Common pitfalls
 
 - Contrast between control and background is often too low.

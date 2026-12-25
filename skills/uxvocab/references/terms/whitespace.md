@@ -32,6 +32,24 @@ General guidance, not a reference implementation.
 2. Take every gap from one spacing scale.
 3. Give the most important element the most room.
 
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.form * { margin-bottom: 16px; } /* the same gap everywhere */
+```
+
+After:
+
+```css
+.field { display: grid; gap: 4px; } /* label and its input */
+.group { display: grid; gap: 16px; } /* fields that belong together */
+.form { display: grid; gap: 40px; } /* separate groups */
+```
+
 ## Common pitfalls
 
 - The same gap everywhere, so nothing looks grouped.
