@@ -45,8 +45,8 @@ Shows the change only. Adapt names and values to the project.
 Before:
 
 ```css
-.buy-now { background: #2f6b45; padding: 11px 19px; border-radius: 9px; }
-.checkout-btn { background: #2e6a46; padding: 12px 22px; border-radius: 24px; }
+.buy-now { background: #1f5fa8; padding: 11px 19px; border-radius: 9px; }
+.checkout-btn { background: #1e5ea9; padding: 12px 22px; border-radius: 24px; }
 ```
 
 After:

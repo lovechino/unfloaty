@@ -44,8 +44,8 @@ Shows the change only. Adapt names and values to the project.
 Before:
 
 ```css
-.card { padding: 17px; color: #22251f; background: #ffffff; }
-.panel { padding: 15px; color: #23261f; background: #fefefe; }
+.card { padding: 17px; color: #1f2328; background: #ffffff; }
+.panel { padding: 15px; color: #20242a; background: #fefefe; }
 ```
 
 After:
@@ -53,12 +53,12 @@ After:
 ```css
 :root {
   --space-md: 16px;
-  --text: #22251f;
+  --text: #1f2328;
   --surface: #ffffff;
 }
 [data-theme="dark"] {
-  --text: #eceae4;
-  --surface: #1b1d19;
+  --text: #e6e8eb;
+  --surface: #16181b;
 }
 .card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }
 ```

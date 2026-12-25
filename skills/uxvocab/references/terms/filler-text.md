@@ -51,9 +51,9 @@ Before:
 After:
 
 ```html
-<h1>Bánh mì baked at 5 am, gone by noon</h1>
+<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
 <p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
-<!-- To ask the owner: closing time, address -->
+<!-- To ask the owner: what makes it special, closing time, address -->
 ```
 
 ## Common pitfalls

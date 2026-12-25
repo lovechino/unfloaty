@@ -66,7 +66,7 @@
       "example": {
         "lang": "js",
         "before": "input.addEventListener('input', () => search(input.value));",
-        "after": "let timer, request;\nfunction run() {\n  clearTimeout(timer);\n  request?.abort(); // an older answer must not replace a newer one\n  request = new AbortController();\n  search(input.value, request.signal);\n}\ninput.addEventListener('input', () => {\n  clearTimeout(timer);\n  timer = setTimeout(run, 300);\n});\ninput.form.addEventListener('submit', e => { e.preventDefault(); run(); });"
+        "after": "let timer, request;\nfunction run() {\n  clearTimeout(timer);\n  request?.abort(); // an older answer must not replace a newer one\n  request = new AbortController();\n  search(input.value, request.signal);\n}\ninput.addEventListener('input', () => {\n  clearTimeout(timer);\n  timer = setTimeout(run, 300);\n});\ninput.form?.addEventListener('submit', e => { e.preventDefault(); run(); });"
       }
     },
     {
@@ -520,7 +520,7 @@
       "example": {
         "lang": "js",
         "before": "saveButton.onclick = () => save(editor.value);",
-        "after": "let timer, edits = 0;\nasync function saveNow() {\n  clearTimeout(timer);\n  const current = edits;\n  statusText.textContent = 'Saving...';\n  try {\n    await save(editor.value);\n    if (current === edits) statusText.textContent = 'Saved';\n  } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }\n}\nretryButton.onclick = () => { retryButton.hidden = true; saveNow(); };\neditor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });\ndocument.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });"
+        "after": "let timer, edits = 0, savedEdits = 0;\nasync function saveNow() {\n  clearTimeout(timer); if (edits === savedEdits) return; // nothing new to save\n  const current = edits;\n  statusText.textContent = 'Saving...';\n  try {\n    await save(editor.value);\n    savedEdits = current;\n    if (current === edits) { statusText.textContent = 'Saved'; retryButton.hidden = true; }\n  } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }\n}\nretryButton.onclick = saveNow;\neditor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });\ndocument.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });"
       }
     },
     {
@@ -1290,7 +1290,7 @@
       "example": {
         "lang": "css",
         "before": ".hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }",
-        "after": ":root { /* a tea shop: accent taken from the leaves */\n  --background: #faf8f3;\n  --surface: #ffffff;\n  --text: #22251f;\n  --text-muted: #5b6155;\n  --border: #dcd8cc;\n  --accent: #2f6b45;\n}\n.hero { background: var(--background); color: var(--text); }\n.hero .buy { background: var(--accent); color: #ffffff; }"
+        "after": ":root { /* example only: a tea shop; take the colours from the real brand */\n  --background: #faf8f3;\n  --surface: #ffffff;\n  --text: #22251f;\n  --text-muted: #5b6155;\n  --border: #dcd8cc;\n  --accent: #2f6b45;\n}\n.hero { background: var(--background); color: var(--text); }\n.hero .buy { background: var(--accent); color: #ffffff; }"
       }
     },
     {
@@ -1348,8 +1348,8 @@
       ],
       "example": {
         "lang": "css",
-        "before": ".button { background: #2f6b45; }\n.button:hover { opacity: 0.8; }\n.badge { background: #7bdcb5; }",
-        "after": ":root {\n  --green-100: oklch(95% 0.03 155);\n  --green-300: oklch(82% 0.07 155);\n  --green-600: oklch(48% 0.09 155);\n  --green-700: oklch(40% 0.08 155);\n}\n.button { background: var(--green-600); color: #ffffff; }\n.button:hover { background: var(--green-700); }\n.badge { background: var(--green-100); border: 1px solid var(--green-300); color: var(--green-700); }"
+        "before": ".button { background: #b4532a; }\n.button:hover { opacity: 0.8; }\n.badge { background: #f2b38f; }",
+        "after": ":root {\n  --clay-100: oklch(95% 0.03 40);\n  --clay-300: oklch(82% 0.07 40);\n  --clay-600: oklch(52% 0.13 40);\n  --clay-700: oklch(44% 0.12 40);\n}\n.button { background: var(--clay-600); color: #ffffff; }\n.button:hover { background: var(--clay-700); }\n.badge { background: var(--clay-100); border: 1px solid var(--clay-300); color: var(--clay-700); }"
       }
     },
     {
@@ -1402,7 +1402,7 @@
       ],
       "example": {
         "lang": "css",
-        "before": ".buy-now { background: #2f6b45; padding: 11px 19px; border-radius: 9px; }\n.checkout-btn { background: #2e6a46; padding: 12px 22px; border-radius: 24px; }",
+        "before": ".buy-now { background: #1f5fa8; padding: 11px 19px; border-radius: 9px; }\n.checkout-btn { background: #1e5ea9; padding: 12px 22px; border-radius: 24px; }",
         "after": ".button { padding: 12px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #ffffff; }\n.button:hover { background: var(--accent-strong); }\n.button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }\n.button:disabled { background: var(--border); color: var(--text-muted); }\n.button[aria-busy=\"true\"] { cursor: progress; }"
       }
     },
@@ -1459,8 +1459,8 @@
       ],
       "example": {
         "lang": "css",
-        "before": ".card { padding: 17px; color: #22251f; background: #ffffff; }\n.panel { padding: 15px; color: #23261f; background: #fefefe; }",
-        "after": ":root {\n  --space-md: 16px;\n  --text: #22251f;\n  --surface: #ffffff;\n}\n[data-theme=\"dark\"] {\n  --text: #eceae4;\n  --surface: #1b1d19;\n}\n.card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }"
+        "before": ".card { padding: 17px; color: #1f2328; background: #ffffff; }\n.panel { padding: 15px; color: #20242a; background: #fefefe; }",
+        "after": ":root {\n  --space-md: 16px;\n  --text: #1f2328;\n  --surface: #ffffff;\n}\n[data-theme=\"dark\"] {\n  --text: #e6e8eb;\n  --surface: #16181b;\n}\n.card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }"
       }
     },
     {
@@ -1560,8 +1560,8 @@
       ],
       "example": {
         "lang": "css",
-        "before": ".button { background: linear-gradient(#4f9d6c, #2f6b45); box-shadow: 0 4px 8px #00000055; }\n.link-button { background: none; border: 0; }",
-        "after": ".button { background: #2f6b45; color: #ffffff; border: 0; }\n.button:hover { background: #24543a; }\n.link-button { background: none; border: 0; color: #2f6b45; text-decoration: underline; } /* still looks clickable */\n.card { border: 1px solid #dcd8cc; } /* a border instead of a shadow */"
+        "before": ".button { background: linear-gradient(#5b8fd6, #1f5fa8); box-shadow: 0 4px 8px #00000055; }\n.link-button { background: none; border: 0; }",
+        "after": ".button { background: var(--accent); color: #ffffff; border: 0; }\n.button:hover { background: var(--accent-strong); }\n.link-button { background: none; border: 0; color: var(--accent); text-decoration: underline; } /* still looks clickable */\n.card { border: 1px solid var(--border); } /* a border instead of a shadow */"
       }
     },
     {
@@ -1734,7 +1734,7 @@
       "example": {
         "lang": "html",
         "before": "<h1>Elevate your experience</h1>\n<p>Trusted by 10,000+ happy customers.</p>",
-        "after": "<h1>Bánh mì baked at 5 am, gone by noon</h1>\n<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>\n<!-- To ask the owner: closing time, address -->"
+        "after": "<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>\n<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>\n<!-- To ask the owner: what makes it special, closing time, address -->"
       }
     },
     {

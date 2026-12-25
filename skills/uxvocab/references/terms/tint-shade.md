@@ -44,23 +44,23 @@ Shows the change only. Adapt names and values to the project.
 Before:
 
 ```css
-.button { background: #2f6b45; }
+.button { background: #b4532a; }
 .button:hover { opacity: 0.8; }
-.badge { background: #7bdcb5; }
+.badge { background: #f2b38f; }
 ```
 
 After:
 
 ```css
 :root {
-  --green-100: oklch(95% 0.03 155);
-  --green-300: oklch(82% 0.07 155);
-  --green-600: oklch(48% 0.09 155);
-  --green-700: oklch(40% 0.08 155);
+  --clay-100: oklch(95% 0.03 40);
+  --clay-300: oklch(82% 0.07 40);
+  --clay-600: oklch(52% 0.13 40);
+  --clay-700: oklch(44% 0.12 40);
 }
-.button { background: var(--green-600); color: #ffffff; }
-.button:hover { background: var(--green-700); }
-.badge { background: var(--green-100); border: 1px solid var(--green-300); color: var(--green-700); }
+.button { background: var(--clay-600); color: #ffffff; }
+.button:hover { background: var(--clay-700); }
+.badge { background: var(--clay-100); border: 1px solid var(--clay-300); color: var(--clay-700); }
 ```
 
 ## Common pitfalls

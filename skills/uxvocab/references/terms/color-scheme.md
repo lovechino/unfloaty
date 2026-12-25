@@ -52,7 +52,7 @@ Before:
 After:
 
 ```css
-:root { /* a tea shop: accent taken from the leaves */
+:root { /* example only: a tea shop; take the colours from the real brand */
   --background: #faf8f3;
   --surface: #ffffff;
   --text: #22251f;

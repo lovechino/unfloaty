@@ -62,7 +62,7 @@ input.addEventListener('input', () => {
   clearTimeout(timer);
   timer = setTimeout(run, 300);
 });
-input.form.addEventListener('submit', e => { e.preventDefault(); run(); });
+input.form?.addEventListener('submit', e => { e.preventDefault(); run(); });
 ```
 
 ## Common pitfalls

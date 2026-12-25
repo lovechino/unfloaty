@@ -43,17 +43,17 @@ Shows the change only. Adapt names and values to the project.
 Before:
 
 ```css
-.button { background: linear-gradient(#4f9d6c, #2f6b45); box-shadow: 0 4px 8px #00000055; }
+.button { background: linear-gradient(#5b8fd6, #1f5fa8); box-shadow: 0 4px 8px #00000055; }
 .link-button { background: none; border: 0; }
 ```
 
 After:
 
 ```css
-.button { background: #2f6b45; color: #ffffff; border: 0; }
-.button:hover { background: #24543a; }
-.link-button { background: none; border: 0; color: #2f6b45; text-decoration: underline; } /* still looks clickable */
-.card { border: 1px solid #dcd8cc; } /* a border instead of a shadow */
+.button { background: var(--accent); color: #ffffff; border: 0; }
+.button:hover { background: var(--accent-strong); }
+.link-button { background: none; border: 0; color: var(--accent); text-decoration: underline; } /* still looks clickable */
+.card { border: 1px solid var(--border); } /* a border instead of a shadow */
 ```
 
 ## Common pitfalls
