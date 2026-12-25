@@ -20,7 +20,7 @@ input.addEventListener('input', () => {
   clearTimeout(timer);
   timer = setTimeout(run, 300);
 });
-input.form.addEventListener('submit', e => { e.preventDefault(); run(); });
+input.form?.addEventListener('submit', e => { e.preventDefault(); run(); });
 ```
 
 ## optimistic-ui
@@ -151,17 +151,18 @@ showToast('Task deleted', {
 saveButton.onclick = () => save(editor.value);
 ```
 ```js after
-let timer, edits = 0;
+let timer, edits = 0, savedEdits = 0;
 async function saveNow() {
-  clearTimeout(timer);
+  clearTimeout(timer); if (edits === savedEdits) return; // nothing new to save
   const current = edits;
   statusText.textContent = 'Saving...';
   try {
     await save(editor.value);
-    if (current === edits) statusText.textContent = 'Saved';
+    savedEdits = current;
+    if (current === edits) { statusText.textContent = 'Saved'; retryButton.hidden = true; }
   } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }
 }
-retryButton.onclick = () => { retryButton.hidden = true; saveNow(); };
+retryButton.onclick = saveNow;
 editor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 ```
@@ -317,7 +318,7 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 .hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }
 ```
 ```css after
-:root { /* a tea shop: accent taken from the leaves */
+:root { /* example only: a tea shop; take the colours from the real brand */
   --background: #faf8f3;
   --surface: #ffffff;
   --text: #22251f;
@@ -331,26 +332,26 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 
 ## tint-shade
 ```css before
-.button { background: #2f6b45; }
+.button { background: #b4532a; }
 .button:hover { opacity: 0.8; }
-.badge { background: #7bdcb5; }
+.badge { background: #f2b38f; }
 ```
 ```css after
 :root {
-  --green-100: oklch(95% 0.03 155);
-  --green-300: oklch(82% 0.07 155);
-  --green-600: oklch(48% 0.09 155);
-  --green-700: oklch(40% 0.08 155);
+  --clay-100: oklch(95% 0.03 40);
+  --clay-300: oklch(82% 0.07 40);
+  --clay-600: oklch(52% 0.13 40);
+  --clay-700: oklch(44% 0.12 40);
 }
-.button { background: var(--green-600); color: #ffffff; }
-.button:hover { background: var(--green-700); }
-.badge { background: var(--green-100); border: 1px solid var(--green-300); color: var(--green-700); }
+.button { background: var(--clay-600); color: #ffffff; }
+.button:hover { background: var(--clay-700); }
+.badge { background: var(--clay-100); border: 1px solid var(--clay-300); color: var(--clay-700); }
 ```
 
 ## design-system
 ```css before
-.buy-now { background: #2f6b45; padding: 11px 19px; border-radius: 9px; }
-.checkout-btn { background: #2e6a46; padding: 12px 22px; border-radius: 24px; }
+.buy-now { background: #1f5fa8; padding: 11px 19px; border-radius: 9px; }
+.checkout-btn { background: #1e5ea9; padding: 12px 22px; border-radius: 24px; }
 ```
 ```css after
 .button { padding: 12px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #ffffff; }
@@ -362,18 +363,18 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 
 ## design-token
 ```css before
-.card { padding: 17px; color: #22251f; background: #ffffff; }
-.panel { padding: 15px; color: #23261f; background: #fefefe; }
+.card { padding: 17px; color: #1f2328; background: #ffffff; }
+.panel { padding: 15px; color: #20242a; background: #fefefe; }
 ```
 ```css after
 :root {
   --space-md: 16px;
-  --text: #22251f;
+  --text: #1f2328;
   --surface: #ffffff;
 }
 [data-theme="dark"] {
-  --text: #eceae4;
-  --surface: #1b1d19;
+  --text: #e6e8eb;
+  --surface: #16181b;
 }
 .card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }
 ```
@@ -398,14 +399,14 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 
 ## flat-design
 ```css before
-.button { background: linear-gradient(#4f9d6c, #2f6b45); box-shadow: 0 4px 8px #00000055; }
+.button { background: linear-gradient(#5b8fd6, #1f5fa8); box-shadow: 0 4px 8px #00000055; }
 .link-button { background: none; border: 0; }
 ```
 ```css after
-.button { background: #2f6b45; color: #ffffff; border: 0; }
-.button:hover { background: #24543a; }
-.link-button { background: none; border: 0; color: #2f6b45; text-decoration: underline; } /* still looks clickable */
-.card { border: 1px solid #dcd8cc; } /* a border instead of a shadow */
+.button { background: var(--accent); color: #ffffff; border: 0; }
+.button:hover { background: var(--accent-strong); }
+.link-button { background: none; border: 0; color: var(--accent); text-decoration: underline; } /* still looks clickable */
+.card { border: 1px solid var(--border); } /* a border instead of a shadow */
 ```
 
 ## neumorphism
@@ -448,9 +449,9 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 <p>Trusted by 10,000+ happy customers.</p>
 ```
 ```html after
-<h1>Bánh mì baked at 5 am, gone by noon</h1>
+<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
 <p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
-<!-- To ask the owner: closing time, address -->
+<!-- To ask the owner: what makes it special, closing time, address -->
 ```
 
 ## stock-photography

@@ -51,17 +51,18 @@ saveButton.onclick = () => save(editor.value);
 After:
 
 ```js
-let timer, edits = 0;
+let timer, edits = 0, savedEdits = 0;
 async function saveNow() {
-  clearTimeout(timer);
+  clearTimeout(timer); if (edits === savedEdits) return; // nothing new to save
   const current = edits;
   statusText.textContent = 'Saving...';
   try {
     await save(editor.value);
-    if (current === edits) statusText.textContent = 'Saved';
+    savedEdits = current;
+    if (current === edits) { statusText.textContent = 'Saved'; retryButton.hidden = true; }
   } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }
 }
-retryButton.onclick = () => { retryButton.hidden = true; saveNow(); };
+retryButton.onclick = saveNow;
 editor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 ```
