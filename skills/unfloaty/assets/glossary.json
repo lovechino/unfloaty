@@ -211,7 +211,8 @@
         "Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.",
         "Applying the cut while falling causes a sudden stop in mid-air.",
         "Reading the button state only on press events misses the release.",
-        "Reading `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut."
+        "Reading `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.",
+        "Clearing a \"jumping\" flag with a bare `if (onFloor)`: the character still counts as grounded on the takeoff frame, so the flag is wiped at once and the release never cuts the jump. Clear it only when grounded and not rising (`onFloor && body.velocity.y >= 0`)."
       ],
       "ask_when": [
         "'The jump is too high' can mean the user wants a lower fixed jump or short hops on tap: ask which."
