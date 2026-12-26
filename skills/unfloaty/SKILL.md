@@ -3,7 +3,7 @@ name: unfloaty
 description: "Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping (\"I pressed jump at the edge but fell\", \"every jump is the same height\", \"nhảy hụt mép oan\"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits (\"hits feel weak\", \"touching an enemy drains all my health\", \"đánh không có lực\"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Use when a user describes how a 2D platformer or action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing."
 license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
 metadata:
-  pack-version: "0.1.0"
+  pack-version: "0.1.1"
   glossary-version: "v0"
   domain: "game"
   source: "https://github.com/lovechino/unfloaty"

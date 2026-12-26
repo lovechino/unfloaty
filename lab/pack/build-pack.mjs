@@ -19,7 +19,7 @@ import { assertNodeVersion, isMainModule } from '../core/node-version.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 export const SCHEMA_VERSION = '1';
-export const PACK_VERSION = '0.1.0';
+export const PACK_VERSION = '0.1.1';
 
 /** Cấu hình từng domain. `ready` = có đủ file đầu vào. */
 export const DOMAINS = [
