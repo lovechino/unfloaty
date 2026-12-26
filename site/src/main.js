@@ -253,10 +253,11 @@ document.fonts.ready.then(() => {
   const mm = gsap.matchMedia();
   mm.add('(min-width: 900px) and (min-height: 640px)', () => {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.look-pin', start: 'top top', end: '+=2600', pin: true, scrub: 0.6 } });
-    const keysEl = $$('#say span');
+    const keysEl = $('#say span');
+    // as large as fits, so the sentence never runs off the screen
+    const grow = () => { const r = document.createRange(); r.selectNodeContents($('#say')); const w = Math.max(...[...r.getClientRects()].map(x => x.right)) - $('#say').getBoundingClientRect().left; return Math.min(1.32, $('#say').offsetWidth / w); };
     gsap.set(keysEl, { '--fill': '0%', '--k': '#2a1220' });
-    tl.from('#say', { y: () => innerHeight * 0.2, scale: 1.32, transformOrigin: '0 50%', duration: 1.1, ease: 'power2.inOut' }, 0.7)
-      .from('.say-en', { opacity: 0, y: 30, duration: 0.4 }, 1.6)
+    tl.from('#say', { y: () => innerHeight * 0.2, scale: grow, transformOrigin: '0 50%', duration: 1.1, ease: 'power2.inOut' }, 0.7)
       .to(keysEl, { '--fill': '100%', '--k': '#ffd139', duration: 0.35, stagger: 0.22 }, 0.1)
       .from('#term .score', { opacity: 0, duration: 0.2 }, 2.1)
       .from(SplitText.create('#term h3', { type: 'words,chars' }).chars, { y: -240, opacity: 0, scaleY: 1.6, transformOrigin: '50% 100%', stagger: 0.05, duration: 0.7, ease: 'land' }, 2.1)

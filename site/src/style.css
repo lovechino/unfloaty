@@ -1,9 +1,6 @@
 @import '@fontsource/dela-gothic-one/latin-400.css';
-@import '@fontsource/dela-gothic-one/vietnamese-400.css';
 @import '@fontsource/be-vietnam-pro/latin-400.css';
 @import '@fontsource/be-vietnam-pro/latin-600.css';
-@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
-@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 :root{
   /* desert noon: sky and rock lead, sun yellow is the only accent for actions */
@@ -89,7 +86,7 @@ output{font:500 var(--t1)/1 var(--mono);min-width:9ch}.note{margin-top:var(--s2)
 .term h3{display:block;font:400 var(--t5)/1 var(--disp);color:var(--rock-dark);letter-spacing:-.02em}.term p{margin-top:14px}.score{font:600 var(--t2)/1 var(--mono)}
 .code{align-self:center;background:var(--ink);color:var(--cream);border-radius:18px;padding:22px 24px;overflow-x:auto;font:500 var(--t1)/1.75 var(--mono)}.code span{display:inline-block;white-space:pre}.code span:first-child{color:#d9b3c4}
 .proof ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.proof li{flex:1 0 74px;min-height:52px;display:grid;place-items:center;border-radius:12px;background:#ffe58c;font-weight:600;font-size:var(--t1)}.proof .press{background:var(--rock);color:#fff}.proof .up{background:var(--sky)}.proof .ok{background:var(--teal);color:#fff}
-@media(min-width:900px){.look-grid{grid-template-columns:1.05fr 1fr}.look-title,.say,.say-en,.proof{grid-column:1/-1}.look-pin{min-height:100vh;display:grid;align-items:center;padding-block:112px 28px}.look-pin .wrap{width:100%}}
+@media(min-width:900px){.look-grid{grid-template-columns:1.05fr 1fr}.look-title,.say,.proof{grid-column:1/-1}.look-pin{min-height:100vh;display:grid;align-items:center;padding-block:112px 28px}.look-pin .wrap{width:100%}}
 
 .fixer{display:grid;grid-template-columns:1fr 1.15fr;gap:var(--s5);align-items:start}
 .complaints{display:grid;gap:10px}
