@@ -46,7 +46,7 @@ export function analyze({ rowsA, rowsB, cases, bootstrap = {} }) {
   return { boot, byPrompt, groups, verdict: verdict(boot, groups), a: side(rowsA, ra), b: side(rowsB, rb), better: examples(1), worse: examples(-1) };
 }
 
-export function formatReport({ variants: [va, vb], model, batchId, analysis: x, skipped = [] }) {
+export function formatReport({ variants: [va, vb], model, batchId, analysis: x, skipped = [], hidePrompts = false }) {
   const L = [];
   const v = x.verdict;
   const head = { win: `${vb} thắng ${va}`, flat: `${vb} không hơn ${va} có ý nghĩa`, not_yet: `${vb} chưa đạt điều kiện thắng`, no_data: 'không đủ dữ liệu' }[v.status];
@@ -75,7 +75,7 @@ export function formatReport({ variants: [va, vb], model, batchId, analysis: x, 
   for (const [title, list] of [[`## Case ${vb} tốt hơn`, x.better], [`## Case ${vb} tệ hơn`, x.worse]]) {
     L.push(title, '');
     if (!list.length) L.push('Không có.', '');
-    for (const e of list) L.push(`- **${e.key}**: ${pct(e.a)}% → ${pct(e.b)}%. Yêu cầu: "${clip(e.prompt)}". Hành vi fail ở ${va}: ${e.failsA.join(', ') || 'không'}; ở ${vb}: ${e.failsB.join(', ') || 'không'}.`);
+    for (const e of list) L.push(`- **${e.key}**: ${pct(e.a)}% → ${pct(e.b)}%. ${hidePrompts ? '' : `Yêu cầu: "${clip(e.prompt)}". `}Hành vi fail ở ${va}: ${e.failsA.join(', ') || 'không'}; ở ${vb}: ${e.failsB.join(', ') || 'không'}.`);
     L.push('');
   }
   if (skipped.length) L.push('## Case không chạy', '', ...skipped.map(s => `- ${s.id}${s.version ? ` v${s.version}` : ''}: ${s.reason}`), '');

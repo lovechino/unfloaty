@@ -29,6 +29,8 @@ npm run eval -- --a A --b D --split dev --provider openrouter --resume openroute
 - **Model mặc định:** hai vòng dev ngày 2026-12-24 (36 case × 2 biến thể × 3 lần = 216 request) tốn thật $0,55 và $0,65. Giá niêm yết gấp đôi trong khoảng 01:00–15:00 UTC, nên trần `--max-usd` có thể chặn vào giờ đó. Một số model khác trả 403 "not available in your region" tuỳ nơi gọi.
 - **Chi phí:** lấy từ `usage.cost`; trần `--max-usd` tính theo giá công khai của model trước khi gửi.
 
+**Lần đánh giá cuối:** `--final-test` mở test set (thay cho `--split`), chỉ khi người duyệt cho phép và chỉ một lần: đã có batch trên test set thì runner từ chối, trừ `--resume` đúng batch đó. Báo cáo không in nội dung yêu cầu.
+
 Tuỳ chọn: `--attempts` (mặc định 3), `--max-usd` (mặc định 50: chặn trước khi gửi nếu cận trên ước tính vượt), `--out <file>` (ghi báo cáo), `--db <file>` (DB khác `$COYOTE_LAB_DATA/db/lab.sqlite`), `--dir <thư mục dataset>`.
 
 ## Có gì
@@ -36,7 +38,7 @@ Tuỳ chọn: `--attempts` (mặc định 3), `--max-usd` (mặc định 50: ch�
 | File | Việc |
 |---|---|
 | `prompts.mjs` | khung prompt chung; hợp đồng đọc nguyên văn từ `lab/harness/game-contract.md`; biến thể T, A, C, D; system có `cache_control` TTL 1 giờ; `effort: medium`, `max_tokens: 32000`, không gửi nhiệt độ |
-| `dataset.mjs` | nạp phiên bản `accepted` mới nhất của mỗi case; bỏ case `clarify` (cần judge); từ chối test set |
+| `dataset.mjs` | nạp phiên bản `accepted` mới nhất của mỗi case; bỏ case `clarify` (cần judge); từ chối test set, trừ `--final-test` |
 | `batch.mjs` | client Message Batches bằng HTTP thuần (lab không dependency), `anthropic-version: 2026-10-21` |
 | `openrouter.mjs` | client OpenRouter (chat completions, stream), cùng giao diện với `batch.mjs`; thử lại khi bị giới hạn tốc độ |
 | `extract.mjs` | kiểm `stop_reason` trước; lấy khối ```html đầu tiên; tách refusal / không có khối / bị cắt / lỗi API |

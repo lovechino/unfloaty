@@ -13,6 +13,7 @@ import { createHarnessGrader, summarize } from '../lab/eval/grade.mjs';
 import { perCaseRates, pairedBootstrap, byGroup, verdict } from '../lab/eval/stats.mjs';
 import { runAB, loadRunResults } from '../lab/eval/run.mjs';
 import { analyze, formatReport } from '../lab/eval/report.mjs';
+import { main as evalMain, assertFinalTestOnce } from '../lab/eval/cli.mjs';
 import { costFromUsage } from '../lab/eval/cost.mjs';
 
 const MODEL = 'claude-sonnet-5-5';
@@ -63,6 +64,26 @@ test('loadEvalCases: lấy phiên bản accepted mới nhất, bỏ clarify và 
   assert.equal(cases[0].starterHtml, '<html>starter alpha-jump</html>');
   assert.deepEqual(skipped.map(s => s.id), ['delta-old', 'gamma-feel']);
   assert.throws(() => loadEvalCases(join(root, 'dataset', 'test')), /test set khoá/);
+});
+
+test('final-test: mở test set tường minh, không trộn với cờ khác, chỉ một lần', async () => {
+  const lab = mkdtempSync(join(tmpdir(), 'final-'));
+  mkdirSync(join(lab, 'dataset', 'test'), { recursive: true });
+  assert.throws(() => loadEvalCases(join(lab, 'dataset', 'test')), /test set khoá/);
+  assert.deepEqual(loadEvalCases(join(lab, 'dataset', 'test'), { finalTest: true }).cases, []);
+  for (const extra of [['--split', 'dev'], ['--dir', lab], ['--include-pending'], ['--dry-run', 'x.jsonl'], ['--db', 'x.sqlite']])
+    await assert.rejects(evalMain(['--a', 'A', '--b', 'D', '--final-test', ...extra], { COYOTE_LAB_DATA: lab }), /--final-test không dùng chung/);
+  const db = openDb(join(lab, 't.sqlite'));
+  db.prepare("INSERT INTO prompts (id, version, body) VALUES ('p', 'x', 'x')").run();
+  const add = (split, batch) => db.prepare("INSERT INTO runs (prompt_id, prompt_version, dataset_version, split, model, with_pack, params, batch_id) VALUES ('p', 'x', 'x', ?, 'm', 0, '{}', ?)").run(split, batch);
+  add('dev', 'b0');
+  add('test', null); // bị chặn trước khi gửi: chưa dùng test set
+  assertFinalTestOnce(db);
+  add('test', 'b1');
+  assert.throws(() => assertFinalTestOnce(db), /không chạy lại/);
+  assert.throws(() => assertFinalTestOnce(db, 'b2'), /không chạy lại/);
+  assertFinalTestOnce(db, 'b1');
+  db.close();
 });
 
 test('prompt: hợp đồng lấy nguyên văn từ game-contract.md; system có cache 1h; effort medium; không có temperature; model không thấy spec', async () => {
@@ -217,6 +238,8 @@ test('runAB: một batch cho cả hai biến thể × case × lần thử; lưu 
   assert.match(text, /Hành vi fail ở A: B2/);
   assert.match(text, /gamma-feel/);
   assert.ok(!text.includes('giữ nguyên'), 'báo cáo không in output thô');
+  assert.match(text, /Yêu cầu: "/);
+  assert.doesNotMatch(formatReport({ variants: ['A', 'T'], model: MODEL, batchId, analysis, skipped, hidePrompts: true }), /Yêu cầu/);
   db.close();
 });
 
