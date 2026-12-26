@@ -56,15 +56,15 @@ As a Claude Code plugin with both skills:
 ```
 
 <details>
-<summary>With the installer in this repository (update, uninstall, MCP server)</summary>
+<summary>With npm (update, uninstall, MCP server)</summary>
 
-From a clone, with Node 24.2 or newer:
+In your project, with Node 24.2 or newer:
 
 ```
-node unfloaty/packages/unfloaty/bin/unfloaty.mjs init --dir your-project
+npx unfloaty init
 ```
 
-`update` and `uninstall` work the same way, and it never overwrites your own files. The npm version (`npx unfloaty init`) is not published yet. Options: [packages/unfloaty/README.md](packages/unfloaty/README.md).
+`update` and `uninstall` work the same way, and it never overwrites your own files. Options: [packages/unfloaty/README.md](packages/unfloaty/README.md).
 </details>
 
 <details>
@@ -144,7 +144,7 @@ Full index with Vietnamese phrasing: [skills/uxvocab/references/INDEX.md](skills
 
 ## Does it actually help?
 
-Not measured yet, for either skill, and we won't claim it does until it is.
+For the game skill, maybe. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer, so treat it as early evidence, not proof. The UI skill hasn't been measured yet.
 
 For the game skill, the lab in this repository runs each request two ways, with and without the vocabulary, plays the resulting game in a headless browser with scripted input, and checks behaviour frame by frame (for example: run off a ledge, press jump 3 frames later, did the character jump?). Each test must fail on a deliberately broken version before we trust it. What tests can't check will go to an LLM judge, used only once it agrees with human scores. Tests for the UI skill are planned; its values and checklist are v0 and open to correction. Status: [CONTRIBUTING.md](CONTRIBUTING.md#status).
 
