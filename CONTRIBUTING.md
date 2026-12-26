@@ -8,10 +8,10 @@ Work on a branch, open a pull request, never commit private data, and don't edit
 
 - [x] M0: repo skeleton, SQLite schema, tests, CI (secret scan, private-data guard)
 - [x] M1: 48 candidates in `data/glossary/glossary_v0.json`; the reviewer picked 12 terms for the experiment (`data/glossary/selection_v0.json`)
-- [~] M2: behaviour-test harness and case format are in place; the dataset is being built in the private repo
-- [ ] M3–M5: eval runner, judge calibration, improvement loop (the runner is in place in `lab/eval/`, not yet run)
-- [~] M6: MCP server in `packages/unfloaty/`, not yet published or tried in real clients
-- [~] M7: both skills are generated (`npm run build:pack`) and installable with the skills CLI, `gh skill`, as a Claude Code plugin or with `unfloaty init`; the npm package is ready but not published, and the UI term selection still needs review
+- [~] M2: behaviour-test harness and case format are in place; 36 development cases and a locked 20-case final set are in the private repo; human review is still open
+- [~] M3–M5: the eval runner in `lab/eval/` has been run, including one final test (see the README); judge calibration is not started
+- [~] M6: MCP server in `packages/unfloaty/`, published in the npm package, not yet tried in real clients
+- [~] M7: both skills are generated (`npm run build:pack`) and installable with the skills CLI, `gh skill`, as a Claude Code plugin or with `unfloaty init`; `unfloaty@0.1.0` is on npm; the UI term selection still needs review
 
 ## Running
 
