@@ -13,7 +13,7 @@ function seo() {
       const faq = [...html.matchAll(/<details[^>]*><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)];
       const data = { '@context': 'https://schema.org', '@graph': [
         { '@type': 'WebSite', '@id': URL + '#site', url: URL, name: 'unfloaty', inLanguage: 'en' },
-        { '@type': 'SoftwareApplication', '@id': URL + '#app', name: 'unfloaty', url: URL, description, image: URL + 'og.png', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', softwareVersion: '0.1.0', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: 'lovechino', url: 'https://github.com/lovechino' }, downloadUrl: 'https://www.npmjs.com/package/unfloaty', license: REPO + '/blob/main/LICENSE', sameAs: [REPO, 'https://www.npmjs.com/package/unfloaty'] },
+        { '@type': 'SoftwareApplication', '@id': URL + '#app', name: 'unfloaty', url: URL, description, image: URL + 'og.png', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', softwareVersion: '0.1.1', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: 'lovechino', url: 'https://github.com/lovechino' }, downloadUrl: 'https://www.npmjs.com/package/unfloaty', license: REPO + '/blob/main/LICENSE', sameAs: [REPO, 'https://www.npmjs.com/package/unfloaty'] },
         { '@type': 'FAQPage', '@id': URL + '#faq', mainEntity: faq.map(([, q, a]) => ({ '@type': 'Question', name: text(q), acceptedAnswer: { '@type': 'Answer', text: text(a) } })) },
       ] };
       const fonts = Object.keys(ctx.bundle ?? {}).filter(f => /(dela-gothic-one-latin-400|be-vietnam-pro-latin-400).*woff2$/.test(f));

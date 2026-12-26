@@ -11,7 +11,7 @@ Work on a branch, open a pull request, never commit private data, and don't edit
 - [~] M2: behaviour-test harness and case format are in place; 36 development cases and a locked 20-case final set are in the private repo; human review is still open
 - [~] M3–M5: the eval runner in `lab/eval/` has been run, including one final test (see the README); judge calibration is not started
 - [~] M6: MCP server in `packages/unfloaty/`, published in the npm package, not yet tried in real clients
-- [~] M7: both skills are generated (`npm run build:pack`) and installable with the skills CLI, `gh skill`, as a Claude Code plugin or with `unfloaty init`; `unfloaty@0.1.0` is on npm; the UI term selection still needs review
+- [~] M7: both skills are generated (`npm run build:pack`) and installable with the skills CLI, `gh skill`, as a Claude Code plugin or with `unfloaty init`; the `unfloaty` package is on npm; the UI term selection still needs review
 
 ## Running
 

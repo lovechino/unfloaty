@@ -3,7 +3,7 @@
 // File này được chép nguyên vào skills/<skill>/scripts/lookup.mjs; nó đọc ../assets/glossary.json.
 // Dùng:  node scripts/lookup.mjs "<câu của người dùng>" [--top=3] [--json]
 //        node scripts/lookup.mjs --id=coyote-time
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -78,7 +78,9 @@ export function lookup(glossary, query, top = 3) {
   return out.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, top);
 }
 
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+// So đường dẫn thật: nhiều trình cài đặt chỉ tạo link tới thư mục skill, khi đó argv[1] là đường dẫn link.
+const real = p => { try { return realpathSync(p); } catch { return null; } };
+const isMain = !!process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url));
 if (isMain) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const glossary = JSON.parse(readFileSync(join(root, 'assets', 'glossary.json'), 'utf8'));

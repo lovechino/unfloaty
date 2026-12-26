@@ -2,7 +2,11 @@
 // Các câu dưới đây tự viết cho test, không lấy từ dataset.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmdirSync, symlinkSync, unlinkSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { lookup } from '../lab/pack/lookup.mjs';
 import { toPackGlossary, DOMAINS } from '../lab/pack/build-pack.mjs';
 
@@ -38,4 +42,26 @@ test('lookup_cues: mọi mục đã duyệt có tổ hợp ý; tham chiếu sai 
   const build = cues => toPackGlossary(DOMAINS[0], read('data/glossary/glossary_v0.json'), read('data/glossary/selection_v0.json'), null, null, cues);
   assert.throws(() => build({ concepts: {}, rules: { 'khong-co': [] } }), /không accepted/);
   assert.throws(() => build({ concepts: {}, rules: { hitstop: [['x']] } }), /chưa khai báo/);
+});
+
+// skills CLI cài bản thật vào .agents/skills rồi tạo link từ .claude/skills. Trước đây lookup chạy qua link thì
+// im lặng thoát mã 0, nên agent tưởng không có kết quả.
+for (const skill of ['unfloaty', 'uxvocab']) {
+  test(`lookup của ${skill} chạy qua thư mục link cho kết quả như chạy trực tiếp`, () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lookup-link-'));
+    const real = fileURLToPath(new URL(`../skills/${skill}`, import.meta.url)), link = join(dir, skill);
+    symlinkSync(real, link, 'junction'); // junction: Windows không cần quyền admin; hệ khác bỏ qua tham số này
+    try {
+      const run = (root, ...args) => { const r = spawnSync(process.execPath, [join(root, 'scripts', 'lookup.mjs'), ...args], { encoding: 'utf8' }); return { code: r.status, out: r.stdout, err: r.stderr }; };
+      const query = skill === 'unfloaty' ? 'hits feel weak' : 'the layout feels cramped';
+      for (const args of [[query], [query, '--json'], ['--id=khong-co'], []]) assert.deepEqual(run(link, ...args), run(real, ...args), args.join(' '));
+      assert.match(run(link, query).out, skill === 'unfloaty' ? /hitstop/ : /whitespace/);
+    } finally { unlinkSync(link); rmdirSync(dir); } // chỉ gỡ link, không đụng thư mục skill thật
+  });
+}
+
+test('import lookup.mjs thì không chạy CLI, kể cả khi argv[1] không phải file có thật', () => {
+  const url = new URL('../lab/pack/lookup.mjs', import.meta.url).href;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(url)}); console.log('ok')`, 'khong-phai-file'], { encoding: 'utf8' });
+  assert.deepEqual([r.status, r.stdout.trim(), r.stderr], [0, 'ok', '']);
 });
