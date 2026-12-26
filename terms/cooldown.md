@@ -1,0 +1,60 @@
+# Cooldown
+
+id: `cooldown` · category: combat
+
+## Definition
+
+The minimum time a player must wait after using an ability before it can be used again.
+
+## Definition (vi)
+
+Thời gian tối thiểu phải chờ sau khi dùng một kỹ năng trước khi dùng lại được.
+
+## What users say
+
+Tiếng Việt:
+
+- "spam kỹ năng liên tục được"
+- "dash hoài không giới hạn"
+
+English:
+
+- "I can spam the ability"
+- "dash has no limit"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Store the time when the ability becomes available again, and refuse to use it before then.
+2. Show the remaining time in the interface (an icon that fills or a number).
+3. Count the time in game time so pausing does not end cooldowns.
+4. Start with the ability ready and begin the wait when it is used, so the first use is not delayed unless the user asks for it.
+
+## Common pitfalls
+
+- Starting the cooldown when the button is pressed even if the ability failed to fire.
+- Using real-time clocks so cooldowns expire while the game is paused.
+- No visual feedback, so players think the input was ignored.
+
+## When to ask the user
+
+- Ask whether the limit should be a time wait (cooldown) or a resource such as stamina or mana.
+
+## Related terms
+
+- `animation-priority` (https://lovechino.github.io/unfloaty/terms/animation-priority.md)
+
+## Reference games
+
+- Dead Cells
+- World of Warcraft
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- cooldown: https://en.wiktionary.org/w/index.php?title=cooldown&oldid=92517940 (CC BY-SA 4.0)
+- Cookie Run: Kingdom: https://vi.wikipedia.org/wiki/Cookie_Run%3A_Kingdom (CC BY-SA 4.0)
+
+---
+From unfloaty (https://lovechino.github.io/unfloaty/), skill `unfloaty`. Text: CC BY-SA 4.0. All terms: https://lovechino.github.io/unfloaty/llms.txt

@@ -6,6 +6,8 @@
 <title>unfloaty: game feel and UI/UX skills for coding agents</title>
 <meta name="description" content="Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free, open source, English and Vietnamese.">
 <link rel="canonical" href="https://lovechino.github.io/unfloaty/">
+<link rel="alternate" type="text/markdown" href="https://lovechino.github.io/unfloaty/index.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="https://lovechino.github.io/unfloaty/llms.txt" title="llms.txt">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="unfloaty">
@@ -23,8 +25,8 @@
 <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('wait','first');setTimeout(()=>d.classList.remove('wait'),2500)}</script>
-  <script type="module" crossorigin src="./assets/index-Gj_ivq6Z.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B3K59TyN.css">
+  <script type="module" crossorigin src="./assets/index-CPMRvVBR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CMl5jbse.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lovechino.github.io/unfloaty/#site","url":"https://lovechino.github.io/unfloaty/","name":"unfloaty","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://lovechino.github.io/unfloaty/#app","name":"unfloaty","url":"https://lovechino.github.io/unfloaty/","description":"Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free, open source, English and Vietnamese.","image":"https://lovechino.github.io/unfloaty/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"lovechino","url":"https://github.com/lovechino"},"downloadUrl":"https://www.npmjs.com/package/unfloaty","license":"https://github.com/lovechino/unfloaty/blob/main/LICENSE","sameAs":["https://github.com/lovechino/unfloaty","https://www.npmjs.com/package/unfloaty"]},{"@type":"FAQPage","@id":"https://lovechino.github.io/unfloaty/#faq","mainEntity":[{"@type":"Question","name":"Can’t the model just figure out what I mean?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Measuring how often is the point of the test above."}},{"@type":"Question","name":"Does it only work with Phaser?","acceptedAnswer":{"@type":"Answer","text":"No. The terms work in any engine. Our tests use Phaser because they need a real game to play."}},{"@type":"Question","name":"Does it send anything over the network?","acceptedAnswer":{"@type":"Answer","text":"No. Each skill is text files and one small script that makes no network calls."}},{"@type":"Question","name":"Where do the definitions come from?","acceptedAnswer":{"@type":"Answer","text":"Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0."}}]}]}</script>
   <link rel="preload" as="font" type="font/woff2" href="./assets/be-vietnam-pro-latin-400-normal-CUeZSnpy.woff2" crossorigin="">
   <link rel="preload" as="font" type="font/woff2" href="./assets/dela-gothic-one-latin-400-normal-DnLczPp0.woff2" crossorigin="">
@@ -219,6 +221,11 @@
       <p id="inst-note"></p>
     </div>
   </div>
+  <div class="wrap handoff" id="agents">
+    <div><h3>Or let your agent do it</h3><p>Paste this into Claude Code, Codex, Cursor or any other coding agent. It asks which skill you want, then installs it.</p>
+      <div class="hand-links"><button class="btn small" id="copy-md">Copy page as Markdown</button><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Flovechino.github.io%2Funfloaty%2Findex.md%20and%20use%20its%20glossary%20to%20help%20me%20name%20what%20feels%20wrong%20in%20my%20game%20or%20interface.%20Ask%20me%20to%20describe%20it%20in%20my%20own%20words." rel="noopener">Try it in Claude</a><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Flovechino.github.io%2Funfloaty%2Findex.md%20and%20use%20its%20glossary%20to%20help%20me%20name%20what%20feels%20wrong%20in%20my%20game%20or%20interface.%20Ask%20me%20to%20describe%20it%20in%20my%20own%20words." rel="noopener">Try it in ChatGPT</a><a href="cursor://anysphere.cursor-deeplink/mcp/install?name=unfloaty&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInVuZmxvYXR5IiwibWNwIl19">Add MCP server to Cursor</a></div></div>
+    <div class="hand-box"><p id="agent-prompt">Read https://lovechino.github.io/unfloaty/index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (web and app interfaces), unfloaty (2D game feel) or both. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.</p><button class="btn" id="copy-prompt">Copy prompt</button></div>
+  </div>
 </section>
 
 <section class="band yellow">
@@ -236,7 +243,7 @@
 
 <footer class="foot">
   <canvas id="night" role="img" aria-label="Night in the desert. A coyote howls at the moon."></canvas>
-  <div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a><a href="https://github.com/lovechino/unfloaty/blob/main/CONTRIBUTING.md">Contribute</a></nav></div>
+  <div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a><a href="https://github.com/lovechino/unfloaty/blob/main/CONTRIBUTING.md">Contribute</a><a href="./index.md">Markdown</a><a href="./llms.txt">llms.txt</a><a href="./terms.json">Glossary JSON</a></nav></div>
   <p class="big" id="big" aria-hidden="true">unfloaty</p>
 </footer>
 </body>

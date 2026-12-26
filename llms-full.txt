@@ -1,0 +1,3620 @@
+# unfloaty
+
+> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain English or Vietnamese; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
+
+- **uxvocab**: web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
+- **unfloaty**: 2D platformer and action game feel. 12 terms. "the jump misses at the edge" is coyote time.
+
+No API key, no model calls, no network calls from the skills.
+
+## Use it now, without installing
+
+1. Match the user's words against `says_en`, `says_vi`, `name` and `aliases` in https://lovechino.github.io/unfloaty/terms.json
+2. Open that term's `url` for steps, starting values, pitfalls and when to ask.
+3. If the words are broad ("make it feel better", "make it modern") or two terms fit equally well, ask the user which they mean and offer the candidates. Don't guess.
+
+## Install
+
+Run inside the user's project. Replace `uxvocab` with `unfloaty` for the game skill.
+
+| Agent | Command |
+|---|---|
+| Most coding agents | `npx skills add lovechino/unfloaty --skill uxvocab` |
+| Claude Code plugin, both skills (the user types these) | `/plugin marketplace add lovechino/unfloaty` then `/plugin install unfloaty@unfloaty` |
+| GitHub CLI (preview). Agent names: codex, cursor, gemini-cli, opencode, claude-code | `gh skill install lovechino/unfloaty uxvocab --agent codex` |
+| npm, Node 24.2 or newer. Preview the changes first with `--dry-run` | `npx unfloaty init --skill uxvocab` |
+
+Remove an npm install with `npx unfloaty uninstall`.
+
+## MCP server (optional)
+
+Runs locally over stdio with Node 24.2 or newer. No key.
+
+- Claude Code, Cursor and Codex, with the skills: `npx unfloaty init --with-mcp`
+- Claude Code, server only: `claude mcp add unfloaty -- npx -y unfloaty mcp`
+- Any other client: command `npx`, arguments `-y unfloaty mcp`
+
+Tools: `suggest_terms` (user's words to terms, or a question to ask), `lookup_term`, `list_terms`, `about`, `list_available_actions`.
+
+## Does it help?
+
+Early signs, no proof. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. The interface skill hasn't been measured yet.
+
+## Links
+
+- Source: https://github.com/lovechino/unfloaty
+- npm: https://www.npmjs.com/package/unfloaty
+- Code: Apache-2.0. Vocabulary: CC BY-SA 4.0, with sources in every term file.
+
+## Terms for interfaces (uxvocab)
+
+- [Autosave](https://lovechino.github.io/unfloaty/terms/autosave.md): Saves work in progress regularly or after each change, so nothing is lost if the browser closes or the network drops.
+- [Contrast ratio](https://lovechino.github.io/unfloaty/terms/color-contrast.md): The luminance ratio between text or icons and the background behind them; a low ratio makes text hard to read.
+- [Color scheme](https://lovechino.github.io/unfloaty/terms/color-scheme.md): A deliberately chosen set of colours for the whole interface: neutrals for background and text, usually one accent, and variations of these.
+- [Debounce](https://lovechino.github.io/unfloaty/terms/debounce.md): Collapses a burst of events (typing, resizing, repeated clicks) into one action that runs only after the burst has paused for a short time.
+- [Design system](https://lovechino.github.io/unfloaty/terms/design-system.md): Shared rules and components (colour, type, spacing, corners, buttons, fields) that keep every screen consistent.
+- [Design token](https://lovechino.github.io/unfloaty/terms/design-token.md): A name for a design value (accent colour, heading size, medium gap) that code uses instead of the raw number, so one edit changes it everywhere.
+- [Filler text](https://lovechino.github.io/unfloaty/terms/filler-text.md): Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.
+- [Flat design](https://lovechino.github.io/unfloaty/terms/flat-design.md): An interface style without shadows, gradients or fake depth, using flat colour areas, simple shapes and clear type.
+- [Focus indicator](https://lovechino.github.io/unfloaty/terms/focus-indicator.md): A visible mark (outline, background change) showing which element will receive key presses.
+- [Glassmorphism](https://lovechino.github.io/unfloaty/terms/glassmorphism.md): A frosted-glass style: a translucent panel that blurs what is behind it, with a thin light border.
+- [Grid system](https://lovechino.github.io/unfloaty/terms/grid-system.md): A set of columns and gaps that every block lines up with, so edges align and spacing repeats predictably.
+- [Layout shift](https://lovechino.github.io/unfloaty/terms/layout-shift.md): Content already on screen jumps to another position because something (image, ad, font) loaded late.
+- [Line height](https://lovechino.github.io/unfloaty/terms/leading.md): The vertical distance between lines of text; too tight and the eye slips to the wrong line, too loose and the paragraph falls apart.
+- [Letter spacing](https://lovechino.github.io/unfloaty/terms/letter-spacing.md): Uniform space between the characters of a piece of text, as opposed to kerning, which adjusts individual pairs.
+- [Line length](https://lovechino.github.io/unfloaty/terms/line-length.md): The number of characters per line in a block of text; very long lines make the next line hard to find, very short ones break the rhythm.
+- [Modal dialog](https://lovechino.github.io/unfloaty/terms/modal-dialog.md): A window above the page that blocks everything behind it until the user finishes or closes it; keyboard focus stays inside and returns where it was on close.
+- [Neumorphism](https://lovechino.github.io/unfloaty/terms/neumorphism.md): A style where controls look raised from or pressed into a background of the same colour, using a pair of soft light and dark shadows.
+- [Optimistic UI](https://lovechino.github.io/unfloaty/terms/optimistic-ui.md): Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.
+- [Reduced motion](https://lovechino.github.io/unfloaty/terms/reduced-motion.md): Respects the operating system's reduce-motion setting by removing or softening sliding, zooming, shaking and parallax effects.
+- [Responsive design](https://lovechino.github.io/unfloaty/terms/responsive-design.md): A layout that resizes and rearranges itself for the available width, using flexible grids and media or container queries.
+- [Skeleton screen](https://lovechino.github.io/unfloaty/terms/skeleton-screen.md): Pale placeholder shapes that match the layout of content still loading, so the page structure is visible at once.
+- [Stock photography](https://lovechino.github.io/unfloaty/terms/stock-photography.md): Generic library images used instead of pictures of the actual product, people or place.
+- [International Typographic Style](https://lovechino.github.io/unfloaty/terms/swiss-style.md): A graphic style built on a strict grid, sans-serif type, left-aligned text and generous space, with little decoration.
+- [Tint and shade](https://lovechino.github.io/unfloaty/terms/tint-shade.md): Variations of one colour mixed with white (tint), black (shade) or grey (tone), used for backgrounds, borders and states instead of new colours.
+- [Toast notification](https://lovechino.github.io/unfloaty/terms/toast.md): A small temporary message at the edge of the screen that reports a result without blocking the user, then disappears by itself.
+- [Tooltip](https://lovechino.github.io/unfloaty/terms/tooltip.md): A small text label that explains an element, shown on hover or keyboard focus and hidden when the pointer or focus leaves.
+- [Touch target size](https://lovechino.github.io/unfloaty/terms/touch-target-size.md): The size of the area that responds to a tap or click, which can be larger than the visible icon, plus enough distance from its neighbours.
+- [Type scale](https://lovechino.github.io/unfloaty/terms/type-scale.md): A fixed set of text sizes for the whole interface, each step related to the next by a similar ratio; every heading, paragraph and caption uses one of them.
+- [Typographic alignment](https://lovechino.github.io/unfloaty/terms/typographic-alignment.md): Which edge the lines of text line up on: left, centre, right or both. Multi-line text is easiest to read aligned to the start of the line.
+- [Undo](https://lovechino.github.io/unfloaty/terms/undo.md): Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.
+- [White space](https://lovechino.github.io/unfloaty/terms/whitespace.md): Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.
+- [Widows and orphans](https://lovechino.github.io/unfloaty/terms/widows-orphans.md): A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.
+
+## Terms for 2D games (unfloaty)
+
+- [Animation priority](https://lovechino.github.io/unfloaty/terms/animation-priority.md): An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.
+- [Cooldown](https://lovechino.github.io/unfloaty/terms/cooldown.md): The minimum time a player must wait after using an ability before it can be used again.
+- [Coyote time](https://lovechino.github.io/unfloaty/terms/coyote-time.md): A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.
+- [Delta time](https://lovechino.github.io/unfloaty/terms/delta-time.md): The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.
+- [Hitbox](https://lovechino.github.io/unfloaty/terms/hitbox.md): The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.
+- [Hitstop](https://lovechino.github.io/unfloaty/terms/hitstop.md): When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.
+- [Jump buffer](https://lovechino.github.io/unfloaty/terms/jump-buffer.md): Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.
+- [Knockback](https://lovechino.github.io/unfloaty/terms/knockback.md): The character is pushed back by the force of a hit, usually losing control briefly while being pushed.
+- [Ledge grab](https://lovechino.github.io/unfloaty/terms/ledge-grab.md): When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.
+- [Mercy invincibility](https://lovechino.github.io/unfloaty/terms/mercy-invincibility.md): After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.
+- [Variable jump height](https://lovechino.github.io/unfloaty/terms/variable-jump-height.md): Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.
+- [Wall jump](https://lovechino.github.io/unfloaty/terms/wall-jump.md): Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.
+
+---
+
+# When to ask instead of guessing
+
+Ask a short clarifying question when the request is too broad to map to one term, or when two terms fit equally well. Offer the candidate terms as options in plain words, and keep the user's own wording.
+
+## "modern" (umbrella term)
+
+'Modern' points at several opposite styles; a wrong guess gives exactly the template look the user wants to avoid.
+
+'Hiện đại' trỏ tới nhiều phong cách trái ngược nhau; đoán sai sẽ ra đúng giao diện mẫu mà người dùng muốn tránh.
+
+Ask:
+
+- Which kind of modern: clear type and grid with little decoration, flat with simple colour areas, or some frosted-glass layers? Is there a site you like?
+- Hiện đại theo kiểu nào: chữ và lưới rõ ràng ít trang trí, phẳng với mảng màu đơn giản, hay có lớp kính mờ? Có trang nào bạn thấy đúng ý không?
+
+If the user has no preference, start with: `type-scale`, `grid-system`.
+
+Typical phrasing:
+
+- "làm cho hiện đại hơn"
+- "trông cũ quá"
+- "hien dai len"
+- "nhìn cho trendy"
+- "make it look modern"
+- "it looks dated"
+- "make it sleek"
+
+## "clean" (umbrella term)
+
+Clutter can come from too many text sizes, too many colours, too little space or misalignment, and each has a different fix.
+
+Rối có thể do quá nhiều cỡ chữ, quá nhiều màu, thiếu khoảng trống hoặc lệch hàng; mỗi nguyên nhân sửa khác nhau.
+
+Ask:
+
+- What feels most cluttered: text in many sizes, many colours, blocks too close together, or things not lining up?
+- Chỗ nào làm bạn thấy rối nhất: chữ nhiều cỡ, nhiều màu, các khối sát nhau hay lệch hàng?
+
+If the user has no preference, start with: `type-scale`, `grid-system`.
+
+Typical phrasing:
+
+- "làm cho gọn gàng sạch sẽ"
+- "rối quá"
+- "thoáng hơn"
+- "nhin roi mat"
+- "nhìn rối mắt"
+- "make it cleaner"
+- "it's cluttered"
+- "less busy"
+
+## "premium" (umbrella term)
+
+A premium look depends mostly on real images, restraint and typography, not on dark backgrounds and gold.
+
+'Sang' phụ thuộc thương hiệu và người xem; thường là do kiềm chế (ít màu, chữ tinh chỉnh, ảnh thật) hơn là thêm hiệu ứng.
+
+Ask:
+
+- Do you have real photos of the product or place? Does the brand already have colours and a font?
+- Bạn có ảnh thật của sản phẩm hoặc nơi chốn không? Thương hiệu đã có màu và font riêng chưa?
+
+If the user has no preference, start with: `letter-spacing`, `line-length`, `widows-orphans`.
+
+Typical phrasing:
+
+- "làm cho sang hơn"
+- "trông rẻ tiền quá"
+- "xịn xò lên"
+- "cao cap hon"
+- "make it look premium"
+- "it looks cheap"
+- "more high-end"
+
+## "professional" (umbrella term)
+
+It usually means consistent and trustworthy, which depends on real content as much as on style.
+
+Thường do thiếu nhất quán hoặc nội dung giả; ít khi do phong cách.
+
+Ask:
+
+- Do you have real content (figures, reviews, photos) to replace the placeholders?
+- Có nội dung thật (số liệu, đánh giá, ảnh) để thay phần đang giữ chỗ không?
+
+If the user has no preference, start with: `design-system`, `filler-text`.
+
+Typical phrasing:
+
+- "làm cho chuyên nghiệp hơn"
+- "nhìn nghiệp dư quá"
+- "trông không đáng tin"
+- "chuyen nghiep hon"
+- "make it look professional"
+- "it looks amateur"
+- "make it trustworthy"
+
+## "less ai looking" (umbrella term)
+
+The generic look has several separate causes, listed in slop-signs.md.
+
+Không nói điều gì cụ thể sai; cần chỉ ra dấu hiệu nào người dùng thấy (xem slop_signs_v0.json).
+
+Ask:
+
+- What looks most AI-made to you: the colours, the type, the row of identical cards, or the text and images?
+- Điều gì làm bạn thấy nó giống AI nhất: màu, chữ, bố cục ba thẻ giống nhau, hay nội dung và hình ảnh?
+
+If the user has no preference, start with: `filler-text`.
+
+Typical phrasing:
+
+- "nhìn là biết AI làm"
+- "bớt giống AI đi"
+- "trông như mẫu có sẵn"
+- "dep hon di"
+- "it looks AI-generated"
+- "make it look less generic"
+- "make it prettier"
+
+## Visual hierarchy (umbrella term)
+
+The order in which size, colour, contrast and position lead the eye. Saying a page is confusing may mean hierarchy, spacing or grouping.
+
+Cách sắp xếp kích thước, màu, độ tương phản và vị trí để mắt người xem đi theo đúng thứ tự quan trọng: thứ chính nổi nhất, thứ phụ lùi lại.
+
+Ask:
+
+- What should people notice first on this screen, and what second?
+
+Typical phrasing:
+
+- "giao diện rối mắt, không biết nhìn vào đâu"
+- "cái gì cũng to như nhau"
+- "nút chính không nổi bật"
+- "nhin vao roi mat"
+- "the page is cluttered and confusing"
+- "nothing stands out"
+
+## Dark pattern (umbrella term)
+
+A design that tricks people or makes a choice hard on purpose (hidden cost, difficult cancellation). Recognise it and warn the user; do not build it.
+
+Thiết kế giao diện cố ý đánh lừa hoặc gây khó để người dùng làm điều họ không định làm (đăng ký gói trả phí, khó huỷ, chia sẻ thêm dữ liệu).
+
+Ask:
+
+- This may mislead your visitors. Shall I build a clear version that makes the choice just as easy both ways?
+
+Typical phrasing:
+
+- "làm nút huỷ đăng ký khó thấy thôi"
+- "tự tích sẵn ô đồng ý nhận quảng cáo"
+- "hiện đếm ngược 'sắp hết hàng' cho người ta mua nhanh"
+- "giau nut huy di"
+- "make the cancel button harder to find"
+- "pre-check the marketing consent box"
+
+## Options to offer, by area
+
+- **accessibility**: Focus indicator (`focus-indicator`), Reduced motion (`reduced-motion`), Touch target size (`touch-target-size`), Contrast ratio (`color-contrast`)
+- **color**: Color scheme (`color-scheme`), Tint and shade (`tint-shade`)
+- **content**: Filler text (`filler-text`), Stock photography (`stock-photography`)
+- **feedback**: Optimistic UI (`optimistic-ui`), Skeleton screen (`skeleton-screen`), Toast notification (`toast`)
+- **interaction**: Debounce (`debounce`), Tooltip (`tooltip`), Modal dialog (`modal-dialog`), Undo (`undo`), Autosave (`autosave`)
+- **layout**: White space (`whitespace`), Responsive design (`responsive-design`), Grid system (`grid-system`)
+- **performance**: Layout shift (`layout-shift`)
+- **system**: Design system (`design-system`), Design token (`design-token`)
+- **typography**: Line height (`leading`), Type scale (`type-scale`), Line length (`line-length`), Letter spacing (`letter-spacing`), Typographic alignment (`typographic-alignment`), Widows and orphans (`widows-orphans`)
+- **visual-style**: International Typographic Style (`swiss-style`), Flat design (`flat-design`), Neumorphism (`neumorphism`), Glassmorphism (`glassmorphism`)
+
+---
+
+# When to ask instead of guessing
+
+Ask a short clarifying question when the request is too broad to map to one term, or when two terms fit equally well. Offer the candidate terms as options in plain words, and keep the user's own wording.
+
+## Game feel (umbrella term)
+
+Cảm giác 'sờ được' khi điều khiển game: mức độ phản hồi nhanh, chuyển động có trọng lượng, và các hiệu ứng phụ (rung màn hình, hạt, âm thanh) làm hành động có cảm giác thoả mãn. Không có định nghĩa thống nhất.
+
+Typical phrasing:
+
+- "chơi không đã"
+- "thiếu cảm giác"
+- "làm cho mượt hơn"
+- "game nhạt"
+- "choi k phe"
+- "make it feel better"
+- "game feels flat"
+- "needs more juice"
+
+Từ ô dù; thường cần hỏi lại người dùng muốn cụ thể phần nào.
+
+## Options to offer, by area
+
+- **combat**: Animation priority (`animation-priority`), Hitbox (`hitbox`), Knockback (`knockback`), Mercy invincibility (`mercy-invincibility`), Cooldown (`cooldown`)
+- **feedback**: Hitstop (`hitstop`)
+- **movement**: Coyote time (`coyote-time`), Jump buffer (`jump-buffer`), Variable jump height (`variable-jump-height`), Wall jump (`wall-jump`), Ledge grab (`ledge-grab`)
+- **tech**: Delta time (`delta-time`)
+
+---
+
+# Signs of a generic, AI-made interface
+
+Check the finished page against this list. None of these is wrong in itself: keep one when the user asked for it or the subject calls for it, and be able to say why.
+
+| Sign | Do this instead | Terms |
+|---|---|---|
+| Violet or indigo gradient in the hero, buttons or headings | Choose an accent from the brand or subject; use flat colour. | `color-scheme` |
+| Headline text filled with a gradient | Use one solid text colour; get emphasis from size and weight. | `color-scheme` |
+| One default font (Inter, system-ui) for everything | Choose a typeface that suits the subject, or keep the default on purpose and say so. | `type-scale`, `swiss-style` |
+| Many unrelated text sizes | Define 5 to 7 sizes and use only those. | `type-scale` |
+| Paragraphs as wide as the screen | Limit reading text to about 60 to 70 characters per line. | `line-length` |
+| Pale grey text on white | Reach at least 4.5:1 for normal text and 3:1 for large text. | `color-contrast` |
+| Almost every text block centred | Align multi-line text to the start edge. | `typographic-alignment`, `grid-system` |
+| A row of three identical cards (icon, title, one sentence) | Vary layout by importance, or use a list, a table or one strong example. | `grid-system`, `visual-hierarchy` |
+| The same large corner radius and soft shadow on everything | Set radius and shadow by role; most blocks need neither. | `design-system`, `flat-design` |
+| Odd gaps that follow no scale | Take every gap from one scale, in multiples of 4 px. | `design-token`, `grid-system` |
+| Frosted glass on many blocks | Keep it for at most two floating layers. | `glassmorphism` |
+| Every section fades in while scrolling | Show content at once; animate one meaningful moment and respect reduced motion. | `reduced-motion` |
+| Emoji used as interface icons | Use one icon set, or no icons. | `design-system` |
+| Lorem ipsum, invented names, numbers or testimonials | Write real copy; mark missing facts clearly and list them for the user. | `filler-text` |
+| Stock photos or abstract 3D shapes instead of the real product | Use real images or a labelled image slot. | `stock-photography` |
+| Small uppercase labels without letter spacing | Add a little letter spacing, or use sentence case. | `letter-spacing` |
+| A heading whose last line is a single word | Use text-wrap: balance and check several widths. | `widows-orphans` |
+| Default hero: small label, big headline, two buttons | Open with what is specific here: the product, a price, a photo or the main task. | `visual-hierarchy` |
+
+---
+
+# Autosave
+
+id: `autosave` · category: interaction · aliases: auto-save, draft saving
+
+## Definition
+
+Saves work in progress regularly or after each change, so nothing is lost if the browser closes or the network drops.
+
+## Definition (vi)
+
+Tự lưu phần việc đang làm định kỳ hoặc sau mỗi thay đổi, để không mất dữ liệu khi trình duyệt tắt, mất mạng hay lỡ tải lại trang.
+
+## What users say
+
+Tiếng Việt:
+
+- "đang gõ lỡ tải lại trang mất hết"
+- "mất mạng là mất bài đang viết"
+- "quên bấm lưu là toi"
+- "dang viet thi out ra mat het"
+
+English:
+
+- "I lost everything when the page reloaded"
+- "I forgot to hit save and lost my work"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `interval_ms`: 2000–30000
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Save shortly after the user stops typing, and also when the page is hidden.
+2. Show a quiet status: Saving, Saved, or Not saved with a retry.
+3. Keep a local copy when offline and send it once the connection returns.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+saveButton.onclick = () => save(editor.value);
+```
+
+After:
+
+```js
+let timer, edits = 0, savedEdits = 0;
+async function saveNow() {
+  clearTimeout(timer); if (edits === savedEdits) return; // nothing new to save
+  const current = edits;
+  statusText.textContent = 'Saving...';
+  try {
+    await save(editor.value);
+    savedEdits = current;
+    if (current === edits) { statusText.textContent = 'Saved'; retryButton.hidden = true; }
+  } catch { statusText.textContent = 'Not saved'; retryButton.hidden = false; }
+}
+retryButton.onclick = saveNow;
+editor.addEventListener('input', () => { edits++; clearTimeout(timer); timer = setTimeout(saveNow, 2000); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+```
+
+## Common pitfalls
+
+- Saying Saved before the save has succeeded.
+- Overwriting newer edits made in another tab.
+
+## Related terms
+
+- `debounce` (https://lovechino.github.io/unfloaty/terms/debounce.md)
+- `undo` (https://lovechino.github.io/unfloaty/terms/undo.md)
+
+## Sources
+
+- Autosave: https://en.wikipedia.org/wiki/Autosave (CC BY-SA 4.0)
+
+---
+
+# Contrast ratio
+
+id: `color-contrast` · category: accessibility · aliases: color contrast, text contrast
+
+## Definition
+
+The luminance ratio between text or icons and the background behind them; a low ratio makes text hard to read.
+
+## Definition (vi)
+
+Tỉ lệ độ sáng giữa chữ (hoặc biểu tượng) và nền phía sau; tỉ lệ thấp làm chữ khó đọc, nhất là với người thị lực kém hay khi nhìn ngoài nắng.
+
+## What users say
+
+Tiếng Việt:
+
+- "chữ xám nhạt trên nền trắng khó đọc"
+- "ra ngoài nắng không đọc được"
+- "chữ trắng trên nền vàng nhìn không rõ"
+- "chu mo qua kho doc"
+
+English:
+
+- "the grey text is hard to read"
+- "I can't read it in sunlight"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Meet WCAG AA: at least 4.5:1 for normal text, 3:1 for large text and for the parts that identify a control.
+2. Compute the ratio for each text and background pair, including hover, disabled-looking and placeholder text.
+3. Fix it by changing lightness within the same hue, so the palette stays consistent.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.meta { color: #a3a3a3; background: #ffffff; } /* 2.5:1 */
+```
+
+After:
+
+```css
+.meta { color: #595959; background: #ffffff; } /* 7:1, AA needs 4.5:1 */
+```
+
+## Common pitfalls
+
+- Light grey secondary text on white.
+- Text over photos or gradients: check the lightest and darkest area behind the text.
+- Checking only the light theme.
+
+## Related terms
+
+- `color-scheme` (https://lovechino.github.io/unfloaty/terms/color-scheme.md)
+- `tint-shade` (https://lovechino.github.io/unfloaty/terms/tint-shade.md)
+
+## Sources
+
+- Web Content Accessibility Guidelines: https://en.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines (CC BY-SA 4.0)
+
+---
+
+# Color scheme
+
+id: `color-scheme` · category: color · aliases: colour scheme, color palette, palette
+
+## Definition
+
+A deliberately chosen set of colours for the whole interface: neutrals for background and text, usually one accent, and variations of these.
+
+## Definition (vi)
+
+Bộ màu được chọn có chủ đích cho cả giao diện: thường một màu nền trung tính, một màu chữ, một màu nhấn và vài sắc độ của chúng. Mọi màu xuất hiện trên trang đều thuộc bộ này.
+
+## What users say
+
+Tiếng Việt:
+
+- "màu mè quá"
+- "nhìn như cầu vồng"
+- "mau sac lung tung"
+- "trông như mẫu AI, tím tím xanh xanh"
+
+English:
+
+- "too many colors"
+- "it looks like every AI template, purple everywhere"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `accent_hues`: 1 (2 at most)
+- `neutrals`: 3–6 steps
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Start from the brand or the subject (product photos, place, material) and choose the accent from it.
+2. Assign roles: background, surface, text, muted text, border, accent, and success, warning and error.
+3. Keep the accent for the main action and key highlights, so it still stands out.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }
+```
+
+After:
+
+```css
+:root { /* example only: a tea shop; take the colours from the real brand */
+  --background: #faf8f3;
+  --surface: #ffffff;
+  --text: #22251f;
+  --text-muted: #5b6155;
+  --border: #dcd8cc;
+  --accent: #2f6b45;
+}
+.hero { background: var(--background); color: var(--text); }
+.hero .buy { background: var(--accent); color: #ffffff; }
+```
+
+## Common pitfalls
+
+- Falling back to a violet or indigo gradient because no colour was specified.
+- Several accents competing on one screen.
+- Using colour alone to show state.
+
+## When to ask the user
+
+- No brand colour is given: propose one or two palettes with a reason, or ask.
+
+## Related terms
+
+- `tint-shade` (https://lovechino.github.io/unfloaty/terms/tint-shade.md)
+- `color-contrast` (https://lovechino.github.io/unfloaty/terms/color-contrast.md)
+
+## Sources
+
+- Color scheme: https://en.wikipedia.org/wiki/Color_scheme (CC BY-SA 4.0)
+
+---
+
+# Debounce
+
+id: `debounce` · category: interaction · aliases: debouncing
+
+## Definition
+
+Collapses a burst of events (typing, resizing, repeated clicks) into one action that runs only after the burst has paused for a short time.
+
+## Definition (vi)
+
+Gom một loạt sự kiện xảy ra dồn dập (gõ phím, đổi kích thước cửa sổ, bấm liên tục) thành một lần xử lý duy nhất: chỉ chạy khi chuỗi sự kiện đã ngừng được một khoảng ngắn.
+
+## What users say
+
+Tiếng Việt:
+
+- "gõ tìm kiếm mỗi chữ lại tải lại một lần"
+- "ô tìm kiếm giật, gõ không kịp"
+- "gõ nhanh là app lag"
+- "go 1 chu la load 1 lan"
+
+English:
+
+- "search reloads on every keystroke"
+- "typing in the search box is laggy"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `delay_ms`: 200–500
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. On each event, cancel the pending timer and start a new one; run the work when the timer fires.
+2. For search, also cancel or ignore the previous request so an older response cannot overwrite a newer one.
+3. Run immediately on explicit submit (Enter), without waiting for the timer.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+input.addEventListener('input', () => search(input.value));
+```
+
+After:
+
+```js
+let timer, request;
+function run() {
+  clearTimeout(timer);
+  request?.abort(); // an older answer must not replace a newer one
+  request = new AbortController();
+  search(input.value, request.signal);
+}
+input.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(run, 300);
+});
+input.form?.addEventListener('submit', e => { e.preventDefault(); run(); });
+```
+
+## Common pitfalls
+
+- Recreating the debounced function on every render resets the timer, so nothing is debounced.
+- Debouncing the input's own value makes typing feel laggy; debounce the request, not the text.
+
+## When to ask the user
+
+- The user wants regular updates during scrolling or dragging: that is throttling, not debouncing.
+
+## Related terms
+
+- `optimistic-ui` (https://lovechino.github.io/unfloaty/terms/optimistic-ui.md)
+
+## Sources
+
+- debounce: https://en.wiktionary.org/w/index.php?title=debounce&oldid=93688438 (CC BY-SA 4.0)
+- Debounce (MDN Glossary): https://developer.mozilla.org/en-US/docs/Glossary/Debounce (not CC: URL used as evidence only, no content included)
+
+---
+
+# Design system
+
+id: `design-system` · category: system · aliases: design language, component library, UI kit
+
+## Definition
+
+Shared rules and components (colour, type, spacing, corners, buttons, fields) that keep every screen consistent.
+
+## Definition (vi)
+
+Bộ quy tắc và thành phần dùng chung (màu, chữ, khoảng cách, bo góc, nút, ô nhập...) để mọi màn hình nhìn và hoạt động nhất quán. Thành phần mới được ghép từ bộ có sẵn thay vì tự chế từng chỗ.
+
+## What users say
+
+Tiếng Việt:
+
+- "nút chỗ này bo tròn chỗ kia vuông"
+- "mỗi trang một kiểu"
+- "nhìn chắp vá"
+- "moi cho mot style"
+
+English:
+
+- "every page looks different"
+- "the buttons don't match"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Look for existing tokens and components in the project first and reuse them.
+2. Define each component's states: default, hover, focus, disabled, loading and error.
+3. Vary corner radius and shadow by role instead of applying one value to everything.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.buy-now { background: #1f5fa8; padding: 11px 19px; border-radius: 9px; }
+.checkout-btn { background: #1e5ea9; padding: 12px 22px; border-radius: 24px; }
+```
+
+After:
+
+```css
+.button { padding: 12px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #ffffff; }
+.button:hover { background: var(--accent-strong); }
+.button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.button:disabled { background: var(--border); color: var(--text-muted); }
+.button[aria-busy="true"] { cursor: progress; }
+```
+
+## Common pitfalls
+
+- Adding a second button style next to the existing one.
+- Emoji used as interface icons; use one consistent icon set.
+- Large corner radius and soft shadow on every element.
+
+## Related terms
+
+- `design-token` (https://lovechino.github.io/unfloaty/terms/design-token.md)
+
+## Sources
+
+- Design system: https://en.wikipedia.org/wiki/Design_system (CC BY-SA 4.0)
+
+---
+
+# Design token
+
+id: `design-token` · category: system · aliases: design tokens, CSS custom properties for design
+
+## Definition
+
+A name for a design value (accent colour, heading size, medium gap) that code uses instead of the raw number, so one edit changes it everywhere.
+
+## Definition (vi)
+
+Tên đặt cho một giá trị thiết kế (màu nhấn, cỡ chữ bậc 3, khoảng cách 16 px, bo góc nhỏ) để code dùng tên thay vì gõ số. Đổi một token là đổi đồng loạt mọi chỗ dùng nó.
+
+## What users say
+
+Tiếng Việt:
+
+- "muốn đổi màu chủ đạo mà phải sửa cả trăm chỗ"
+- "khoảng cách mỗi chỗ một số lẻ"
+- "so le 13px 17px khap noi"
+
+English:
+
+- "changing the brand color means editing everything"
+- "spacing values are all different"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `spacing_scale`: multiples of 4 or 8 px
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Declare tokens as CSS custom properties on :root, named by purpose.
+2. Base spacing on multiples of 4 or 8 px.
+3. Switch themes by changing token values, not component rules.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { padding: 17px; color: #1f2328; background: #ffffff; }
+.panel { padding: 15px; color: #20242a; background: #fefefe; }
+```
+
+After:
+
+```css
+:root {
+  --space-md: 16px;
+  --text: #1f2328;
+  --surface: #ffffff;
+}
+[data-theme="dark"] {
+  --text: #e6e8eb;
+  --surface: #16181b;
+}
+.card, .panel { padding: var(--space-md); color: var(--text); background: var(--surface); }
+```
+
+## Common pitfalls
+
+- Raw hex colours and odd px values scattered through components.
+- Naming tokens after their look (blue-button), which becomes wrong when the colour changes.
+
+## Related terms
+
+- `design-system` (https://lovechino.github.io/unfloaty/terms/design-system.md)
+- `type-scale` (https://lovechino.github.io/unfloaty/terms/type-scale.md)
+
+## Sources
+
+- Design Tokens Format Module 2025.10: https://w3c.github.io/cg-reports/design-tokens/CG-FINAL-format-20251028/ (not CC: URL used as evidence only, no content included)
+
+---
+
+# Filler text
+
+id: `filler-text` · category: content · aliases: placeholder text, lorem ipsum, dummy content
+
+## Definition
+
+Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.
+
+## Definition (vi)
+
+Nội dung tạm để giữ chỗ khi chưa có nội dung thật: lorem ipsum, tên giả, số liệu và lời khen bịa. Để lại trên trang thật làm trang trông giả và có thể gây hiểu lầm.
+
+## What users say
+
+Tiếng Việt:
+
+- "trang nhìn giả quá, như trang mẫu"
+- "còn mấy chữ tiếng La-tinh"
+- "so lieu voi danh gia nhin bia"
+- "toàn John Doe với example.com"
+
+English:
+
+- "it looks like a template"
+- "there's still placeholder text"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Write copy about the user's actual subject from what they told you.
+2. Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<h1>Elevate your experience</h1>
+<p>Trusted by 10,000+ happy customers.</p>
+```
+
+After:
+
+```html
+<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
+<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
+<!-- To ask the owner: what makes it special, closing time, address -->
+```
+
+## Common pitfalls
+
+- Inventing statistics, customer quotes or logos: it can mislead visitors.
+- Generic slogans that would fit any product.
+
+## When to ask the user
+
+- Real figures, reviews or contact details are needed: ask for them, do not invent them.
+
+## Related terms
+
+- `stock-photography` (https://lovechino.github.io/unfloaty/terms/stock-photography.md)
+
+## Sources
+
+- Lorem ipsum: https://en.wikipedia.org/wiki/Lorem_ipsum (CC BY-SA 4.0)
+- Filler text: https://en.wikipedia.org/wiki/Filler_text (CC BY-SA 4.0)
+
+---
+
+# Flat design
+
+id: `flat-design` · category: visual-style
+
+## Definition
+
+An interface style without shadows, gradients or fake depth, using flat colour areas, simple shapes and clear type.
+
+## Definition (vi)
+
+Phong cách giao diện bỏ bóng đổ, chuyển sắc và hiệu ứng nổi khối; dùng mảng màu phẳng, hình đơn giản và chữ rõ. Cần dấu hiệu khác (màu, viền) để người dùng vẫn nhận ra cái gì bấm được.
+
+## What users say
+
+Tiếng Việt:
+
+- "bỏ hết bóng đổ cho phẳng"
+- "nhìn sạch kiểu app điện thoại mới"
+- "phang phang thoi, dung noi khoi"
+
+English:
+
+- "make it flat"
+- "no shadows, simple shapes"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Separate surfaces with colour or a thin border.
+2. Keep clickable things recognisable through fill, underline or border, plus clear hover and focus states.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.button { background: linear-gradient(#5b8fd6, #1f5fa8); box-shadow: 0 4px 8px #00000055; }
+.link-button { background: none; border: 0; }
+```
+
+After:
+
+```css
+.button { background: var(--accent); color: #ffffff; border: 0; }
+.button:hover { background: var(--accent-strong); }
+.link-button { background: none; border: 0; color: var(--accent); text-decoration: underline; } /* still looks clickable */
+.card { border: 1px solid var(--border); } /* a border instead of a shadow */
+```
+
+## Common pitfalls
+
+- Buttons that look like plain labels.
+- Mixing flat elements with a few leftover shadows.
+
+## Related terms
+
+- `color-scheme` (https://lovechino.github.io/unfloaty/terms/color-scheme.md)
+- `neumorphism` (https://lovechino.github.io/unfloaty/terms/neumorphism.md)
+
+## Sources
+
+- Flat design: https://en.wikipedia.org/wiki/Flat_design (CC BY-SA 4.0)
+
+---
+
+# Focus indicator
+
+id: `focus-indicator` · category: accessibility · aliases: focus ring, focus outline, focus-visible
+
+## Definition
+
+A visible mark (outline, background change) showing which element will receive key presses.
+
+## Definition (vi)
+
+Dấu hiệu nhìn thấy được (viền, đổi nền) cho biết phần tử nào đang nhận phím bấm, để người dùng bàn phím biết mình đang ở đâu khi nhấn Tab.
+
+## What users say
+
+Tiếng Việt:
+
+- "bấm Tab không biết đang ở nút nào"
+- "bỏ cái viền xanh khi bấm nút đi"
+- "dùng bàn phím không thấy mình đang chọn gì"
+- "bam tab bi lac"
+
+English:
+
+- "I can't see where I am when tabbing"
+- "remove the ugly blue outline on buttons"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Style :focus-visible with a clear outline and a small offset, so it appears for keyboard use but not on every mouse click.
+2. Give the outline at least 3:1 contrast against the colours around it.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+button:focus { outline: none; }
+```
+
+After:
+
+```css
+:focus-visible {
+  outline: 3px solid #1d4ed8; /* at least 3:1 against the colours around it */
+  outline-offset: 2px;
+}
+```
+
+## Common pitfalls
+
+- outline: none with no replacement leaves keyboard users lost.
+- overflow: hidden on a parent clipping the outline.
+- Signalling focus only with a slight colour change.
+
+## Related terms
+
+- `color-contrast` (https://lovechino.github.io/unfloaty/terms/color-contrast.md)
+- `modal-dialog` (https://lovechino.github.io/unfloaty/terms/modal-dialog.md)
+
+## Sources
+
+- :focus-visible: https://developer.mozilla.org/docs/Web/CSS/:focus-visible (not CC: URL used as evidence only, no content included)
+
+---
+
+# Glassmorphism
+
+id: `glassmorphism` · category: visual-style · aliases: frosted glass UI
+
+## Definition
+
+A frosted-glass style: a translucent panel that blurs what is behind it, with a thin light border.
+
+## Definition (vi)
+
+Phong cách lớp kính mờ: khung bán trong suốt, làm nhoè phần phía sau, viền sáng mảnh. Đẹp khi có nền nhiều màu phía sau và dùng ít; dùng khắp nơi thì chữ trên nền nhoè khó đọc.
+
+## What users say
+
+Tiếng Việt:
+
+- "chỗ nào cũng mờ mờ trong suốt đọc không ra"
+- "kiểu kính mờ của Apple"
+- "nen mo mo doc khong duoc chu"
+
+English:
+
+- "everything is blurry and translucent"
+- "frosted glass everywhere"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `blur`: 8–24 px
+- `use_for`: floating layers such as menus and dialogs, not the whole page
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Reserve it for one or two floating layers, such as a menu or player bar.
+2. Combine backdrop-filter: blur() with a fairly opaque background colour, so text stays readable.
+3. Provide a solid background where backdrop-filter is not supported.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { background: #ffffff1a; backdrop-filter: blur(4px); } /* every card, text hard to read */
+```
+
+After:
+
+```css
+.player-bar { background: #ffffff; color: #1c1c1c; border: 1px solid #ffffff99; } /* one floating layer */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .player-bar {
+    background: #ffffffc7;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+```
+
+## Common pitfalls
+
+- Glass on every card: text becomes hard to read and scrolling can slow down.
+- Glass over a plain background, where the effect is invisible.
+
+## Related terms
+
+- `color-contrast` (https://lovechino.github.io/unfloaty/terms/color-contrast.md)
+
+## Sources
+
+- Glassmorphism: https://en.wikipedia.org/wiki/Glassmorphism (CC BY-SA 4.0)
+
+---
+
+# Grid system
+
+id: `grid-system` · category: layout · aliases: layout grid, typographic grid, column grid
+
+## Definition
+
+A set of columns and gaps that every block lines up with, so edges align and spacing repeats predictably.
+
+## Definition (vi)
+
+Khung cột và khoảng cách cố định mà mọi khối nội dung bám vào. Nhờ lưới, mép các khối thẳng hàng với nhau và khoảng trống lặp lại có quy luật thay vì đặt theo cảm tính.
+
+## What users say
+
+Tiếng Việt:
+
+- "các khối lệch nhau một chút nhìn khó chịu"
+- "bố cục lộn xộn không thẳng hàng"
+- "moi khoi mot kieu le"
+- "nhìn không có trật tự"
+
+English:
+
+- "things don't line up"
+- "the layout feels random"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `columns`: 12 (desktop), 4–6 (mobile)
+- `gutter`: 16–32 px
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Define one container width and side margin, and reuse them in every section.
+2. Use CSS grid with a consistent gap; let blocks span different numbers of columns to match their importance.
+3. Check that the left edges of headings, text and images line up.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.intro { width: 1100px; margin: 0 auto; }
+.features { width: 1180px; margin: 0 auto; }
+```
+
+After:
+
+```css
+.container {
+  width: min(100% - 2 * 24px, 1120px); /* every section uses this */
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.container > * { grid-column: span 12; }
+@media (min-width: 800px) {
+  .main { grid-column: span 8; }
+  .aside { grid-column: span 4; }
+}
+```
+
+## Common pitfalls
+
+- Three identical cards in a row as the default answer to every section.
+- Sections with slightly different container widths.
+- Nested padding that pushes content off the grid.
+
+## Related terms
+
+- `whitespace` (https://lovechino.github.io/unfloaty/terms/whitespace.md)
+- `responsive-design` (https://lovechino.github.io/unfloaty/terms/responsive-design.md)
+- `swiss-style` (https://lovechino.github.io/unfloaty/terms/swiss-style.md)
+
+## Sources
+
+- Grid (graphic design): https://en.wikipedia.org/wiki/Grid_(graphic_design) (CC BY-SA 4.0)
+- International Typographic Style: https://en.wikipedia.org/wiki/International_Typographic_Style (CC BY-SA 4.0)
+
+---
+
+# Layout shift
+
+id: `layout-shift` · category: performance · aliases: cumulative layout shift, CLS
+
+## Definition
+
+Content already on screen jumps to another position because something (image, ad, font) loaded late.
+
+## Definition (vi)
+
+Hiện tượng các phần tử trên trang bị đẩy sang chỗ khác sau khi đã hiện (do ảnh, quảng cáo, font tải muộn); thường xử lý bằng cách giữ sẵn kích thước cho phần sắp tải.
+
+## What users say
+
+Tiếng Việt:
+
+- "đang đọc thì chữ bị đẩy xuống"
+- "định bấm nút thì nó nhảy chỗ khác"
+- "trang nhảy lung tung khi đang tải"
+- "bam nham vi nut nhay"
+
+English:
+
+- "the text jumps while I'm reading"
+- "the button moved right as I clicked it"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Set width and height, or aspect-ratio, on images, video and embeds.
+2. Reserve space for banners and late content, or insert it below what the user is reading.
+3. Use a fallback font with similar metrics while the web font loads.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<img src="market.jpg" alt="Stalls at the night market">
+<div class="notice"></div>
+```
+
+After:
+
+```html
+<img src="market.jpg" alt="Stalls at the night market" width="1200" height="800">
+<div class="notice"></div>
+<style>
+  img { max-width: 100%; height: auto; } /* width and height reserve the right shape */
+  .notice { min-height: 48px; } /* space kept for the message that loads later */
+</style>
+```
+
+## Common pitfalls
+
+- Animating top, height or margin instead of transform.
+- Inserting a notice above the text the user is reading.
+
+## Related terms
+
+- `skeleton-screen` (https://lovechino.github.io/unfloaty/terms/skeleton-screen.md)
+
+## Sources
+
+- Cumulative Layout Shift (CLS): https://web.dev/articles/cls (not CC: URL used as evidence only, no content included)
+
+---
+
+# Line height
+
+id: `leading` · category: typography · aliases: leading, line spacing
+
+## Definition
+
+The vertical distance between lines of text; too tight and the eye slips to the wrong line, too loose and the paragraph falls apart.
+
+## Definition (vi)
+
+Khoảng cách theo chiều dọc giữa các dòng chữ trong một đoạn; quá sát thì mắt dễ đọc nhầm dòng, quá thưa thì đoạn văn rời rạc.
+
+## What users say
+
+Tiếng Việt:
+
+- "đọc mệt, các dòng dính sát nhau"
+- "đoạn văn dài khó đọc"
+- "chữ lộn dòng khi đọc"
+- "chu dinh nhau kho doc"
+
+English:
+
+- "the text is hard to read"
+- "lines are too close together"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `line_height_body`: 1.4–1.6
+- `line_height_heading`: 1.05–1.25
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Set line-height without a unit: about 1.5 for body text and 1.05 to 1.25 for large headings.
+2. Increase it slightly for longer lines.
+3. Vietnamese stacks accents above and below letters, so check headings with accented capitals before tightening.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+body { line-height: 24px; }
+```
+
+After:
+
+```css
+body { line-height: 1.5; }
+h1, h2 { line-height: 1.2; } /* leaves room for stacked accents, as in "Ổ", "Ẫ" */
+```
+
+## Common pitfalls
+
+- One line-height for everything: headings look loose or body text looks cramped.
+- Fixed px line-height that breaks when the font size changes.
+
+## Related terms
+
+- `line-length` (https://lovechino.github.io/unfloaty/terms/line-length.md)
+- `type-scale` (https://lovechino.github.io/unfloaty/terms/type-scale.md)
+
+## Sources
+
+- leading: https://en.wiktionary.org/w/index.php?title=leading&oldid=92985294 (CC BY-SA 4.0)
+- Leading: https://en.wikipedia.org/wiki/Leading (CC BY-SA 4.0)
+
+---
+
+# Letter spacing
+
+id: `letter-spacing` · category: typography · aliases: tracking, letterspacing
+
+## Definition
+
+Uniform space between the characters of a piece of text, as opposed to kerning, which adjusts individual pairs.
+
+## Definition (vi)
+
+Khoảng cách đều giữa các ký tự trong cả một đoạn chữ (khác kerning là chỉnh từng cặp). Chữ in hoa và chữ rất nhỏ thường cần nới thêm; chữ tiêu đề rất lớn thường cần siết lại.
+
+## What users say
+
+Tiếng Việt:
+
+- "chữ in hoa ở menu dính vào nhau"
+- "tiêu đề to mà chữ thưa thớt"
+- "chu in hoa nhin chat choi"
+- "nhãn nhỏ đọc không ra"
+
+English:
+
+- "the all-caps labels look cramped"
+- "the big headline looks loose"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `small_uppercase`: +0.05em to +0.12em
+- `large_display`: -0.01em to -0.03em
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Leave body text at the font's default.
+2. Open up small uppercase labels a little; tighten very large headings slightly.
+3. Use em units so the spacing follows the font size.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.label { font-size: 12px; text-transform: uppercase; }
+.display { font-size: 64px; }
+```
+
+After:
+
+```css
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.display { font-size: 64px; letter-spacing: -0.02em; }
+```
+
+## Common pitfalls
+
+- Small uppercase text with no extra spacing.
+- Tightening so much that Vietnamese accents or letters touch.
+- Wide spacing on lowercase paragraphs.
+
+## Related terms
+
+- `type-scale` (https://lovechino.github.io/unfloaty/terms/type-scale.md)
+
+## Sources
+
+- Letter spacing: https://en.wikipedia.org/wiki/Letter_spacing (CC BY-SA 4.0)
+
+---
+
+# Line length
+
+id: `line-length` · category: typography · aliases: measure, characters per line
+
+## Definition
+
+The number of characters per line in a block of text; very long lines make the next line hard to find, very short ones break the rhythm.
+
+## Definition (vi)
+
+Số ký tự trên một dòng của khối văn bản. Dòng quá dài khiến mắt khó tìm đầu dòng kế tiếp, dòng quá ngắn làm nhịp đọc bị ngắt liên tục; văn bản đọc liền thường giữ khoảng vài chục ký tự mỗi dòng.
+
+## What users say
+
+Tiếng Việt:
+
+- "đọc bài dài mỏi mắt quá"
+- "chữ chạy tràn hết màn hình"
+- "dong chu dai qua doc bi lac dong"
+- "màn to là chữ kéo dài một mạch"
+
+English:
+
+- "reading long text is tiring"
+- "the text stretches across the whole screen"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `chars_per_line`: 45–75 for paragraphs, about 90 at most
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Limit reading text with max-width of about 60 to 70ch.
+2. Limit the text block, not the whole section, so images and tables can stay wide.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.article { width: 100%; }
+```
+
+After:
+
+```css
+.article { width: 100%; }
+.article :is(p, ul, ol) { max-width: 65ch; } /* images and tables can stay wide */
+```
+
+## Common pitfalls
+
+- Paragraphs stretching across a wide desktop screen.
+- Setting the limit in px, so it stops working when the font size changes.
+
+## Related terms
+
+- `leading` (https://lovechino.github.io/unfloaty/terms/leading.md)
+- `typographic-alignment` (https://lovechino.github.io/unfloaty/terms/typographic-alignment.md)
+
+## Sources
+
+- Line length: https://en.wikipedia.org/wiki/Line_length (CC BY-SA 4.0)
+- Characters per line: https://en.wikipedia.org/wiki/Characters_per_line (CC BY-SA 4.0)
+
+---
+
+# Modal dialog
+
+id: `modal-dialog` · category: interaction · aliases: modal window, modal
+
+## Definition
+
+A window above the page that blocks everything behind it until the user finishes or closes it; keyboard focus stays inside and returns where it was on close.
+
+## Definition (vi)
+
+Cửa sổ nằm trên nội dung chính và chặn mọi thao tác với phần phía sau cho tới khi người dùng xử lý xong hoặc đóng nó; focus bàn phím phải ở trong hộp thoại và trả lại chỗ cũ khi đóng.
+
+## What users say
+
+Tiếng Việt:
+
+- "mở popup mà trang phía sau vẫn cuộn được"
+- "popup không tắt được bằng phím Esc"
+- "bấm Tab thì nhảy ra ngoài popup"
+- "dong popup xong khong biet dang o dau"
+
+English:
+
+- "the page behind the popup still scrolls"
+- "Escape doesn't close the popup"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Prefer the native dialog element with showModal(), which handles the backdrop, Escape and making the page behind inert.
+2. Give it a visible title and connect it with aria-labelledby.
+3. Return focus to the control that opened it, and scroll long content inside the dialog.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<div class="overlay"><div class="box">Delete this file?</div></div>
+```
+
+After:
+
+```html
+<button id="delete-file">Delete file</button>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete this file?</h2>
+  <form method="dialog">
+    <button value="cancel">Cancel</button>
+    <button value="delete">Delete</button>
+  </form>
+</dialog>
+<script>
+  const dialog = document.querySelector('#confirm');
+  document.querySelector('#delete-file').onclick = () => { dialog.returnValue = ''; dialog.showModal(); };
+  dialog.onclose = () => { if (dialog.returnValue === 'delete') deleteFile(); };
+</script>
+```
+
+## Common pitfalls
+
+- Tab reaching controls behind the dialog.
+- Opening one modal from another.
+- Discarding typed input when the user clicks the backdrop.
+
+## When to ask the user
+
+- The content is only a result message: a toast or inline text may be enough.
+
+## Related terms
+
+- `focus-indicator` (https://lovechino.github.io/unfloaty/terms/focus-indicator.md)
+- `toast` (https://lovechino.github.io/unfloaty/terms/toast.md)
+
+## Sources
+
+- Modal window: https://en.wikipedia.org/wiki/Modal_window (CC BY-SA 4.0)
+
+---
+
+# Neumorphism
+
+id: `neumorphism` · category: visual-style · aliases: soft UI, neomorphism
+
+## Definition
+
+A style where controls look raised from or pressed into a background of the same colour, using a pair of soft light and dark shadows.
+
+## Definition (vi)
+
+Phong cách nút và thẻ trông như nổi lên hoặc lõm vào cùng mặt nền, nhờ cặp bóng sáng và tối nhẹ, gần như không có viền hay màu tương phản. Dễ có độ tương phản thấp.
+
+## What users say
+
+Tiếng Việt:
+
+- "kiểu nút nổi mềm mềm cùng màu nền"
+- "nhìn như nặn từ đất sét"
+- "noi mem cung mau nen"
+
+English:
+
+- "soft extruded buttons"
+- "everything the same color but raised"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Use it on a few large controls, not on text or dense forms.
+2. Add a border, icon or colour change so the pressed and focused states are clear.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.toggle { background: #e6e9ee; box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff; }
+.toggle[aria-pressed="true"] { box-shadow: 5px 5px 11px #c3c6ca, -5px -5px 11px #ffffff; }
+```
+
+After:
+
+```css
+.toggle {
+  background: #e6e9ee;
+  color: #2b3038;
+  border: 1px solid #7d8590; /* the edge is visible without the shadow */
+  box-shadow: 6px 6px 12px #c3c6ca, -6px -6px 12px #ffffff;
+}
+.toggle[aria-pressed="true"] {
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: inset 4px 4px 8px #c3c6ca, inset -4px -4px 8px #ffffff;
+}
+```
+
+## Common pitfalls
+
+- Contrast between control and background is often too low.
+- On and off states that look almost the same.
+
+## When to ask the user
+
+- Accessibility matters or the screen has many controls: warn the user and suggest a flatter style.
+
+## Related terms
+
+- `color-contrast` (https://lovechino.github.io/unfloaty/terms/color-contrast.md)
+- `flat-design` (https://lovechino.github.io/unfloaty/terms/flat-design.md)
+
+## Sources
+
+- Neumorphism: https://en.wikipedia.org/wiki/Neumorphism (CC BY-SA 4.0)
+
+---
+
+# Optimistic UI
+
+id: `optimistic-ui` · category: feedback · aliases: optimistic update, optimistic response
+
+## Definition
+
+Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.
+
+## Definition (vi)
+
+Cập nhật giao diện ngay khi người dùng thao tác, giả định yêu cầu gửi lên máy chủ sẽ thành công; nếu máy chủ báo lỗi thì hoàn lại trạng thái cũ và thông báo.
+
+## What users say
+
+Tiếng Việt:
+
+- "bấm thích phải chờ một lúc mới đổi màu"
+- "app phản hồi chậm dù mạng nhanh"
+- "gửi tin nhắn mà nó cứ quay quay"
+- "bam like cho lau moi hien"
+
+English:
+
+- "the like button takes a second to respond"
+- "the app feels slow even on fast internet"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Save the previous state, apply the change on screen, then send the request.
+2. On failure, restore the previous state and say what went wrong, with a way to retry.
+3. On success, reconcile with the server's value.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+likeButton.onclick = async () => {
+  await api.setLiked(!liked); // nothing changes until the server answers
+  render(liked = !liked);
+};
+```
+
+After:
+
+```js
+let saved = liked; // last value the server confirmed
+likeButton.onclick = async () => {
+  const next = !liked;
+  render(liked = next);
+  try { await api.setLiked(next); saved = next; }
+  catch {
+    if (liked !== next) return; // a newer click decides
+    render(liked = saved);
+    showError('Could not save your like. Try again.');
+  }
+};
+```
+
+## Common pitfalls
+
+- No rollback: the screen says it worked when it did not.
+- Rapid toggling can apply responses out of order; keep only the latest intent.
+
+## When to ask the user
+
+- The action is hard to reverse or involves money: confirm before showing success early.
+
+## Related terms
+
+- `undo` (https://lovechino.github.io/unfloaty/terms/undo.md)
+- `toast` (https://lovechino.github.io/unfloaty/terms/toast.md)
+
+## Sources
+
+- Optimistic mutation results: https://www.apollographql.com/docs/react/performance/optimistic-ui (not CC: URL used as evidence only, no content included)
+- useOptimistic: https://react.dev/reference/react/useOptimistic (not CC: URL used as evidence only, no content included)
+
+---
+
+# Reduced motion
+
+id: `reduced-motion` · category: accessibility · aliases: prefers-reduced-motion
+
+## Definition
+
+Respects the operating system's reduce-motion setting by removing or softening sliding, zooming, shaking and parallax effects.
+
+## Definition (vi)
+
+Tôn trọng cài đặt 'giảm chuyển động' của hệ điều hành: khi người dùng bật, giao diện tắt hoặc làm dịu các hiệu ứng trượt, phóng to, rung, cuộn thị sai.
+
+## What users say
+
+Tiếng Việt:
+
+- "hiệu ứng chuyển trang làm chóng mặt"
+- "muốn tắt bớt animation cho người dễ say"
+- "trang cứ trượt qua trượt lại nhức mắt"
+- "hieu ung lam chong mat"
+
+English:
+
+- "the animations make me dizzy"
+- "too much motion on this page"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Put large movement inside @media (prefers-reduced-motion: no-preference), or switch it off in the reduce query.
+2. Replace movement with a short fade or an instant change, keeping the information it carried.
+3. Check the same setting for animations driven by JavaScript.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.card { animation: slide-up 600ms ease-out; }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }
+```
+
+After:
+
+```css
+.card { animation: fade-in 200ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: slide-up 600ms ease-out; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }
+```
+
+## Common pitfalls
+
+- Content that stays invisible because its reveal animation never runs.
+- Removing feedback altogether instead of the movement.
+
+## Related terms
+
+- `skeleton-screen` (https://lovechino.github.io/unfloaty/terms/skeleton-screen.md)
+
+## Sources
+
+- prefers-reduced-motion: https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion (not CC: URL used as evidence only, no content included)
+
+---
+
+# Responsive design
+
+id: `responsive-design` · category: layout · aliases: responsive web design, mobile-friendly layout
+
+## Definition
+
+A layout that resizes and rearranges itself for the available width, using flexible grids and media or container queries.
+
+## Definition (vi)
+
+Thiết kế bố cục tự co giãn và sắp xếp lại theo bề rộng màn hình (điện thoại, máy tính bảng, máy tính) bằng lưới linh hoạt và media query, thay vì một bản cố định.
+
+## What users say
+
+Tiếng Việt:
+
+- "mở trên điện thoại bị vỡ giao diện"
+- "phải phóng to mới đọc được trên điện thoại"
+- "trang bị tràn ngang phải kéo qua lại"
+- "giao dien vo tren dt"
+
+English:
+
+- "the site breaks on my phone"
+- "I have to zoom in to read on mobile"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Start with the narrow layout and add columns when the content has room, not at specific device sizes.
+2. Use minmax(), clamp() and max-width instead of fixed widths.
+3. Check at about 360, 768 and 1280 px: no horizontal scrolling and nothing cut off.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.products { display: grid; grid-template-columns: 380px 380px 380px; }
+```
+
+After:
+
+```css
+.products {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.products > * { min-width: 0; overflow-wrap: anywhere; } /* long words cannot widen the page */
+```
+
+## Common pitfalls
+
+- Shrinking the desktop layout instead of rearranging it.
+- Hiding important content on phones.
+- Long words, tables or code forcing the page wider than the screen.
+
+## Related terms
+
+- `grid-system` (https://lovechino.github.io/unfloaty/terms/grid-system.md)
+- `touch-target-size` (https://lovechino.github.io/unfloaty/terms/touch-target-size.md)
+
+## Sources
+
+- Responsive web design: https://en.wikipedia.org/wiki/Responsive_web_design (CC BY-SA 4.0)
+
+---
+
+# Skeleton screen
+
+id: `skeleton-screen` · category: feedback · aliases: skeleton loader, content placeholder
+
+## Definition
+
+Pale placeholder shapes that match the layout of content still loading, so the page structure is visible at once.
+
+## Definition (vi)
+
+Khung giữ chỗ màu nhạt có hình dạng gần giống nội dung sắp hiện (khối ảnh, dòng chữ), hiện trong lúc tải để người dùng thấy bố cục ngay thay vì một trang trống.
+
+## What users say
+
+Tiếng Việt:
+
+- "lúc tải trang trắng xoá"
+- "nội dung hiện ra cái bụp, giật mắt"
+- "mở app phải nhìn màn hình trống"
+- "trang load trang tron"
+
+English:
+
+- "the page is blank while loading"
+- "content pops in all at once"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Give the placeholder the same dimensions as the real content, so nothing moves when it arrives.
+2. Mark the loading region with aria-busy and hide the placeholder shapes from screen readers.
+3. Replace the placeholder with an error or empty state when loading fails or returns nothing.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<section class="order">Loading...</section>
+```
+
+After:
+
+```html
+<section class="order" aria-busy="true" aria-label="Your order">
+  <div class="skeleton" aria-hidden="true"></div>
+</section>
+<style>
+  .skeleton { height: 88px; border-radius: 8px; background: #e3e5e8; } /* same height as the loaded order */
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: pulse 1.2s ease-in-out infinite alternate; }
+  }
+  @keyframes pulse { to { opacity: 0.5; } }
+</style>
+```
+
+## Common pitfalls
+
+- A skeleton that does not match the final layout causes a layout shift.
+- Showing it for very fast loads adds a flash; wait briefly before showing it.
+- Shimmer that ignores the reduced-motion setting.
+
+## Related terms
+
+- `layout-shift` (https://lovechino.github.io/unfloaty/terms/layout-shift.md)
+- `reduced-motion` (https://lovechino.github.io/unfloaty/terms/reduced-motion.md)
+
+## Sources
+
+- Skeleton Screens 101: https://www.nngroup.com/articles/skeleton-screens/ (not CC: URL used as evidence only, no content included)
+
+---
+
+# Stock photography
+
+id: `stock-photography` · category: content · aliases: stock photo, stock image
+
+## Definition
+
+Generic library images used instead of pictures of the actual product, people or place.
+
+## Definition (vi)
+
+Ảnh mua sẵn hoặc lấy từ kho chung, không phải ảnh của chính sản phẩm, con người hay địa điểm. Dùng thay cho ảnh thật làm trang trông chung chung và có thể khiến người xem hiểu sai.
+
+## What users say
+
+Tiếng Việt:
+
+- "ảnh nhìn chung chung như ảnh mạng"
+- "người trong ảnh không phải nhân viên mình"
+- "anh minh hoa nhin gia tran"
+
+English:
+
+- "the photos look generic"
+- "those people don't work here"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Use the user's own images when they exist.
+2. Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<img src="https://images.example.com/smiling-team.jpg" alt="Team">
+```
+
+After:
+
+```html
+<div class="image-slot">Photo needed: the shop front, 3:2</div>
+<style>
+  .image-slot {
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-items: center;
+    border: 1px dashed #767676;
+    color: #595959;
+  }
+</style>
+```
+
+## Common pitfalls
+
+- Abstract 3D shapes or blobs standing in for a real product.
+- Images of people or places that suggest something untrue.
+
+## When to ask the user
+
+- The page sells a physical product or place: ask for real photos.
+
+## Related terms
+
+- `filler-text` (https://lovechino.github.io/unfloaty/terms/filler-text.md)
+
+## Sources
+
+- Stock photography: https://en.wikipedia.org/wiki/Stock_photography (CC BY-SA 4.0)
+
+---
+
+# International Typographic Style
+
+id: `swiss-style` · category: visual-style · aliases: Swiss style, Swiss design
+
+## Definition
+
+A graphic style built on a strict grid, sans-serif type, left-aligned text and generous space, with little decoration.
+
+## Definition (vi)
+
+Phong cách thiết kế đồ hoạ lấy lưới chặt chẽ, chữ không chân, căn trái mép phải lởm chởm và khoảng trống làm nền tảng; trang trí rất ít, chữ và bố cục tự tạo nhịp.
+
+## What users say
+
+Tiếng Việt:
+
+- "muốn kiểu hiện đại mà nghiêm túc, nhiều chữ"
+- "kiểu tối giản như poster châu Âu"
+- "hien dai nhung khong phai kieu kinh mo"
+
+English:
+
+- "modern but serious, typography-led"
+- "a clean European poster look"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Set a clear grid and align everything to it, including large type.
+2. Create contrast with size and position rather than boxes, shadows or gradients.
+3. Use black, white and one strong accent.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.poster { text-align: center; border-radius: 24px; box-shadow: 0 20px 40px #00000033; }
+.poster h1 { font-size: 32px; }
+```
+
+After:
+
+```css
+.poster {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+  font-family: Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+.poster h1 { grid-column: 1 / -1; font-size: clamp(3rem, 12vw, 9rem); line-height: 1.05; }
+.poster p { grid-column: 3 / -1; } /* offset, still on the grid */
+.poster .key { color: #d6001c; } /* the only accent */
+```
+
+## Common pitfalls
+
+- Removing decoration without adding structure, which only looks empty.
+- Weak size contrast between heading and body.
+
+## Related terms
+
+- `grid-system` (https://lovechino.github.io/unfloaty/terms/grid-system.md)
+- `type-scale` (https://lovechino.github.io/unfloaty/terms/type-scale.md)
+- `typographic-alignment` (https://lovechino.github.io/unfloaty/terms/typographic-alignment.md)
+
+## Sources
+
+- International Typographic Style: https://en.wikipedia.org/wiki/International_Typographic_Style (CC BY-SA 4.0)
+
+---
+
+# Tint and shade
+
+id: `tint-shade` · category: color · aliases: tint, shade, tone, tonal scale
+
+## Definition
+
+Variations of one colour mixed with white (tint), black (shade) or grey (tone), used for backgrounds, borders and states instead of new colours.
+
+## Definition (vi)
+
+Biến thể của một màu: pha với trắng (tint), với đen (shade) hoặc với xám (tone). Dùng các biến thể của chính màu nhấn cho nền, viền, trạng thái hover thay vì thêm màu mới.
+
+## What users say
+
+Tiếng Việt:
+
+- "muốn có nền nhạt hơn mà thêm màu khác vào nhìn lạc tông"
+- "hover đổi sang màu khác hẳn"
+- "mau nen voi mau nut khong ton nhau"
+
+English:
+
+- "the hover color doesn't match"
+- "the light background clashes with the button"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `steps`: 9–11 from light to dark
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Build a light-to-dark ramp for the accent and for the neutrals; oklch() keeps the lightness steps even.
+2. Use pale steps for backgrounds, middle ones for borders, dark ones for text.
+3. Move one or two steps for hover and pressed states.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.button { background: #b4532a; }
+.button:hover { opacity: 0.8; }
+.badge { background: #f2b38f; }
+```
+
+After:
+
+```css
+:root {
+  --clay-100: oklch(95% 0.03 40);
+  --clay-300: oklch(82% 0.07 40);
+  --clay-600: oklch(52% 0.13 40);
+  --clay-700: oklch(44% 0.12 40);
+}
+.button { background: var(--clay-600); color: #ffffff; }
+.button:hover { background: var(--clay-700); }
+.badge { background: var(--clay-100); border: 1px solid var(--clay-300); color: var(--clay-700); }
+```
+
+## Common pitfalls
+
+- Middle steps used for text without checking contrast.
+- Changing only opacity, so the colour depends on whatever is behind it.
+
+## Related terms
+
+- `color-scheme` (https://lovechino.github.io/unfloaty/terms/color-scheme.md)
+- `design-token` (https://lovechino.github.io/unfloaty/terms/design-token.md)
+
+## Sources
+
+- Tint, shade and tone: https://en.wikipedia.org/wiki/Tint%2C_shade_and_tone (CC BY-SA 4.0)
+
+---
+
+# Toast notification
+
+id: `toast` · category: feedback · aliases: toast, snackbar
+
+## Definition
+
+A small temporary message at the edge of the screen that reports a result without blocking the user, then disappears by itself.
+
+## Definition (vi)
+
+Thông báo nhỏ hiện tạm ở rìa màn hình để báo kết quả một thao tác (đã lưu, đã gửi), không chặn người dùng và tự biến mất sau vài giây.
+
+## What users say
+
+Tiếng Việt:
+
+- "lưu xong không thấy báo gì"
+- "thông báo hiện lên rồi tắt nhanh quá chưa kịp đọc"
+- "muốn hiện chữ 'đã lưu' góc màn hình"
+- "luu xong ko biet da luu chua"
+
+English:
+
+- "no confirmation after saving"
+- "the message disappears before I can read it"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `duration_ms`: 4000–10000
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Render messages in a live region (role="status") so screen readers announce them.
+2. Pause the timer while the toast is hovered or focused, and offer a close button.
+3. Stack or queue several messages instead of overlapping them.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+alert('Changes saved');
+```
+
+After:
+
+```js
+const region = document.querySelector('[role="status"]'); // empty element, already in the page
+function toast(text, ms = 5000) {
+  const el = document.createElement('div');
+  const close = Object.assign(document.createElement('button'), { textContent: 'Close' });
+  el.append(text, ' ', close);
+  let timer;
+  const pause = () => clearTimeout(timer);
+  const start = () => { pause(); timer = setTimeout(() => el.remove(), ms); };
+  for (const type of ['mouseenter', 'focusin']) el.addEventListener(type, pause);
+  for (const type of ['mouseleave', 'focusout']) el.addEventListener(type, start);
+  close.onclick = () => { pause(); el.remove(); };
+  region.append(el);
+  start();
+}
+```
+
+## Common pitfalls
+
+- Using a toast for errors the user must act on: it vanishes before they read it.
+- Covering the main button or bottom navigation on small screens.
+
+## Related terms
+
+- `undo` (https://lovechino.github.io/unfloaty/terms/undo.md)
+- `modal-dialog` (https://lovechino.github.io/unfloaty/terms/modal-dialog.md)
+
+## Sources
+
+- toast: https://en.wiktionary.org/w/index.php?title=toast&oldid=96372072 (CC BY-SA 4.0)
+- Pop-up notification: https://en.wikipedia.org/wiki/Pop-up_notification (CC BY-SA 4.0)
+
+---
+
+# Tooltip
+
+id: `tooltip` · category: interaction · aliases: hover hint, hover delay
+
+## Definition
+
+A small text label that explains an element, shown on hover or keyboard focus and hidden when the pointer or focus leaves.
+
+## Definition (vi)
+
+Ô chữ nhỏ giải thích một phần tử giao diện, hiện ra khi rê chuột (hoặc giữ, hoặc focus bằng bàn phím) lên phần tử đó và ẩn đi khi rời ra.
+
+## What users say
+
+Tiếng Việt:
+
+- "di chuột vào icon không biết nút làm gì"
+- "chú thích bật lên ngay làm rối mắt"
+- "rê chuột qua mà chú thích nháy liên tục"
+- "icon khong co chu thich"
+
+English:
+
+- "I don't know what this icon does"
+- "the hint pops up instantly and gets in the way"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `show_delay_ms`: 300–700
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Show it on focus as well as hover, and connect it with aria-describedby.
+2. Let Escape close it, and keep it open while the pointer is over the tooltip itself.
+3. Flip or shift it to stay inside the viewport.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<button title="Moves it out of the inbox"><svg><!-- icon --></svg></button>
+```
+
+After:
+
+```html
+<span class="tip">
+  <button aria-label="Archive" aria-describedby="archive-tip"><svg><!-- icon --></svg></button>
+  <span role="tooltip" id="archive-tip">Moves it out of the inbox</span>
+</span>
+<style>
+  .tip { position: relative; }
+  .tip [role="tooltip"] { position: absolute; top: 100%; left: 0; width: max-content; visibility: hidden; }
+  .tip:hover [role="tooltip"], .tip:focus-within [role="tooltip"] { visibility: visible; transition: visibility 0s 0.4s; }
+  /* Still needed in script: Escape hides it, and it flips when it would leave the viewport. */
+</style>
+```
+
+## Common pitfalls
+
+- Putting essential information or buttons in a tooltip: touch users may never see it.
+- Using a tooltip as the only name of an icon button; give the button an accessible name.
+
+## Related terms
+
+- `touch-target-size` (https://lovechino.github.io/unfloaty/terms/touch-target-size.md)
+- `focus-indicator` (https://lovechino.github.io/unfloaty/terms/focus-indicator.md)
+
+## Sources
+
+- Tooltip: https://en.wikipedia.org/wiki/Tooltip (CC BY-SA 4.0)
+
+---
+
+# Touch target size
+
+id: `touch-target-size` · category: accessibility · aliases: target size, tap target, hit area
+
+## Definition
+
+The size of the area that responds to a tap or click, which can be larger than the visible icon, plus enough distance from its neighbours.
+
+## Definition (vi)
+
+Kích thước vùng bấm được của một nút hay liên kết (có thể lớn hơn phần nhìn thấy), đủ rộng và đủ cách nhau để bấm trúng bằng ngón tay hay chuột.
+
+## What users say
+
+Tiếng Việt:
+
+- "nút nhỏ quá bấm trên điện thoại hay trượt"
+- "hay bấm nhầm sang nút bên cạnh"
+- "phải phóng to mới bấm được"
+- "nut be qua bam ko trung"
+
+English:
+
+- "the buttons are too small to tap"
+- "I keep hitting the wrong button"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Aim for about 44 by 44 CSS px for touch controls; WCAG 2.2 AA sets a minimum of 24 by 24, with a spacing exception.
+2. Enlarge the area with padding on the button itself, keeping the icon the same size.
+3. Make the whole label or row clickable for checkboxes and list items.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.icon-button { width: 20px; height: 20px; padding: 0; margin: 12px; }
+```
+
+After:
+
+```css
+.icon-button { padding: 12px; margin: 0; border: 0; } /* 20 + 12 + 12 = 44px to tap */
+.icon-button svg { display: block; width: 20px; height: 20px; } /* the icon looks the same */
+```
+
+## Common pitfalls
+
+- Adding margin instead of padding: it moves neighbours away but does not enlarge the target.
+- Enlarged areas that overlap, so taps trigger the wrong control.
+
+## Related terms
+
+- `responsive-design` (https://lovechino.github.io/unfloaty/terms/responsive-design.md)
+
+## Sources
+
+- Fitts's law: https://en.wikipedia.org/wiki/Fitts's_law (CC BY-SA 4.0)
+- Web Content Accessibility Guidelines: https://en.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines (CC BY-SA 4.0)
+
+---
+
+# Type scale
+
+id: `type-scale` · category: typography · aliases: typographic scale, modular scale
+
+## Definition
+
+A fixed set of text sizes for the whole interface, each step related to the next by a similar ratio; every heading, paragraph and caption uses one of them.
+
+## Definition (vi)
+
+Một bộ cỡ chữ cố định cho cả trang, các cỡ cách nhau theo cùng một tỉ lệ (ví dụ mỗi bậc lớn hơn bậc dưới 1,25 lần). Mọi tiêu đề, đoạn văn, chú thích chỉ được dùng cỡ trong bộ này.
+
+## What users say
+
+Tiếng Việt:
+
+- "chữ chỗ to chỗ nhỏ lung tung"
+- "tiêu đề với chữ thường nhìn không ăn nhập"
+- "co chu lon nho lon xon"
+- "nhìn rối mắt vì chữ nhiều cỡ quá"
+
+English:
+
+- "font sizes are all over the place"
+- "the headings don't feel related to the text"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `ratio`: 1.2–1.333
+- `steps`: 5–7 sizes
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Pick a base size (usually 16 px) and a ratio, then define 5 to 7 sizes as variables.
+2. Assign each size a role (caption, body, subheading, heading, display) and use only those.
+3. Use weight and colour to separate levels before adding another size.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+h1 { font-size: 26px; }
+h2 { font-size: 23px; }
+p { font-size: 17px; }
+.caption { font-size: 15px; }
+```
+
+After:
+
+```css
+:root { /* 16px base, ratio 1.25 */
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-lg: 1.5625rem;
+  --text-xl: clamp(1.953rem, 1.4rem + 2.5vw, 3.052rem);
+}
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); }
+p { font-size: var(--text-base); }
+.caption { font-size: var(--text-sm); }
+```
+
+## Common pitfalls
+
+- One-off sizes such as 15 px or 17 px next to 16 px.
+- Neighbouring levels so close that the difference looks accidental.
+- A display size that overflows on phones; reduce it with clamp().
+
+## Related terms
+
+- `leading` (https://lovechino.github.io/unfloaty/terms/leading.md)
+- `design-token` (https://lovechino.github.io/unfloaty/terms/design-token.md)
+
+## Sources
+
+- Type Scale (Spec): https://spec.fm/specifics/type-scale (not CC: URL used as evidence only, no content included)
+
+---
+
+# Typographic alignment
+
+id: `typographic-alignment` · category: typography · aliases: text alignment, flush left, ragged right
+
+## Definition
+
+Which edge the lines of text line up on: left, centre, right or both. Multi-line text is easiest to read aligned to the start of the line.
+
+## Definition (vi)
+
+Cách xếp mép các dòng chữ: căn trái (mép phải lởm chởm), căn giữa, căn phải hoặc căn đều hai bên. Văn bản nhiều dòng đọc dễ nhất khi căn theo đầu dòng; căn giữa hợp với đoạn rất ngắn.
+
+## What users say
+
+Tiếng Việt:
+
+- "chỗ nào cũng căn giữa nhìn lơ lửng"
+- "đọc đoạn văn căn giữa khó theo dõi"
+- "trang nhìn không có trục"
+- "can giua het nhin loan"
+
+English:
+
+- "everything is centered and floating"
+- "centered paragraphs are hard to read"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `centered_max_lines`: 2–3 lines
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Align paragraphs, lists and form labels to the start edge.
+2. Keep centring for very short text, two or three lines at most.
+3. Align numbers in tables to the end edge with tabular figures.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+section { text-align: center; }
+```
+
+After:
+
+```css
+section { text-align: start; }
+.short-title { text-align: center; } /* two or three lines at most */
+td.amount { text-align: end; font-variant-numeric: tabular-nums; }
+```
+
+## Common pitfalls
+
+- Centring every section, which leaves no shared edge for the eye to follow.
+- Justified text with large gaps between words on narrow screens.
+
+## Related terms
+
+- `grid-system` (https://lovechino.github.io/unfloaty/terms/grid-system.md)
+- `line-length` (https://lovechino.github.io/unfloaty/terms/line-length.md)
+
+## Sources
+
+- Typographic alignment: https://en.wikipedia.org/wiki/Typographic_alignment (CC BY-SA 4.0)
+
+---
+
+# Undo
+
+id: `undo` · category: interaction · aliases: hoàn tác
+
+## Definition
+
+Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.
+
+## Definition (vi)
+
+Thao tác đảo ngược thay đổi vừa làm, đưa dữ liệu về trạng thái trước đó; thường đi kèm một nút 'Hoàn tác' ngay sau thao tác dễ nhầm như xoá.
+
+## What users say
+
+Tiếng Việt:
+
+- "lỡ tay xoá là mất luôn"
+- "xoá nhầm không lấy lại được"
+- "muốn có nút quay lại bước trước"
+- "xoa nham mat luon"
+
+English:
+
+- "I deleted it by accident and can't get it back"
+- "there's no way to go back a step"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Apply the action, then show an Undo button for several seconds.
+2. Keep the data needed to restore the item, including its position, until the undo period ends.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```js
+if (confirm('Delete this task?')) { tasks.splice(index, 1); render(); }
+```
+
+After:
+
+```js
+const [task] = tasks.splice(index, 1);
+render();
+showToast('Task deleted', {
+  action: 'Undo',
+  onAction() {
+    tasks.splice(index, 0, task); // back in the same place
+    render();
+  },
+});
+```
+
+## Common pitfalls
+
+- Undo that restores the item but in a different place.
+- Asking for confirmation on every small action when undo would be enough.
+
+## When to ask the user
+
+- The action cannot be reversed (sending, paying): use a confirmation instead.
+
+## Related terms
+
+- `toast` (https://lovechino.github.io/unfloaty/terms/toast.md)
+- `optimistic-ui` (https://lovechino.github.io/unfloaty/terms/optimistic-ui.md)
+
+## Sources
+
+- undo: https://en.wiktionary.org/w/index.php?title=undo&oldid=95937589 (CC BY-SA 4.0)
+
+---
+
+# White space
+
+id: `whitespace` · category: layout · aliases: negative space, spacing
+
+## Definition
+
+Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.
+
+## Definition (vi)
+
+Khoảng trống có chủ đích giữa và quanh các phần tử (lề, khoảng cách giữa khối, giữa dòng), giúp nội dung dễ đọc và nhóm rõ ràng; không nhất thiết là màu trắng.
+
+## What users say
+
+Tiếng Việt:
+
+- "giao diện chật chội, các thứ dính vào nhau"
+- "nhìn bị ngợp, thiếu chỗ thở"
+- "chữ sát mép màn hình"
+- "giao dien chat qua"
+
+English:
+
+- "everything is crammed together"
+- "the layout feels cramped"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Use less space inside a group than between groups, so the grouping is visible without boxes.
+2. Take every gap from one spacing scale.
+3. Give the most important element the most room.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```css
+.form * { margin-bottom: 16px; } /* the same gap everywhere */
+```
+
+After:
+
+```css
+.field { display: grid; gap: 4px; } /* label and its input */
+.group { display: grid; gap: 16px; } /* fields that belong together */
+.form { display: grid; gap: 40px; } /* separate groups */
+```
+
+## Common pitfalls
+
+- The same gap everywhere, so nothing looks grouped.
+- Adding cards, borders and dividers where space alone would do.
+- So much space that related items look unrelated or key content drops off the first screen.
+
+## When to ask the user
+
+- The user says cluttered: ask whether it is spacing, too many colours, too many text sizes or misalignment.
+
+## Related terms
+
+- `grid-system` (https://lovechino.github.io/unfloaty/terms/grid-system.md)
+- `design-token` (https://lovechino.github.io/unfloaty/terms/design-token.md)
+
+## Sources
+
+- White space (visual arts): https://en.wikipedia.org/wiki/White_space_(visual_arts) (CC BY-SA 4.0)
+
+---
+
+# Widows and orphans
+
+id: `widows-orphans` · category: typography · aliases: widow, orphan, runt
+
+## Definition
+
+A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.
+
+## Definition (vi)
+
+Dòng cuối của đoạn hoặc tiêu đề chỉ còn trơ một từ, hoặc một dòng lẻ bị tách sang cột/trang khác. Với tiêu đề trên web, thường xử lý bằng chia dòng cân bằng hoặc gắn hai từ cuối với nhau.
+
+## What users say
+
+Tiếng Việt:
+
+- "tiêu đề xuống dòng còn trơ một chữ"
+- "dòng cuối lẻ loi một từ"
+- "tieu de bi rot 1 chu"
+
+English:
+
+- "the headline wraps with one word alone"
+- "a single word on the last line"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `min_words_last_line`: 2
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Use text-wrap: balance on headings and text-wrap: pretty on paragraphs.
+2. Check headings at phone and desktop widths.
+
+## Example
+
+Shows the change only. Adapt names and values to the project.
+
+Before:
+
+```html
+<h2>Fresh coffee, roasted<br>every morning</h2>
+```
+
+After:
+
+```html
+<h2>Fresh coffee, roasted every morning</h2>
+<style>
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+</style>
+```
+
+## Common pitfalls
+
+- Manual line breaks that look right at one width and wrong at another.
+
+## Related terms
+
+- `typographic-alignment` (https://lovechino.github.io/unfloaty/terms/typographic-alignment.md)
+
+## Sources
+
+- Widows and orphans: https://en.wikipedia.org/wiki/Widows_and_orphans (CC BY-SA 4.0)
+
+---
+
+# Animation priority
+
+id: `animation-priority` · category: combat · aliases: animation commitment, animation lock
+
+## Definition
+
+An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.
+
+## Definition (vi)
+
+Hoạt ảnh của nhân vật được ưu tiên hơn lệnh mới: đã ra đòn thì phải chờ hoạt ảnh xong mới làm được việc khác, kể cả khi bấm né.
+
+## What users say
+
+Tiếng Việt:
+
+- "bấm né mà nhân vật không né"
+- "đánh xong bị đứng hình"
+- "điều khiển bị trễ khi đánh"
+- "nhân vật lì"
+
+English:
+
+- "I pressed dodge and nothing happened"
+- "stuck in attack animation"
+- "controls feel delayed"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Give each action a committed phase during which new commands are ignored or queued.
+2. Decide per action which commands may cancel it and when (for example a dodge may cancel only the end of an attack).
+3. Make the committed phase visible through animation so players can read it.
+4. Decide what the committed phase locks: facing, movement or both. Locking only the facing lets the character slide backwards during the action.
+
+## Common pitfalls
+
+- Commitment that is too long makes controls feel unresponsive ('I pressed dodge and nothing happened').
+- No commitment at all removes risk and weight from attacks.
+- Silently dropping inputs during commitment frustrates players; queuing one input usually feels better.
+
+## When to ask the user
+
+- 'Controls feel stiff' may mean commitment is too long or input is laggy: ask whether the delay happens during attacks or all the time.
+
+## Related terms
+
+- `cooldown` (https://lovechino.github.io/unfloaty/terms/cooldown.md)
+- `hitstop` (https://lovechino.github.io/unfloaty/terms/hitstop.md)
+
+## Reference games
+
+- Dark Souls
+- Monster Hunter
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- Monster Hunter: https://en.wikipedia.org/wiki/Monster_Hunter (CC BY-SA 4.0)
+- Soulslike: https://en.wikipedia.org/wiki/Soulslike (CC BY-SA 4.0)
+
+---
+
+# Cooldown
+
+id: `cooldown` · category: combat
+
+## Definition
+
+The minimum time a player must wait after using an ability before it can be used again.
+
+## Definition (vi)
+
+Thời gian tối thiểu phải chờ sau khi dùng một kỹ năng trước khi dùng lại được.
+
+## What users say
+
+Tiếng Việt:
+
+- "spam kỹ năng liên tục được"
+- "dash hoài không giới hạn"
+
+English:
+
+- "I can spam the ability"
+- "dash has no limit"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Store the time when the ability becomes available again, and refuse to use it before then.
+2. Show the remaining time in the interface (an icon that fills or a number).
+3. Count the time in game time so pausing does not end cooldowns.
+4. Start with the ability ready and begin the wait when it is used, so the first use is not delayed unless the user asks for it.
+
+## Common pitfalls
+
+- Starting the cooldown when the button is pressed even if the ability failed to fire.
+- Using real-time clocks so cooldowns expire while the game is paused.
+- No visual feedback, so players think the input was ignored.
+
+## When to ask the user
+
+- Ask whether the limit should be a time wait (cooldown) or a resource such as stamina or mana.
+
+## Related terms
+
+- `animation-priority` (https://lovechino.github.io/unfloaty/terms/animation-priority.md)
+
+## Reference games
+
+- Dead Cells
+- World of Warcraft
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- cooldown: https://en.wiktionary.org/w/index.php?title=cooldown&oldid=92517940 (CC BY-SA 4.0)
+- Cookie Run: Kingdom: https://vi.wikipedia.org/wiki/Cookie_Run%3A_Kingdom (CC BY-SA 4.0)
+
+---
+
+# Coyote time
+
+id: `coyote-time` · category: movement · aliases: coyote jump, grace jump
+
+## Definition
+
+A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.
+
+## Definition (vi)
+
+Khoảng thời gian rất ngắn sau khi nhân vật đã rời khỏi mép nền mà người chơi vẫn được phép nhảy, như thể vẫn còn đứng trên nền. Giúp bù cho việc mắt và tay người chơi phản ứng chậm hơn khung hình.
+
+## What users say
+
+Tiếng Việt:
+
+- "chạy tới mép bấm nhảy mà không nhảy"
+- "nhảy hụt mép oan"
+- "game nuốt nút nhảy ở mép"
+- "rớt xuống dù đã bấm nhảy rồi"
+- "nhay o mep k an"
+
+English:
+
+- "jump doesn't work at the edge"
+- "I pressed jump but fell off"
+- "edge jumps feel unfair"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `window_ms`: 60–150
+- `window_frames_60fps`: 4–9
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.
+2. Allow a grounded jump while the timer is still running, then clear it immediately so the grace jump cannot be reused.
+3. Do not start the grace period when the character left the ground by jumping.
+
+## Common pitfalls
+
+- Granting the grace period after a jump turns it into a free double jump.
+- Never clearing the timer lets the player jump long after falling.
+- Off-by-one counting: decrementing before checking shortens the window by one frame; state the window as frames at a fixed step rate, not 'about 0.1 s'.
+- Counting the window in frames on a variable frame rate makes it depend on the machine; count in fixed steps or milliseconds.
+
+## When to ask the user
+
+- The user only says jumping 'feels bad' or 'unresponsive': ask whether the jump fails near ledges (coyote time) or right before landing (jump buffer).
+
+## Related terms
+
+- `jump-buffer` (https://lovechino.github.io/unfloaty/terms/jump-buffer.md)
+- `variable-jump-height` (https://lovechino.github.io/unfloaty/terms/variable-jump-height.md)
+
+## Reference games
+
+- Celeste
+- Katana Zero
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- Celeste (video game): https://en.wikipedia.org/wiki/Celeste_(video_game) (CC BY-SA 4.0)
+- coyote time: https://en.wiktionary.org/w/index.php?title=coyote_time&oldid=88203458 (CC BY-SA 4.0)
+- Q138680700: https://www.wikidata.org/w/index.php?title=Q138680700&oldid=2476225644 (CC0 1.0)
+- Flynn: Advanced Jump Mechanics: https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics (not CC: URL used as evidence only, no content included)
+- Celeste & Forgiveness: https://maddymakesgames.com/articles/celeste_and_forgiveness/ (not CC: URL used as evidence only, no content included)
+
+---
+
+# Delta time
+
+id: `delta-time` · category: tech · aliases: frame-rate independence, delta timing
+
+## Definition
+
+The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.
+
+## Definition (vi)
+
+Thời gian trôi qua giữa hai khung hình, dùng để nhân với vận tốc sao cho nhân vật di chuyển cùng tốc độ dù máy chạy nhanh hay chậm.
+
+## What users say
+
+Tiếng Việt:
+
+- "máy mạnh thì nhân vật chạy nhanh hơn"
+- "màn hình 144Hz nhảy cao hơn"
+- "tốc độ thay đổi theo máy"
+
+English:
+
+- "game runs faster on a fast PC"
+- "speed depends on frame rate"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Multiply velocities, timers and accelerations by the elapsed time since the last frame instead of assuming a fixed frame duration.
+2. For physics, prefer a fixed time step (accumulate elapsed time and advance in equal steps) so results are stable.
+3. In Phaser, use the delta passed to update or rely on the engine's physics, which already accounts for time.
+
+## Common pitfalls
+
+- Moving by a fixed amount per frame makes the game run faster on high refresh rate screens.
+- Large deltas after a pause or tab switch can teleport objects; clamp the delta.
+- Mixing per-frame and per-second values in the same formula.
+
+## When to ask the user
+
+- Ask whether speed differences appear between machines or monitors (delta time) or only during heavy scenes (performance).
+
+## Reference games
+
+- Dark Souls II
+
+Phản ví dụ, không phải game dùng đúng kỹ thuật: Dark Souls II từng có lỗi độ bền vũ khí giảm theo tốc độ khung hình (chạy nhiều khung hình mỗi giây hơn thì vũ khí hỏng nhanh hơn), được vá vào tháng 4/2015.
+
+## Notes
+
+Dark Souls II là ví dụ lỗi khi gắn logic game với framerate (tính theo khung hình thay vì theo thời gian thực); delta time là cách tránh loại lỗi này. Đừng trình bày Dark Souls II như game minh hoạ delta time.
+
+## Sources
+
+- Delta timing: https://en.wikipedia.org/wiki/Delta_timing (CC BY-SA 4.0)
+- delta time: https://en.wiktionary.org/w/index.php?title=delta_time&oldid=89973967 (CC BY-SA 4.0)
+- Q5254802: https://www.wikidata.org/w/index.php?title=Q5254802&oldid=2583467894 (CC0 1.0)
+- Fix Your Timestep!: https://gafferongames.com/post/fix_your_timestep/ (not CC: URL used as evidence only, no content included)
+- Dark Souls II: https://en.wikipedia.org/wiki/Dark_Souls_II (CC BY-SA 4.0)
+
+---
+
+# Hitbox
+
+id: `hitbox` · category: combat · aliases: attack box
+
+## Definition
+
+The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.
+
+## Definition (vi)
+
+Vùng của đòn tấn công có thể gây sát thương hoặc hiệu ứng lên đối tượng khác.
+
+## What users say
+
+Tiếng Việt:
+
+- "chém trúng mà không mất máu"
+- "đánh hụt dù chạm rồi"
+- "kiếm dài mà trúng ngắn"
+
+English:
+
+- "my hit didn't connect"
+- "attack range feels wrong"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Create a separate area for each attack, active only during the frames when the attack should hit.
+2. Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.
+3. Draw hitboxes in a debug mode so their size and timing can be tuned.
+4. In Phaser 3, compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.
+
+## Common pitfalls
+
+- Leaving the hitbox active for the whole animation makes attacks hit before or after they visibly connect.
+- Not tracking which targets were already hit causes one swing to deal damage every frame.
+- Hitboxes that do not follow the character's facing direction.
+- Calling `Phaser.Geom.Rectangle.Intersects` or `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack.
+
+## When to ask the user
+
+- 'My sword misses enemies it clearly touches' may be hitbox size, timing or the target's hurtbox: ask which attack and when.
+
+## Related terms
+
+- `hitstop` (https://lovechino.github.io/unfloaty/terms/hitstop.md)
+- `knockback` (https://lovechino.github.io/unfloaty/terms/knockback.md)
+
+## Reference games
+
+- Street Fighter II
+- Super Smash Bros.
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- hitbox: https://en.wiktionary.org/w/index.php?title=hitbox&oldid=96333692 (CC BY-SA 4.0)
+- Q384997: https://www.wikidata.org/w/index.php?title=Q384997&oldid=2581443510 (CC0 1.0)
+- Touhou Project: https://vi.wikipedia.org/wiki/Touhou_Project (CC BY-SA 4.0)
+
+---
+
+# Hitstop
+
+id: `hitstop` · category: feedback · aliases: hitlag, hit pause, freeze frame
+
+## Definition
+
+When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.
+
+## Definition (vi)
+
+Khi đòn đánh trúng, cả người đánh và người bị đánh (hoặc cả game) đứng khựng vài khung hình, làm cú đánh có cảm giác nặng và có lực.
+
+## What users say
+
+Tiếng Việt:
+
+- "đánh không có lực"
+- "chém như chém gió"
+- "đánh không đã tay"
+- "danh k co luc"
+
+English:
+
+- "hits feel weak"
+- "attacks have no impact"
+- "combat feels floaty"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `duration_ms`: 30–120
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. On a successful hit, pause the affected objects' movement and animation for a short duration.
+2. Scale the duration with the strength of the hit.
+3. Resume exactly where they stopped; do not drop the knockback or damage that the hit applies.
+4. In Phaser 3 Arcade Physics, either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
+
+## Common pitfalls
+
+- Freezing with real-time timers while the game is paused can desynchronise animations.
+- Too long a freeze makes combat feel sluggish.
+- Freezing the whole game also freezes unrelated objects, which may or may not be wanted.
+- Losing the attacker's own speed: after a hit in mid-air, the jump or fall must continue with the speed it had before the freeze.
+
+## When to ask the user
+
+- 'Hits feel weak' can be fixed by hitstop, screen shake, sound or knockback: ask what is missing, or propose hitstop first.
+
+## Related terms
+
+- `knockback` (https://lovechino.github.io/unfloaty/terms/knockback.md)
+- `hitbox` (https://lovechino.github.io/unfloaty/terms/hitbox.md)
+
+## Reference games
+
+- Street Fighter II
+- Super Smash Bros.
+
+## Notes
+
+Bằng chứng Wikipedia yếu (chỉ một trang nhắc 'hitlag'). Nên tìm thêm nguồn.
+
+## Sources
+
+- Super Smash Flash: https://en.wikipedia.org/wiki/Super_Smash_Flash (CC BY-SA 4.0)
+- hitstop: https://en.wiktionary.org/w/index.php?title=hitstop&oldid=92376945 (CC BY-SA 4.0)
+- Thoughts on Hitstop (Sakurai's Famitsu column vol. 490): https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/ (not CC: URL used as evidence only, no content included)
+- Hitstop/Hitfreeze/Hitlag/Hitpause/Hitshit: https://critpoints.net/2017/05/17/hitstophitfreezehitlaghitpausehitshit/ (not CC: URL used as evidence only, no content included)
+- Sakurai talks about the term hitstop used in fighting games: https://mynintendonews.com/2015/11/12/sakurai-talks-about-the-term-hitstop-used-in-fighting-games/ (not CC: URL used as evidence only, no content included)
+
+---
+
+# Jump buffer
+
+id: `jump-buffer` · category: movement · aliases: input buffer (jump), jump buffering
+
+## Definition
+
+Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.
+
+## Definition (vi)
+
+Ghi nhớ lần bấm nhảy xảy ra hơi sớm (khi nhân vật còn trên không, sắp chạm đất) và thực hiện cú nhảy ngay khi nhân vật chạm đất, thay vì bỏ qua lần bấm đó.
+
+## What users say
+
+Tiếng Việt:
+
+- "bấm nhảy liên tục mà lúc được lúc không"
+- "vừa đáp đất bấm nhảy không ăn"
+- "điều khiển bị lì"
+- "nhảy không nhạy"
+- "bam nhay som ti la k nhay"
+
+English:
+
+- "jump feels unresponsive"
+- "jump input gets eaten when landing"
+- "controls feel sluggish"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `window_ms`: 80–150
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. When jump is pressed, store a short countdown instead of discarding the press if the character cannot jump yet.
+2. Each step, if the countdown is still running and the character is now grounded, perform the jump and clear the countdown.
+3. Let the countdown expire on its own so old presses are not replayed.
+
+## Common pitfalls
+
+- A buffer that never expires makes the character jump unexpectedly on landing.
+- Not clearing the buffer after use produces two jumps from one press.
+- Combining with coyote time without care can allow a jump in mid-air; each mechanic should consume its own state.
+
+## When to ask the user
+
+- Same as coyote time: ask whether missed jumps happen just before landing or just after leaving a ledge.
+
+## Related terms
+
+- `coyote-time` (https://lovechino.github.io/unfloaty/terms/coyote-time.md)
+
+## Reference games
+
+- Celeste
+
+## Sources
+
+- buffer: https://en.wiktionary.org/w/index.php?title=buffer&oldid=94548856 (CC BY-SA 4.0)
+- Flynn: Advanced Jump Mechanics: https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics (not CC: URL used as evidence only, no content included)
+- Celeste (video game): https://en.wikipedia.org/wiki/Celeste_(video_game) (CC BY-SA 4.0)
+- Celeste & Forgiveness: https://maddymakesgames.com/articles/celeste_and_forgiveness/ (not CC: URL used as evidence only, no content included)
+
+---
+
+# Knockback
+
+id: `knockback` · category: combat · aliases: knock-back
+
+## Definition
+
+The character is pushed back by the force of a hit, usually losing control briefly while being pushed.
+
+## Definition (vi)
+
+Nhân vật bị đẩy lùi bởi lực của đòn đánh; thường mất điều khiển trong lúc bị đẩy.
+
+## What users say
+
+Tiếng Việt:
+
+- "đánh trúng mà quái đứng im"
+- "bị đánh không văng ra"
+- "cho bị bật lùi lại"
+
+English:
+
+- "enemies don't get pushed back"
+- "add pushback on hit"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. On hit, set a velocity away from the attacker, often with a small upward component.
+2. Disable or reduce player control for a short time so the push is visible.
+3. Scale the force with the attack's strength.
+4. While the push lasts, skip the code that sets horizontal speed from the movement keys, otherwise it cancels the push on the next frame.
+
+## Common pitfalls
+
+- Direction computed from the wrong position (for example the attack's origin instead of the attacker) pushes the wrong way.
+- Knockback into a pit can feel unfair; consider level design.
+- Applying knockback every frame of overlap launches the target off screen.
+- Pushing the wrong character: the one who takes the hit is pushed. If the player gets hurt by touching an enemy, push the player away from the enemy.
+- Adding a solid collision between characters that hurt each other on overlap: they are kept apart, so the overlap that deals the damage may never happen.
+
+## When to ask the user
+
+- Ask whether knockback should apply to the player, enemies or both, and whether it should interrupt the target's actions.
+
+## Related terms
+
+- `hitstop` (https://lovechino.github.io/unfloaty/terms/hitstop.md)
+- `mercy-invincibility` (https://lovechino.github.io/unfloaty/terms/mercy-invincibility.md)
+
+## Reference games
+
+- Hollow Knight
+- Super Smash Bros.
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- Super Smash Bros.: https://en.wikipedia.org/wiki/Super_Smash_Bros. (CC BY-SA 4.0)
+- Knockback (Digital Game Mechanic Index): https://dgmiwiki.wpi.edu/mechanic/knockback (not CC: URL used as evidence only, no content included)
+
+---
+
+# Ledge grab
+
+id: `ledge-grab` · category: movement · aliases: ledge hang
+
+## Definition
+
+When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.
+
+## Definition (vi)
+
+Khi nhảy hơi thiếu độ cao, nhân vật tự bám vào mép nền và có thể leo lên, thay vì trượt xuống.
+
+## What users say
+
+Tiếng Việt:
+
+- "nhảy thiếu chút là rớt"
+- "cho bám mép rồi leo lên"
+- "hụt mép tí xíu mà rơi"
+
+English:
+
+- "I barely missed the ledge and fell"
+- "grab the edge"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.
+2. If so, stop movement and snap the character to a hanging position at the edge.
+3. Offer clear inputs to climb up or drop down, and play a short climb before control returns.
+4. In Phaser 3 Arcade Physics, hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
+
+## Common pitfalls
+
+- A detection band that is too large makes the character teleport up ledges.
+- Grabbing while moving upward feels wrong; usually only grab while falling.
+- Forgetting a way to let go traps the player.
+- Grabbing the same ledge again right after letting go: ignore ledges until the character has landed.
+
+## When to ask the user
+
+- Ask whether the character should climb automatically or wait for an input, and whether grabbing is allowed from any wall or only at platform tops.
+
+## Related terms
+
+- `wall-jump` (https://lovechino.github.io/unfloaty/terms/wall-jump.md)
+
+## Reference games
+
+- Super Smash Bros.
+- Pseudoregalia
+- Tomb Raider (1996)
+
+## Sources
+
+- Pseudoregalia: https://en.wikipedia.org/wiki/Pseudoregalia (CC BY-SA 4.0)
+- Consortium: The Tower: https://en.wikipedia.org/wiki/Consortium%3A_The_Tower (CC BY-SA 4.0)
+- Tomb Raider (1996 video game): https://en.wikipedia.org/wiki/Tomb_Raider_(1996_video_game) (CC BY-SA 4.0)
+
+---
+
+# Mercy invincibility
+
+id: `mercy-invincibility` · category: combat · aliases: flashing invulnerability, invulnerability period
+
+## Definition
+
+After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.
+
+## Definition (vi)
+
+Sau khi bị trúng đòn, nhân vật nhấp nháy và miễn sát thương trong một lúc, để không bị mất nhiều máu liên tiếp vì cùng một nguồn.
+
+## What users say
+
+Tiếng Việt:
+
+- "chạm quái một cái mất sạch máu"
+- "bị trừ máu liên tục khi đứng gần quái"
+- "cham quai la chet luon"
+
+English:
+
+- "touching an enemy drains all my health"
+- "taking damage every frame"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `duration_ms`: 1000–2000
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. When the character takes damage, start an invincibility timer and ignore damage while it runs.
+2. Show it clearly, usually by blinking the sprite.
+3. Decide whether the character can still hurt enemies or pass through them during this time.
+
+## Common pitfalls
+
+- Forgetting the timer lets touching an enemy remove all health in a moment.
+- Too long a window lets players walk through hazards safely.
+- Using the same flag for dodge invincibility and post-hit invincibility mixes two different mechanics.
+
+## When to ask the user
+
+- 'I lose all my health at once' can mean missing mercy invincibility or damage applied every frame: confirm which.
+
+## Related terms
+
+- `knockback` (https://lovechino.github.io/unfloaty/terms/knockback.md)
+
+## Reference games
+
+- Super Mario Bros.
+- Mega Man
+
+## Notes
+
+Hai nguồn Wikipedia là phản ví dụ: Bangai-O ghi rõ game không có khoảng bất tử ngắn sau khi trúng đòn, Mega Man (1990, bản DOS, không phải Mega Man trên NES trong reference_games) có bài đánh giá chê game có quá ít khoảng bất tử đó. Trang DGMI nói về bất tử nói chung (gồm cả i-frame khi lướt), nhưng có nêu bất tử ngắn sau khi trúng đòn và ví dụ Super Mario Bros.
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- Bangai-O: https://en.wikipedia.org/wiki/Bangai-O (CC BY-SA 4.0)
+- Mega Man (1990 video game): https://en.wikipedia.org/wiki/Mega_Man_(1990_video_game) (CC BY-SA 4.0)
+- Invincibility (Digital Game Mechanic Index): https://dgmiwiki.wpi.edu/mechanic/invincibility (not CC: URL used as evidence only, no content included)
+
+---
+
+# Variable jump height
+
+id: `variable-jump-height` · category: movement · aliases: short hop, variable-height jump
+
+## Definition
+
+Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.
+
+## Definition (vi)
+
+Độ cao cú nhảy phụ thuộc vào thời gian giữ nút: nhả sớm thì nhảy thấp, giữ lâu thì nhảy cao tới mức tối đa. Thường làm bằng cách giảm vận tốc đi lên khi người chơi nhả nút.
+
+## What users say
+
+Tiếng Việt:
+
+- "nhảy lúc nào cũng cao như nhau"
+- "không nhảy thấp được"
+- "muốn nhảy nhẹ nhẹ thôi"
+- "nhảy cứng đơ"
+
+English:
+
+- "every jump is the same height"
+- "can't do small hops"
+- "jump feels stiff"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.
+2. Only react to the release while rising; releasing on the way down should change nothing.
+3. Keep the full-height jump unchanged so existing level design still works.
+4. In Phaser 3 Arcade Physics, read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
+
+## Common pitfalls
+
+- Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.
+- Applying the cut while falling causes a sudden stop in mid-air.
+- Reading the button state only on press events misses the release.
+- Reading `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.
+- Clearing a "jumping" flag with a bare `if (onFloor)`: the character still counts as grounded on the takeoff frame, so the flag is wiped at once and the release never cuts the jump. Clear it only when grounded and not rising (`onFloor && body.velocity.y >= 0`).
+
+## When to ask the user
+
+- 'The jump is too high' can mean the user wants a lower fixed jump or short hops on tap: ask which.
+
+## Related terms
+
+- `coyote-time` (https://lovechino.github.io/unfloaty/terms/coyote-time.md)
+
+## Reference games
+
+- Super Mario Bros.
+
+## Sources
+
+- short hop: https://en.wiktionary.org/w/index.php?title=short_hop&oldid=95864045 (CC BY-SA 4.0)
+- Variable-height platformer jumps: https://spindlebink.github.io/post/02-02-23/variable-height-jumps (not CC: URL used as evidence only, no content included)
+- World 1-1: https://en.wikipedia.org/wiki/World_1-1 (CC BY-SA 4.0)
+
+---
+
+# Wall jump
+
+id: `wall-jump` · category: movement · aliases: wall kick
+
+## Definition
+
+Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.
+
+## Definition (vi)
+
+Nhảy bật ra khỏi một bề mặt thẳng đứng, đẩy nhân vật lên cao và về phía ngược với bức tường; có thể lặp lại giữa hai bức tường gần nhau để leo lên.
+
+## What users say
+
+Tiếng Việt:
+
+- "bám tường rồi bật ra"
+- "đạp tường nhảy lên"
+- "leo lên giữa hai bức tường"
+
+English:
+
+- "bounce off walls"
+- "kick off the wall"
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Detect contact with a wall on the left or right while airborne.
+2. On jump, set an upward velocity and a horizontal velocity away from the wall.
+3. Briefly reduce horizontal control after the jump so the player cannot immediately cling back to the same wall, unless climbing one wall is intended.
+
+## Common pitfalls
+
+- Allowing a wall jump while also grounded at a wall can launch the character sideways unexpectedly.
+- Without a short lock-out, holding toward the wall lets the player climb a single wall forever.
+- A wall-contact check that is too strict makes wall jumps fail when the character is a pixel away.
+
+## When to ask the user
+
+- Ask whether the character should also slide down slowly while touching a wall (wall slide) and whether climbing a single wall is allowed.
+
+## Related terms
+
+- `ledge-grab` (https://lovechino.github.io/unfloaty/terms/ledge-grab.md)
+
+## Reference games
+
+- Super Metroid
+- Mega Man X
+- Celeste
+
+## Sources
+
+- Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
+- wall jump: https://en.wiktionary.org/w/index.php?title=wall_jump&oldid=93733736 (CC BY-SA 4.0)
+- Q7962646: https://www.wikidata.org/w/index.php?title=Q7962646&oldid=2522629180 (CC0 1.0)
+- Celeste & Forgiveness: https://maddymakesgames.com/articles/celeste_and_forgiveness/ (not CC: URL used as evidence only, no content included)
