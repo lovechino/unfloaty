@@ -5,7 +5,7 @@
 - **uxvocab**: web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
 - **unfloaty**: 2D platformer and action game feel. 12 terms. "the jump misses at the edge" is coyote time.
 
-No API key, no model calls, no network calls from the skills. The installed skills also understand requests written in Vietnamese.
+No API key, no model calls, and the skills send nothing over the network. The page checker opens your page in a browser, which loads whatever that page links to. The installed skills also understand requests written in Vietnamese.
 
 ## Use it now, without installing
 
