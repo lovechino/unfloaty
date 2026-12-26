@@ -2,7 +2,10 @@
 
 ## What the skill does on your machine
 
-Each skill (`skills/unfloaty/`, `skills/uxvocab/`) is Markdown, JSON and one Node script, `scripts/lookup.mjs`. The script reads only files inside the skill folder and prints matches. It has no dependencies, makes no network requests and collects no telemetry.
+Each skill (`skills/unfloaty/`, `skills/uxvocab/`) is Markdown, JSON and Node scripts without dependencies. None of them collects telemetry.
+
+- `scripts/lookup.mjs` (both skills) reads only files inside the skill folder and prints matches. It makes no network requests.
+- `scripts/check.mjs` (uxvocab only) opens the one page you give it, a file or an address, in your installed Chrome or Edge and prints measurements. The browser runs headless with a temporary profile that is deleted afterwards, so your own cookies and sign-ins are not used. The page's scripts run and it loads whatever it links to, such as fonts and images, as in any browser. Results go only to the terminal. The browser's sandbox stays on unless you pass `--no-sandbox`.
 
 ## What the lab does
 

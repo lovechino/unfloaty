@@ -142,6 +142,19 @@ Full index with Vietnamese phrasing: [skills/unfloaty/references/INDEX.md](skill
 Full index with Vietnamese phrasing: [skills/uxvocab/references/INDEX.md](skills/uxvocab/references/INDEX.md). Signs of AI-made design: [skills/uxvocab/references/slop-signs.md](skills/uxvocab/references/slop-signs.md).
 </details>
 
+### Check a finished page
+
+uxvocab can also measure a page against 18 signs of generic, AI-made design. It opens the page in your installed Chrome or Edge at three widths and lists what it found and how to fix it. Your agent runs it before finishing a page, or you can run it yourself from the skill's folder:
+
+```console
+$ node scripts/check.mjs http://localhost:3000
+- Pale grey text on white [low-contrast-text]
+    2.3:1, needs 4.5:1: p "It is really fast and it will save you …" (#aaaaaa on #ffffff)
+    Do: Reach at least 4.5:1 for normal text and 3:1 for large text. See references/terms/color-contrast.md
+```
+
+The limits, such as 7 text sizes or 90 characters per line, are starting points and not proven rules. A clean result does not mean the design is good.
+
 ## Does it actually help?
 
 For the game skill, maybe. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer, so treat it as early evidence, not proof. The UI skill hasn't been measured yet.
@@ -165,7 +178,7 @@ No. The terms are engine-agnostic. The lab's tests use Phaser 3.90 because they 
 <details>
 <summary>Does it send anything over the network?</summary>
 
-No. The skill is Markdown, JSON and one Node script with no dependencies and no network calls. See [SECURITY.md](SECURITY.md).
+The skills send nothing. They are Markdown, JSON and small Node scripts with no dependencies. The one exception to "no network" is the page checker in uxvocab: it opens your page in a browser, which loads whatever that page links to. See [SECURITY.md](SECURITY.md).
 </details>
 
 <details>

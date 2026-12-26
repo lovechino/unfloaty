@@ -23,7 +23,7 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
    - space and layout: one spacing scale (`design-token`, `whitespace`), one container and grid (`grid-system`)
    Open `references/terms/<id>.md` for the ones you are unsure about.
 4. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
-5. Before finishing, go through [references/slop-signs.md](references/slop-signs.md) and fix every sign the user did not ask for.
+5. Before finishing, run `node scripts/check.mjs <page.html or http://localhost:port>`. It opens the page in Chrome or Edge and measures it against [references/slop-signs.md](references/slop-signs.md). Fix what it lists unless the user asked for it, run it again, and check by eye what it says a script cannot tell. If it cannot run, go through that list by hand.
 6. Tell the user the main choices in two or three lines, using plain words, and list any content they still need to supply.
 
 ## Fixing or changing an existing interface
