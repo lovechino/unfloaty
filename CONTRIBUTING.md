@@ -50,6 +50,7 @@ The glossary commands accept `--dir`, `--version`, `--candidates` and `--selecti
 | [lab/eval/README.md](lab/eval/README.md) | A/B eval runner |
 | [lab/dataset/case.schema.json](lab/dataset/case.schema.json) | Dataset case format |
 | [packages/unfloaty/README.md](packages/unfloaty/README.md) | Installer and MCP server |
+| [site/README.md](site/README.md) | Landing page source and how it is published |
 | [data/dataset/sample/README.md](data/dataset/sample/README.md) | Sample cases illustrating the format |
 
 ## Glossary limitations
