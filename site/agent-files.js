@@ -8,9 +8,19 @@ const ASK = `Read ${URL}index.md and use its glossary to help me name what feels
 export const LINKS = { claude: `https://claude.ai/new?q=${encodeURIComponent(ASK)}`, chatgpt: `https://chatgpt.com/?q=${encodeURIComponent(ASK)}`, cursor: `cursor://anysphere.cursor-deeplink/mcp/install?name=unfloaty&config=${encodeURIComponent(Buffer.from('{"command":"npx","args":["-y","unfloaty","mcp"]}').toString('base64'))}` };
 const SKILLS = { uxvocab: 'web and app interfaces', unfloaty: '2D platformer and action game feel' };
 
+// The site is in English. The skills also carry Vietnamese text; it is left out here, and the build stops if any slips through.
+const VI = /[\u00c0-\u00c3\u00c8-\u00ca\u00d2-\u00d5\u00e0-\u00e3\u00e8-\u00ea\u00ec\u00ed\u00f2-\u00f5\u00f9\u00fa\u00fd\u0102\u0103\u0110\u0111\u0128\u0129\u0168\u0169\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]/;
+const VI_UNACCENTED = new Set(['choi k phe', 'hien dai len', 'nhin roi mat', 'cao cap hon', 'chuyen nghiep hon', 'dep hon di', 'nhin vao roi mat', 'giau nut huy di']);
+const GAME_FEEL = 'How responsive and weighty control feels: quick reactions, movement with mass, and effects such as screen shake, particles and sound that make actions satisfying. There is no single agreed definition.';
+function english(md) {
+  return md.replaceAll('\r\n', '\n').replace(/## Definition \(vi\)\n[\s\S]*?(?=\n## )/, '').replace(/Tiếng Việt:\n\n(?:- .*\n)+\n?/, '').replace(/(## Game feel \(umbrella term\)\n\n).*/, (_, h) => h + GAME_FEEL)
+    .replace(/^(id: .*?aliases: )(.*)$/m, (_, h, list) => h + list.split(', ').filter(x => !VI.test(x)).join(', ')).replace(/ · aliases: $/m, '')
+    .split('\n').filter(l => !VI.test(l) && !VI_UNACCENTED.has(l.match(/^- "(.*)"$/)?.[1])).join('\n').replace(/\n{3,}/g, '\n\n');
+}
+
 export function agentFiles(root = process.env.UNFLOATY_REPO ?? '..') {
   const files = {}, terms = [];
-  const web = s => s.replaceAll('\r\n', '\n').replace(/\(?references\/terms\/([\w-]+)\.md\)?/g, `(${URL}terms/$1.md)`);
+  const web = s => english(s).replace(/\(?references\/terms\/([\w-]+)\.md\)?/g, `(${URL}terms/$1.md)`);
   for (const skill of Object.keys(SKILLS)) {
     const dir = join(root, 'skills', skill, 'references');
     for (const f of readdirSync(join(dir, 'terms')).sort()) {
@@ -19,7 +29,7 @@ export function agentFiles(root = process.env.UNFLOATY_REPO ?? '..') {
       const part = h => (md.split(`\n## ${h}\n`)[1] ?? '').split('\n## ')[0].trim();
       const said = lang => (part('What users say').split(`${lang}:\n`)[1] ?? '').split(/\n\n(?!-)/)[0].match(/^- "(.*)"$/gm)?.map(l => l.slice(3, -1)) ?? [];
       const meta = md.match(/^id: .*$/m)[0];
-      terms.push({ id, name: md.match(/^# (.*)$/m)[1], skill, category: meta.match(/category: ([^·]*)/)?.[1].trim(), aliases: meta.match(/aliases: (.*)$/)?.[1].split(', ') ?? [], definition: part('Definition'), says_en: said('English'), says_vi: said('Tiếng Việt'), url: `${URL}terms/${f}` });
+      terms.push({ id, name: md.match(/^# (.*)$/m)[1], skill, category: meta.match(/category: ([^·]*)/)?.[1].trim(), aliases: meta.match(/aliases: (.*)$/)?.[1].split(', ') ?? [], definition: part('Definition'), says: said('English'), url: `${URL}terms/${f}` });
       files[`terms/${f}`] = `${md.trim()}\n\n---\nFrom unfloaty (${URL}), skill \`${skill}\`. Text: CC BY-SA 4.0. All terms: ${URL}llms.txt\n`;
     }
   }
@@ -27,16 +37,16 @@ export function agentFiles(root = process.env.UNFLOATY_REPO ?? '..') {
   files['terms.json'] = JSON.stringify({ source: REPO, license: 'CC BY-SA 4.0', attribution: 'Each term file lists its sources.', count: terms.length, terms }, null, 1);
   const about = `# unfloaty
 
-> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain English or Vietnamese; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
+> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: ${SKILLS.uxvocab}. ${of('uxvocab').length} terms. "the text jumps while I'm reading" is layout shift.
 - **unfloaty**: ${SKILLS.unfloaty}. ${of('unfloaty').length} terms. "the jump misses at the edge" is coyote time.
 
-No API key, no model calls, no network calls from the skills.
+No API key, no model calls, no network calls from the skills. The installed skills also understand requests written in Vietnamese.
 
 ## Use it now, without installing
 
-1. Match the user's words against \`says_en\`, \`says_vi\`, \`name\` and \`aliases\` in ${URL}terms.json
+1. Match the user's words against \`says\`, \`name\` and \`aliases\` in ${URL}terms.json
 2. Open that term's \`url\` for steps, starting values, pitfalls and when to ask.
 3. If the words are broad ("make it feel better", "make it modern") or two terms fit equally well, ask the user which they mean and offer the candidates. Don't guess.
 
@@ -97,5 +107,6 @@ ${extra.map(([out, , , title]) => `- [${title}](${URL}${out})`).join('\n')}
 - [Source code](${REPO})
 `;
   files['llms-full.txt'] = [files['index.md'], ...extra.map(e => files[e[0]]), ...terms.map(t => files[`terms/${t.id}.md`].split('\n---\nFrom unfloaty')[0])].map(s => s.trim()).join('\n\n---\n\n') + '\n';
+  for (const [f, s] of Object.entries(files)) { const bad = s.split('\n').find(l => VI.test(l)); if (bad) throw Error(`Vietnamese text in ${f}: ${bad}`); }
   return files;
 }

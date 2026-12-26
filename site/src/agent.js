@@ -6,7 +6,7 @@ const $ = (s, el) => el.querySelector(s), $$ = (s, el) => [...el.querySelectorAl
 const typed = (el, text) => { el.innerHTML = '<span></span><i class="caret"></i><span class="ghost"></span>'; const [a, , b] = el.children; const o = { n: 0 }; b.textContent = text; return n => gsap.fromTo(o, { n: 0 }, { n: text.length, duration: text.length * 0.045, ease: `steps(${text.length})`, onUpdate: () => { const i = Math.round(o.n); a.textContent = text.slice(0, i); b.textContent = text.slice(i); } }); };
 
 function find(win) {
-  const CASES = [['hits feel weak', 'Hitstop', 'hitstop', '1.00'], ['the text jumps while I’m reading', 'Layout shift', 'layout-shift', '1.00'], ['lỡ tay xoá là mất luôn', 'Undo', 'undo', '1.00']];
+  const CASES = [['hits feel weak', 'Hitstop', 'hitstop', '1.00'], ['the text jumps while I’m reading', 'Layout shift', 'layout-shift', '1.00'], ['there’s no way to go back a step', 'Undo', 'undo', '1.00']];
   const tl = gsap.timeline({ paused: true, repeat: -1 }), body = $('.w-body', win);
   CASES.forEach(([q, term, id, score], i) => {
     tl.add(() => { $('.w-term', win).textContent = term; $('.w-file', win).textContent = `references/terms/${id}.md`; $('.w-score', win).textContent = score; })

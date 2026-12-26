@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unfloaty: game feel and UI/UX skills for coding agents</title>
-<meta name="description" content="Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free, open source, English and Vietnamese.">
+<meta name="description" content="Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free and open source.">
 <link rel="canonical" href="https://lovechino.github.io/unfloaty/">
 <link rel="alternate" type="text/markdown" href="https://lovechino.github.io/unfloaty/index.md" title="This page as Markdown">
 <link rel="alternate" type="text/plain" href="https://lovechino.github.io/unfloaty/llms.txt" title="llms.txt">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="unfloaty">
 <meta property="og:title" content="Say what feels wrong. Get the fix.">
-<meta property="og:description" content="Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free, open source, English and Vietnamese.">
+<meta property="og:description" content="Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free and open source.">
 <meta property="og:url" content="https://lovechino.github.io/unfloaty/">
 <meta property="og:image" content="https://lovechino.github.io/unfloaty/og.png">
 <meta property="og:image:width" content="1200">
@@ -110,9 +110,8 @@
   <div class="look-pin">
     <div class="wrap look-grid">
       <h2 class="look-title">From a complaint to a tested fix</h2>
-      <p class="say" id="say" lang="vi">“vừa <span data-k>rơi</span> khỏi <span data-k>mép</span> bấm <span data-k>nhảy</span> mà không nhảy”</p>
-      <p class="say-en">“I pressed jump just after running off the edge, and it didn’t jump.”</p>
-      <div class="term" id="term"><span class="score">best match, 0.90</span><h3>Coyote time</h3><p>Let the player still jump for a few frames after leaving the ground. Start with 60 to 150 ms.</p></div>
+      <p class="say" id="say">“I pressed <span data-k>jump</span> just after running off the <span data-k>edge</span>, and it <span data-k>didn’t jump</span>”</p>
+      <div class="term" id="term"><span class="score">best match, 0.80</span><h3>Coyote time</h3><p>Let the player still jump for a few frames after leaving the ground. Start with 60 to 150 ms.</p></div>
       <pre class="code" id="code" tabindex="0" aria-label="Example fix in Phaser"><code><span>// check velocity: the takeoff frame still counts as on the floor</span>
 <span>if (body.onFloor() &amp;&amp; body.velocity.y >= 0) leftAt = time;</span>
 <span>if (jumpPressed &amp;&amp; time - leftAt &lt;= 100) {</span>
@@ -134,7 +133,7 @@
         <div class="w-step w-look"><code>lookup.mjs</code><div class="w-meter"><i class="w-fill"></i></div><b class="w-score">1.00</b></div>
         <div class="w-step w-res"><b class="w-term">Hitstop</b><code class="w-file">references/terms/hitstop.md</code></div>
       </div></div></div>
-      <div class="show-copy"><h3>Finds the word for it</h3><p>You describe the problem in plain English or Vietnamese. The skill finds the technique and hands your agent the steps, starting values and common mistakes.</p></div>
+      <div class="show-copy"><h3>Finds the word for it</h3><p>You describe the problem in plain words. The skill finds the technique and hands your agent the steps, starting values and common mistakes.</p></div>
     </div>
     <div class="show flip">
       <div class="scene sc-rock"><div class="win" data-win="ask" aria-hidden="true"><div class="w-bar"><i></i><i></i><i></i><span>your agent</span></div><div class="w-body">
@@ -183,7 +182,7 @@
 </section>
 
 <section class="words" aria-label="Vocabulary">
-  <div class="words-head"><div><h2 data-land>Stomp the vague words</h2><p>Tap a beetle and the coyote jumps on it. These are 18 of the 44 terms, in English and Vietnamese.</p></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
+  <div class="words-head"><div><h2 data-land>Stomp the vague words</h2><p>Tap a beetle and the coyote jumps on it. These are 18 of the 44 terms.</p></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
   <canvas id="stomp" role="img" aria-label="Beetles carry vague complaints. A coyote stomps them and the matching term pops out. The same list follows as text."></canvas>
   <div id="rows"></div>
 </section>
