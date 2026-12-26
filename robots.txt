@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lovechino.github.io/unfloaty/sitemap.xml
