@@ -9,7 +9,7 @@
 // (lựa chọn của người duyệt ngày 2026-12-19); mục `clarify-only` chỉ vào references/clarify.md.
 // Đầu ra (xem docs/skill-pack.md):
 //   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md}, assets/{glossary.json,glossary.schema.json},
-//   scripts/lookup.mjs, LICENSE.md, ATTRIBUTION.md
+//   scripts/lookup.mjs, LICENSE.md, ATTRIBUTION.md; riêng uxvocab thêm references/slop-signs.md, assets/signs.json, scripts/check.mjs
 //   pack/glossary-<domain>.md   — một file Markdown cho agent không hỗ trợ skill/MCP
 //   pack/templates/agent-snippet.md — khối chèn vào CLAUDE.md / AGENTS.md / rules (giữa marker unfloaty)
 // Không đưa vào pack: raw/, candidates, seed, dataset/case, lời giải, mutant (xem "Pack" trong docs/CLAUDE.md).
@@ -291,7 +291,7 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
    - space and layout: one spacing scale (\`design-token\`, \`whitespace\`), one container and grid (\`grid-system\`)
    Open \`references/terms/<id>.md\` for the ones you are unsure about.
 4. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (\`filler-text\`). Make it work on a phone (\`responsive-design\`) and with a keyboard (\`focus-indicator\`, \`touch-target-size\`).
-5. Before finishing, go through [references/slop-signs.md](references/slop-signs.md) and fix every sign the user did not ask for.
+5. Before finishing, run \`node scripts/check.mjs <page.html or http://localhost:port>\`. It opens the page in Chrome or Edge and measures it against [references/slop-signs.md](references/slop-signs.md). Fix what it lists unless the user asked for it, run it again, and check by eye what it says a script cannot tell. If it cannot run, go through that list by hand.
 6. Tell the user the main choices in two or three lines, using plain words, and list any content they still need to supply.
 
 ## Fixing or changing an existing interface
@@ -327,6 +327,15 @@ export function slopSignsMarkdown(g, signs, packNotes) {
     '| Sign | Do this instead | Terms |', '|---|---|---|', ...rows, ''].join('\n');
 }
 
+/** Bản máy đọc của danh mục dấu hiệu, cho scripts/check.mjs. scored = máy đo được đủ chắc để bảo sửa. */
+export function signsJson(g, signs, packNotes) {
+  const known = new Set([...g.terms, ...g.clarify_only].map(t => t.id));
+  return JSON.stringify({ version: signs.version, signs: Object.fromEntries(signs.signs.map(s => [s.id, {
+    sign: packNotes.signs_en[s.id][0], fix: packNotes.signs_en[s.id][1], scored: s.scoring === 'scored',
+    terms: s.term_ids.map(x => x.replace(/ \(#\d+\)$/, '')).filter(x => known.has(x)),
+  }])) }, null, 2) + '\n';
+}
+
 export function attributionMarkdown(cfg, g) {
   const all = new Map();
   for (const t of [...g.terms, ...g.clarify_only]) for (const s of t.sources) {
@@ -349,6 +358,7 @@ export function singleFileMarkdown(cfg, g, extra = []) {
     const demote = s => s.replace(/^(#+) /gm, '#$1 ');
     const workflow = uiSkillMarkdown(cfg, g).replace(/^---\n[\s\S]*?\n---\n/, '').split('## Notes')[0]
       .replace(/^# .*\n/m, '').replace(/\[references\/clarify\.md\]\([^)]*\)/g, '"When to ask instead of guessing" below')
+      .replace(/^5\. Before finishing, run .*$/m, '5. Before finishing, go through [references/slop-signs.md](references/slop-signs.md) and fix every sign the user did not ask for.')
       .replace(/\[references\/slop-signs\.md\]\([^)]*\)/g, '"Signs of a generic, AI-made interface" below')
       .replace(/\[references\/INDEX\.md\]\([^)]*\), or run .*\./g, 'the term list below.')
       .replace(/ *Open `references\/terms\/<id>\.md` for the ones you are unsure about\.\n/, '').replace(/Open the matching `references\/terms\/<id>\.md`\./, 'Read the matching term below.');
@@ -397,7 +407,12 @@ export function buildPackFiles(root = ROOT) {
     files[`${base}/SKILL.md`] = skillMarkdown(cfg, g);
     files[`${base}/references/INDEX.md`] = indexMarkdown(cfg, g);
     files[`${base}/references/clarify.md`] = clarifyMarkdown(cfg, g);
-    if (cfg.ui) files[`${base}/references/slop-signs.md`] = slopSignsMarkdown(g, read(join(root, cfg.dir, 'slop_signs_v0.json')), notes);
+    if (cfg.ui) {
+      const signs = read(join(root, cfg.dir, 'slop_signs_v0.json'));
+      files[`${base}/references/slop-signs.md`] = slopSignsMarkdown(g, signs, notes);
+      files[`${base}/assets/signs.json`] = signsJson(g, signs, notes);
+      files[`${base}/scripts/check.mjs`] = readFileSync(join(root, 'lab', 'pack', 'check.mjs'), 'utf8');
+    }
     for (const t of g.terms) files[`${base}/references/terms/${t.id}.md`] = termMarkdown(t);
     files[`${base}/assets/glossary.json`] = JSON.stringify(g, null, 2) + '\n';
     files[`${base}/assets/glossary.schema.json`] = JSON.stringify(GLOSSARY_SCHEMA, null, 2) + '\n';

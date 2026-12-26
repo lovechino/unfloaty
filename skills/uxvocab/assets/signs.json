@@ -1,0 +1,154 @@
+{
+  "version": "v0",
+  "signs": {
+    "violet-gradient": {
+      "sign": "Violet or indigo gradient in the hero, buttons or headings",
+      "fix": "Choose an accent from the brand or subject; use flat colour.",
+      "scored": true,
+      "terms": [
+        "color-scheme"
+      ]
+    },
+    "gradient-headline": {
+      "sign": "Headline text filled with a gradient",
+      "fix": "Use one solid text colour; get emphasis from size and weight.",
+      "scored": true,
+      "terms": [
+        "color-scheme"
+      ]
+    },
+    "default-font-only": {
+      "sign": "One default font (Inter, system-ui) for everything",
+      "fix": "Choose a typeface that suits the subject, or keep the default on purpose and say so.",
+      "scored": false,
+      "terms": [
+        "type-scale",
+        "swiss-style"
+      ]
+    },
+    "no-type-scale": {
+      "sign": "Many unrelated text sizes",
+      "fix": "Define 5 to 7 sizes and use only those.",
+      "scored": true,
+      "terms": [
+        "type-scale"
+      ]
+    },
+    "long-lines": {
+      "sign": "Paragraphs as wide as the screen",
+      "fix": "Limit reading text to about 60 to 70 characters per line.",
+      "scored": true,
+      "terms": [
+        "line-length"
+      ]
+    },
+    "low-contrast-text": {
+      "sign": "Pale grey text on white",
+      "fix": "Reach at least 4.5:1 for normal text and 3:1 for large text.",
+      "scored": true,
+      "terms": [
+        "color-contrast"
+      ]
+    },
+    "centered-everything": {
+      "sign": "Almost every text block centred",
+      "fix": "Align multi-line text to the start edge.",
+      "scored": true,
+      "terms": [
+        "typographic-alignment",
+        "grid-system"
+      ]
+    },
+    "three-identical-cards": {
+      "sign": "A row of three identical cards (icon, title, one sentence)",
+      "fix": "Vary layout by importance, or use a list, a table or one strong example.",
+      "scored": false,
+      "terms": [
+        "grid-system",
+        "visual-hierarchy"
+      ]
+    },
+    "uniform-radius-shadow": {
+      "sign": "The same large corner radius and soft shadow on everything",
+      "fix": "Set radius and shadow by role; most blocks need neither.",
+      "scored": true,
+      "terms": [
+        "design-system",
+        "flat-design"
+      ]
+    },
+    "off-scale-spacing": {
+      "sign": "Odd gaps that follow no scale",
+      "fix": "Take every gap from one scale, in multiples of 4 px.",
+      "scored": true,
+      "terms": [
+        "design-token",
+        "grid-system"
+      ]
+    },
+    "glass-everywhere": {
+      "sign": "Frosted glass on many blocks",
+      "fix": "Keep it for at most two floating layers.",
+      "scored": true,
+      "terms": [
+        "glassmorphism"
+      ]
+    },
+    "fade-on-scroll": {
+      "sign": "Every section fades in while scrolling",
+      "fix": "Show content at once; animate one meaningful moment and respect reduced motion.",
+      "scored": true,
+      "terms": [
+        "reduced-motion"
+      ]
+    },
+    "emoji-icons": {
+      "sign": "Emoji used as interface icons",
+      "fix": "Use one icon set, or no icons.",
+      "scored": true,
+      "terms": [
+        "design-system"
+      ]
+    },
+    "filler-content": {
+      "sign": "Lorem ipsum, invented names, numbers or testimonials",
+      "fix": "Write real copy; mark missing facts clearly and list them for the user.",
+      "scored": true,
+      "terms": [
+        "filler-text"
+      ]
+    },
+    "generic-imagery": {
+      "sign": "Stock photos or abstract 3D shapes instead of the real product",
+      "fix": "Use real images or a labelled image slot.",
+      "scored": false,
+      "terms": [
+        "stock-photography"
+      ]
+    },
+    "caps-no-tracking": {
+      "sign": "Small uppercase labels without letter spacing",
+      "fix": "Add a little letter spacing, or use sentence case.",
+      "scored": true,
+      "terms": [
+        "letter-spacing"
+      ]
+    },
+    "heading-widow": {
+      "sign": "A heading whose last line is a single word",
+      "fix": "Use text-wrap: balance and check several widths.",
+      "scored": true,
+      "terms": [
+        "widows-orphans"
+      ]
+    },
+    "generic-hero": {
+      "sign": "Default hero: small label, big headline, two buttons",
+      "fix": "Open with what is specific here: the product, a price, a photo or the main task.",
+      "scored": false,
+      "terms": [
+        "visual-hierarchy"
+      ]
+    }
+  }
+}
