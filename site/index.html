@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unfloaty: game feel and UI/UX skills for coding agents</title>
+<meta name="description" content="Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free, open source, English and Vietnamese.">
+<link rel="canonical" href="https://lovechino.github.io/unfloaty/">
+<link rel="alternate" type="text/markdown" href="https://lovechino.github.io/unfloaty/index.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="https://lovechino.github.io/unfloaty/llms.txt" title="llms.txt">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="unfloaty">
+<meta property="og:title" content="Say what feels wrong. Get the fix.">
+<meta property="og:description" content="Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free, open source, English and Vietnamese.">
+<meta property="og:url" content="https://lovechino.github.io/unfloaty/">
+<meta property="og:image" content="https://lovechino.github.io/unfloaty/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cartoon coyote in a yellow scarf jumping off a red desert cliff, next to the words: Say what feels wrong. Get the fix.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6cc9dc">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="/src/style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('wait','first');setTimeout(()=>d.classList.remove('wait'),2500)}</script>
+</head>
+<body>
+<a class="skip" href="#difference">Skip the game</a>
+<header class="nav">
+  <canvas id="runner" aria-hidden="true"></canvas>
+  <a class="logo" href="#top">unfloaty</a>
+  <nav aria-label="Page">
+    <a href="#difference">Same input</a><a href="#lookup">How it works</a><a href="#interfaces">Interfaces</a><a href="#results">Results</a>
+  </nav>
+  <button class="still" id="still" aria-label="Pause all motion"><svg viewBox="0 0 24 24"><path class="ico-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="ico-play" d="M8 5l11 7-11 7z"/></svg></button>
+  <a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a>
+  <a class="btn small" href="#install">Install</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="stage" id="stage" tabindex="-1" role="application" aria-label="Mini platformer. Arrow keys to run, space to jump, Escape to stop.">
+    <canvas id="game"></canvas>
+  </div>
+  <div class="hero-copy">
+    <h1 id="headline">Say what feels wrong. Get the fix.</h1>
+    <p>“The jump misses at the edge” is <b>coyote time</b>. unfloaty teaches your coding agent the words for how games feel and how interfaces look.</p>
+  </div>
+  <p class="bubble" id="bubble" hidden></p>
+  <div class="dock">
+    <div class="dock-play">
+      <button class="btn" id="play">Play this level</button>
+      <p id="play-hint">Or watch the coyote, and switch something off.</p>
+    </div>
+    <div class="switches" role="group" aria-label="Game feel techniques">
+      <button class="switch" role="switch" aria-checked="true" data-opt="coyote"><i></i><span>Coyote time</span></button>
+      <button class="switch" role="switch" aria-checked="true" data-opt="buffer"><i></i><span>Jump buffer</span></button>
+      <button class="switch" role="switch" aria-checked="true" data-opt="variable"><i></i><span>Variable jump</span></button>
+      <button class="switch" role="switch" aria-checked="true" data-opt="hitstop"><i></i><span>Hitstop</span></button>
+    </div>
+  </div>
+  <div class="pad" id="pad" hidden>
+    <button data-key="left" aria-label="Run left"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7z"/></svg></button>
+    <button data-key="right" aria-label="Run right"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z"/></svg></button>
+    <button data-key="jump">Jump</button>
+  </div>
+</section>
+
+<section class="leap" id="leap" aria-label="Three frames decide it">
+  <canvas id="leap-cv" aria-hidden="true"></canvas>
+  <div class="lp lp-open"><h2>Three frames decide it</h2><p>Scroll to move time. The coyote runs, and you press jump a moment too late.</p></div>
+  <div class="lp lp-edge"><p>Frames since the edge. No jump yet.</p></div>
+  <div class="lp lp-press"><p>Jump pressed. 50 milliseconds late.</p></div>
+  <span class="lp-num" aria-hidden="true"></span>
+  <div class="lp lp-off"><b>Without coyote time</b><p>Too late. It falls.</p></div>
+  <div class="lp lp-on"><b>With coyote time</b><p>Close enough. It jumps.</p></div>
+</section>
+
+<section class="band dark" id="difference">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 data-land>Now try all four</h2>
+      <p>Same input, different game. Both sides get exactly the same button presses, frame for frame. Only one technique changes. Drag the timeline to find the frame where they part.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Technique">
+      <button role="tab" id="t-coyote" aria-controls="replay" aria-selected="true" data-scene="coyote">Coyote time</button>
+      <button role="tab" id="t-buffer" aria-controls="replay" aria-selected="false" tabindex="-1" data-scene="buffer">Jump buffer</button>
+      <button role="tab" id="t-variable" aria-controls="replay" aria-selected="false" tabindex="-1" data-scene="variable">Variable jump</button>
+      <button role="tab" id="t-hitstop" aria-controls="replay" aria-selected="false" tabindex="-1" data-scene="hitstop">Hitstop</button>
+    </div>
+    <div id="replay" role="tabpanel" aria-labelledby="t-coyote">
+      <div class="pair">
+        <figure><canvas id="cmp-off"></canvas><figcaption><b>Without</b> <span id="cap-off"></span></figcaption></figure>
+        <figure class="on"><canvas id="cmp-on"></canvas><figcaption><b>With</b> <span id="cap-on"></span></figcaption></figure>
+      </div>
+      <div class="timeline">
+        <button class="btn round" id="cmp-play" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="ico-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="ico-play" d="M8 5l11 7-11 7z"/></svg></button>
+        <div class="track"><div class="presses" id="presses"></div><div class="mark" id="mark"><span></span></div><input type="range" id="scrub" min="0" value="0" step="1" aria-label="Frame"></div>
+        <output id="frame" for="scrub">Frame 0</output>
+      </div>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="lookup" id="lookup">
+  <div class="look-pin">
+    <div class="wrap look-grid">
+      <h2 class="look-title">From a complaint to a tested fix</h2>
+      <p class="say" id="say" lang="vi">“vừa <span data-k>rơi</span> khỏi <span data-k>mép</span> bấm <span data-k>nhảy</span> mà không nhảy”</p>
+      <p class="say-en">“I pressed jump just after running off the edge, and it didn’t jump.”</p>
+      <div class="term" id="term"><span class="score">best match, 0.90</span><h3>Coyote time</h3><p>Let the player still jump for a few frames after leaving the ground. Start with 60 to 150 ms.</p></div>
+      <pre class="code" id="code" tabindex="0" aria-label="Example fix in Phaser"><code><span>// check velocity: the takeoff frame still counts as on the floor</span>
+<span>if (body.onFloor() &amp;&amp; body.velocity.y >= 0) leftAt = time;</span>
+<span>if (jumpPressed &amp;&amp; time - leftAt &lt;= 100) {</span>
+<span>  player.setVelocityY(-420);</span>
+<span>  leftAt = -Infinity;</span>
+<span>}</span></code></pre>
+      <div class="proof" id="proof"><p>Then the lab plays the game: run off a ledge, press jump 3 frames later, check that it jumps.</p>
+        <ol><li>on ledge</li><li>edge</li><li>1</li><li>2</li><li class="press">3 jump</li><li class="up">rising</li><li class="up">rising</li><li class="ok">pass</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="agent">
+  <div class="wrap shows">
+    <h2 data-land>What your agent does with it</h2>
+    <div class="show">
+      <div class="scene sc-sky"><div class="win" data-win="find" aria-hidden="true"><div class="w-bar"><i></i><i></i><i></i><span>your agent</span></div><div class="w-body">
+        <p class="w-say">hits feel weak</p>
+        <div class="w-step w-look"><code>lookup.mjs</code><div class="w-meter"><i class="w-fill"></i></div><b class="w-score">1.00</b></div>
+        <div class="w-step w-res"><b class="w-term">Hitstop</b><code class="w-file">references/terms/hitstop.md</code></div>
+      </div></div></div>
+      <div class="show-copy"><h3>Finds the word for it</h3><p>You describe the problem in plain English or Vietnamese. The skill finds the technique and hands your agent the steps, starting values and common mistakes.</p></div>
+    </div>
+    <div class="show flip">
+      <div class="scene sc-rock"><div class="win" data-win="ask" aria-hidden="true"><div class="w-bar"><i></i><i></i><i></i><span>your agent</span></div><div class="w-body">
+        <p class="w-say">make it feel better</p>
+        <p class="w-flag">too broad: ask back</p>
+        <p class="w-q">Which part should feel better?</p>
+        <div class="chips a1"><span>Movement</span><span>Combat</span><span>Feedback</span></div>
+        <div class="chips a2"><span>Coyote time</span><span>Jump buffer</span><span>Variable jump height</span><span>Wall jump</span><span>Ledge grab</span></div>
+        <p class="w-done">On it: jump buffer.</p>
+      </div><svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-4 7z"/></svg></div></div>
+      <div class="show-copy"><h3>Asks before it guesses</h3><p>“Make it feel better” could mean a dozen things. When the words are too broad, the skill tells your agent to ask, and gives it real options to offer.</p></div>
+    </div>
+    <div class="show">
+      <div class="scene sc-pink"><div class="win" data-win="test" aria-hidden="true"><div class="w-bar"><i></i><i></i><i></i><span>our test lab</span></div><div class="w-body w-test">
+        <div class="w-screen"><canvas></canvas><span class="w-tag ok">fixed game</span></div>
+        <p class="w-check done"><span>Broken copy falls</span><b>caught</b></p><p class="w-check done"><span>Fixed game jumps</span><b>pass</b></p>
+      </div></div></div>
+      <div class="show-copy"><h3>Tested by playing</h3><p>In our lab, a script plays the finished game in a real browser, frame by frame. A test only counts if it also catches a copy we broke on purpose.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pink" id="interfaces">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 data-land>It works on screens, too</h2>
+      <p>The second skill, uxvocab, does the same for interfaces. This made-up booking card has six problems. Tap what bothers you.</p>
+    </div>
+    <div class="fixer">
+      <div class="complaints" id="complaints"></div>
+      <div class="mock-stage">
+        <article class="mock" id="mock" aria-label="Example booking card">
+          <div class="mock-art" data-f><canvas id="mock-canvas"></canvas></div>
+          <div class="mock-body" data-f>
+            <h3 data-f>Mesa Rim campsite</h3>
+            <p class="m-sub" data-f>Pitch 14, two nights</p>
+            <p class="m-text" data-f>Flat ground, shade until noon, water tap 40 metres away. Bring your own firewood.</p>
+            <div class="m-facts"><span data-f>2 tents</span><span data-f>Dogs welcome</span><span data-f>Fire pit</span></div>
+            <div class="m-foot"><strong data-f>$36</strong><span class="m-btn" data-f>Book pitch</span><span class="m-link" data-f>Save</span></div>
+          </div>
+        </article>
+        <p class="fix-say" id="fix-say" aria-live="polite">Nothing fixed yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="words" aria-label="Vocabulary">
+  <div class="words-head"><div><h2 data-land>Stomp the vague words</h2><p>Tap a beetle and the coyote jumps on it. These are 18 of the 44 terms, in English and Vietnamese.</p></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
+  <canvas id="stomp" role="img" aria-label="Beetles carry vague complaints. A coyote stomps them and the matching term pops out. The same list follows as text."></canvas>
+  <div id="rows"></div>
+</section>
+
+<section class="band sky" id="results">
+  <div class="wrap results">
+    <div class="res-copy">
+      <h2 data-land>Does it help? Early signs, no proof</h2>
+      <p>In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer.</p>
+      <p>The interface skill hasn’t been measured yet. When it is, the number goes here, good or bad.</p>
+      <a href="https://github.com/lovechino/unfloaty#does-it-actually-help">Read how the test works</a>
+    </div>
+    <div class="cliffs" role="img" aria-label="Bar chart. Without the glossary 65 percent passed, with the glossary 82 percent passed.">
+      <canvas id="cliff-cv"></canvas>
+      <div class="cliff" style="--v:65%"><b>65%</b><span>without</span></div>
+      <div class="cliff" style="--v:82%"><b>82%</b><span>with the glossary</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="install">
+  <div class="wrap install">
+    <div><h2 data-land>Add it to your agent</h2><p>Run it inside your project. No API key and no model calls.</p>
+      <fieldset class="pick"><legend>Which skill?</legend>
+        <label><input type="radio" name="skill" value="uxvocab" checked><span>uxvocab, for interfaces</span></label>
+        <label><input type="radio" name="skill" value="unfloaty"><span>unfloaty, for 2D games</span></label>
+      </fieldset></div>
+    <div class="term-box">
+      <div class="tabs" role="tablist" aria-label="Install method" id="inst-tabs"></div>
+      <div class="cmd" role="tabpanel" id="inst-panel"><pre id="cmd" tabindex="0">npx skills add lovechino/unfloaty --skill uxvocab</pre><button class="btn" id="copy">Copy</button></div>
+      <p id="inst-note"></p>
+    </div>
+  </div>
+  <div class="wrap handoff" id="agents">
+    <div><h3>Or let your agent do it</h3><p>Paste this into Claude Code, Codex, Cursor or any other coding agent. It asks which skill you want, then installs it.</p>
+      <div class="hand-links"><button class="btn small" id="copy-md">Copy page as Markdown</button><a href="{{CLAUDE}}" rel="noopener">Try it in Claude</a><a href="{{CHATGPT}}" rel="noopener">Try it in ChatGPT</a><a href="{{CURSOR}}">Add MCP server to Cursor</a></div></div>
+    <div class="hand-box"><p id="agent-prompt">{{PROMPT}}</p><button class="btn" id="copy-prompt">Copy prompt</button></div>
+  </div>
+</section>
+
+<section class="band yellow">
+  <div class="wrap faq">
+    <h2 data-land>Fair questions</h2>
+    <div>
+      <details open><summary>Can’t the model just figure out what I mean?</summary><p>Sometimes. Measuring how often is the point of the test above.</p></details>
+      <details><summary>Does it only work with Phaser?</summary><p>No. The terms work in any engine. Our tests use Phaser because they need a real game to play.</p></details>
+      <details><summary>Does it send anything over the network?</summary><p>No. Each skill is text files and one small script that makes no network calls.</p></details>
+      <details><summary>Where do the definitions come from?</summary><p>Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <canvas id="night" role="img" aria-label="Night in the desert. A coyote howls at the moon."></canvas>
+  <div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a><a href="https://github.com/lovechino/unfloaty/blob/main/CONTRIBUTING.md">Contribute</a><a href="./index.md">Markdown</a><a href="./llms.txt">llms.txt</a><a href="./terms.json">Glossary JSON</a></nav></div>
+  <p class="big" id="big" aria-hidden="true">unfloaty</p>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
