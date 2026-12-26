@@ -1,4 +1,4 @@
-// Nạp case cho eval từ một thư mục dataset (docs/case-format.md). Chỉ đọc; không bao giờ đọc test set.
+// Nạp case cho eval từ một thư mục dataset (docs/case-format.md). Chỉ đọc; chỉ đọc test set khi được mở khoá cho lần đánh giá cuối (--final-test).
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { isTestSetPath } from '../dataset/check.mjs';
@@ -6,11 +6,12 @@ import { isTestSetPath } from '../dataset/check.mjs';
 /**
  * Trả về phiên bản mới nhất của mỗi case, theo thứ tự id (tất định, để custom_id của batch ổn định khi chạy lại).
  * - statuses: trạng thái được nhận (mặc định chỉ `accepted`). Dataset mẫu toàn `accepted`/`rejected`.
+ * - finalTest: mở khoá test set cho lần đánh giá cuối đã được người duyệt cho phép; mặc định từ chối.
  * - Case `clarify` bị bỏ qua kèm lý do: chấm câu hỏi cần judge (M4), khung này chưa làm.
  */
-export function loadEvalCases(dir, { statuses = ['accepted'] } = {}) {
+export function loadEvalCases(dir, { statuses = ['accepted'], finalTest = false } = {}) {
   const root = resolve(dir);
-  if (isTestSetPath(root)) throw new Error('Từ chối: test set khoá, eval khung không chạy trên test set (chỉ người duyệt cho phép chạy đánh giá cuối).');
+  if (isTestSetPath(root) && !finalTest) throw new Error('Từ chối: test set khoá, eval khung không chạy trên test set (chỉ người duyệt cho phép chạy đánh giá cuối).');
   if (!existsSync(root)) throw new Error(`Không có thư mục dataset: ${root}`);
   const cases = [];
   const skipped = [];
