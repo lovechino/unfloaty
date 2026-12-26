@@ -6,16 +6,7 @@ id: `cooldown` · category: combat
 
 The minimum time a player must wait after using an ability before it can be used again.
 
-## Definition (vi)
-
-Thời gian tối thiểu phải chờ sau khi dùng một kỹ năng trước khi dùng lại được.
-
 ## What users say
-
-Tiếng Việt:
-
-- "spam kỹ năng liên tục được"
-- "dash hoài không giới hạn"
 
 English:
 

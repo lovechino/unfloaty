@@ -6,18 +6,7 @@ id: `debounce` · category: interaction · aliases: debouncing
 
 Collapses a burst of events (typing, resizing, repeated clicks) into one action that runs only after the burst has paused for a short time.
 
-## Definition (vi)
-
-Gom một loạt sự kiện xảy ra dồn dập (gõ phím, đổi kích thước cửa sổ, bấm liên tục) thành một lần xử lý duy nhất: chỉ chạy khi chuỗi sự kiện đã ngừng được một khoảng ngắn.
-
 ## What users say
-
-Tiếng Việt:
-
-- "gõ tìm kiếm mỗi chữ lại tải lại một lần"
-- "ô tìm kiếm giật, gõ không kịp"
-- "gõ nhanh là app lag"
-- "go 1 chu la load 1 lan"
 
 English:
 

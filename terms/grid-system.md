@@ -6,18 +6,7 @@ id: `grid-system` · category: layout · aliases: layout grid, typographic grid,
 
 A set of columns and gaps that every block lines up with, so edges align and spacing repeats predictably.
 
-## Definition (vi)
-
-Khung cột và khoảng cách cố định mà mọi khối nội dung bám vào. Nhờ lưới, mép các khối thẳng hàng với nhau và khoảng trống lặp lại có quy luật thay vì đặt theo cảm tính.
-
 ## What users say
-
-Tiếng Việt:
-
-- "các khối lệch nhau một chút nhìn khó chịu"
-- "bố cục lộn xộn không thẳng hàng"
-- "moi khoi mot kieu le"
-- "nhìn không có trật tự"
 
 English:
 

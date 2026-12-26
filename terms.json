@@ -14,15 +14,9 @@
     "draft saving"
    ],
    "definition": "Saves work in progress regularly or after each change, so nothing is lost if the browser closes or the network drops.",
-   "says_en": [
+   "says": [
     "I lost everything when the page reloaded",
     "I forgot to hit save and lost my work"
-   ],
-   "says_vi": [
-    "đang gõ lỡ tải lại trang mất hết",
-    "mất mạng là mất bài đang viết",
-    "quên bấm lưu là toi",
-    "dang viet thi out ra mat het"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/autosave.md"
   },
@@ -36,15 +30,9 @@
     "text contrast"
    ],
    "definition": "The luminance ratio between text or icons and the background behind them; a low ratio makes text hard to read.",
-   "says_en": [
+   "says": [
     "the grey text is hard to read",
     "I can't read it in sunlight"
-   ],
-   "says_vi": [
-    "chữ xám nhạt trên nền trắng khó đọc",
-    "ra ngoài nắng không đọc được",
-    "chữ trắng trên nền vàng nhìn không rõ",
-    "chu mo qua kho doc"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/color-contrast.md"
   },
@@ -59,15 +47,9 @@
     "palette"
    ],
    "definition": "A deliberately chosen set of colours for the whole interface: neutrals for background and text, usually one accent, and variations of these.",
-   "says_en": [
+   "says": [
     "too many colors",
     "it looks like every AI template, purple everywhere"
-   ],
-   "says_vi": [
-    "màu mè quá",
-    "nhìn như cầu vồng",
-    "mau sac lung tung",
-    "trông như mẫu AI, tím tím xanh xanh"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/color-scheme.md"
   },
@@ -80,15 +62,9 @@
     "debouncing"
    ],
    "definition": "Collapses a burst of events (typing, resizing, repeated clicks) into one action that runs only after the burst has paused for a short time.",
-   "says_en": [
+   "says": [
     "search reloads on every keystroke",
     "typing in the search box is laggy"
-   ],
-   "says_vi": [
-    "gõ tìm kiếm mỗi chữ lại tải lại một lần",
-    "ô tìm kiếm giật, gõ không kịp",
-    "gõ nhanh là app lag",
-    "go 1 chu la load 1 lan"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/debounce.md"
   },
@@ -103,15 +79,9 @@
     "UI kit"
    ],
    "definition": "Shared rules and components (colour, type, spacing, corners, buttons, fields) that keep every screen consistent.",
-   "says_en": [
+   "says": [
     "every page looks different",
     "the buttons don't match"
-   ],
-   "says_vi": [
-    "nút chỗ này bo tròn chỗ kia vuông",
-    "mỗi trang một kiểu",
-    "nhìn chắp vá",
-    "moi cho mot style"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/design-system.md"
   },
@@ -125,14 +95,9 @@
     "CSS custom properties for design"
    ],
    "definition": "A name for a design value (accent colour, heading size, medium gap) that code uses instead of the raw number, so one edit changes it everywhere.",
-   "says_en": [
+   "says": [
     "changing the brand color means editing everything",
     "spacing values are all different"
-   ],
-   "says_vi": [
-    "muốn đổi màu chủ đạo mà phải sửa cả trăm chỗ",
-    "khoảng cách mỗi chỗ một số lẻ",
-    "so le 13px 17px khap noi"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/design-token.md"
   },
@@ -147,15 +112,9 @@
     "dummy content"
    ],
    "definition": "Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.",
-   "says_en": [
+   "says": [
     "it looks like a template",
     "there's still placeholder text"
-   ],
-   "says_vi": [
-    "trang nhìn giả quá, như trang mẫu",
-    "còn mấy chữ tiếng La-tinh",
-    "so lieu voi danh gia nhin bia",
-    "toàn John Doe với example.com"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/filler-text.md"
   },
@@ -166,14 +125,9 @@
    "category": "visual-style",
    "aliases": [],
    "definition": "An interface style without shadows, gradients or fake depth, using flat colour areas, simple shapes and clear type.",
-   "says_en": [
+   "says": [
     "make it flat",
     "no shadows, simple shapes"
-   ],
-   "says_vi": [
-    "bỏ hết bóng đổ cho phẳng",
-    "nhìn sạch kiểu app điện thoại mới",
-    "phang phang thoi, dung noi khoi"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/flat-design.md"
   },
@@ -188,15 +142,9 @@
     "focus-visible"
    ],
    "definition": "A visible mark (outline, background change) showing which element will receive key presses.",
-   "says_en": [
+   "says": [
     "I can't see where I am when tabbing",
     "remove the ugly blue outline on buttons"
-   ],
-   "says_vi": [
-    "bấm Tab không biết đang ở nút nào",
-    "bỏ cái viền xanh khi bấm nút đi",
-    "dùng bàn phím không thấy mình đang chọn gì",
-    "bam tab bi lac"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/focus-indicator.md"
   },
@@ -209,14 +157,9 @@
     "frosted glass UI"
    ],
    "definition": "A frosted-glass style: a translucent panel that blurs what is behind it, with a thin light border.",
-   "says_en": [
+   "says": [
     "everything is blurry and translucent",
     "frosted glass everywhere"
-   ],
-   "says_vi": [
-    "chỗ nào cũng mờ mờ trong suốt đọc không ra",
-    "kiểu kính mờ của Apple",
-    "nen mo mo doc khong duoc chu"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/glassmorphism.md"
   },
@@ -231,15 +174,9 @@
     "column grid"
    ],
    "definition": "A set of columns and gaps that every block lines up with, so edges align and spacing repeats predictably.",
-   "says_en": [
+   "says": [
     "things don't line up",
     "the layout feels random"
-   ],
-   "says_vi": [
-    "các khối lệch nhau một chút nhìn khó chịu",
-    "bố cục lộn xộn không thẳng hàng",
-    "moi khoi mot kieu le",
-    "nhìn không có trật tự"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/grid-system.md"
   },
@@ -253,15 +190,9 @@
     "CLS"
    ],
    "definition": "Content already on screen jumps to another position because something (image, ad, font) loaded late.",
-   "says_en": [
+   "says": [
     "the text jumps while I'm reading",
     "the button moved right as I clicked it"
-   ],
-   "says_vi": [
-    "đang đọc thì chữ bị đẩy xuống",
-    "định bấm nút thì nó nhảy chỗ khác",
-    "trang nhảy lung tung khi đang tải",
-    "bam nham vi nut nhay"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/layout-shift.md"
   },
@@ -275,15 +206,9 @@
     "line spacing"
    ],
    "definition": "The vertical distance between lines of text; too tight and the eye slips to the wrong line, too loose and the paragraph falls apart.",
-   "says_en": [
+   "says": [
     "the text is hard to read",
     "lines are too close together"
-   ],
-   "says_vi": [
-    "đọc mệt, các dòng dính sát nhau",
-    "đoạn văn dài khó đọc",
-    "chữ lộn dòng khi đọc",
-    "chu dinh nhau kho doc"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/leading.md"
   },
@@ -297,15 +222,9 @@
     "letterspacing"
    ],
    "definition": "Uniform space between the characters of a piece of text, as opposed to kerning, which adjusts individual pairs.",
-   "says_en": [
+   "says": [
     "the all-caps labels look cramped",
     "the big headline looks loose"
-   ],
-   "says_vi": [
-    "chữ in hoa ở menu dính vào nhau",
-    "tiêu đề to mà chữ thưa thớt",
-    "chu in hoa nhin chat choi",
-    "nhãn nhỏ đọc không ra"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/letter-spacing.md"
   },
@@ -319,15 +238,9 @@
     "characters per line"
    ],
    "definition": "The number of characters per line in a block of text; very long lines make the next line hard to find, very short ones break the rhythm.",
-   "says_en": [
+   "says": [
     "reading long text is tiring",
     "the text stretches across the whole screen"
-   ],
-   "says_vi": [
-    "đọc bài dài mỏi mắt quá",
-    "chữ chạy tràn hết màn hình",
-    "dong chu dai qua doc bi lac dong",
-    "màn to là chữ kéo dài một mạch"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/line-length.md"
   },
@@ -341,15 +254,9 @@
     "modal"
    ],
    "definition": "A window above the page that blocks everything behind it until the user finishes or closes it; keyboard focus stays inside and returns where it was on close.",
-   "says_en": [
+   "says": [
     "the page behind the popup still scrolls",
     "Escape doesn't close the popup"
-   ],
-   "says_vi": [
-    "mở popup mà trang phía sau vẫn cuộn được",
-    "popup không tắt được bằng phím Esc",
-    "bấm Tab thì nhảy ra ngoài popup",
-    "dong popup xong khong biet dang o dau"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/modal-dialog.md"
   },
@@ -363,14 +270,9 @@
     "neomorphism"
    ],
    "definition": "A style where controls look raised from or pressed into a background of the same colour, using a pair of soft light and dark shadows.",
-   "says_en": [
+   "says": [
     "soft extruded buttons",
     "everything the same color but raised"
-   ],
-   "says_vi": [
-    "kiểu nút nổi mềm mềm cùng màu nền",
-    "nhìn như nặn từ đất sét",
-    "noi mem cung mau nen"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/neumorphism.md"
   },
@@ -384,15 +286,9 @@
     "optimistic response"
    ],
    "definition": "Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.",
-   "says_en": [
+   "says": [
     "the like button takes a second to respond",
     "the app feels slow even on fast internet"
-   ],
-   "says_vi": [
-    "bấm thích phải chờ một lúc mới đổi màu",
-    "app phản hồi chậm dù mạng nhanh",
-    "gửi tin nhắn mà nó cứ quay quay",
-    "bam like cho lau moi hien"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/optimistic-ui.md"
   },
@@ -405,15 +301,9 @@
     "prefers-reduced-motion"
    ],
    "definition": "Respects the operating system's reduce-motion setting by removing or softening sliding, zooming, shaking and parallax effects.",
-   "says_en": [
+   "says": [
     "the animations make me dizzy",
     "too much motion on this page"
-   ],
-   "says_vi": [
-    "hiệu ứng chuyển trang làm chóng mặt",
-    "muốn tắt bớt animation cho người dễ say",
-    "trang cứ trượt qua trượt lại nhức mắt",
-    "hieu ung lam chong mat"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/reduced-motion.md"
   },
@@ -427,15 +317,9 @@
     "mobile-friendly layout"
    ],
    "definition": "A layout that resizes and rearranges itself for the available width, using flexible grids and media or container queries.",
-   "says_en": [
+   "says": [
     "the site breaks on my phone",
     "I have to zoom in to read on mobile"
-   ],
-   "says_vi": [
-    "mở trên điện thoại bị vỡ giao diện",
-    "phải phóng to mới đọc được trên điện thoại",
-    "trang bị tràn ngang phải kéo qua lại",
-    "giao dien vo tren dt"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/responsive-design.md"
   },
@@ -449,15 +333,9 @@
     "content placeholder"
    ],
    "definition": "Pale placeholder shapes that match the layout of content still loading, so the page structure is visible at once.",
-   "says_en": [
+   "says": [
     "the page is blank while loading",
     "content pops in all at once"
-   ],
-   "says_vi": [
-    "lúc tải trang trắng xoá",
-    "nội dung hiện ra cái bụp, giật mắt",
-    "mở app phải nhìn màn hình trống",
-    "trang load trang tron"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/skeleton-screen.md"
   },
@@ -471,14 +349,9 @@
     "stock image"
    ],
    "definition": "Generic library images used instead of pictures of the actual product, people or place.",
-   "says_en": [
+   "says": [
     "the photos look generic",
     "those people don't work here"
-   ],
-   "says_vi": [
-    "ảnh nhìn chung chung như ảnh mạng",
-    "người trong ảnh không phải nhân viên mình",
-    "anh minh hoa nhin gia tran"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/stock-photography.md"
   },
@@ -492,14 +365,9 @@
     "Swiss design"
    ],
    "definition": "A graphic style built on a strict grid, sans-serif type, left-aligned text and generous space, with little decoration.",
-   "says_en": [
+   "says": [
     "modern but serious, typography-led",
     "a clean European poster look"
-   ],
-   "says_vi": [
-    "muốn kiểu hiện đại mà nghiêm túc, nhiều chữ",
-    "kiểu tối giản như poster châu Âu",
-    "hien dai nhung khong phai kieu kinh mo"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/swiss-style.md"
   },
@@ -515,14 +383,9 @@
     "tonal scale"
    ],
    "definition": "Variations of one colour mixed with white (tint), black (shade) or grey (tone), used for backgrounds, borders and states instead of new colours.",
-   "says_en": [
+   "says": [
     "the hover color doesn't match",
     "the light background clashes with the button"
-   ],
-   "says_vi": [
-    "muốn có nền nhạt hơn mà thêm màu khác vào nhìn lạc tông",
-    "hover đổi sang màu khác hẳn",
-    "mau nen voi mau nut khong ton nhau"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/tint-shade.md"
   },
@@ -536,15 +399,9 @@
     "snackbar"
    ],
    "definition": "A small temporary message at the edge of the screen that reports a result without blocking the user, then disappears by itself.",
-   "says_en": [
+   "says": [
     "no confirmation after saving",
     "the message disappears before I can read it"
-   ],
-   "says_vi": [
-    "lưu xong không thấy báo gì",
-    "thông báo hiện lên rồi tắt nhanh quá chưa kịp đọc",
-    "muốn hiện chữ 'đã lưu' góc màn hình",
-    "luu xong ko biet da luu chua"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/toast.md"
   },
@@ -558,15 +415,9 @@
     "hover delay"
    ],
    "definition": "A small text label that explains an element, shown on hover or keyboard focus and hidden when the pointer or focus leaves.",
-   "says_en": [
+   "says": [
     "I don't know what this icon does",
     "the hint pops up instantly and gets in the way"
-   ],
-   "says_vi": [
-    "di chuột vào icon không biết nút làm gì",
-    "chú thích bật lên ngay làm rối mắt",
-    "rê chuột qua mà chú thích nháy liên tục",
-    "icon khong co chu thich"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/tooltip.md"
   },
@@ -581,15 +432,9 @@
     "hit area"
    ],
    "definition": "The size of the area that responds to a tap or click, which can be larger than the visible icon, plus enough distance from its neighbours.",
-   "says_en": [
+   "says": [
     "the buttons are too small to tap",
     "I keep hitting the wrong button"
-   ],
-   "says_vi": [
-    "nút nhỏ quá bấm trên điện thoại hay trượt",
-    "hay bấm nhầm sang nút bên cạnh",
-    "phải phóng to mới bấm được",
-    "nut be qua bam ko trung"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/touch-target-size.md"
   },
@@ -603,15 +448,9 @@
     "modular scale"
    ],
    "definition": "A fixed set of text sizes for the whole interface, each step related to the next by a similar ratio; every heading, paragraph and caption uses one of them.",
-   "says_en": [
+   "says": [
     "font sizes are all over the place",
     "the headings don't feel related to the text"
-   ],
-   "says_vi": [
-    "chữ chỗ to chỗ nhỏ lung tung",
-    "tiêu đề với chữ thường nhìn không ăn nhập",
-    "co chu lon nho lon xon",
-    "nhìn rối mắt vì chữ nhiều cỡ quá"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/type-scale.md"
   },
@@ -626,15 +465,9 @@
     "ragged right"
    ],
    "definition": "Which edge the lines of text line up on: left, centre, right or both. Multi-line text is easiest to read aligned to the start of the line.",
-   "says_en": [
+   "says": [
     "everything is centered and floating",
     "centered paragraphs are hard to read"
-   ],
-   "says_vi": [
-    "chỗ nào cũng căn giữa nhìn lơ lửng",
-    "đọc đoạn văn căn giữa khó theo dõi",
-    "trang nhìn không có trục",
-    "can giua het nhin loan"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/typographic-alignment.md"
   },
@@ -643,19 +476,11 @@
    "name": "Undo",
    "skill": "uxvocab",
    "category": "interaction",
-   "aliases": [
-    "hoàn tác"
-   ],
+   "aliases": [],
    "definition": "Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.",
-   "says_en": [
+   "says": [
     "I deleted it by accident and can't get it back",
     "there's no way to go back a step"
-   ],
-   "says_vi": [
-    "lỡ tay xoá là mất luôn",
-    "xoá nhầm không lấy lại được",
-    "muốn có nút quay lại bước trước",
-    "xoa nham mat luon"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/undo.md"
   },
@@ -669,15 +494,9 @@
     "spacing"
    ],
    "definition": "Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.",
-   "says_en": [
+   "says": [
     "everything is crammed together",
     "the layout feels cramped"
-   ],
-   "says_vi": [
-    "giao diện chật chội, các thứ dính vào nhau",
-    "nhìn bị ngợp, thiếu chỗ thở",
-    "chữ sát mép màn hình",
-    "giao dien chat qua"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/whitespace.md"
   },
@@ -692,14 +511,9 @@
     "runt"
    ],
    "definition": "A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.",
-   "says_en": [
+   "says": [
     "the headline wraps with one word alone",
     "a single word on the last line"
-   ],
-   "says_vi": [
-    "tiêu đề xuống dòng còn trơ một chữ",
-    "dòng cuối lẻ loi một từ",
-    "tieu de bi rot 1 chu"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/widows-orphans.md"
   },
@@ -713,16 +527,10 @@
     "animation lock"
    ],
    "definition": "An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.",
-   "says_en": [
+   "says": [
     "I pressed dodge and nothing happened",
     "stuck in attack animation",
     "controls feel delayed"
-   ],
-   "says_vi": [
-    "bấm né mà nhân vật không né",
-    "đánh xong bị đứng hình",
-    "điều khiển bị trễ khi đánh",
-    "nhân vật lì"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/animation-priority.md"
   },
@@ -733,13 +541,9 @@
    "category": "combat",
    "aliases": [],
    "definition": "The minimum time a player must wait after using an ability before it can be used again.",
-   "says_en": [
+   "says": [
     "I can spam the ability",
     "dash has no limit"
-   ],
-   "says_vi": [
-    "spam kỹ năng liên tục được",
-    "dash hoài không giới hạn"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/cooldown.md"
   },
@@ -753,17 +557,10 @@
     "grace jump"
    ],
    "definition": "A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.",
-   "says_en": [
+   "says": [
     "jump doesn't work at the edge",
     "I pressed jump but fell off",
     "edge jumps feel unfair"
-   ],
-   "says_vi": [
-    "chạy tới mép bấm nhảy mà không nhảy",
-    "nhảy hụt mép oan",
-    "game nuốt nút nhảy ở mép",
-    "rớt xuống dù đã bấm nhảy rồi",
-    "nhay o mep k an"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/coyote-time.md"
   },
@@ -777,14 +574,9 @@
     "delta timing"
    ],
    "definition": "The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.",
-   "says_en": [
+   "says": [
     "game runs faster on a fast PC",
     "speed depends on frame rate"
-   ],
-   "says_vi": [
-    "máy mạnh thì nhân vật chạy nhanh hơn",
-    "màn hình 144Hz nhảy cao hơn",
-    "tốc độ thay đổi theo máy"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/delta-time.md"
   },
@@ -797,14 +589,9 @@
     "attack box"
    ],
    "definition": "The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.",
-   "says_en": [
+   "says": [
     "my hit didn't connect",
     "attack range feels wrong"
-   ],
-   "says_vi": [
-    "chém trúng mà không mất máu",
-    "đánh hụt dù chạm rồi",
-    "kiếm dài mà trúng ngắn"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/hitbox.md"
   },
@@ -819,16 +606,10 @@
     "freeze frame"
    ],
    "definition": "When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.",
-   "says_en": [
+   "says": [
     "hits feel weak",
     "attacks have no impact",
     "combat feels floaty"
-   ],
-   "says_vi": [
-    "đánh không có lực",
-    "chém như chém gió",
-    "đánh không đã tay",
-    "danh k co luc"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/hitstop.md"
   },
@@ -842,17 +623,10 @@
     "jump buffering"
    ],
    "definition": "Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.",
-   "says_en": [
+   "says": [
     "jump feels unresponsive",
     "jump input gets eaten when landing",
     "controls feel sluggish"
-   ],
-   "says_vi": [
-    "bấm nhảy liên tục mà lúc được lúc không",
-    "vừa đáp đất bấm nhảy không ăn",
-    "điều khiển bị lì",
-    "nhảy không nhạy",
-    "bam nhay som ti la k nhay"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/jump-buffer.md"
   },
@@ -865,14 +639,9 @@
     "knock-back"
    ],
    "definition": "The character is pushed back by the force of a hit, usually losing control briefly while being pushed.",
-   "says_en": [
+   "says": [
     "enemies don't get pushed back",
     "add pushback on hit"
-   ],
-   "says_vi": [
-    "đánh trúng mà quái đứng im",
-    "bị đánh không văng ra",
-    "cho bị bật lùi lại"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/knockback.md"
   },
@@ -885,14 +654,9 @@
     "ledge hang"
    ],
    "definition": "When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.",
-   "says_en": [
+   "says": [
     "I barely missed the ledge and fell",
     "grab the edge"
-   ],
-   "says_vi": [
-    "nhảy thiếu chút là rớt",
-    "cho bám mép rồi leo lên",
-    "hụt mép tí xíu mà rơi"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/ledge-grab.md"
   },
@@ -906,14 +670,9 @@
     "invulnerability period"
    ],
    "definition": "After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.",
-   "says_en": [
+   "says": [
     "touching an enemy drains all my health",
     "taking damage every frame"
-   ],
-   "says_vi": [
-    "chạm quái một cái mất sạch máu",
-    "bị trừ máu liên tục khi đứng gần quái",
-    "cham quai la chet luon"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/mercy-invincibility.md"
   },
@@ -927,16 +686,10 @@
     "variable-height jump"
    ],
    "definition": "Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.",
-   "says_en": [
+   "says": [
     "every jump is the same height",
     "can't do small hops",
     "jump feels stiff"
-   ],
-   "says_vi": [
-    "nhảy lúc nào cũng cao như nhau",
-    "không nhảy thấp được",
-    "muốn nhảy nhẹ nhẹ thôi",
-    "nhảy cứng đơ"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/variable-jump-height.md"
   },
@@ -949,14 +702,9 @@
     "wall kick"
    ],
    "definition": "Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.",
-   "says_en": [
+   "says": [
     "bounce off walls",
     "kick off the wall"
-   ],
-   "says_vi": [
-    "bám tường rồi bật ra",
-    "đạp tường nhảy lên",
-    "leo lên giữa hai bức tường"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/wall-jump.md"
   }

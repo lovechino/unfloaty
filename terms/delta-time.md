@@ -6,17 +6,7 @@ id: `delta-time` · category: tech · aliases: frame-rate independence, delta ti
 
 The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.
 
-## Definition (vi)
-
-Thời gian trôi qua giữa hai khung hình, dùng để nhân với vận tốc sao cho nhân vật di chuyển cùng tốc độ dù máy chạy nhanh hay chậm.
-
 ## What users say
-
-Tiếng Việt:
-
-- "máy mạnh thì nhân vật chạy nhanh hơn"
-- "màn hình 144Hz nhảy cao hơn"
-- "tốc độ thay đổi theo máy"
 
 English:
 
@@ -45,11 +35,7 @@ General guidance, not a reference implementation.
 
 - Dark Souls II
 
-Phản ví dụ, không phải game dùng đúng kỹ thuật: Dark Souls II từng có lỗi độ bền vũ khí giảm theo tốc độ khung hình (chạy nhiều khung hình mỗi giây hơn thì vũ khí hỏng nhanh hơn), được vá vào tháng 4/2015.
-
 ## Notes
-
-Dark Souls II là ví dụ lỗi khi gắn logic game với framerate (tính theo khung hình thay vì theo thời gian thực); delta time là cách tránh loại lỗi này. Đừng trình bày Dark Souls II như game minh hoạ delta time.
 
 ## Sources
 

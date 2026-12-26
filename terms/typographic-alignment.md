@@ -6,18 +6,7 @@ id: `typographic-alignment` · category: typography · aliases: text alignment, 
 
 Which edge the lines of text line up on: left, centre, right or both. Multi-line text is easiest to read aligned to the start of the line.
 
-## Definition (vi)
-
-Cách xếp mép các dòng chữ: căn trái (mép phải lởm chởm), căn giữa, căn phải hoặc căn đều hai bên. Văn bản nhiều dòng đọc dễ nhất khi căn theo đầu dòng; căn giữa hợp với đoạn rất ngắn.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chỗ nào cũng căn giữa nhìn lơ lửng"
-- "đọc đoạn văn căn giữa khó theo dõi"
-- "trang nhìn không có trục"
-- "can giua het nhin loan"
 
 English:
 

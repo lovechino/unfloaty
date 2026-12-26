@@ -4,20 +4,13 @@ Ask a short clarifying question when the request is too broad to map to one term
 
 ## Game feel (umbrella term)
 
-Cảm giác 'sờ được' khi điều khiển game: mức độ phản hồi nhanh, chuyển động có trọng lượng, và các hiệu ứng phụ (rung màn hình, hạt, âm thanh) làm hành động có cảm giác thoả mãn. Không có định nghĩa thống nhất.
+How responsive and weighty control feels: quick reactions, movement with mass, and effects such as screen shake, particles and sound that make actions satisfying. There is no single agreed definition.
 
 Typical phrasing:
 
-- "chơi không đã"
-- "thiếu cảm giác"
-- "làm cho mượt hơn"
-- "game nhạt"
-- "choi k phe"
 - "make it feel better"
 - "game feels flat"
 - "needs more juice"
-
-Từ ô dù; thường cần hỏi lại người dùng muốn cụ thể phần nào.
 
 ## Options to offer, by area
 

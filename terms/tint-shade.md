@@ -6,17 +6,7 @@ id: `tint-shade` · category: color · aliases: tint, shade, tone, tonal scale
 
 Variations of one colour mixed with white (tint), black (shade) or grey (tone), used for backgrounds, borders and states instead of new colours.
 
-## Definition (vi)
-
-Biến thể của một màu: pha với trắng (tint), với đen (shade) hoặc với xám (tone). Dùng các biến thể của chính màu nhấn cho nền, viền, trạng thái hover thay vì thêm màu mới.
-
 ## What users say
-
-Tiếng Việt:
-
-- "muốn có nền nhạt hơn mà thêm màu khác vào nhìn lạc tông"
-- "hover đổi sang màu khác hẳn"
-- "mau nen voi mau nut khong ton nhau"
 
 English:
 

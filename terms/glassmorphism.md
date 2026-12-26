@@ -6,17 +6,7 @@ id: `glassmorphism` · category: visual-style · aliases: frosted glass UI
 
 A frosted-glass style: a translucent panel that blurs what is behind it, with a thin light border.
 
-## Definition (vi)
-
-Phong cách lớp kính mờ: khung bán trong suốt, làm nhoè phần phía sau, viền sáng mảnh. Đẹp khi có nền nhiều màu phía sau và dùng ít; dùng khắp nơi thì chữ trên nền nhoè khó đọc.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chỗ nào cũng mờ mờ trong suốt đọc không ra"
-- "kiểu kính mờ của Apple"
-- "nen mo mo doc khong duoc chu"
 
 English:
 

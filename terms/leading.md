@@ -6,18 +6,7 @@ id: `leading` · category: typography · aliases: leading, line spacing
 
 The vertical distance between lines of text; too tight and the eye slips to the wrong line, too loose and the paragraph falls apart.
 
-## Definition (vi)
-
-Khoảng cách theo chiều dọc giữa các dòng chữ trong một đoạn; quá sát thì mắt dễ đọc nhầm dòng, quá thưa thì đoạn văn rời rạc.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đọc mệt, các dòng dính sát nhau"
-- "đoạn văn dài khó đọc"
-- "chữ lộn dòng khi đọc"
-- "chu dinh nhau kho doc"
 
 English:
 
@@ -53,7 +42,6 @@ After:
 
 ```css
 body { line-height: 1.5; }
-h1, h2 { line-height: 1.2; } /* leaves room for stacked accents, as in "Ổ", "Ẫ" */
 ```
 
 ## Common pitfalls

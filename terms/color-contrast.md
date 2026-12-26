@@ -6,18 +6,7 @@ id: `color-contrast` · category: accessibility · aliases: color contrast, text
 
 The luminance ratio between text or icons and the background behind them; a low ratio makes text hard to read.
 
-## Definition (vi)
-
-Tỉ lệ độ sáng giữa chữ (hoặc biểu tượng) và nền phía sau; tỉ lệ thấp làm chữ khó đọc, nhất là với người thị lực kém hay khi nhìn ngoài nắng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chữ xám nhạt trên nền trắng khó đọc"
-- "ra ngoài nắng không đọc được"
-- "chữ trắng trên nền vàng nhìn không rõ"
-- "chu mo qua kho doc"
 
 English:
 

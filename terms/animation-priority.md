@@ -6,18 +6,7 @@ id: `animation-priority` · category: combat · aliases: animation commitment, a
 
 An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.
 
-## Definition (vi)
-
-Hoạt ảnh của nhân vật được ưu tiên hơn lệnh mới: đã ra đòn thì phải chờ hoạt ảnh xong mới làm được việc khác, kể cả khi bấm né.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm né mà nhân vật không né"
-- "đánh xong bị đứng hình"
-- "điều khiển bị trễ khi đánh"
-- "nhân vật lì"
 
 English:
 

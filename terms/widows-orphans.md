@@ -6,17 +6,7 @@ id: `widows-orphans` · category: typography · aliases: widow, orphan, runt
 
 A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.
 
-## Definition (vi)
-
-Dòng cuối của đoạn hoặc tiêu đề chỉ còn trơ một từ, hoặc một dòng lẻ bị tách sang cột/trang khác. Với tiêu đề trên web, thường xử lý bằng chia dòng cân bằng hoặc gắn hai từ cuối với nhau.
-
 ## What users say
-
-Tiếng Việt:
-
-- "tiêu đề xuống dòng còn trơ một chữ"
-- "dòng cuối lẻ loi một từ"
-- "tieu de bi rot 1 chu"
 
 English:
 

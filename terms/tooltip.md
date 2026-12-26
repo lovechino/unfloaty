@@ -6,18 +6,7 @@ id: `tooltip` · category: interaction · aliases: hover hint, hover delay
 
 A small text label that explains an element, shown on hover or keyboard focus and hidden when the pointer or focus leaves.
 
-## Definition (vi)
-
-Ô chữ nhỏ giải thích một phần tử giao diện, hiện ra khi rê chuột (hoặc giữ, hoặc focus bằng bàn phím) lên phần tử đó và ẩn đi khi rời ra.
-
 ## What users say
-
-Tiếng Việt:
-
-- "di chuột vào icon không biết nút làm gì"
-- "chú thích bật lên ngay làm rối mắt"
-- "rê chuột qua mà chú thích nháy liên tục"
-- "icon khong co chu thich"
 
 English:
 

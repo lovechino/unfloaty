@@ -6,18 +6,7 @@ id: `modal-dialog` · category: interaction · aliases: modal window, modal
 
 A window above the page that blocks everything behind it until the user finishes or closes it; keyboard focus stays inside and returns where it was on close.
 
-## Definition (vi)
-
-Cửa sổ nằm trên nội dung chính và chặn mọi thao tác với phần phía sau cho tới khi người dùng xử lý xong hoặc đóng nó; focus bàn phím phải ở trong hộp thoại và trả lại chỗ cũ khi đóng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "mở popup mà trang phía sau vẫn cuộn được"
-- "popup không tắt được bằng phím Esc"
-- "bấm Tab thì nhảy ra ngoài popup"
-- "dong popup xong khong biet dang o dau"
 
 English:
 

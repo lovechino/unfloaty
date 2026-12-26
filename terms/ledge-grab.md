@@ -6,17 +6,7 @@ id: `ledge-grab` · category: movement · aliases: ledge hang
 
 When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.
 
-## Definition (vi)
-
-Khi nhảy hơi thiếu độ cao, nhân vật tự bám vào mép nền và có thể leo lên, thay vì trượt xuống.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nhảy thiếu chút là rớt"
-- "cho bám mép rồi leo lên"
-- "hụt mép tí xíu mà rơi"
 
 English:
 

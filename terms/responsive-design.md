@@ -6,18 +6,7 @@ id: `responsive-design` · category: layout · aliases: responsive web design, m
 
 A layout that resizes and rearranges itself for the available width, using flexible grids and media or container queries.
 
-## Definition (vi)
-
-Thiết kế bố cục tự co giãn và sắp xếp lại theo bề rộng màn hình (điện thoại, máy tính bảng, máy tính) bằng lưới linh hoạt và media query, thay vì một bản cố định.
-
 ## What users say
-
-Tiếng Việt:
-
-- "mở trên điện thoại bị vỡ giao diện"
-- "phải phóng to mới đọc được trên điện thoại"
-- "trang bị tràn ngang phải kéo qua lại"
-- "giao dien vo tren dt"
 
 English:
 

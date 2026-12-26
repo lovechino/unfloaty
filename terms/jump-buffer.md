@@ -6,19 +6,7 @@ id: `jump-buffer` · category: movement · aliases: input buffer (jump), jump bu
 
 Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.
 
-## Definition (vi)
-
-Ghi nhớ lần bấm nhảy xảy ra hơi sớm (khi nhân vật còn trên không, sắp chạm đất) và thực hiện cú nhảy ngay khi nhân vật chạm đất, thay vì bỏ qua lần bấm đó.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm nhảy liên tục mà lúc được lúc không"
-- "vừa đáp đất bấm nhảy không ăn"
-- "điều khiển bị lì"
-- "nhảy không nhạy"
-- "bam nhay som ti la k nhay"
 
 English:
 

@@ -6,18 +6,7 @@ id: `focus-indicator` · category: accessibility · aliases: focus ring, focus o
 
 A visible mark (outline, background change) showing which element will receive key presses.
 
-## Definition (vi)
-
-Dấu hiệu nhìn thấy được (viền, đổi nền) cho biết phần tử nào đang nhận phím bấm, để người dùng bàn phím biết mình đang ở đâu khi nhấn Tab.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm Tab không biết đang ở nút nào"
-- "bỏ cái viền xanh khi bấm nút đi"
-- "dùng bàn phím không thấy mình đang chọn gì"
-- "bam tab bi lac"
 
 English:
 

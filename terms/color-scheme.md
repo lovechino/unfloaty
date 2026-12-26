@@ -6,18 +6,7 @@ id: `color-scheme` · category: color · aliases: colour scheme, color palette, 
 
 A deliberately chosen set of colours for the whole interface: neutrals for background and text, usually one accent, and variations of these.
 
-## Definition (vi)
-
-Bộ màu được chọn có chủ đích cho cả giao diện: thường một màu nền trung tính, một màu chữ, một màu nhấn và vài sắc độ của chúng. Mọi màu xuất hiện trên trang đều thuộc bộ này.
-
 ## What users say
-
-Tiếng Việt:
-
-- "màu mè quá"
-- "nhìn như cầu vồng"
-- "mau sac lung tung"
-- "trông như mẫu AI, tím tím xanh xanh"
 
 English:
 

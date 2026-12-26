@@ -1,15 +1,15 @@
 # unfloaty
 
-> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain English or Vietnamese; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
+> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
 - **unfloaty**: 2D platformer and action game feel. 12 terms. "the jump misses at the edge" is coyote time.
 
-No API key, no model calls, no network calls from the skills.
+No API key, no model calls, no network calls from the skills. The installed skills also understand requests written in Vietnamese.
 
 ## Use it now, without installing
 
-1. Match the user's words against `says_en`, `says_vi`, `name` and `aliases` in https://lovechino.github.io/unfloaty/terms.json
+1. Match the user's words against `says`, `name` and `aliases` in https://lovechino.github.io/unfloaty/terms.json
 2. Open that term's `url` for steps, starting values, pitfalls and when to ask.
 3. If the words are broad ("make it feel better", "make it modern") or two terms fit equally well, ask the user which they mean and offer the candidates. Don't guess.
 

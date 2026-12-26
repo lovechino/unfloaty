@@ -6,18 +6,7 @@ id: `toast` · category: feedback · aliases: toast, snackbar
 
 A small temporary message at the edge of the screen that reports a result without blocking the user, then disappears by itself.
 
-## Definition (vi)
-
-Thông báo nhỏ hiện tạm ở rìa màn hình để báo kết quả một thao tác (đã lưu, đã gửi), không chặn người dùng và tự biến mất sau vài giây.
-
 ## What users say
-
-Tiếng Việt:
-
-- "lưu xong không thấy báo gì"
-- "thông báo hiện lên rồi tắt nhanh quá chưa kịp đọc"
-- "muốn hiện chữ 'đã lưu' góc màn hình"
-- "luu xong ko biet da luu chua"
 
 English:
 

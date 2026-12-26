@@ -6,17 +6,7 @@ id: `knockback` · category: combat · aliases: knock-back
 
 The character is pushed back by the force of a hit, usually losing control briefly while being pushed.
 
-## Definition (vi)
-
-Nhân vật bị đẩy lùi bởi lực của đòn đánh; thường mất điều khiển trong lúc bị đẩy.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đánh trúng mà quái đứng im"
-- "bị đánh không văng ra"
-- "cho bị bật lùi lại"
 
 English:
 

@@ -6,18 +6,7 @@ id: `whitespace` · category: layout · aliases: negative space, spacing
 
 Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.
 
-## Definition (vi)
-
-Khoảng trống có chủ đích giữa và quanh các phần tử (lề, khoảng cách giữa khối, giữa dòng), giúp nội dung dễ đọc và nhóm rõ ràng; không nhất thiết là màu trắng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "giao diện chật chội, các thứ dính vào nhau"
-- "nhìn bị ngợp, thiếu chỗ thở"
-- "chữ sát mép màn hình"
-- "giao dien chat qua"
 
 English:
 

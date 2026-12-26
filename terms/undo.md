@@ -1,23 +1,12 @@
 # Undo
 
-id: `undo` · category: interaction · aliases: hoàn tác
+id: `undo` · category: interaction
 
 ## Definition
 
 Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.
 
-## Definition (vi)
-
-Thao tác đảo ngược thay đổi vừa làm, đưa dữ liệu về trạng thái trước đó; thường đi kèm một nút 'Hoàn tác' ngay sau thao tác dễ nhầm như xoá.
-
 ## What users say
-
-Tiếng Việt:
-
-- "lỡ tay xoá là mất luôn"
-- "xoá nhầm không lấy lại được"
-- "muốn có nút quay lại bước trước"
-- "xoa nham mat luon"
 
 English:
 

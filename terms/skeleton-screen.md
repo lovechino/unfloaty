@@ -6,18 +6,7 @@ id: `skeleton-screen` · category: feedback · aliases: skeleton loader, content
 
 Pale placeholder shapes that match the layout of content still loading, so the page structure is visible at once.
 
-## Definition (vi)
-
-Khung giữ chỗ màu nhạt có hình dạng gần giống nội dung sắp hiện (khối ảnh, dòng chữ), hiện trong lúc tải để người dùng thấy bố cục ngay thay vì một trang trống.
-
 ## What users say
-
-Tiếng Việt:
-
-- "lúc tải trang trắng xoá"
-- "nội dung hiện ra cái bụp, giật mắt"
-- "mở app phải nhìn màn hình trống"
-- "trang load trang tron"
 
 English:
 

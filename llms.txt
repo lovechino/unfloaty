@@ -1,11 +1,11 @@
 # unfloaty
 
-> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain English or Vietnamese; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
+> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
 - **unfloaty**: 2D platformer and action game feel. 12 terms. "the jump misses at the edge" is coyote time.
 
-No API key, no model calls, no network calls from the skills.
+No API key, no model calls, no network calls from the skills. The installed skills also understand requests written in Vietnamese.
 
 ## Start here
 

@@ -6,18 +6,7 @@ id: `variable-jump-height` · category: movement · aliases: short hop, variable
 
 Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.
 
-## Definition (vi)
-
-Độ cao cú nhảy phụ thuộc vào thời gian giữ nút: nhả sớm thì nhảy thấp, giữ lâu thì nhảy cao tới mức tối đa. Thường làm bằng cách giảm vận tốc đi lên khi người chơi nhả nút.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nhảy lúc nào cũng cao như nhau"
-- "không nhảy thấp được"
-- "muốn nhảy nhẹ nhẹ thôi"
-- "nhảy cứng đơ"
 
 English:
 

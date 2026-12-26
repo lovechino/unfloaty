@@ -6,18 +6,7 @@ id: `line-length` · category: typography · aliases: measure, characters per li
 
 The number of characters per line in a block of text; very long lines make the next line hard to find, very short ones break the rhythm.
 
-## Definition (vi)
-
-Số ký tự trên một dòng của khối văn bản. Dòng quá dài khiến mắt khó tìm đầu dòng kế tiếp, dòng quá ngắn làm nhịp đọc bị ngắt liên tục; văn bản đọc liền thường giữ khoảng vài chục ký tự mỗi dòng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đọc bài dài mỏi mắt quá"
-- "chữ chạy tràn hết màn hình"
-- "dong chu dai qua doc bi lac dong"
-- "màn to là chữ kéo dài một mạch"
 
 English:
 

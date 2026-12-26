@@ -6,18 +6,7 @@ id: `filler-text` · category: content · aliases: placeholder text, lorem ipsum
 
 Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.
 
-## Definition (vi)
-
-Nội dung tạm để giữ chỗ khi chưa có nội dung thật: lorem ipsum, tên giả, số liệu và lời khen bịa. Để lại trên trang thật làm trang trông giả và có thể gây hiểu lầm.
-
 ## What users say
-
-Tiếng Việt:
-
-- "trang nhìn giả quá, như trang mẫu"
-- "còn mấy chữ tiếng La-tinh"
-- "so lieu voi danh gia nhin bia"
-- "toàn John Doe với example.com"
 
 English:
 
@@ -27,8 +16,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 
@@ -51,7 +38,6 @@ Before:
 After:
 
 ```html
-<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
 <p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
 <!-- To ask the owner: what makes it special, closing time, address -->
 ```

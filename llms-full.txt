@@ -1,15 +1,15 @@
 # unfloaty
 
-> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain English or Vietnamese; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
+> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
 - **unfloaty**: 2D platformer and action game feel. 12 terms. "the jump misses at the edge" is coyote time.
 
-No API key, no model calls, no network calls from the skills.
+No API key, no model calls, no network calls from the skills. The installed skills also understand requests written in Vietnamese.
 
 ## Use it now, without installing
 
-1. Match the user's words against `says_en`, `says_vi`, `name` and `aliases` in https://lovechino.github.io/unfloaty/terms.json
+1. Match the user's words against `says`, `name` and `aliases` in https://lovechino.github.io/unfloaty/terms.json
 2. Open that term's `url` for steps, starting values, pitfalls and when to ask.
 3. If the words are broad ("make it feel better", "make it modern") or two terms fit equally well, ask the user which they mean and offer the candidates. Don't guess.
 
@@ -106,21 +106,14 @@ Ask a short clarifying question when the request is too broad to map to one term
 
 'Modern' points at several opposite styles; a wrong guess gives exactly the template look the user wants to avoid.
 
-'Hiện đại' trỏ tới nhiều phong cách trái ngược nhau; đoán sai sẽ ra đúng giao diện mẫu mà người dùng muốn tránh.
-
 Ask:
 
 - Which kind of modern: clear type and grid with little decoration, flat with simple colour areas, or some frosted-glass layers? Is there a site you like?
-- Hiện đại theo kiểu nào: chữ và lưới rõ ràng ít trang trí, phẳng với mảng màu đơn giản, hay có lớp kính mờ? Có trang nào bạn thấy đúng ý không?
 
 If the user has no preference, start with: `type-scale`, `grid-system`.
 
 Typical phrasing:
 
-- "làm cho hiện đại hơn"
-- "trông cũ quá"
-- "hien dai len"
-- "nhìn cho trendy"
 - "make it look modern"
 - "it looks dated"
 - "make it sleek"
@@ -129,22 +122,14 @@ Typical phrasing:
 
 Clutter can come from too many text sizes, too many colours, too little space or misalignment, and each has a different fix.
 
-Rối có thể do quá nhiều cỡ chữ, quá nhiều màu, thiếu khoảng trống hoặc lệch hàng; mỗi nguyên nhân sửa khác nhau.
-
 Ask:
 
 - What feels most cluttered: text in many sizes, many colours, blocks too close together, or things not lining up?
-- Chỗ nào làm bạn thấy rối nhất: chữ nhiều cỡ, nhiều màu, các khối sát nhau hay lệch hàng?
 
 If the user has no preference, start with: `type-scale`, `grid-system`.
 
 Typical phrasing:
 
-- "làm cho gọn gàng sạch sẽ"
-- "rối quá"
-- "thoáng hơn"
-- "nhin roi mat"
-- "nhìn rối mắt"
 - "make it cleaner"
 - "it's cluttered"
 - "less busy"
@@ -153,21 +138,14 @@ Typical phrasing:
 
 A premium look depends mostly on real images, restraint and typography, not on dark backgrounds and gold.
 
-'Sang' phụ thuộc thương hiệu và người xem; thường là do kiềm chế (ít màu, chữ tinh chỉnh, ảnh thật) hơn là thêm hiệu ứng.
-
 Ask:
 
 - Do you have real photos of the product or place? Does the brand already have colours and a font?
-- Bạn có ảnh thật của sản phẩm hoặc nơi chốn không? Thương hiệu đã có màu và font riêng chưa?
 
 If the user has no preference, start with: `letter-spacing`, `line-length`, `widows-orphans`.
 
 Typical phrasing:
 
-- "làm cho sang hơn"
-- "trông rẻ tiền quá"
-- "xịn xò lên"
-- "cao cap hon"
 - "make it look premium"
 - "it looks cheap"
 - "more high-end"
@@ -176,21 +154,14 @@ Typical phrasing:
 
 It usually means consistent and trustworthy, which depends on real content as much as on style.
 
-Thường do thiếu nhất quán hoặc nội dung giả; ít khi do phong cách.
-
 Ask:
 
 - Do you have real content (figures, reviews, photos) to replace the placeholders?
-- Có nội dung thật (số liệu, đánh giá, ảnh) để thay phần đang giữ chỗ không?
 
 If the user has no preference, start with: `design-system`, `filler-text`.
 
 Typical phrasing:
 
-- "làm cho chuyên nghiệp hơn"
-- "nhìn nghiệp dư quá"
-- "trông không đáng tin"
-- "chuyen nghiep hon"
 - "make it look professional"
 - "it looks amateur"
 - "make it trustworthy"
@@ -199,21 +170,14 @@ Typical phrasing:
 
 The generic look has several separate causes, listed in slop-signs.md.
 
-Không nói điều gì cụ thể sai; cần chỉ ra dấu hiệu nào người dùng thấy (xem slop_signs_v0.json).
-
 Ask:
 
 - What looks most AI-made to you: the colours, the type, the row of identical cards, or the text and images?
-- Điều gì làm bạn thấy nó giống AI nhất: màu, chữ, bố cục ba thẻ giống nhau, hay nội dung và hình ảnh?
 
 If the user has no preference, start with: `filler-text`.
 
 Typical phrasing:
 
-- "nhìn là biết AI làm"
-- "bớt giống AI đi"
-- "trông như mẫu có sẵn"
-- "dep hon di"
 - "it looks AI-generated"
 - "make it look less generic"
 - "make it prettier"
@@ -222,18 +186,12 @@ Typical phrasing:
 
 The order in which size, colour, contrast and position lead the eye. Saying a page is confusing may mean hierarchy, spacing or grouping.
 
-Cách sắp xếp kích thước, màu, độ tương phản và vị trí để mắt người xem đi theo đúng thứ tự quan trọng: thứ chính nổi nhất, thứ phụ lùi lại.
-
 Ask:
 
 - What should people notice first on this screen, and what second?
 
 Typical phrasing:
 
-- "giao diện rối mắt, không biết nhìn vào đâu"
-- "cái gì cũng to như nhau"
-- "nút chính không nổi bật"
-- "nhin vao roi mat"
 - "the page is cluttered and confusing"
 - "nothing stands out"
 
@@ -241,18 +199,12 @@ Typical phrasing:
 
 A design that tricks people or makes a choice hard on purpose (hidden cost, difficult cancellation). Recognise it and warn the user; do not build it.
 
-Thiết kế giao diện cố ý đánh lừa hoặc gây khó để người dùng làm điều họ không định làm (đăng ký gói trả phí, khó huỷ, chia sẻ thêm dữ liệu).
-
 Ask:
 
 - This may mislead your visitors. Shall I build a clear version that makes the choice just as easy both ways?
 
 Typical phrasing:
 
-- "làm nút huỷ đăng ký khó thấy thôi"
-- "tự tích sẵn ô đồng ý nhận quảng cáo"
-- "hiện đếm ngược 'sắp hết hàng' cho người ta mua nhanh"
-- "giau nut huy di"
 - "make the cancel button harder to find"
 - "pre-check the marketing consent box"
 
@@ -277,20 +229,13 @@ Ask a short clarifying question when the request is too broad to map to one term
 
 ## Game feel (umbrella term)
 
-Cảm giác 'sờ được' khi điều khiển game: mức độ phản hồi nhanh, chuyển động có trọng lượng, và các hiệu ứng phụ (rung màn hình, hạt, âm thanh) làm hành động có cảm giác thoả mãn. Không có định nghĩa thống nhất.
+How responsive and weighty control feels: quick reactions, movement with mass, and effects such as screen shake, particles and sound that make actions satisfying. There is no single agreed definition.
 
 Typical phrasing:
 
-- "chơi không đã"
-- "thiếu cảm giác"
-- "làm cho mượt hơn"
-- "game nhạt"
-- "choi k phe"
 - "make it feel better"
 - "game feels flat"
 - "needs more juice"
-
-Từ ô dù; thường cần hỏi lại người dùng muốn cụ thể phần nào.
 
 ## Options to offer, by area
 
@@ -336,18 +281,7 @@ id: `autosave` · category: interaction · aliases: auto-save, draft saving
 
 Saves work in progress regularly or after each change, so nothing is lost if the browser closes or the network drops.
 
-## Definition (vi)
-
-Tự lưu phần việc đang làm định kỳ hoặc sau mỗi thay đổi, để không mất dữ liệu khi trình duyệt tắt, mất mạng hay lỡ tải lại trang.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đang gõ lỡ tải lại trang mất hết"
-- "mất mạng là mất bài đang viết"
-- "quên bấm lưu là toi"
-- "dang viet thi out ra mat het"
 
 English:
 
@@ -421,18 +355,7 @@ id: `color-contrast` · category: accessibility · aliases: color contrast, text
 
 The luminance ratio between text or icons and the background behind them; a low ratio makes text hard to read.
 
-## Definition (vi)
-
-Tỉ lệ độ sáng giữa chữ (hoặc biểu tượng) và nền phía sau; tỉ lệ thấp làm chữ khó đọc, nhất là với người thị lực kém hay khi nhìn ngoài nắng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chữ xám nhạt trên nền trắng khó đọc"
-- "ra ngoài nắng không đọc được"
-- "chữ trắng trên nền vàng nhìn không rõ"
-- "chu mo qua kho doc"
 
 English:
 
@@ -488,18 +411,7 @@ id: `color-scheme` · category: color · aliases: colour scheme, color palette, 
 
 A deliberately chosen set of colours for the whole interface: neutrals for background and text, usually one accent, and variations of these.
 
-## Definition (vi)
-
-Bộ màu được chọn có chủ đích cho cả giao diện: thường một màu nền trung tính, một màu chữ, một màu nhấn và vài sắc độ của chúng. Mọi màu xuất hiện trên trang đều thuộc bộ này.
-
 ## What users say
-
-Tiếng Việt:
-
-- "màu mè quá"
-- "nhìn như cầu vồng"
-- "mau sac lung tung"
-- "trông như mẫu AI, tím tím xanh xanh"
 
 English:
 
@@ -575,18 +487,7 @@ id: `debounce` · category: interaction · aliases: debouncing
 
 Collapses a burst of events (typing, resizing, repeated clicks) into one action that runs only after the burst has paused for a short time.
 
-## Definition (vi)
-
-Gom một loạt sự kiện xảy ra dồn dập (gõ phím, đổi kích thước cửa sổ, bấm liên tục) thành một lần xử lý duy nhất: chỉ chạy khi chuỗi sự kiện đã ngừng được một khoảng ngắn.
-
 ## What users say
-
-Tiếng Việt:
-
-- "gõ tìm kiếm mỗi chữ lại tải lại một lần"
-- "ô tìm kiếm giật, gõ không kịp"
-- "gõ nhanh là app lag"
-- "go 1 chu la load 1 lan"
 
 English:
 
@@ -662,18 +563,7 @@ id: `design-system` · category: system · aliases: design language, component l
 
 Shared rules and components (colour, type, spacing, corners, buttons, fields) that keep every screen consistent.
 
-## Definition (vi)
-
-Bộ quy tắc và thành phần dùng chung (màu, chữ, khoảng cách, bo góc, nút, ô nhập...) để mọi màn hình nhìn và hoạt động nhất quán. Thành phần mới được ghép từ bộ có sẵn thay vì tự chế từng chỗ.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nút chỗ này bo tròn chỗ kia vuông"
-- "mỗi trang một kiểu"
-- "nhìn chắp vá"
-- "moi cho mot style"
 
 English:
 
@@ -683,8 +573,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 
@@ -739,17 +627,7 @@ id: `design-token` · category: system · aliases: design tokens, CSS custom pro
 
 A name for a design value (accent colour, heading size, medium gap) that code uses instead of the raw number, so one edit changes it everywhere.
 
-## Definition (vi)
-
-Tên đặt cho một giá trị thiết kế (màu nhấn, cỡ chữ bậc 3, khoảng cách 16 px, bo góc nhỏ) để code dùng tên thay vì gõ số. Đổi một token là đổi đồng loạt mọi chỗ dùng nó.
-
 ## What users say
-
-Tiếng Việt:
-
-- "muốn đổi màu chủ đạo mà phải sửa cả trăm chỗ"
-- "khoảng cách mỗi chỗ một số lẻ"
-- "so le 13px 17px khap noi"
 
 English:
 
@@ -820,18 +698,7 @@ id: `filler-text` · category: content · aliases: placeholder text, lorem ipsum
 
 Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.
 
-## Definition (vi)
-
-Nội dung tạm để giữ chỗ khi chưa có nội dung thật: lorem ipsum, tên giả, số liệu và lời khen bịa. Để lại trên trang thật làm trang trông giả và có thể gây hiểu lầm.
-
 ## What users say
-
-Tiếng Việt:
-
-- "trang nhìn giả quá, như trang mẫu"
-- "còn mấy chữ tiếng La-tinh"
-- "so lieu voi danh gia nhin bia"
-- "toàn John Doe với example.com"
 
 English:
 
@@ -841,8 +708,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 
@@ -865,7 +730,6 @@ Before:
 After:
 
 ```html
-<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
 <p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
 <!-- To ask the owner: what makes it special, closing time, address -->
 ```
@@ -898,17 +762,7 @@ id: `flat-design` · category: visual-style
 
 An interface style without shadows, gradients or fake depth, using flat colour areas, simple shapes and clear type.
 
-## Definition (vi)
-
-Phong cách giao diện bỏ bóng đổ, chuyển sắc và hiệu ứng nổi khối; dùng mảng màu phẳng, hình đơn giản và chữ rõ. Cần dấu hiệu khác (màu, viền) để người dùng vẫn nhận ra cái gì bấm được.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bỏ hết bóng đổ cho phẳng"
-- "nhìn sạch kiểu app điện thoại mới"
-- "phang phang thoi, dung noi khoi"
 
 English:
 
@@ -918,8 +772,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 
@@ -972,18 +824,7 @@ id: `focus-indicator` · category: accessibility · aliases: focus ring, focus o
 
 A visible mark (outline, background change) showing which element will receive key presses.
 
-## Definition (vi)
-
-Dấu hiệu nhìn thấy được (viền, đổi nền) cho biết phần tử nào đang nhận phím bấm, để người dùng bàn phím biết mình đang ở đâu khi nhấn Tab.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm Tab không biết đang ở nút nào"
-- "bỏ cái viền xanh khi bấm nút đi"
-- "dùng bàn phím không thấy mình đang chọn gì"
-- "bam tab bi lac"
 
 English:
 
@@ -1041,17 +882,7 @@ id: `glassmorphism` · category: visual-style · aliases: frosted glass UI
 
 A frosted-glass style: a translucent panel that blurs what is behind it, with a thin light border.
 
-## Definition (vi)
-
-Phong cách lớp kính mờ: khung bán trong suốt, làm nhoè phần phía sau, viền sáng mảnh. Đẹp khi có nền nhiều màu phía sau và dùng ít; dùng khắp nơi thì chữ trên nền nhoè khó đọc.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chỗ nào cũng mờ mờ trong suốt đọc không ra"
-- "kiểu kính mờ của Apple"
-- "nen mo mo doc khong duoc chu"
 
 English:
 
@@ -1119,18 +950,7 @@ id: `grid-system` · category: layout · aliases: layout grid, typographic grid,
 
 A set of columns and gaps that every block lines up with, so edges align and spacing repeats predictably.
 
-## Definition (vi)
-
-Khung cột và khoảng cách cố định mà mọi khối nội dung bám vào. Nhờ lưới, mép các khối thẳng hàng với nhau và khoảng trống lặp lại có quy luật thay vì đặt theo cảm tính.
-
 ## What users say
-
-Tiếng Việt:
-
-- "các khối lệch nhau một chút nhìn khó chịu"
-- "bố cục lộn xộn không thẳng hàng"
-- "moi khoi mot kieu le"
-- "nhìn không có trật tự"
 
 English:
 
@@ -1207,18 +1027,7 @@ id: `layout-shift` · category: performance · aliases: cumulative layout shift,
 
 Content already on screen jumps to another position because something (image, ad, font) loaded late.
 
-## Definition (vi)
-
-Hiện tượng các phần tử trên trang bị đẩy sang chỗ khác sau khi đã hiện (do ảnh, quảng cáo, font tải muộn); thường xử lý bằng cách giữ sẵn kích thước cho phần sắp tải.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đang đọc thì chữ bị đẩy xuống"
-- "định bấm nút thì nó nhảy chỗ khác"
-- "trang nhảy lung tung khi đang tải"
-- "bam nham vi nut nhay"
 
 English:
 
@@ -1278,18 +1087,7 @@ id: `leading` · category: typography · aliases: leading, line spacing
 
 The vertical distance between lines of text; too tight and the eye slips to the wrong line, too loose and the paragraph falls apart.
 
-## Definition (vi)
-
-Khoảng cách theo chiều dọc giữa các dòng chữ trong một đoạn; quá sát thì mắt dễ đọc nhầm dòng, quá thưa thì đoạn văn rời rạc.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đọc mệt, các dòng dính sát nhau"
-- "đoạn văn dài khó đọc"
-- "chữ lộn dòng khi đọc"
-- "chu dinh nhau kho doc"
 
 English:
 
@@ -1325,7 +1123,6 @@ After:
 
 ```css
 body { line-height: 1.5; }
-h1, h2 { line-height: 1.2; } /* leaves room for stacked accents, as in "Ổ", "Ẫ" */
 ```
 
 ## Common pitfalls
@@ -1353,18 +1150,7 @@ id: `letter-spacing` · category: typography · aliases: tracking, letterspacing
 
 Uniform space between the characters of a piece of text, as opposed to kerning, which adjusts individual pairs.
 
-## Definition (vi)
-
-Khoảng cách đều giữa các ký tự trong cả một đoạn chữ (khác kerning là chỉnh từng cặp). Chữ in hoa và chữ rất nhỏ thường cần nới thêm; chữ tiêu đề rất lớn thường cần siết lại.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chữ in hoa ở menu dính vào nhau"
-- "tiêu đề to mà chữ thưa thớt"
-- "chu in hoa nhin chat choi"
-- "nhãn nhỏ đọc không ra"
 
 English:
 
@@ -1428,18 +1214,7 @@ id: `line-length` · category: typography · aliases: measure, characters per li
 
 The number of characters per line in a block of text; very long lines make the next line hard to find, very short ones break the rhythm.
 
-## Definition (vi)
-
-Số ký tự trên một dòng của khối văn bản. Dòng quá dài khiến mắt khó tìm đầu dòng kế tiếp, dòng quá ngắn làm nhịp đọc bị ngắt liên tục; văn bản đọc liền thường giữ khoảng vài chục ký tự mỗi dòng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đọc bài dài mỏi mắt quá"
-- "chữ chạy tràn hết màn hình"
-- "dong chu dai qua doc bi lac dong"
-- "màn to là chữ kéo dài một mạch"
 
 English:
 
@@ -1501,18 +1276,7 @@ id: `modal-dialog` · category: interaction · aliases: modal window, modal
 
 A window above the page that blocks everything behind it until the user finishes or closes it; keyboard focus stays inside and returns where it was on close.
 
-## Definition (vi)
-
-Cửa sổ nằm trên nội dung chính và chặn mọi thao tác với phần phía sau cho tới khi người dùng xử lý xong hoặc đóng nó; focus bàn phím phải ở trong hộp thoại và trả lại chỗ cũ khi đóng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "mở popup mà trang phía sau vẫn cuộn được"
-- "popup không tắt được bằng phím Esc"
-- "bấm Tab thì nhảy ra ngoài popup"
-- "dong popup xong khong biet dang o dau"
 
 English:
 
@@ -1584,17 +1348,7 @@ id: `neumorphism` · category: visual-style · aliases: soft UI, neomorphism
 
 A style where controls look raised from or pressed into a background of the same colour, using a pair of soft light and dark shadows.
 
-## Definition (vi)
-
-Phong cách nút và thẻ trông như nổi lên hoặc lõm vào cùng mặt nền, nhờ cặp bóng sáng và tối nhẹ, gần như không có viền hay màu tương phản. Dễ có độ tương phản thấp.
-
 ## What users say
-
-Tiếng Việt:
-
-- "kiểu nút nổi mềm mềm cùng màu nền"
-- "nhìn như nặn từ đất sét"
-- "noi mem cung mau nen"
 
 English:
 
@@ -1604,8 +1358,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 
@@ -1669,18 +1421,7 @@ id: `optimistic-ui` · category: feedback · aliases: optimistic update, optimis
 
 Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.
 
-## Definition (vi)
-
-Cập nhật giao diện ngay khi người dùng thao tác, giả định yêu cầu gửi lên máy chủ sẽ thành công; nếu máy chủ báo lỗi thì hoàn lại trạng thái cũ và thông báo.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm thích phải chờ một lúc mới đổi màu"
-- "app phản hồi chậm dù mạng nhanh"
-- "gửi tin nhắn mà nó cứ quay quay"
-- "bam like cho lau moi hien"
 
 English:
 
@@ -1753,18 +1494,7 @@ id: `reduced-motion` · category: accessibility · aliases: prefers-reduced-moti
 
 Respects the operating system's reduce-motion setting by removing or softening sliding, zooming, shaking and parallax effects.
 
-## Definition (vi)
-
-Tôn trọng cài đặt 'giảm chuyển động' của hệ điều hành: khi người dùng bật, giao diện tắt hoặc làm dịu các hiệu ứng trượt, phóng to, rung, cuộn thị sai.
-
 ## What users say
-
-Tiếng Việt:
-
-- "hiệu ứng chuyển trang làm chóng mặt"
-- "muốn tắt bớt animation cho người dễ say"
-- "trang cứ trượt qua trượt lại nhức mắt"
-- "hieu ung lam chong mat"
 
 English:
 
@@ -1824,18 +1554,7 @@ id: `responsive-design` · category: layout · aliases: responsive web design, m
 
 A layout that resizes and rearranges itself for the available width, using flexible grids and media or container queries.
 
-## Definition (vi)
-
-Thiết kế bố cục tự co giãn và sắp xếp lại theo bề rộng màn hình (điện thoại, máy tính bảng, máy tính) bằng lưới linh hoạt và media query, thay vì một bản cố định.
-
 ## What users say
-
-Tiếng Việt:
-
-- "mở trên điện thoại bị vỡ giao diện"
-- "phải phóng to mới đọc được trên điện thoại"
-- "trang bị tràn ngang phải kéo qua lại"
-- "giao dien vo tren dt"
 
 English:
 
@@ -1896,18 +1615,7 @@ id: `skeleton-screen` · category: feedback · aliases: skeleton loader, content
 
 Pale placeholder shapes that match the layout of content still loading, so the page structure is visible at once.
 
-## Definition (vi)
-
-Khung giữ chỗ màu nhạt có hình dạng gần giống nội dung sắp hiện (khối ảnh, dòng chữ), hiện trong lúc tải để người dùng thấy bố cục ngay thay vì một trang trống.
-
 ## What users say
-
-Tiếng Việt:
-
-- "lúc tải trang trắng xoá"
-- "nội dung hiện ra cái bụp, giật mắt"
-- "mở app phải nhìn màn hình trống"
-- "trang load trang tron"
 
 English:
 
@@ -1972,17 +1680,7 @@ id: `stock-photography` · category: content · aliases: stock photo, stock imag
 
 Generic library images used instead of pictures of the actual product, people or place.
 
-## Definition (vi)
-
-Ảnh mua sẵn hoặc lấy từ kho chung, không phải ảnh của chính sản phẩm, con người hay địa điểm. Dùng thay cho ảnh thật làm trang trông chung chung và có thể khiến người xem hiểu sai.
-
 ## What users say
-
-Tiếng Việt:
-
-- "ảnh nhìn chung chung như ảnh mạng"
-- "người trong ảnh không phải nhân viên mình"
-- "anh minh hoa nhin gia tran"
 
 English:
 
@@ -1992,8 +1690,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 
@@ -2054,17 +1750,7 @@ id: `swiss-style` · category: visual-style · aliases: Swiss style, Swiss desig
 
 A graphic style built on a strict grid, sans-serif type, left-aligned text and generous space, with little decoration.
 
-## Definition (vi)
-
-Phong cách thiết kế đồ hoạ lấy lưới chặt chẽ, chữ không chân, căn trái mép phải lởm chởm và khoảng trống làm nền tảng; trang trí rất ít, chữ và bố cục tự tạo nhịp.
-
 ## What users say
-
-Tiếng Việt:
-
-- "muốn kiểu hiện đại mà nghiêm túc, nhiều chữ"
-- "kiểu tối giản như poster châu Âu"
-- "hien dai nhung khong phai kieu kinh mo"
 
 English:
 
@@ -2074,8 +1760,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 
@@ -2136,17 +1820,7 @@ id: `tint-shade` · category: color · aliases: tint, shade, tone, tonal scale
 
 Variations of one colour mixed with white (tint), black (shade) or grey (tone), used for backgrounds, borders and states instead of new colours.
 
-## Definition (vi)
-
-Biến thể của một màu: pha với trắng (tint), với đen (shade) hoặc với xám (tone). Dùng các biến thể của chính màu nhấn cho nền, viền, trạng thái hover thay vì thêm màu mới.
-
 ## What users say
-
-Tiếng Việt:
-
-- "muốn có nền nhạt hơn mà thêm màu khác vào nhìn lạc tông"
-- "hover đổi sang màu khác hẳn"
-- "mau nen voi mau nut khong ton nhau"
 
 English:
 
@@ -2217,18 +1891,7 @@ id: `toast` · category: feedback · aliases: toast, snackbar
 
 A small temporary message at the edge of the screen that reports a result without blocking the user, then disappears by itself.
 
-## Definition (vi)
-
-Thông báo nhỏ hiện tạm ở rìa màn hình để báo kết quả một thao tác (đã lưu, đã gửi), không chặn người dùng và tự biến mất sau vài giây.
-
 ## What users say
-
-Tiếng Việt:
-
-- "lưu xong không thấy báo gì"
-- "thông báo hiện lên rồi tắt nhanh quá chưa kịp đọc"
-- "muốn hiện chữ 'đã lưu' góc màn hình"
-- "luu xong ko biet da luu chua"
 
 English:
 
@@ -2303,18 +1966,7 @@ id: `tooltip` · category: interaction · aliases: hover hint, hover delay
 
 A small text label that explains an element, shown on hover or keyboard focus and hidden when the pointer or focus leaves.
 
-## Definition (vi)
-
-Ô chữ nhỏ giải thích một phần tử giao diện, hiện ra khi rê chuột (hoặc giữ, hoặc focus bằng bàn phím) lên phần tử đó và ẩn đi khi rời ra.
-
 ## What users say
-
-Tiếng Việt:
-
-- "di chuột vào icon không biết nút làm gì"
-- "chú thích bật lên ngay làm rối mắt"
-- "rê chuột qua mà chú thích nháy liên tục"
-- "icon khong co chu thich"
 
 English:
 
@@ -2384,18 +2036,7 @@ id: `touch-target-size` · category: accessibility · aliases: target size, tap 
 
 The size of the area that responds to a tap or click, which can be larger than the visible icon, plus enough distance from its neighbours.
 
-## Definition (vi)
-
-Kích thước vùng bấm được của một nút hay liên kết (có thể lớn hơn phần nhìn thấy), đủ rộng và đủ cách nhau để bấm trúng bằng ngón tay hay chuột.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nút nhỏ quá bấm trên điện thoại hay trượt"
-- "hay bấm nhầm sang nút bên cạnh"
-- "phải phóng to mới bấm được"
-- "nut be qua bam ko trung"
 
 English:
 
@@ -2451,18 +2092,7 @@ id: `type-scale` · category: typography · aliases: typographic scale, modular 
 
 A fixed set of text sizes for the whole interface, each step related to the next by a similar ratio; every heading, paragraph and caption uses one of them.
 
-## Definition (vi)
-
-Một bộ cỡ chữ cố định cho cả trang, các cỡ cách nhau theo cùng một tỉ lệ (ví dụ mỗi bậc lớn hơn bậc dưới 1,25 lần). Mọi tiêu đề, đoạn văn, chú thích chỉ được dùng cỡ trong bộ này.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chữ chỗ to chỗ nhỏ lung tung"
-- "tiêu đề với chữ thường nhìn không ăn nhập"
-- "co chu lon nho lon xon"
-- "nhìn rối mắt vì chữ nhiều cỡ quá"
 
 English:
 
@@ -2537,18 +2167,7 @@ id: `typographic-alignment` · category: typography · aliases: text alignment, 
 
 Which edge the lines of text line up on: left, centre, right or both. Multi-line text is easiest to read aligned to the start of the line.
 
-## Definition (vi)
-
-Cách xếp mép các dòng chữ: căn trái (mép phải lởm chởm), căn giữa, căn phải hoặc căn đều hai bên. Văn bản nhiều dòng đọc dễ nhất khi căn theo đầu dòng; căn giữa hợp với đoạn rất ngắn.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chỗ nào cũng căn giữa nhìn lơ lửng"
-- "đọc đoạn văn căn giữa khó theo dõi"
-- "trang nhìn không có trục"
-- "can giua het nhin loan"
 
 English:
 
@@ -2605,24 +2224,13 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 
 # Undo
 
-id: `undo` · category: interaction · aliases: hoàn tác
+id: `undo` · category: interaction
 
 ## Definition
 
 Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.
 
-## Definition (vi)
-
-Thao tác đảo ngược thay đổi vừa làm, đưa dữ liệu về trạng thái trước đó; thường đi kèm một nút 'Hoàn tác' ngay sau thao tác dễ nhầm như xoá.
-
 ## What users say
-
-Tiếng Việt:
-
-- "lỡ tay xoá là mất luôn"
-- "xoá nhầm không lấy lại được"
-- "muốn có nút quay lại bước trước"
-- "xoa nham mat luon"
 
 English:
 
@@ -2688,18 +2296,7 @@ id: `whitespace` · category: layout · aliases: negative space, spacing
 
 Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.
 
-## Definition (vi)
-
-Khoảng trống có chủ đích giữa và quanh các phần tử (lề, khoảng cách giữa khối, giữa dòng), giúp nội dung dễ đọc và nhóm rõ ràng; không nhất thiết là màu trắng.
-
 ## What users say
-
-Tiếng Việt:
-
-- "giao diện chật chội, các thứ dính vào nhau"
-- "nhìn bị ngợp, thiếu chỗ thở"
-- "chữ sát mép màn hình"
-- "giao dien chat qua"
 
 English:
 
@@ -2761,17 +2358,7 @@ id: `widows-orphans` · category: typography · aliases: widow, orphan, runt
 
 A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.
 
-## Definition (vi)
-
-Dòng cuối của đoạn hoặc tiêu đề chỉ còn trơ một từ, hoặc một dòng lẻ bị tách sang cột/trang khác. Với tiêu đề trên web, thường xử lý bằng chia dòng cân bằng hoặc gắn hai từ cuối với nhau.
-
 ## What users say
-
-Tiếng Việt:
-
-- "tiêu đề xuống dòng còn trơ một chữ"
-- "dòng cuối lẻ loi một từ"
-- "tieu de bi rot 1 chu"
 
 English:
 
@@ -2833,18 +2420,7 @@ id: `animation-priority` · category: combat · aliases: animation commitment, a
 
 An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.
 
-## Definition (vi)
-
-Hoạt ảnh của nhân vật được ưu tiên hơn lệnh mới: đã ra đòn thì phải chờ hoạt ảnh xong mới làm được việc khác, kể cả khi bấm né.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm né mà nhân vật không né"
-- "đánh xong bị đứng hình"
-- "điều khiển bị trễ khi đánh"
-- "nhân vật lì"
 
 English:
 
@@ -2897,16 +2473,7 @@ id: `cooldown` · category: combat
 
 The minimum time a player must wait after using an ability before it can be used again.
 
-## Definition (vi)
-
-Thời gian tối thiểu phải chờ sau khi dùng một kỹ năng trước khi dùng lại được.
-
 ## What users say
-
-Tiếng Việt:
-
-- "spam kỹ năng liên tục được"
-- "dash hoài không giới hạn"
 
 English:
 
@@ -2957,19 +2524,7 @@ id: `coyote-time` · category: movement · aliases: coyote jump, grace jump
 
 A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.
 
-## Definition (vi)
-
-Khoảng thời gian rất ngắn sau khi nhân vật đã rời khỏi mép nền mà người chơi vẫn được phép nhảy, như thể vẫn còn đứng trên nền. Giúp bù cho việc mắt và tay người chơi phản ứng chậm hơn khung hình.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chạy tới mép bấm nhảy mà không nhảy"
-- "nhảy hụt mép oan"
-- "game nuốt nút nhảy ở mép"
-- "rớt xuống dù đã bấm nhảy rồi"
-- "nhay o mep k an"
 
 English:
 
@@ -3032,17 +2587,7 @@ id: `delta-time` · category: tech · aliases: frame-rate independence, delta ti
 
 The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.
 
-## Definition (vi)
-
-Thời gian trôi qua giữa hai khung hình, dùng để nhân với vận tốc sao cho nhân vật di chuyển cùng tốc độ dù máy chạy nhanh hay chậm.
-
 ## What users say
-
-Tiếng Việt:
-
-- "máy mạnh thì nhân vật chạy nhanh hơn"
-- "màn hình 144Hz nhảy cao hơn"
-- "tốc độ thay đổi theo máy"
 
 English:
 
@@ -3071,11 +2616,7 @@ General guidance, not a reference implementation.
 
 - Dark Souls II
 
-Phản ví dụ, không phải game dùng đúng kỹ thuật: Dark Souls II từng có lỗi độ bền vũ khí giảm theo tốc độ khung hình (chạy nhiều khung hình mỗi giây hơn thì vũ khí hỏng nhanh hơn), được vá vào tháng 4/2015.
-
 ## Notes
-
-Dark Souls II là ví dụ lỗi khi gắn logic game với framerate (tính theo khung hình thay vì theo thời gian thực); delta time là cách tránh loại lỗi này. Đừng trình bày Dark Souls II như game minh hoạ delta time.
 
 ## Sources
 
@@ -3095,17 +2636,7 @@ id: `hitbox` · category: combat · aliases: attack box
 
 The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.
 
-## Definition (vi)
-
-Vùng của đòn tấn công có thể gây sát thương hoặc hiệu ứng lên đối tượng khác.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chém trúng mà không mất máu"
-- "đánh hụt dù chạm rồi"
-- "kiếm dài mà trúng ngắn"
 
 English:
 
@@ -3159,18 +2690,7 @@ id: `hitstop` · category: feedback · aliases: hitlag, hit pause, freeze frame
 
 When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.
 
-## Definition (vi)
-
-Khi đòn đánh trúng, cả người đánh và người bị đánh (hoặc cả game) đứng khựng vài khung hình, làm cú đánh có cảm giác nặng và có lực.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đánh không có lực"
-- "chém như chém gió"
-- "đánh không đã tay"
-- "danh k co luc"
 
 English:
 
@@ -3216,8 +2736,6 @@ General guidance, not a reference implementation.
 
 ## Notes
 
-Bằng chứng Wikipedia yếu (chỉ một trang nhắc 'hitlag'). Nên tìm thêm nguồn.
-
 ## Sources
 
 - Super Smash Flash: https://en.wikipedia.org/wiki/Super_Smash_Flash (CC BY-SA 4.0)
@@ -3236,19 +2754,7 @@ id: `jump-buffer` · category: movement · aliases: input buffer (jump), jump bu
 
 Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.
 
-## Definition (vi)
-
-Ghi nhớ lần bấm nhảy xảy ra hơi sớm (khi nhân vật còn trên không, sắp chạm đất) và thực hiện cú nhảy ngay khi nhân vật chạm đất, thay vì bỏ qua lần bấm đó.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm nhảy liên tục mà lúc được lúc không"
-- "vừa đáp đất bấm nhảy không ăn"
-- "điều khiển bị lì"
-- "nhảy không nhạy"
-- "bam nhay som ti la k nhay"
 
 English:
 
@@ -3305,17 +2811,7 @@ id: `knockback` · category: combat · aliases: knock-back
 
 The character is pushed back by the force of a hit, usually losing control briefly while being pushed.
 
-## Definition (vi)
-
-Nhân vật bị đẩy lùi bởi lực của đòn đánh; thường mất điều khiển trong lúc bị đẩy.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đánh trúng mà quái đứng im"
-- "bị đánh không văng ra"
-- "cho bị bật lùi lại"
 
 English:
 
@@ -3369,17 +2865,7 @@ id: `ledge-grab` · category: movement · aliases: ledge hang
 
 When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.
 
-## Definition (vi)
-
-Khi nhảy hơi thiếu độ cao, nhân vật tự bám vào mép nền và có thể leo lên, thay vì trượt xuống.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nhảy thiếu chút là rớt"
-- "cho bám mép rồi leo lên"
-- "hụt mép tí xíu mà rơi"
 
 English:
 
@@ -3432,17 +2918,7 @@ id: `mercy-invincibility` · category: combat · aliases: flashing invulnerabili
 
 After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.
 
-## Definition (vi)
-
-Sau khi bị trúng đòn, nhân vật nhấp nháy và miễn sát thương trong một lúc, để không bị mất nhiều máu liên tiếp vì cùng một nguồn.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chạm quái một cái mất sạch máu"
-- "bị trừ máu liên tục khi đứng gần quái"
-- "cham quai la chet luon"
 
 English:
 
@@ -3484,8 +2960,6 @@ General guidance, not a reference implementation.
 
 ## Notes
 
-Hai nguồn Wikipedia là phản ví dụ: Bangai-O ghi rõ game không có khoảng bất tử ngắn sau khi trúng đòn, Mega Man (1990, bản DOS, không phải Mega Man trên NES trong reference_games) có bài đánh giá chê game có quá ít khoảng bất tử đó. Trang DGMI nói về bất tử nói chung (gồm cả i-frame khi lướt), nhưng có nêu bất tử ngắn sau khi trúng đòn và ví dụ Super Mario Bros.
-
 ## Sources
 
 - Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
@@ -3503,18 +2977,7 @@ id: `variable-jump-height` · category: movement · aliases: short hop, variable
 
 Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.
 
-## Definition (vi)
-
-Độ cao cú nhảy phụ thuộc vào thời gian giữ nút: nhả sớm thì nhảy thấp, giữ lâu thì nhảy cao tới mức tối đa. Thường làm bằng cách giảm vận tốc đi lên khi người chơi nhả nút.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nhảy lúc nào cũng cao như nhau"
-- "không nhảy thấp được"
-- "muốn nhảy nhẹ nhẹ thôi"
-- "nhảy cứng đơ"
 
 English:
 
@@ -3567,17 +3030,7 @@ id: `wall-jump` · category: movement · aliases: wall kick
 
 Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.
 
-## Definition (vi)
-
-Nhảy bật ra khỏi một bề mặt thẳng đứng, đẩy nhân vật lên cao và về phía ngược với bức tường; có thể lặp lại giữa hai bức tường gần nhau để leo lên.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bám tường rồi bật ra"
-- "đạp tường nhảy lên"
-- "leo lên giữa hai bức tường"
 
 English:
 

@@ -6,18 +6,7 @@ id: `type-scale` · category: typography · aliases: typographic scale, modular 
 
 A fixed set of text sizes for the whole interface, each step related to the next by a similar ratio; every heading, paragraph and caption uses one of them.
 
-## Definition (vi)
-
-Một bộ cỡ chữ cố định cho cả trang, các cỡ cách nhau theo cùng một tỉ lệ (ví dụ mỗi bậc lớn hơn bậc dưới 1,25 lần). Mọi tiêu đề, đoạn văn, chú thích chỉ được dùng cỡ trong bộ này.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chữ chỗ to chỗ nhỏ lung tung"
-- "tiêu đề với chữ thường nhìn không ăn nhập"
-- "co chu lon nho lon xon"
-- "nhìn rối mắt vì chữ nhiều cỡ quá"
 
 English:
 

@@ -6,18 +6,7 @@ id: `layout-shift` · category: performance · aliases: cumulative layout shift,
 
 Content already on screen jumps to another position because something (image, ad, font) loaded late.
 
-## Definition (vi)
-
-Hiện tượng các phần tử trên trang bị đẩy sang chỗ khác sau khi đã hiện (do ảnh, quảng cáo, font tải muộn); thường xử lý bằng cách giữ sẵn kích thước cho phần sắp tải.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đang đọc thì chữ bị đẩy xuống"
-- "định bấm nút thì nó nhảy chỗ khác"
-- "trang nhảy lung tung khi đang tải"
-- "bam nham vi nut nhay"
 
 English:
 

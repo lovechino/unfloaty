@@ -6,18 +6,7 @@ id: `design-system` · category: system · aliases: design language, component l
 
 Shared rules and components (colour, type, spacing, corners, buttons, fields) that keep every screen consistent.
 
-## Definition (vi)
-
-Bộ quy tắc và thành phần dùng chung (màu, chữ, khoảng cách, bo góc, nút, ô nhập...) để mọi màn hình nhìn và hoạt động nhất quán. Thành phần mới được ghép từ bộ có sẵn thay vì tự chế từng chỗ.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nút chỗ này bo tròn chỗ kia vuông"
-- "mỗi trang một kiểu"
-- "nhìn chắp vá"
-- "moi cho mot style"
 
 English:
 
@@ -27,8 +16,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 

@@ -6,18 +6,7 @@ id: `touch-target-size` · category: accessibility · aliases: target size, tap 
 
 The size of the area that responds to a tap or click, which can be larger than the visible icon, plus enough distance from its neighbours.
 
-## Definition (vi)
-
-Kích thước vùng bấm được của một nút hay liên kết (có thể lớn hơn phần nhìn thấy), đủ rộng và đủ cách nhau để bấm trúng bằng ngón tay hay chuột.
-
 ## What users say
-
-Tiếng Việt:
-
-- "nút nhỏ quá bấm trên điện thoại hay trượt"
-- "hay bấm nhầm sang nút bên cạnh"
-- "phải phóng to mới bấm được"
-- "nut be qua bam ko trung"
 
 English:
 

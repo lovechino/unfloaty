@@ -6,17 +6,7 @@ id: `stock-photography` · category: content · aliases: stock photo, stock imag
 
 Generic library images used instead of pictures of the actual product, people or place.
 
-## Definition (vi)
-
-Ảnh mua sẵn hoặc lấy từ kho chung, không phải ảnh của chính sản phẩm, con người hay địa điểm. Dùng thay cho ảnh thật làm trang trông chung chung và có thể khiến người xem hiểu sai.
-
 ## What users say
-
-Tiếng Việt:
-
-- "ảnh nhìn chung chung như ảnh mạng"
-- "người trong ảnh không phải nhân viên mình"
-- "anh minh hoa nhin gia tran"
 
 English:
 
@@ -26,8 +16,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 

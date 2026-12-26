@@ -6,18 +6,7 @@ id: `optimistic-ui` · category: feedback · aliases: optimistic update, optimis
 
 Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.
 
-## Definition (vi)
-
-Cập nhật giao diện ngay khi người dùng thao tác, giả định yêu cầu gửi lên máy chủ sẽ thành công; nếu máy chủ báo lỗi thì hoàn lại trạng thái cũ và thông báo.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bấm thích phải chờ một lúc mới đổi màu"
-- "app phản hồi chậm dù mạng nhanh"
-- "gửi tin nhắn mà nó cứ quay quay"
-- "bam like cho lau moi hien"
 
 English:
 

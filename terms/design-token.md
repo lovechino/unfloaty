@@ -6,17 +6,7 @@ id: `design-token` · category: system · aliases: design tokens, CSS custom pro
 
 A name for a design value (accent colour, heading size, medium gap) that code uses instead of the raw number, so one edit changes it everywhere.
 
-## Definition (vi)
-
-Tên đặt cho một giá trị thiết kế (màu nhấn, cỡ chữ bậc 3, khoảng cách 16 px, bo góc nhỏ) để code dùng tên thay vì gõ số. Đổi một token là đổi đồng loạt mọi chỗ dùng nó.
-
 ## What users say
-
-Tiếng Việt:
-
-- "muốn đổi màu chủ đạo mà phải sửa cả trăm chỗ"
-- "khoảng cách mỗi chỗ một số lẻ"
-- "so le 13px 17px khap noi"
 
 English:
 

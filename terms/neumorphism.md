@@ -6,17 +6,7 @@ id: `neumorphism` · category: visual-style · aliases: soft UI, neomorphism
 
 A style where controls look raised from or pressed into a background of the same colour, using a pair of soft light and dark shadows.
 
-## Definition (vi)
-
-Phong cách nút và thẻ trông như nổi lên hoặc lõm vào cùng mặt nền, nhờ cặp bóng sáng và tối nhẹ, gần như không có viền hay màu tương phản. Dễ có độ tương phản thấp.
-
 ## What users say
-
-Tiếng Việt:
-
-- "kiểu nút nổi mềm mềm cùng màu nền"
-- "nhìn như nặn từ đất sét"
-- "noi mem cung mau nen"
 
 English:
 
@@ -26,8 +16,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 

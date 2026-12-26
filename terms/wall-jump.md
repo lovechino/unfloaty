@@ -6,17 +6,7 @@ id: `wall-jump` · category: movement · aliases: wall kick
 
 Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.
 
-## Definition (vi)
-
-Nhảy bật ra khỏi một bề mặt thẳng đứng, đẩy nhân vật lên cao và về phía ngược với bức tường; có thể lặp lại giữa hai bức tường gần nhau để leo lên.
-
 ## What users say
-
-Tiếng Việt:
-
-- "bám tường rồi bật ra"
-- "đạp tường nhảy lên"
-- "leo lên giữa hai bức tường"
 
 English:
 

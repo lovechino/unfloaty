@@ -6,18 +6,7 @@ id: `reduced-motion` · category: accessibility · aliases: prefers-reduced-moti
 
 Respects the operating system's reduce-motion setting by removing or softening sliding, zooming, shaking and parallax effects.
 
-## Definition (vi)
-
-Tôn trọng cài đặt 'giảm chuyển động' của hệ điều hành: khi người dùng bật, giao diện tắt hoặc làm dịu các hiệu ứng trượt, phóng to, rung, cuộn thị sai.
-
 ## What users say
-
-Tiếng Việt:
-
-- "hiệu ứng chuyển trang làm chóng mặt"
-- "muốn tắt bớt animation cho người dễ say"
-- "trang cứ trượt qua trượt lại nhức mắt"
-- "hieu ung lam chong mat"
 
 English:
 

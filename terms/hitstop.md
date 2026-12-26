@@ -6,18 +6,7 @@ id: `hitstop` · category: feedback · aliases: hitlag, hit pause, freeze frame
 
 When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.
 
-## Definition (vi)
-
-Khi đòn đánh trúng, cả người đánh và người bị đánh (hoặc cả game) đứng khựng vài khung hình, làm cú đánh có cảm giác nặng và có lực.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đánh không có lực"
-- "chém như chém gió"
-- "đánh không đã tay"
-- "danh k co luc"
 
 English:
 
@@ -62,8 +51,6 @@ General guidance, not a reference implementation.
 - Super Smash Bros.
 
 ## Notes
-
-Bằng chứng Wikipedia yếu (chỉ một trang nhắc 'hitlag'). Nên tìm thêm nguồn.
 
 ## Sources
 

@@ -6,17 +6,7 @@ id: `swiss-style` · category: visual-style · aliases: Swiss style, Swiss desig
 
 A graphic style built on a strict grid, sans-serif type, left-aligned text and generous space, with little decoration.
 
-## Definition (vi)
-
-Phong cách thiết kế đồ hoạ lấy lưới chặt chẽ, chữ không chân, căn trái mép phải lởm chởm và khoảng trống làm nền tảng; trang trí rất ít, chữ và bố cục tự tạo nhịp.
-
 ## What users say
-
-Tiếng Việt:
-
-- "muốn kiểu hiện đại mà nghiêm túc, nhiều chữ"
-- "kiểu tối giản như poster châu Âu"
-- "hien dai nhung khong phai kieu kinh mo"
 
 English:
 
@@ -26,8 +16,6 @@ English:
 ## Suggested parameters
 
 Suggestions only, not sourced; confirm with the user or tune by trying them.
-
-
 
 ## How to implement
 

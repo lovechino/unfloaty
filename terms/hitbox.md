@@ -6,17 +6,7 @@ id: `hitbox` · category: combat · aliases: attack box
 
 The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.
 
-## Definition (vi)
-
-Vùng của đòn tấn công có thể gây sát thương hoặc hiệu ứng lên đối tượng khác.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chém trúng mà không mất máu"
-- "đánh hụt dù chạm rồi"
-- "kiếm dài mà trúng ngắn"
 
 English:
 

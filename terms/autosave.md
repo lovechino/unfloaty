@@ -6,18 +6,7 @@ id: `autosave` · category: interaction · aliases: auto-save, draft saving
 
 Saves work in progress regularly or after each change, so nothing is lost if the browser closes or the network drops.
 
-## Definition (vi)
-
-Tự lưu phần việc đang làm định kỳ hoặc sau mỗi thay đổi, để không mất dữ liệu khi trình duyệt tắt, mất mạng hay lỡ tải lại trang.
-
 ## What users say
-
-Tiếng Việt:
-
-- "đang gõ lỡ tải lại trang mất hết"
-- "mất mạng là mất bài đang viết"
-- "quên bấm lưu là toi"
-- "dang viet thi out ra mat het"
 
 English:
 

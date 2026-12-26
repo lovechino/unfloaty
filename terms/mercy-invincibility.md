@@ -6,17 +6,7 @@ id: `mercy-invincibility` · category: combat · aliases: flashing invulnerabili
 
 After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.
 
-## Definition (vi)
-
-Sau khi bị trúng đòn, nhân vật nhấp nháy và miễn sát thương trong một lúc, để không bị mất nhiều máu liên tiếp vì cùng một nguồn.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chạm quái một cái mất sạch máu"
-- "bị trừ máu liên tục khi đứng gần quái"
-- "cham quai la chet luon"
 
 English:
 
@@ -57,8 +47,6 @@ General guidance, not a reference implementation.
 - Mega Man
 
 ## Notes
-
-Hai nguồn Wikipedia là phản ví dụ: Bangai-O ghi rõ game không có khoảng bất tử ngắn sau khi trúng đòn, Mega Man (1990, bản DOS, không phải Mega Man trên NES trong reference_games) có bài đánh giá chê game có quá ít khoảng bất tử đó. Trang DGMI nói về bất tử nói chung (gồm cả i-frame khi lướt), nhưng có nêu bất tử ngắn sau khi trúng đòn và ví dụ Super Mario Bros.
 
 ## Sources
 

@@ -6,19 +6,7 @@ id: `coyote-time` · category: movement · aliases: coyote jump, grace jump
 
 A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.
 
-## Definition (vi)
-
-Khoảng thời gian rất ngắn sau khi nhân vật đã rời khỏi mép nền mà người chơi vẫn được phép nhảy, như thể vẫn còn đứng trên nền. Giúp bù cho việc mắt và tay người chơi phản ứng chậm hơn khung hình.
-
 ## What users say
-
-Tiếng Việt:
-
-- "chạy tới mép bấm nhảy mà không nhảy"
-- "nhảy hụt mép oan"
-- "game nuốt nút nhảy ở mép"
-- "rớt xuống dù đã bấm nhảy rồi"
-- "nhay o mep k an"
 
 English:
 
