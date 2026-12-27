@@ -111,8 +111,8 @@
       ]
     },
     "filler-content": {
-      "sign": "Lorem ipsum, invented names, numbers or testimonials",
-      "fix": "Write real copy; mark missing facts clearly and list them for the user.",
+      "sign": "Lorem ipsum, gaps in brackets, invented figures or testimonials",
+      "fix": "Write the page as if it were live. List sample details and missing facts in your reply, not on the page.",
       "scored": true,
       "terms": [
         "filler-text"
@@ -120,7 +120,7 @@
     },
     "generic-imagery": {
       "sign": "Stock photos or abstract 3D shapes instead of the real product",
-      "fix": "Use real images or a labelled image slot.",
+      "fix": "Use real images, or draw the subject. No empty image slots.",
       "scored": false,
       "terms": [
         "stock-photography"

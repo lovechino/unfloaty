@@ -29,6 +29,7 @@ test('trang mẫu đủ 19 dấu hiệu: tìm ra cả 19, số đo đúng', asyn
   assert.match(f['low-contrast-text'].examples[0], /^2\.3:1, needs 4\.5:1: p .*#aaaaaa on #ffffff/);
   assert.match(f['heading-widow'].examples[0], /ends with "today"/);
   assert.equal(f['centered-everything'].count, 3);
+  assert.ok(f['filler-content'].examples.some(e => e.startsWith('"[your city]"')), 'chỗ trống trong ngoặc vuông');
   assert.deepEqual(f['subtitle-under-heading'].examples, ['"Build better products faster than ever", then "Everything you need in one place."', '"Pricing", then "Simple plans for teams of every size."']);
 });
 

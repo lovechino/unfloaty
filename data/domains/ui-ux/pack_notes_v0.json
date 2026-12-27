@@ -493,10 +493,12 @@
       "definition_en": "Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.",
       "how_to": [
         "Write copy about the user's actual subject from what they told you.",
-        "Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user."
+        "For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones, keep them together in the code, and list them in your reply.",
+        "Leave out what you cannot know and what could mislead: reviews, awards, customer numbers, phone number, address. Say in your reply that it is missing, not on the page."
       ],
       "pitfalls": [
         "Inventing statistics, customer quotes or logos: it can mislead visitors.",
+        "Gaps in brackets such as [price] on the page: visitors see an unfinished page.",
         "Generic slogans that would fit any product."
       ],
       "ask_when": [
@@ -510,10 +512,11 @@
       "definition_en": "Generic library images used instead of pictures of the actual product, people or place.",
       "how_to": [
         "Use the user's own images when they exist.",
-        "Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio."
+        "Without images, draw the subject (SVG, CSS or canvas), or let type, colour or a real interface screenshot carry the page. Ask for photos in your reply, not on the page."
       ],
       "pitfalls": [
         "Abstract 3D shapes or blobs standing in for a real product.",
+        "An empty box that says a photo goes here.",
         "Images of people or places that suggest something untrue."
       ],
       "ask_when": [
@@ -613,12 +616,12 @@
       "Use one icon set, or no icons."
     ],
     "filler-content": [
-      "Lorem ipsum, invented names, numbers or testimonials",
-      "Write real copy; mark missing facts clearly and list them for the user."
+      "Lorem ipsum, gaps in brackets, invented figures or testimonials",
+      "Write the page as if it were live. List sample details and missing facts in your reply, not on the page."
     ],
     "generic-imagery": [
       "Stock photos or abstract 3D shapes instead of the real product",
-      "Use real images or a labelled image slot."
+      "Use real images, or draw the subject. No empty image slots."
     ],
     "caps-no-tracking": [
       "Small uppercase labels without letter spacing",

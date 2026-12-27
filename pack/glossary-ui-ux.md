@@ -10,12 +10,13 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
 2. If a missing answer would change the whole design (no idea what the product is, or only "make it modern"), ask one short question from "When to ask instead of guessing" below. Otherwise choose, and say what you chose.
 3. Name the default before you design. Say in one line what most pages for this kind of subject look like: first screen, layout, colour, type. Then build something else, starting from a fact about this subject: what people come to do, the material, the place, the hour it is used. Give the reason in one sentence; if the page would suit another business after changing the name, choose again. The opposite of the default (dark instead of light, empty instead of busy) is a default too. This is about the look and the structure of the page: keep forms, links, labels and controls where people expect them. If the user described the look, follow that instead.
 4. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
-   - colour: neutrals plus one accent (`color-scheme`, `tint-shade`), readable on its background (`color-contrast`)
+   - colour: the background is a choice too. Take it from the subject, and do not fall back on cream, off-white or near-black because they feel safe. Then neutrals and one accent (`color-scheme`, `tint-shade`), readable on that background (`color-contrast`)
    - type: 5 to 7 sizes (`type-scale`), line height (`leading`), text width (`line-length`)
    - space and layout: one spacing scale (`design-token`, `whitespace`), one container and grid (`grid-system`)
-5. Build it with real content about the subject. Do not put a small subtitle under each heading: make the heading say it, and put instructions next to the control they explain. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
-6. Before finishing, go through "Signs of a generic, AI-made interface" below and fix every sign the user did not ask for.
-7. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why, and list any content they still need to supply.
+5. Give people something to look at. Removing the usual signs is not enough: a page with nothing wrong and nothing to see is worse than a lively one. Make at least one large visual for this subject and put it on the first screen: a drawing, a map, a diagram, live data, something to try. Give the other sections their own visuals where they help, and give controls hover, focus and pressed states. For an app screen, the visual is the state of the work: what is waiting, what is done, what is late.
+6. Write it as if it goes live today, in the language of the user's request (or the one they ask for), whatever languages this skill quotes. No brackets, "placeholder" labels, empty image slots or notes to the owner on the page. For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones and keep them together in the code so they are easy to change. Never make up what could mislead: reviews, awards, years in business, customer numbers, qualifications, or a phone number or address. Leave those out (`filler-text`). Do not put a small subtitle under each heading: make the heading say it, and put instructions next to the control they explain. Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
+7. Before finishing, go through "Signs of a generic, AI-made interface" below and fix every sign the user did not ask for.
+8. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why. Then list every sample detail you wrote and everything you left out, so they can replace or supply it before the page goes live.
 
 ## Fixing or changing an existing interface
 
@@ -217,8 +218,8 @@ Check the finished page against this list. None of these is wrong in itself: kee
 | Frosted glass on many blocks | Keep it for at most two floating layers. | `glassmorphism` |
 | Every section fades in while scrolling | Show content at once; animate one meaningful moment and respect reduced motion. | `reduced-motion` |
 | Emoji used as interface icons | Use one icon set, or no icons. | `design-system` |
-| Lorem ipsum, invented names, numbers or testimonials | Write real copy; mark missing facts clearly and list them for the user. | `filler-text` |
-| Stock photos or abstract 3D shapes instead of the real product | Use real images or a labelled image slot. | `stock-photography` |
+| Lorem ipsum, gaps in brackets, invented figures or testimonials | Write the page as if it were live. List sample details and missing facts in your reply, not on the page. | `filler-text` |
+| Stock photos or abstract 3D shapes instead of the real product | Use real images, or draw the subject. No empty image slots. | `stock-photography` |
 | Small uppercase labels without letter spacing | Add a little letter spacing, or use sentence case. | `letter-spacing` |
 | A heading whose last line is a single word | Use text-wrap: balance and check several widths. | `widows-orphans` |
 | Default hero: small label, big headline, two buttons | Open with what is specific here: the product, a price, a photo or the main task. | `visual-hierarchy` |
@@ -1867,13 +1868,13 @@ Before:
 After:
 
 ```css
-:root { /* example only: a tea shop; take the colours from the real brand */
-  --background: #faf8f3;
+:root { /* a swimming club: pool water, lane ropes. Take yours from the real subject */
+  --background: #bfe6ee;
   --surface: #ffffff;
-  --text: #22251f;
-  --text-muted: #5b6155;
-  --border: #dcd8cc;
-  --accent: #2f6b45;
+  --text: #0b2c3a;
+  --text-muted: #35525e;
+  --border: #7fbccb;
+  --accent: #b83a12;
 }
 .hero { background: var(--background); color: var(--text); }
 .hero .buy { background: var(--accent); color: #ffffff; }
@@ -2479,7 +2480,8 @@ Suggestions only, not sourced; confirm with the user or tune by trying them.
 General guidance, not a reference implementation.
 
 1. Write copy about the user's actual subject from what they told you.
-2. Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user.
+2. For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones, keep them together in the code, and list them in your reply.
+3. Leave out what you cannot know and what could mislead: reviews, awards, customer numbers, phone number, address. Say in your reply that it is missing, not on the page.
 
 #### Example
 
@@ -2495,14 +2497,15 @@ Before:
 After:
 
 ```html
-<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
-<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
-<!-- To ask the owner: what makes it special, closing time, address -->
+<h1>Bread out of the oven at five</h1>
+<p>Order before <span data-sample>18:00</span>, collect the next morning.</p>
+<!-- Sample to check: opening and order times. Left out: address, phone -->
 ```
 
 #### Common pitfalls
 
 - Inventing statistics, customer quotes or logos: it can mislead visitors.
+- Gaps in brackets such as [price] on the page: visitors see an unfinished page.
 - Generic slogans that would fit any product.
 
 #### When to ask the user
@@ -2554,7 +2557,7 @@ Suggestions only, not sourced; confirm with the user or tune by trying them.
 General guidance, not a reference implementation.
 
 1. Use the user's own images when they exist.
-2. Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio.
+2. Without images, draw the subject (SVG, CSS or canvas), or let type, colour or a real interface screenshot carry the page. Ask for photos in your reply, not on the page.
 
 #### Example
 
@@ -2569,21 +2572,18 @@ Before:
 After:
 
 ```html
-<div class="image-slot">Photo needed: the shop front, 3:2</div>
-<style>
-  .image-slot {
-    aspect-ratio: 3 / 2;
-    display: grid;
-    place-items: center;
-    border: 1px dashed #767676;
-    color: #595959;
-  }
-</style>
+<svg viewBox="0 0 300 200" role="img" aria-label="The shop front: a striped awning over a door">
+  <rect x="40" y="60" width="220" height="140" fill="#f4c95d"/>
+  <path d="M30 60h240l-16 34H46z" fill="#b5342b"/>
+  <rect x="180" y="110" width="50" height="90" fill="#3b2a20"/>
+  <rect x="66" y="112" width="88" height="54" fill="#cfe8ef"/>
+</svg>
 ```
 
 #### Common pitfalls
 
 - Abstract 3D shapes or blobs standing in for a real product.
+- An empty box that says a photo goes here.
 - Images of people or places that suggest something untrue.
 
 #### When to ask the user

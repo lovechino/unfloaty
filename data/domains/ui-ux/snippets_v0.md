@@ -318,13 +318,13 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 .hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }
 ```
 ```css after
-:root { /* example only: a tea shop; take the colours from the real brand */
-  --background: #faf8f3;
+:root { /* a swimming club: pool water, lane ropes. Take yours from the real subject */
+  --background: #bfe6ee;
   --surface: #ffffff;
-  --text: #22251f;
-  --text-muted: #5b6155;
-  --border: #dcd8cc;
-  --accent: #2f6b45;
+  --text: #0b2c3a;
+  --text-muted: #35525e;
+  --border: #7fbccb;
+  --accent: #b83a12;
 }
 .hero { background: var(--background); color: var(--text); }
 .hero .buy { background: var(--accent); color: #ffffff; }
@@ -449,9 +449,9 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 <p>Trusted by 10,000+ happy customers.</p>
 ```
 ```html after
-<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
-<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
-<!-- To ask the owner: what makes it special, closing time, address -->
+<h1>Bread out of the oven at five</h1>
+<p>Order before <span data-sample>18:00</span>, collect the next morning.</p>
+<!-- Sample to check: opening and order times. Left out: address, phone -->
 ```
 
 ## stock-photography
@@ -459,16 +459,12 @@ td.amount { text-align: end; font-variant-numeric: tabular-nums; }
 <img src="https://images.example.com/smiling-team.jpg" alt="Team">
 ```
 ```html after
-<div class="image-slot">Photo needed: the shop front, 3:2</div>
-<style>
-  .image-slot {
-    aspect-ratio: 3 / 2;
-    display: grid;
-    place-items: center;
-    border: 1px dashed #767676;
-    color: #595959;
-  }
-</style>
+<svg viewBox="0 0 300 200" role="img" aria-label="The shop front: a striped awning over a door">
+  <rect x="40" y="60" width="220" height="140" fill="#f4c95d"/>
+  <path d="M30 60h240l-16 34H46z" fill="#b5342b"/>
+  <rect x="180" y="110" width="50" height="90" fill="#3b2a20"/>
+  <rect x="66" y="112" width="88" height="54" fill="#cfe8ef"/>
+</svg>
 ```
 
 ## widows-orphans

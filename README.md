@@ -170,7 +170,9 @@ The limits, such as 7 text sizes or 90 characters per line, are starting points 
 
 ## Does it actually help?
 
-For the game skill, maybe. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer, so treat it as early evidence, not proof. The UI skill hasn't been measured yet.
+For the game skill, maybe. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer, so treat it as early evidence, not proof.
+
+For the UI skill, not yet. On 27 December 2026 one person compared 8 pairs of pages, made by one small model with and without the skill, without knowing which was which. The pages made with it won 0, lost 6 and tied 2. They had fewer signs of generic design but showed gaps like "[shop name]", kept using the same cream background and looked plainer. The skill has been changed since; the new version hasn't been tested. A blind test of 8 game prompts told us little, because most of the games crashed on both sides.
 
 For the game skill, the lab in this repository runs each request two ways, with and without the vocabulary, plays the resulting game in a headless browser with scripted input, and checks behaviour frame by frame (for example: run off a ledge, press jump 3 frames later, did the character jump?). Each test must fail on a deliberately broken version before we trust it. What tests can't check will go to an LLM judge, used only once it agrees with human scores. Tests for the UI skill are planned; its values and checklist are v0 and open to correction. Status: [CONTRIBUTING.md](CONTRIBUTING.md#status).
 
