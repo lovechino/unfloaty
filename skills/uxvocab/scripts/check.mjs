@@ -185,6 +185,7 @@ export async function measurePage() {
       const pseudo = ['::before', '::after'].some(p => { const c = getComputedStyle(e, p); return c.content !== 'none' && c.position === 'absolute' && (c.backgroundImage !== 'none' || rgba(c.backgroundColor)[3] > 0.05) && px(c.width) > q.width; });
       if (/^(IMG|VIDEO|CANVAS|PICTURE|IFRAME|svg)$/.test(e.tagName) || (t.backgroundImage !== 'none' && !/text/.test(t.backgroundClip)) || t.mixBlendMode !== 'normal' || pseudo) { unknown = true; break; }
       back = over(back, rgba(t.backgroundColor));
+      if (/^T[DH]$/.test(e.tagName)) for (const p of [e.parentElement, e.parentElement?.parentElement]) if (p && /^(TR|THEAD|TBODY|TFOOT)$/.test(p.tagName)) back = over(back, rgba(st(p).backgroundColor)); // rows are not in the stack
       if (back[3] > 0.99) break;
     }
     const raw = rgba(s.webkitTextFillColor || s.color), size = px(s.fontSize), need = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5;

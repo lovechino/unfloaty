@@ -15,10 +15,10 @@ import * as first from './cases.mjs';
 import * as second from './cases-2.mjs';
 import { checkerRequests, formatChecker, formatModel, runChecker, scoreChecker, scoreModel } from './run.mjs';
 
-const USAGE = 'Usage: npm run checker -- gate|measure|build|score [--set 1|2]; gate [--part 1/3]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
+const USAGE = 'Usage: npm run checker -- gate|measure|build|score [--set 1|2]; gate [--part 1/3]; measure [--script <another check.mjs>] [--min <faults it must find, with no false alarm>]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
 
 export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
-  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, part: { type: 'string', default: '1/1' }, set: { type: 'string', default: '2' } } });
+  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, part: { type: 'string', default: '1/1' }, script: { type: 'string' }, min: { type: 'string' }, set: { type: 'string', default: '2' } } });
   const { CASES, DECOYS } = { 1: first, 2: second }[v.set] ?? {}; if (!CASES) throw new Error(USAGE);
   if (!['gate', 'measure', 'build', 'score'].includes(cmd) || (['build', 'score'].includes(cmd) && !v.out)) throw new Error(USAGE);
   const browse = async fn => { const b = await launchBrowser(); try { return await fn(b); } finally { await b.close(); } };
@@ -31,9 +31,11 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
     return;
   }
   if (cmd === 'measure') {
-    const results = await runChecker(Object.fromEntries([...CASES.flatMap(c => [[c.id, c.page], [`${c.id} clean`, c.clean]]), ...DECOYS.map(d => [d.id, d.page])]));
+    const results = await runChecker(Object.fromEntries([...CASES.flatMap(c => [[c.id, c.page], [`${c.id} clean`, c.clean]]), ...DECOYS.map(d => [d.id, d.page])]), v.script ? { script: resolve(v.script) } : {});
     if (v.out) { mkdirSync(resolve(v.out), { recursive: true }); writeFileSync(join(resolve(v.out), 'checker.json'), JSON.stringify(results, null, 1)); }
-    return print(formatChecker(scoreChecker(CASES, DECOYS, results)));
+    const score = scoreChecker(CASES, DECOYS, results);
+    if (v.min && (score.rows.filter(r => r.found).length < Number(v.min) || score.quiet.some(q => q.alarms.length))) process.exitCode = 1;
+    return print(formatChecker(score));
   }
   const dir = resolve(v.out), saved = join(dir, 'reports.json'); mkdirSync(dir, { recursive: true });
   if (!existsSync(saved)) { if (cmd === 'score') throw new Error(`Nothing was built in ${dir}`); writeFileSync(saved, JSON.stringify(await runChecker(Object.fromEntries(CASES.map(c => [c.id, c.page])), { json: false }), null, 1)); }
