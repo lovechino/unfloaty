@@ -45,7 +45,7 @@ Each needs a sign test over the 32 cases under 5%. If the answer to the second i
 | Skill against one sentence | 9 | 6 | 17 | 61% |
 | One sentence against nothing | 13 | 2 | 17 | 0.7% |
 
-The model solves these problems without help. The gain comes from leaving the rest of the page alone, and one sentence brings most of it. The skill solved slightly fewer problems than the other sides: 3 of its answers held no usable page, and twice it only slowed a running line of text that should have stopped.
+The model solves these problems without help. The gain comes from leaving the rest of the page alone, and one sentence brings most of it. The skill solved slightly fewer problems than the other sides: 3 of its answers held no usable page, all 3 repairs of a running line of text kept it moving, and one repair changed nothing.
 
 Reading the failures, we fixed two checks: one demanded fewer requests to the server although the complaint was only about the price shown (this had failed 3 repairs without help and 1 with the sentence), and one moved the mouse from one hint straight into the next (this had failed 1 repair with the skill). The first scoring gave 41, 67 and 71 passes. Counting the pages that could be rescued from the 3 unusable answers gives the skill 74 passes. Both answers stay the same in every version.
 
