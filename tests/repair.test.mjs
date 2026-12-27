@@ -68,6 +68,7 @@ test('side effects, strict: one new look, one new text or one new box counts; th
   assert.match(fx(page(text('big title'), ...many, text('a hint')))[0], /text nobody asked for: "a hint"/);
   assert.deepEqual(fx(page(text('big title'), ...many, text('a hint')), [[/hint/, ['new']]]), []);
   assert.deepEqual(fx(page(text('big'), text('title'), ...many)), []);
+  assert.match(fx(page(text('big', { size: 11 }), text('title', { size: 11 }), ...many))[0], /new look for 1 of 21/);
 });
 
 test('without --run nothing is sent, and --run needs a limit', async () => {

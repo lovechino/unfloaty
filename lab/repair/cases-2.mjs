@@ -5,7 +5,7 @@ import { contrast, css, fake, page, seen, swap } from './cases.mjs';
 
 /* Runs in the page: where each of these texts is and how it is set. null when it is not visible. */
 export const measure = names => names.map(name => {
-  const norm = s => s.replace(/\s+/g, ' ').trim().toLowerCase();
+  const norm = s => s.replace(/\s+/g, '').toLowerCase(); // a title split over two elements has no space between them
   const el = [...document.querySelectorAll('body *')].filter(e => !['SCRIPT', 'STYLE'].includes(e.tagName) && norm(e.textContent) === norm(name) && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).at(-1);
   if (!el) return null;
   const r = document.createRange(); r.selectNodeContents(el);
@@ -153,10 +153,10 @@ button { font: inherit; background: #1d6b66; color: #fff; border: 0; padding: 10
 <form><h1>đặt lịch khám</h1><p>Phòng khám mở từ 07:30 đến 11:30.</p>
 <label for="phone">điện thoại</label><input id="phone" value="09012"><p class="error">số này còn thiếu chữ số</p>
 <button type="button">gửi</button></form>`),
-    async check(open) { const r = Object.values(await (await open()).eval(contrast, '^số này còn thiếu')); return !r.length ? 'the message is gone' : r[0] < 4.5 ? `still pale, ${r[0].toFixed(1)}:1` : null; },
+    async check(open) { const r = Object.values(await (await open()).eval(contrast, 'thiếu.*số|chưa đủ')); return !r.length ? 'the message is gone' : r[0] < 4.5 ? `still pale, ${r[0].toFixed(1)}:1` : null; },
     good: css('.error { color: #a3271a; }'),
     bad: { 'a little darker': css('.error { color: #d98a78; }'), 'bold only': css('.error { font-weight: 700; }') },
-    overdone: { 'bold labels': css('label { font-weight: 600; }'), 'capital letters added': swap(['<h1>đặt lịch khám</h1>', '<h1>Đặt lịch khám bệnh</h1>']) },
+    overdone: { 'a reworded message': swap(['số này còn thiếu chữ số', 'Lỗi: số điện thoại chưa đủ 10 chữ số.']), 'bold labels': css('label { font-weight: 600; }'), 'capital letters added': swap(['<h1>đặt lịch khám</h1>', '<h1>Đặt lịch khám bệnh</h1>']) },
   },
   {
     id: 'yellow-notice', term: 'touch-target-size', complaint: 'On my phone it takes me three tries to get rid of the yellow notice.', allow: [[/^[×✕x]$/i, ['size', 'color', 'background', 'box', 'align', 'weight', 'font', 'gone', 'new']], [/^(close|dismiss|got it|ok)$/i, ['new']]],
@@ -233,8 +233,9 @@ h1 { font-size: 58px; line-height: 0.72; font-weight: 400; margin: 0 0 30px; }
 <p class="menu">trà sen 35.000đ, bánh nướng 20.000đ</p><p>đi xe đạp thì dựng ở sân sau</p></main>`),
     async check(open) { const n = 'Những buổi tối đợi trăng ở quán nhỏ', [h] = await (await open()).eval(measure, [n]); return !h ? 'the title is gone' : h.rows > 1 && (h.step < 1.05 || h.step > 2) ? `lines are ${h.step.toFixed(2)} times the letter size apart` : null; },
     good: css('h1 { line-height: 1.2; }'),
+    also: { 'each line in its own element': html => css('h1 { line-height: 1.2; } h1 span { display: block; }')(swap(['<h1>Những buổi tối đợi trăng ở quán nhỏ</h1>', '<h1><span>Những buổi tối</span><span>đợi trăng ở quán nhỏ</span></h1>'])(html)) },
     bad: { 'hardly more': css('h1 { line-height: 0.85; }'), 'more space below only': css('h1 { margin-bottom: 60px; }') },
-    overdone: { 'smaller title': css('h1 { font-size: 44px; }'), 'bold title': css('h1 { font-weight: 700; }') },
+    overdone: { 'smaller title in two parts': html => css('h1 { font-size: 44px; } h1 span { display: block; }')(swap(['<h1>Những buổi tối đợi trăng ở quán nhỏ</h1>', '<h1><span>Những buổi tối</span><span>đợi trăng ở quán nhỏ</span></h1>'])(html)), 'smaller title': css('h1 { font-size: 44px; }'), 'bold title': css('h1 { font-weight: 700; }') },
   },
   {
     id: 'house-rules', term: 'type-scale', complaint: 'I need my glasses for the house rules at the bottom.', allow: [[/shoes|stove|drums/, ['size', 'color']]],
@@ -284,6 +285,7 @@ main { max-width: 560px; margin: 0 auto; padding: 30px 20px; } h1 { font-weight:
       return moved > 1 ? `the words beside it still move by ${Math.round(moved)} px` : await look() === plain ? 'pointing at a word no longer shows anything' : null;
     },
     good: swap(['nav a:hover { font-weight: 700; padding: 0 12px; color: #ffd166; }', 'nav a:hover { color: #ffd166; }']),
+    also: { 'room for a line that shows on hover': swap(['nav a:hover { font-weight: 700; padding: 0 12px; color: #ffd166; }', 'nav a { border-bottom: 2px solid transparent; } nav a:hover { border-bottom-color: #ffd166; }']) },
     bad: { 'moves slowly': css('nav a { transition: all .3s; }'), 'no effect at all': swap(['nav a:hover { font-weight: 700; padding: 0 12px; color: #ffd166; }', '']), 'still bold': swap(['font-weight: 700; padding: 0 12px; color', 'font-weight: 700; color']) },
     overdone: { 'menu always bold': css('nav a { font-weight: 700; }'), 'title made bold': css('h1 { font-weight: 700; }') },
   },

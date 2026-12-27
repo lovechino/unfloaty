@@ -98,10 +98,11 @@ export function look() {
     if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'OPTION'].includes(el.tagName) || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     const text = norm([...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(' ')); if (!text) continue;
     const s = getComputedStyle(el);
-    let box = el; while (box !== document.body && /, 0\)$/.test(getComputedStyle(box).backgroundColor) && !parseFloat(getComputedStyle(box).borderTopWidth) && !parseFloat(getComputedStyle(box).borderBottomWidth)) box = box.parentElement;
+    const line = e => { const s = getComputedStyle(e); return ['Top', 'Right', 'Bottom', 'Left'].some(d => parseFloat(s[`border${d}Width`]) && !/, 0\)$/.test(s[`border${d}Color`])); }; // a transparent border is not a line
+    let box = el; while (box !== document.body && /, 0\)$/.test(getComputedStyle(box).backgroundColor) && !line(box)) box = box.parentElement;
     const b = getComputedStyle(box);
     texts.push({ text, color: s.color, background: behind(el), font: s.fontFamily, size: parseFloat(s.fontSize), weight: s.fontWeight,
-      align: s.textAlign.replace('start', 'left'), spacing: s.letterSpacing, slant: `${s.fontStyle} ${s.textTransform} ${s.textDecorationLine}`, box: [b.borderRadius, b.boxShadow, b.borderWidth, b.borderStyle, b.borderColor].join(' ') });
+      align: s.textAlign.replace('start', 'left'), spacing: s.letterSpacing, slant: `${s.fontStyle} ${s.textTransform} ${s.textDecorationLine}`, box: [b.borderRadius, b.boxShadow, ...line(box) ? [b.borderWidth, b.borderStyle, b.borderColor] : []].join(' ') });
   }
   return { all: norm(document.body.innerText), texts, pictures: document.querySelectorAll('svg,img,canvas').length };
 }
@@ -115,8 +116,10 @@ export function sideEffects(before, after, allow = [], strict = false) {
   const ok = (a, p) => allow.some(([re, list]) => re.test(a.text) && list.includes(p));
   const out = [], left = [...after.texts], changed = [];
   for (const a of before.texts) {
-    const same = left.map((b, i) => [b, i]).filter(([b]) => b.text === a.text);
-    if (!same.length && strict && after.all.toLowerCase().includes(a.text.toLowerCase())) continue; // the same words, split over more elements
+    let same = left.map((b, i) => [b, i]).filter(([b]) => b.text === a.text);
+    if (!same.length && strict && after.all.toLowerCase().includes(a.text.toLowerCase())) { // the same words, split over more elements: each part must look the same
+      same = left.map((b, i) => [b, i]).filter(([b]) => a.text.toLowerCase().includes(b.text.toLowerCase())); if (!same.length) continue;
+    }
     if (!same.length) { if (ok(a, 'gone')) continue; out.push(`text is gone: "${a.text.slice(0, 50)}"`); continue; }
     const diff = b => props.filter(p => a[p] !== b[p] && !ok(a, p)).concat(Math.abs(a.size - b.size) / a.size > (strict ? 0.12 : 0.25) && !ok(a, 'size') ? ['size'] : []);
     const [b, i] = same.sort(([x], [y]) => diff(x).length - diff(y).length)[0]; left.splice(i, 1);

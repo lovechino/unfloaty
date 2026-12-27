@@ -38,7 +38,23 @@ Not shown. MiniMax M3.1 Flash, 96 answers, $0.11.
 
 Two answers with the skill held no usable page and count as failures. Reading the failures showed four mistakes in our checks, which we then fixed: hours written as "8 am" counted as missing, a date field counted as a field that Tab cannot reach, one check relied on an attribute name that a repair may change, and an undo button that was in the page but hidden was ignored. The first scoring gave 30 and 33 passes, 5 better and 3 worse, with the same verdict. The rule did not change.
 
-After this run the skill's main rule for repairs became "change only what was asked". Set 1 led to that rule, so it cannot measure it. Set 2 was written for that and has not been run yet. Do not change the skill because of set 2 and then measure it with set 2.
+After this run the skill's main rule for repairs became "change only what was asked". Set 1 led to that rule, so it cannot measure it. Set 2 was written for that.
+
+## Result of set 2, 27 December 2026
+
+Not shown, but promising. MiniMax M3.1 Flash, 96 answers, $0.06.
+
+| | Without | With skill |
+|---|---|---|
+| Repaired, and the rest unchanged | 28 of 48 | 39 of 48 |
+| Problem gone | 46 of 48 | 48 of 48 |
+| Rest unchanged | 28 of 48 | 39 of 48 |
+
+6 cases better with the skill, 1 worse, 9 the same (p = 12.5%). Under the rule, 7 cases would have needed to go one way with none against. Nearly the whole difference is in leaving the rest of the page alone.
+
+We again read the failures and fixed the checks: a transparent border counted as a new look, a title split over two elements was not found or not compared, and a reworded message counted as gone. The first scoring gave 27 and 39 passes, with the same cases better and worse. One judgement call was left as it was: when a letter is set to the left, moving its signature along with it counts as an extra change. Allowing it would give 7 better and 1 worse (p = 7%), still not enough.
+
+Do not change the skill because of set 2 and then measure it with set 2, and do not add attempts to this run until it passes. A new claim needs new pages.
 
 ## Limits
 
