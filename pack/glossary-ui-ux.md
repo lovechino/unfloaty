@@ -8,19 +8,23 @@ It is not a guide for designing a new page. In two blind tests, pages designed w
 
 ## Fixing or changing an existing interface
 
+**Change only what was asked.** In our tests, repairs seldom failed to solve the problem. They failed by also changing things nobody had mentioned, about once in four. This rule comes before every value and tip in this skill.
+
 1. Look up the user's phrase in the term list below.
 2. Read the matching term below.
 3. Restate your reading in one line, keeping their words: "I read '<their words>' as <term>: <what you will change, with the default value>."
 4. If the request is too broad or two terms fit, ask: see "When to ask instead of guessing" below.
-5. Change only what the request covers, follow "How to implement" and avoid the listed pitfalls. Keep the rest of the design as it is: a complaint about spacing is no reason to remove colour, cards, shadows, pictures or motion.
-6. Check the result as described below.
+5. Make the smallest change that solves it. Edit the few lines involved; do not rewrite or tidy the page. A term file describes a whole feature: take only the part the complaint needs, and avoid the listed pitfalls.
+6. Compare the result with the original, line by line. For each difference ask: does the complaint need this? If not, put the original back. That includes wording, the way times and prices are written, fonts, text sizes and weights, colours, spacing, pictures, motion, ids and scripts, and any label, hint or message you added.
+7. If you noticed something else worth improving, leave it as it is and mention it in your reply.
+8. Check the result as described below.
 
 If the user already used the correct term, skip the restating and implement it.
 
 ## Checking an interface for faults
 
 1. Look at the page at desktop, tablet and phone width for the faults under "Broken in any style" below, pale text and very long lines.
-2. If the user asked for a check or a repair, fix what is broken or hard to read, then look again. After a small change, fix only what that change caused and tell the user about the rest.
+2. If the user asked you to check the page, fix what is broken or hard to read, then look again. After fixing one complaint, fix only what your change caused and tell the user about the rest.
 3. There is also a list of signs of a generic look ("Signs of a generic, AI-made interface" below). These are observations, not faults, and many people like them. Change one only when the user says the page looks generic or AI-made, or complains about that very thing. Ask which one bothers them before changing several.
 
 ## When to ask instead of guessing

@@ -1,12 +1,12 @@
 # Repair test
 
-Does uxvocab help an agent fix a page that already exists? 16 small pages, each with one known problem and a plain complaint. A model repairs each page 3 times with the skill and 3 times without. A script opens every result in a real browser and acts like the person who complained.
+Does uxvocab help an agent fix a page that already exists? There are two sets of 16 small pages (`--set 1` or `--set 2`, the default), each page with one known problem and a plain complaint. A model repairs each page 3 times with the skill and 3 times without. A script opens every result in a real browser and acts like the person who complained.
 
 ```console
 npm run repair -- gate                          # are the checks right? no model, no cost
-npm run repair -- build --out .cache/repair/r1  # dry run: writes the requests, says the most it could cost
-npm run repair -- build --out .cache/repair/r1 --run --max-usd 0.90
-npm run repair -- score --out .cache/repair/r1
+npm run repair -- build --out .cache/repair/r2  # dry run: writes the requests, says the most it could cost
+npm run repair -- build --out .cache/repair/r2 --run --max-usd 0.90
+npm run repair -- score --out .cache/repair/r2
 ```
 
 An attempt passes when both are true:
@@ -14,15 +14,17 @@ An attempt passes when both are true:
 1. **The problem is gone.** The check does what the visitor would do: tap 17 px off the middle, reload while writing, scroll behind an open window, let the server fail.
 2. **The rest is as it was.** No text or picture is gone, and at most 10% of the texts look different, apart from what the repair has to touch.
 
+Set 2 is strict about the second point, because set 1 showed that this is where repairs go wrong. One text with another colour, font, size, weight, alignment or box is enough to fail, and so is new text the repair does not need.
+
 ## Rule, set before any run
 
 A case goes to the side with more passes. "Better" or "worse" needs a sign test over the 16 cases under 5%, for example 6 cases better and none worse. If the model already passes 85% without the skill, the report says that there was little room to improve.
 
 ## Why the checks can be trusted
 
-`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. CI runs it too.
+`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In set 2 it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
 
-## Result, 27 December 2026
+## Result of set 1, 27 December 2026
 
 Not shown. MiniMax M3.1 Flash, 96 answers, $0.11.
 
@@ -36,9 +38,12 @@ Not shown. MiniMax M3.1 Flash, 96 answers, $0.11.
 
 Two answers with the skill held no usable page and count as failures. Reading the failures showed four mistakes in our checks, which we then fixed: hours written as "8 am" counted as missing, a date field counted as a field that Tab cannot reach, one check relied on an attribute name that a repair may change, and an undo button that was in the page but hidden was ignored. The first scoring gave 30 and 33 passes, 5 better and 3 worse, with the same verdict. The rule did not change.
 
+After this run the skill's main rule for repairs became "change only what was asked". Set 1 led to that rule, so it cannot measure it. Set 2 was written for that and has not been run yet. Do not change the skill because of set 2 and then measure it with set 2.
+
 ## Limits
 
 - The person who wrote the cases also maintains the skill, and each case is about something the glossary covers. It shows whether the skill helps with those problems, not with every problem.
 - The model cannot open files here, so it gets all 32 term files. That is the best case: a real agent has to find the right one. On these complaints the lookup script alone found the right term for 1 of 16. Do not tune the lookup or the skill on these complaints and then use them as a measurement.
+- A skill that wins on set 2 may win only because it says "change only what was asked". A one-line instruction might do the same; this test does not compare the two.
 - One model, one answer per request, no tools: an agent that can look at its own result may do better.
 - A side effect that the comparison of texts and pictures does not see, such as a changed margin, is not counted.

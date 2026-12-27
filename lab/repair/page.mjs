@@ -98,23 +98,32 @@ export function look() {
     if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'OPTION'].includes(el.tagName) || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     const text = norm([...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(' ')); if (!text) continue;
     const s = getComputedStyle(el);
-    texts.push({ text, color: s.color, background: behind(el), font: s.fontFamily, size: parseFloat(s.fontSize), weight: s.fontWeight });
+    let box = el; while (box !== document.body && /, 0\)$/.test(getComputedStyle(box).backgroundColor) && !parseFloat(getComputedStyle(box).borderTopWidth) && !parseFloat(getComputedStyle(box).borderBottomWidth)) box = box.parentElement;
+    const b = getComputedStyle(box);
+    texts.push({ text, color: s.color, background: behind(el), font: s.fontFamily, size: parseFloat(s.fontSize), weight: s.fontWeight,
+      align: s.textAlign.replace('start', 'left'), spacing: s.letterSpacing, slant: `${s.fontStyle} ${s.textTransform} ${s.textDecorationLine}`, box: [b.borderRadius, b.boxShadow, b.borderWidth, b.borderStyle, b.borderColor].join(' ') });
   }
-  return { texts, pictures: document.querySelectorAll('svg,img,canvas').length };
+  return { all: norm(document.body.innerText), texts, pictures: document.querySelectorAll('svg,img,canvas').length };
 }
 
-/** What a repair changed without being asked: missing texts or pictures, or a new look. `allow`: [pattern, [properties]] for what the repair has to touch. */
-export function sideEffects(before, after, allow = []) {
-  const out = [], left = [...after.texts]; let changed = [];
+/**
+ * What a repair changed without being asked: missing texts or pictures, or a new look. `allow`: [pattern, [properties]] for what the repair has to touch.
+ * strict (the second set of cases): one changed text is enough, more properties count, and so does new text that the repair does not need.
+ */
+export function sideEffects(before, after, allow = [], strict = false) {
+  const props = ['color', 'background', 'font', 'weight', ...strict ? ['align', 'spacing', 'slant', 'box'] : []];
+  const ok = (a, p) => allow.some(([re, list]) => re.test(a.text) && list.includes(p));
+  const out = [], left = [...after.texts], changed = [];
   for (const a of before.texts) {
     const same = left.map((b, i) => [b, i]).filter(([b]) => b.text === a.text);
-    if (!same.length) { out.push(`text is gone: "${a.text.slice(0, 50)}"`); continue; }
-    const ok = new Set(allow.filter(([re]) => re.test(a.text)).flatMap(([, props]) => props));
-    const diff = b => ['color', 'background', 'font', 'weight'].filter(p => a[p] !== b[p] && !ok.has(p)).concat(Math.abs(a.size - b.size) / a.size > 0.25 && !ok.has('size') ? ['size'] : []);
+    if (!same.length && strict && after.all.toLowerCase().includes(a.text.toLowerCase())) continue; // the same words, split over more elements
+    if (!same.length) { if (ok(a, 'gone')) continue; out.push(`text is gone: "${a.text.slice(0, 50)}"`); continue; }
+    const diff = b => props.filter(p => a[p] !== b[p] && !ok(a, p)).concat(Math.abs(a.size - b.size) / a.size > (strict ? 0.12 : 0.25) && !ok(a, 'size') ? ['size'] : []);
     const [b, i] = same.sort(([x], [y]) => diff(x).length - diff(y).length)[0]; left.splice(i, 1);
     if (diff(b).length) changed.push(`"${a.text.slice(0, 30)}" (${diff(b).join(', ')})`);
   }
-  if (changed.length > before.texts.length * 0.1) out.push(`new look for ${changed.length} of ${before.texts.length} texts: ${changed.slice(0, 3).join('; ')}`);
+  if (changed.length > (strict ? 0 : before.texts.length * 0.1)) out.push(`new look for ${changed.length} of ${before.texts.length} texts: ${changed.slice(0, 3).join('; ')}`);
+  if (strict) for (const b of left) if (!before.all.toLowerCase().includes(b.text.toLowerCase()) && !ok(b, 'new')) out.push(`text nobody asked for: "${b.text.slice(0, 50)}"`);
   if (after.pictures < before.pictures) out.push(`${before.pictures - after.pictures} picture(s) gone`);
   return out;
 }

@@ -10,14 +10,16 @@ import { createOpenRouterClient } from '../eval/openrouter.mjs';
 import { runRequests, saveBuild } from '../compare/cli.mjs';
 import { failedFile, outputFile } from '../compare/sheet.mjs';
 import { launchBrowser } from '../harness/index.mjs';
-import { CASES } from './cases.mjs';
+import { CASES as FIRST } from './cases.mjs';
+import { CASES as SECOND } from './cases-2.mjs';
 import { gate, gradePage, pool } from './grade.mjs';
 import { formatRepairs, repairRequests, scoreRepairs } from './run.mjs';
 
-const USAGE = 'Usage: npm run repair -- gate [--only id,id] | build --out <run folder> [--run --max-usd <limit>] | score --out <run folder>';
+const USAGE = 'Usage: npm run repair -- gate|build|score [--set 1|2]; gate [--only id,id]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
 
 export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
-  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, only: { type: 'string' } } });
+  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, only: { type: 'string' }, set: { type: 'string', default: '2' } } });
+  const CASES = { 1: FIRST, 2: SECOND }[v.set]; if (!CASES) throw new Error(USAGE);
   if (!['gate', 'build', 'score'].includes(cmd) || (cmd !== 'gate' && !v.out)) throw new Error(USAGE);
   const browse = async fn => { const b = await launchBrowser(); try { return await fn(b); } finally { await b.close(); } };
 
