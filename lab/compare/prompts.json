@@ -1,6 +1,6 @@
 {
   "_about": "Prompts for the before/after comparison and for skill selection. Written for this purpose; not taken from the dev or test cases. Once the skills have been changed because of what these prompts showed, set used_to_tune to true: they are then regression checks, no longer a clean measurement.",
-  "used_to_tune": false,
+  "used_to_tune": true,
   "builds": [
     { "id": "g-lantern", "kind": "game", "prompt": "Make a short platform game about a lantern keeper climbing a ruined lighthouse. Jumping should feel reliable, even when I am a bit late at the edge of a stone." },
     { "id": "g-mole", "kind": "game", "prompt": "I want a small side-view game where a mole with a shovel fights beetles. Every whack should feel really heavy." },

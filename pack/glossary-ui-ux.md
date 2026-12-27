@@ -13,7 +13,7 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
    - colour: neutrals plus one accent (`color-scheme`, `tint-shade`), readable on its background (`color-contrast`)
    - type: 5 to 7 sizes (`type-scale`), line height (`leading`), text width (`line-length`)
    - space and layout: one spacing scale (`design-token`, `whitespace`), one container and grid (`grid-system`)
-5. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
+5. Build it with real content about the subject. Do not put a small subtitle under each heading: make the heading say it, and put instructions next to the control they explain. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
 6. Before finishing, go through "Signs of a generic, AI-made interface" below and fix every sign the user did not ask for.
 7. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why, and list any content they still need to supply.
 
@@ -222,6 +222,7 @@ Check the finished page against this list. None of these is wrong in itself: kee
 | Small uppercase labels without letter spacing | Add a little letter spacing, or use sentence case. | `letter-spacing` |
 | A heading whose last line is a single word | Use text-wrap: balance and check several widths. | `widows-orphans` |
 | Default hero: small label, big headline, two buttons | Open with what is specific here: the product, a price, a photo or the main task. | `visual-hierarchy` |
+| A small subtitle under every heading | Delete it. Make the heading say it, and put instructions next to the control they explain. | `filler-text` |
 
 ### Broken in any style
 

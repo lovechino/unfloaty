@@ -244,6 +244,19 @@ export async function measurePage() {
     if (label && pair.length === 2) add('generic-hero', [`"${clip(label.el.textContent, 30)}", then "${clip(h1.textContent, 40)}", then ${pair.map(p => `"${clip(p.el.textContent, 20)}"`).join(' and ')}`]);
   }
 
+  /* a short line under or beside heading after heading, with no body text following it */
+  const titles = blockList.filter(b => b.el.closest('h1,h2') && !b.el.closest('dialog,[role=dialog]')), order = blockList.map(b => ({ b, r: b.el.getBoundingClientRect() }));
+  const below = (r, skip) => order.filter(x => !skip.includes(x.b) && x.r.top >= r.bottom - 4 && x.r.top - r.bottom < 48 && x.r.left < r.right && x.r.right > r.left).sort((a, b) => a.r.top - b.r.top)[0];
+  const isLine = x => x && x.b.el.matches('p,div,span,h3,h4,h5,h6') && !x.b.el.closest('a,button,label,li,td,th,pre,blockquote,figcaption,summary');
+  const subtitles = titles.flatMap(t => {
+    const h = t.el.closest('h1,h2'), beside = order.find(x => x.b.el === h.nextElementSibling && x.b.el.matches('p')); // some layouts put the line next to the heading
+    const sub = beside ?? below(t.el.getBoundingClientRect(), [t]);
+    if (!isLine(sub) || sub.b.lines.length > 2 || sub.b.full.trim().length > 160 || sub.b.full.trim().split(/\s+/).length < 4 || sub.b.el.matches('h3,h4,h5,h6')) return [];
+    const next = below(sub.r, [t, sub.b]);
+    return isLine(next) && next.b.el.matches('p') && next.r.left - sub.r.left < 8 && next.r.left - sub.r.left > -8 && next.b.full.trim().split(/\s+/).length > 8 ? [] : [`"${clip(t.text, 40)}", then "${clip(sub.b.full, 60)}"`];
+  });
+  if (subtitles.length >= 2 && subtitles.length >= titles.length / 2) add('subtitle-under-heading', subtitles, { of: titles.length });
+
   /* content */
   const fillers = [/lorem ipsum|dolor sit amet|consectetur adipiscing/i, /\b(?:john|jane) (?:doe|smith)\b/i, /\b(?:[\w.]+@)?example\.(?:com|org)\b/i, /\b555[-. ]\d{4}\b/, /\b(?:123[-. ]456[-. ]7890|acme (?:inc|corp)\b)/i];
   const filler = [];

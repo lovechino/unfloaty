@@ -157,7 +157,7 @@ unfloaty includes small Godot 4 and Phaser 3 files for the mechanics that most o
 
 ### Check a finished page
 
-uxvocab can also measure a page against 18 signs of generic, AI-made design. It opens the page in your installed Chrome or Edge at three widths and lists what it found and how to fix it. It also reports text that is cut off or partly covered. Your agent runs it before finishing a page, or you can run it yourself from the skill's folder:
+uxvocab can also measure a page against 19 signs of generic, AI-made design. It opens the page in your installed Chrome or Edge at three widths and lists what it found and how to fix it. It also reports text that is cut off or partly covered. Your agent runs it before finishing a page, or you can run it yourself from the skill's folder:
 
 ```console
 $ node scripts/check.mjs http://localhost:3000

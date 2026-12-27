@@ -628,6 +628,10 @@
       "A heading whose last line is a single word",
       "Use text-wrap: balance and check several widths."
     ],
+    "subtitle-under-heading": [
+      "A small subtitle under every heading",
+      "Delete it. Make the heading say it, and put instructions next to the control they explain."
+    ],
     "generic-hero": [
       "Default hero: small label, big headline, two buttons",
       "Open with what is specific here: the product, a price, a photo or the main task."
