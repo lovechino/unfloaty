@@ -125,5 +125,5 @@ test('measuring: counts design signs and tells a running game from a broken one'
   put(d, 'g-mole', 'without', game('this.nope.x()')); put(d, 'g-mole', 'with', game(''));
   const page = f => readFileSync(new URL(`fixtures/checker/${f}.html`, import.meta.url), 'utf8');
   put(d, 'p-pho', 'without', page('generic')); put(d, 'p-pho', 'with', page('considered'));
-  assert.deepEqual(await measure(d, prompts.builds.filter(b => ['g-mole', 'p-pho'].includes(b.id))), { 'g-mole': { without: 'script error', with: 'runs' }, 'p-pho': { without: '18 design signs', with: '0 design signs' } });
+  assert.deepEqual(await measure(d, prompts.builds.filter(b => ['g-mole', 'p-pho'].includes(b.id)), 1), { 'g-mole': { without: 'script error', with: 'runs' }, 'p-pho': { without: '18 design signs', with: '0 design signs' } });
 });

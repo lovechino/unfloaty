@@ -41,8 +41,8 @@ export function saveBuild(dir, id, x) {
   if (x.html) writeFileSync(outputFile(dir, name, side), x.html); else writeFileSync(failedFile(dir, name, side), x.status);
 }
 
-/** What a script can measure: signs of generic design on pages, and whether games start and run. Two browsers at most. */
-export async function measure(dir, builds) {
+/** What a script can measure: signs of generic design on pages, and whether games start and run. */
+export async function measure(dir, builds, browsers = 2) {
   const { checkPage } = await import('../pack/check.mjs');
   const { openGame } = await import('../harness/index.mjs');
   const facts = {}, jobs = builds.flatMap(b => SIDES.map(side => ({ b, side }))).filter(j => existsSync(outputFile(dir, j.b.id, j.side)));
@@ -56,7 +56,7 @@ export async function measure(dir, builds) {
     } catch (e) { v = b.kind === 'game' && e.code === 'crashed' ? 'script error' : 'could not be measured'; }
     (facts[b.id] ??= {})[side] = v;
   };
-  await Promise.all([0, 1].map(async () => { while (jobs.length) await one(jobs.shift()); }));
+  await Promise.all(Array.from({ length: browsers }, async () => { while (jobs.length) await one(jobs.shift()); }));
   return Object.fromEntries(builds.filter(b => facts[b.id]).map(b => [b.id, facts[b.id]]));
 }
 
