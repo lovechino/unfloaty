@@ -258,7 +258,7 @@ export async function measurePage() {
   if (subtitles.length >= 2 && subtitles.length >= titles.length / 2) add('subtitle-under-heading', subtitles, { of: titles.length });
 
   /* content */
-  const fillers = [/lorem ipsum|dolor sit amet|consectetur adipiscing/i, /\b(?:john|jane) (?:doe|smith)\b/i, /\b(?:[\w.]+@)?example\.(?:com|org)\b/i, /\b555[-. ]\d{4}\b/, /\b(?:123[-. ]456[-. ]7890|acme (?:inc|corp)\b)/i];
+  const fillers = [/lorem ipsum|dolor sit amet|consectetur adipiscing/i, /\b(?:john|jane) (?:doe|smith)\b/i, /\b(?:[\w.]+@)?example\.(?:com|org)\b/i, /\b555[-. ]\d{4}\b/, /\b(?:123[-. ]456[-. ]7890|acme (?:inc|corp)\b)/i, /\[(?=[^\]\n]*\p{L}{2})(?!(?:edit|sic|citation needed|sửa|nguồn)\])[^\]\n]{3,60}\]/iu]; // the last one: a gap left on the page, such as [shop name]
   const filler = [];
   for (const b of blockList) if (!b.el.closest('pre,code')) for (const re of fillers) { const m = b.full.match(re); if (m) { filler.push(`"${m[0]}" in ${name(b.el)}`); break; } }
   add('filler-content', filler);

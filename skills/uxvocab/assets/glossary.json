@@ -1290,7 +1290,7 @@
       "example": {
         "lang": "css",
         "before": ".hero { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }",
-        "after": ":root { /* example only: a tea shop; take the colours from the real brand */\n  --background: #faf8f3;\n  --surface: #ffffff;\n  --text: #22251f;\n  --text-muted: #5b6155;\n  --border: #dcd8cc;\n  --accent: #2f6b45;\n}\n.hero { background: var(--background); color: var(--text); }\n.hero .buy { background: var(--accent); color: #ffffff; }"
+        "after": ":root { /* a swimming club: pool water, lane ropes. Take yours from the real subject */\n  --background: #bfe6ee;\n  --surface: #ffffff;\n  --text: #0b2c3a;\n  --text-muted: #35525e;\n  --border: #7fbccb;\n  --accent: #b83a12;\n}\n.hero { background: var(--background); color: var(--text); }\n.hero .buy { background: var(--accent); color: #ffffff; }"
       }
     },
     {
@@ -1707,10 +1707,12 @@
       "reference_games": [],
       "how_to": [
         "Write copy about the user's actual subject from what they told you.",
-        "Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user."
+        "For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones, keep them together in the code, and list them in your reply.",
+        "Leave out what you cannot know and what could mislead: reviews, awards, customer numbers, phone number, address. Say in your reply that it is missing, not on the page."
       ],
       "pitfalls": [
         "Inventing statistics, customer quotes or logos: it can mislead visitors.",
+        "Gaps in brackets such as [price] on the page: visitors see an unfinished page.",
         "Generic slogans that would fit any product."
       ],
       "ask_when": [
@@ -1734,7 +1736,7 @@
       "example": {
         "lang": "html",
         "before": "<h1>Elevate your experience</h1>\n<p>Trusted by 10,000+ happy customers.</p>",
-        "after": "<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>\n<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>\n<!-- To ask the owner: what makes it special, closing time, address -->"
+        "after": "<h1>Bread out of the oven at five</h1>\n<p>Order before <span data-sample>18:00</span>, collect the next morning.</p>\n<!-- Sample to check: opening and order times. Left out: address, phone -->"
       }
     },
     {
@@ -1765,10 +1767,11 @@
       "reference_games": [],
       "how_to": [
         "Use the user's own images when they exist.",
-        "Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio."
+        "Without images, draw the subject (SVG, CSS or canvas), or let type, colour or a real interface screenshot carry the page. Ask for photos in your reply, not on the page."
       ],
       "pitfalls": [
         "Abstract 3D shapes or blobs standing in for a real product.",
+        "An empty box that says a photo goes here.",
         "Images of people or places that suggest something untrue."
       ],
       "ask_when": [
@@ -1787,7 +1790,7 @@
       "example": {
         "lang": "html",
         "before": "<img src=\"https://images.example.com/smiling-team.jpg\" alt=\"Team\">",
-        "after": "<div class=\"image-slot\">Photo needed: the shop front, 3:2</div>\n<style>\n  .image-slot {\n    aspect-ratio: 3 / 2;\n    display: grid;\n    place-items: center;\n    border: 1px dashed #767676;\n    color: #595959;\n  }\n</style>"
+        "after": "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"The shop front: a striped awning over a door\">\n  <rect x=\"40\" y=\"60\" width=\"220\" height=\"140\" fill=\"#f4c95d\"/>\n  <path d=\"M30 60h240l-16 34H46z\" fill=\"#b5342b\"/>\n  <rect x=\"180\" y=\"110\" width=\"50\" height=\"90\" fill=\"#3b2a20\"/>\n  <rect x=\"66\" y=\"112\" width=\"88\" height=\"54\" fill=\"#cfe8ef\"/>\n</svg>"
       }
     },
     {

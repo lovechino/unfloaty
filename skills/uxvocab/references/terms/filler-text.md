@@ -35,7 +35,8 @@ Suggestions only, not sourced; confirm with the user or tune by trying them.
 General guidance, not a reference implementation.
 
 1. Write copy about the user's actual subject from what they told you.
-2. Where a fact is missing, leave a clearly marked gap such as [price] and list the gaps for the user.
+2. For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones, keep them together in the code, and list them in your reply.
+3. Leave out what you cannot know and what could mislead: reviews, awards, customer numbers, phone number, address. Say in your reply that it is missing, not on the page.
 
 ## Example
 
@@ -51,14 +52,15 @@ Before:
 After:
 
 ```html
-<h1>Bánh mì <mark>[what the owner says makes it worth the trip]</mark></h1>
-<p>Order before <mark>[closing time]</mark> for pickup at <mark>[address]</mark>.</p>
-<!-- To ask the owner: what makes it special, closing time, address -->
+<h1>Bread out of the oven at five</h1>
+<p>Order before <span data-sample>18:00</span>, collect the next morning.</p>
+<!-- Sample to check: opening and order times. Left out: address, phone -->
 ```
 
 ## Common pitfalls
 
 - Inventing statistics, customer quotes or logos: it can mislead visitors.
+- Gaps in brackets such as [price] on the page: visitors see an unfinished page.
 - Generic slogans that would fit any product.
 
 ## When to ask the user
