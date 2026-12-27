@@ -36,7 +36,7 @@ False alarms: none on the 36 clean pages. On 24 of them it did make a remark abo
 What it misses, and why:
 
 - **Covered text.** It looks at five points on the first line, needs at least two of them covered, and leaves text alone that is covered from end to end, because that is usually a hidden slide. A badge over the last word, or a block over a whole line, gets through.
-- **Text that is cut away completely,** such as the last step in a panel that is too short, and cuts made with a slanted edge.
+- **Text that is cut away completely,** such as the last steps in a panel that is too short or a table column outside its box, and cuts made with a slanted edge.
 - **Pale text on a picture or a colour gradient.** It counts these as "could not measure" and raises no alarm.
 
 These pages are now known. If the checker is improved with them, a new set of pages has to show whether it really got better.

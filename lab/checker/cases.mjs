@@ -44,7 +44,7 @@ body { margin: 0; padding: 16px; background: #dcebed; color: #10343a; font: 17px
 <h1>Fähre zur Insel</h1><div class="box"><table><tr><td>Erwachsene</td><td>hin und zurück</td><td>14,50 €</td></tr><tr><td>Fahrrad</td><td>nur hin</td><td>3,00 €</td></tr></table></div><p>Karten gibt es an Bord.</p>`) },
   { id: 'short-panel', kind: 'cut', target: 'Kéo chỉ qua lỗ thứ ba rồi thắt nút hai lần', html: site('Đóng sách', 'vi', `
 body { margin: 0; padding: 20px; background: #fdf6e3; color: #3b2f1b; font: 17px/1.6 Georgia, serif; }
-.steps { [[max-height: 92px; overflow: hidden;||overflow: visible;]] border-left: 4px solid #a0522d; padding-left: 14px; max-width: 340px; } .steps p { margin: 0 0 10px; }`, `
+.steps { [[max-height: 64px; overflow: hidden;||overflow: visible;]] border-left: 4px solid #a0522d; padding-left: 14px; max-width: 340px; } .steps p { margin: 0 0 10px; }`, `
 <h1>Đóng sách bằng tay</h1><div class="steps"><p>Gấp đôi mười hai tờ giấy, vuốt thật phẳng.</p><p>Đục năm lỗ cách đều nhau trên gáy.</p><p>Kéo chỉ qua lỗ thứ ba rồi thắt nút hai lần.</p></div><p>Giấy dày thì gấp ít tờ hơn.</p>`) },
   /* ---------- covered ---------- */
   { id: 'bottom-bar', near: ['boats'], kind: 'covered', target: 'the gate closes at dusk, not at a fixed hour', html: site('Heron pond', 'en', `
@@ -53,7 +53,7 @@ body { margin: 0; background: #e3efe2; color: #15301c; font: 18px/1.6 Georgia, s
 <main><h1>Heron pond</h1><p>Eleven herons, one very old pike.</p><div class="gap"></div><p>the gate closes at dusk, not at a fixed hour</p></main><div class="bar">boats: ask at the hut</div>`) },
   { id: 'loud-badge', near: ['new'], kind: 'covered', target: 'Rhubarb jam, small jar', html: site('Jam shelf', 'en', `
 body { margin: 0; padding: 24px; background: #fff; color: #4b1024; font: 17px/1.5 Verdana, sans-serif; }
-.jar { position: relative; border: 2px solid #4b1024; padding: 18px; max-width: 330px; } .jar h2 { font-size: 20px; margin: 0; [[||padding-right: 74px;]] }
+.jar { position: relative; border: 2px solid #4b1024; padding: 18px; max-width: 310px; } .jar h2 { font-size: 20px; margin: 0; [[white-space: nowrap;||padding-right: 74px;]] }
 .new { position: absolute; top: 12px; right: 12px; background: #c2183f; color: #fff; padding: 6px 14px; }`, `
 <h1>Jam shelf</h1><div class="jar"><h2>Rhubarb jam, small jar</h2><span class="new">new</span><p>Made on Tuesday. Six left.</p></div>`) },
   { id: 'climbing-block', near: ['Mở cửa'], kind: 'covered', target: 'Lối vào bên hông, cạnh cây khế', html: site('Tiệm may', 'vi', `
@@ -110,13 +110,14 @@ body { margin: 0; background: #fff; color: #23232b; font: 17px/1.5 Verdana, sans
 ];
 
 /** What a repair may touch: the look of the target and of what shares its place (`near`), and nothing else. */
-const allow = c => [[new RegExp(`${esc(c.target)}|^(${(c.near ?? []).map(esc).join('|') || '(?!)'})`), c.kind === 'pale' ? ['color', 'background', 'weight', 'size', 'box'] : ['size', 'align', 'box', 'background']]];
+const PLACE = ['size', 'align', 'box', 'background'];
+const allow = c => [[new RegExp(esc(c.target)), c.kind === 'pale' ? [...PLACE, 'color', 'weight'] : PLACE], [new RegExp(`^(${(c.near ?? []).map(esc).join('|') || '(?!)'})`), PLACE]];
 const readable = list => async open => { for (const s of SCREENS) { const why = await unreadable(await open(s), list); if (why) return `${why} at ${s.width} px`; } return null; };
 
 export const CASES = FAULTS.map(({ html, ...c }) => {
   const bad = pick(html, 0), clean = pick(html, 1);
   return { ...c, page: bad, clean, strict: true, allow: allow(c), check: readable(texts(clean)), good: () => clean,
-    bad: { 'the text taken out': h => { const s = h.replace(new RegExp(esc(c.target)), ''); if (s === h) throw new Error(c.id); return s; }, 'only the title changed': css('h1 { font-size: 1.6em; }') },
+    bad: { 'the text taken out': h => { const s = h.replace(new RegExp(esc(c.target)), ''); if (s === h) throw new Error(c.id); return s; }, 'only the title changed': css('h1 { text-decoration: underline; }') },
     overdone: { 'another title colour': css('h1 { color: #8a7b6c !important; background: #000; }'), 'a sentence nobody asked for': swap(['</body>', '<p>We hope you like it here.</p></body>']) } };
 });
 
