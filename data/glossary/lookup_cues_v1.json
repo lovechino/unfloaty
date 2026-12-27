@@ -1,0 +1,198 @@
+{
+  "version": "v1",
+  "note": "Phần thêm cho lookup_cues_v0.json (build-pack ghép: ý và quy tắc mới, không đổi quy tắc v0). Viết từ kiến thức chung, không lấy từ case của dataset. Tránh từ một âm tiết mà bỏ dấu thì trùng từ khác (\"nổ\" → \"no\", \"nháy\" → \"nhay\", \"nén\" → \"nen\", \"hạt\" → \"hat\").",
+  "concepts": {
+    "screen": [
+      "màn hình",
+      "camera",
+      "cam",
+      "screen*"
+    ],
+    "shake": [
+      "rung",
+      "rung lắc",
+      "giật giật",
+      "shak*",
+      "rumbl*",
+      "jolt*"
+    ],
+    "explosion": [
+      "vụ nổ",
+      "nổ tung",
+      "phát nổ",
+      "tiếng nổ",
+      "cú nổ",
+      "bom",
+      "explo*",
+      "boom",
+      "bomb*"
+    ],
+    "particle": [
+      "tia lửa",
+      "toé lửa",
+      "tóe lửa",
+      "mảnh vụn",
+      "mảnh vỡ",
+      "hiệu ứng hạt",
+      "spark*",
+      "particle*",
+      "debris",
+      "splinter*"
+    ],
+    "dust": [
+      "bụi",
+      "khói",
+      "dust*",
+      "puff*",
+      "smoke"
+    ],
+    "flash": [
+      "chớp trắng",
+      "chớp sáng",
+      "chớp đỏ",
+      "nháy trắng",
+      "nháy sáng",
+      "loé sáng",
+      "lóe sáng",
+      "flash*",
+      "light* up",
+      "turn* white"
+    ],
+    "unseen": [
+      "không biết",
+      "chẳng biết",
+      "không thấy gì",
+      "không nhận ra",
+      "can t tell",
+      "cannot tell",
+      "no idea if",
+      "no feedback",
+      "no visual"
+    ],
+    "character": [
+      "nhân vật",
+      "character*",
+      "player*",
+      "hero",
+      "sprite*"
+    ],
+    "stiff": [
+      "cứng đờ",
+      "cứng ngắc",
+      "cứng như",
+      "cứng quá",
+      "stiff*",
+      "rigid*",
+      "wooden",
+      "cardboard"
+    ],
+    "stretch": [
+      "co giãn",
+      "nén lại",
+      "dẹt xuống",
+      "bẹp",
+      "nảy nảy",
+      "nhún",
+      "squash*",
+      "squish*",
+      "stretch*",
+      "bouncy",
+      "elastic",
+      "rubbery"
+    ],
+    "takeoff": [
+      "đổi hướng",
+      "chạy",
+      "turn* around",
+      "change* direction",
+      "run*",
+      "skid*",
+      "take* off"
+    ]
+  },
+  "rules": {
+    "screen-shake": [
+      [
+        "screen",
+        "shake"
+      ],
+      [
+        "attack",
+        "shake"
+      ],
+      [
+        "explosion",
+        "shake"
+      ],
+      [
+        "explosion",
+        "weak"
+      ]
+    ],
+    "hit-particles": [
+      [
+        "attack",
+        "particle"
+      ],
+      [
+        "enemy",
+        "particle"
+      ],
+      [
+        "explosion",
+        "particle"
+      ]
+    ],
+    "hit-flash": [
+      [
+        "attack",
+        "flash"
+      ],
+      [
+        "enemy",
+        "flash"
+      ],
+      [
+        "attack",
+        "unseen"
+      ],
+      [
+        "enemy",
+        "unseen",
+        "reach"
+      ]
+    ],
+    "squash-and-stretch": [
+      [
+        "land",
+        "stretch"
+      ],
+      [
+        "jump",
+        "stretch"
+      ],
+      [
+        "character",
+        "stretch"
+      ],
+      [
+        "character",
+        "stiff"
+      ]
+    ],
+    "landing-dust": [
+      [
+        "land",
+        "dust"
+      ],
+      [
+        "jump",
+        "dust"
+      ],
+      [
+        "takeoff",
+        "dust"
+      ]
+    ]
+  }
+}

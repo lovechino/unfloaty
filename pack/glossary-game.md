@@ -1,6 +1,6 @@
 # Game feel vocabulary (2D platformer / action) (single-file version)
 
-For agents without skill or MCP support: put this file in your project (for example docs/unfloaty/glossary.md) and reference it from AGENTS.md / CLAUDE.md. Generated from the unfloaty glossary v0; licence CC BY-SA 4.0, sources listed per term.
+For agents without skill or MCP support: put this file in your project (for example docs/unfloaty/glossary.md) and reference it from AGENTS.md / CLAUDE.md. Generated from the unfloaty glossary v1; licence CC BY-SA 4.0, sources listed per term.
 
 How to use: when a request describes a feel instead of a technique, find the matching term below, restate "I read <their words> as <term>", ask if it is ambiguous, then implement.
 
@@ -775,4 +775,346 @@ General guidance, not a reference implementation.
 - Glossary of video game terms: https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 (CC BY-SA 4.0)
 - cooldown: https://en.wiktionary.org/w/index.php?title=cooldown&oldid=92517940 (CC BY-SA 4.0)
 - Cookie Run: Kingdom: https://vi.wikipedia.org/wiki/Cookie_Run%3A_Kingdom (CC BY-SA 4.0)
+
+## Screen shake
+
+id: `screen-shake` · category: feedback · aliases: camera shake, screenshake
+
+### Definition
+
+A brief shake of the camera on a heavy impact, explosion or strong attack, to stress its force. Offer a way to turn it off.
+
+### Definition (vi)
+
+Rung camera ngắn khi có va chạm mạnh, nổ hoặc đòn đánh lớn để nhấn mạnh lực tác động. Nên có tuỳ chọn tắt vì lý do tiếp cận.
+
+### What users say
+
+Tiếng Việt:
+
+- "nổ mà không thấy đã"
+- "cho màn hình rung lên"
+- "đòn mạnh mà nhìn nhẹ hều"
+
+English:
+
+- "explosions feel weak"
+- "add some shake"
+
+### Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `duration_ms`: 80–250
+- `intensity_px`: 2–8
+
+### How to implement
+
+General guidance, not a reference implementation.
+
+1. Trigger it only on big moments (heavy hit, explosion, hard landing), so it keeps its meaning.
+2. Offset the camera by a small random amount each frame, start at full strength and fade to zero. Never move the characters or the physics world.
+3. Scale strength and length with the size of the event.
+4. Draw health bars and text on a layer that does not shake.
+5. Add a setting to reduce or turn off the shake, and follow the system's reduced-motion preference when the platform has one.
+6. In Phaser 3: `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
+
+### Common pitfalls
+
+- Passing pixels as the Phaser intensity: `shake(120, 4)` throws the picture completely off screen.
+- Shaking on every small hit, which tires the player and hides what matters.
+- Restarting a full shake on every hit of a combo, so the screen never settles.
+- Leaving the camera slightly off position when the shake ends.
+
+### When to ask the user
+
+- "Explosions feel weak" can also be fixed with particles, sound or hitstop: ask what is missing, or propose a small shake with particles first.
+
+### Related terms
+
+- `hitstop` (references/terms/hitstop.md)
+- `hit-particles` (references/terms/hit-particles.md)
+- `knockback` (references/terms/knockback.md)
+
+### Reference games
+
+- Nuclear Throne
+
+### Sources
+
+- Game feel: https://en.wikipedia.org/wiki/Game_feel (CC BY-SA 4.0)
+- Glitch (Minnesota company): https://en.wikipedia.org/wiki/Glitch_(Minnesota_company) (CC BY-SA 4.0)
+
+## Squash and stretch
+
+id: `squash-and-stretch` · category: animation
+
+### Definition
+
+An animation principle: a shape flattens on impact and lengthens when it moves fast, which gives a feeling of weight and elasticity.
+
+### Definition (vi)
+
+Nguyên lý hoạt hình: đối tượng bị nén lại khi va chạm và kéo dài khi tăng tốc, tạo cảm giác trọng lượng và đàn hồi.
+
+### What users say
+
+Tiếng Việt:
+
+- "nhân vật cứng như tượng"
+- "đáp đất nhìn không có lực"
+- "cho nhân vật nảy nảy"
+
+English:
+
+- "character looks stiff"
+- "landing has no weight"
+
+### How to implement
+
+General guidance, not a reference implementation.
+
+1. Stretch the picture (taller and thinner) on takeoff, and squash it (shorter and wider) on landing, then ease back to normal within 100 to 200 ms.
+2. Keep the area roughly the same: when height goes down, width goes up.
+3. Pivot at the feet so the character stays on the ground.
+4. Change only the picture. The collision box keeps its size.
+5. Scale the amount with the landing speed, and start small (10 to 25%).
+6. In Phaser 3 Arcade Physics, `setScale()` on a physics sprite also resizes its body. Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing.
+
+### Common pitfalls
+
+- Scaling the physics sprite itself: in Phaser 3.90 the body shrinks with it and the character leaves the floor for a moment, which breaks jumping and coyote time.
+- Starting a new tween while the old one runs, so the character ends up the wrong size: stop the old one and start from the normal scale.
+- Overwriting a negative horizontal scale used for facing left, which flips the character.
+- Overdoing it, so a solid or heavy character looks like rubber.
+- Reading the fall speed after landing: the engine has already set it to zero. Remember the speed from the frame before.
+
+### When to ask the user
+
+- "The character looks stiff" may mean missing animation frames rather than squash and stretch: ask whether the sprite has run and jump animations.
+
+### Related terms
+
+- `landing-dust` (references/terms/landing-dust.md)
+- `variable-jump-height` (references/terms/variable-jump-height.md)
+
+### Sources
+
+- Squash and stretch: https://en.wikipedia.org/wiki/Squash_and_stretch (CC BY-SA 4.0)
+- Twelve basic principles of animation: https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation (CC BY-SA 4.0)
+- Q7582111: https://www.wikidata.org/w/index.php?title=Q7582111&oldid=1517436280 (CC0 1.0)
+- 12 nguyên tắc hoạt hình cơ bản: https://vi.wikipedia.org/wiki/12_nguy%C3%AAn_t%E1%BA%AFc_ho%E1%BA%A1t_h%C3%ACnh_c%C6%A1_b%E1%BA%A3n (CC BY-SA 4.0)
+
+## Hit particles
+
+id: `hit-particles` · category: feedback · aliases: impact particles, hit sparks, particle burst
+
+### Definition
+
+A burst of small pieces (sparks, debris, drops) thrown from the point of impact that quickly disappears, showing where a hit landed and how strong it was.
+
+### Definition (vi)
+
+Một chùm mảnh nhỏ (tia lửa, mảnh vụn, giọt) bắn ra từ điểm trúng đòn rồi biến mất nhanh, cho thấy đòn trúng ở đâu và mạnh cỡ nào.
+
+### What users say
+
+Tiếng Việt:
+
+- "đánh trúng mà không thấy tia lửa gì"
+- "cho văng mảnh vụn khi trúng"
+- "muốn toé lửa lúc chém trúng"
+
+English:
+
+- "nothing flies off when I hit something"
+- "add sparks on impact"
+- "hits need some debris"
+
+### Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `count`: 5–15
+- `lifespan_ms`: 150–400
+
+### How to implement
+
+General guidance, not a reference implementation.
+
+1. Emit one short burst at the contact point, on the frame the hit is confirmed.
+2. Send most pieces in the direction of the attack, with some spread and random speed and size.
+3. Let each piece shrink or fade, and vanish within half a second.
+4. Use more pieces for stronger hits, and colours that fit what was hit.
+5. Reuse one emitter or a pool instead of creating objects on every hit.
+6. In Phaser 3.60 or later, create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.
+
+### Common pitfalls
+
+- Leaving the emitter running, so particles pour out all the time instead of once per hit.
+- Emitting on every frame of overlap: tie the burst to the same once-per-attack check as the damage.
+- Bursting from the target's centre or feet instead of the contact point.
+- So many or such large pieces that they hide the characters or the next attack.
+- Using the pre-3.60 Phaser call `this.add.particles('dot').createEmitter()`, which no longer exists.
+
+### When to ask the user
+
+- Ask which style fits (sparks, blood, stars, pixels) when the game's theme does not make it clear.
+
+### Related terms
+
+- `hit-flash` (references/terms/hit-flash.md)
+- `hitstop` (references/terms/hitstop.md)
+- `screen-shake` (references/terms/screen-shake.md)
+- `hitbox` (references/terms/hitbox.md)
+
+### Reference games
+
+No game attached: the sources do not name one.
+
+### Sources
+
+- Particle system: https://en.wikipedia.org/wiki/Particle_system (CC BY-SA 4.0)
+- Squeezing more juice out of your game design!: https://www.gamedeveloper.com/design/squeezing-more-juice-out-of-your-game-design- (not CC: URL used as evidence only, no content included)
+- Game Feel in Pygame: Juice, Screenshake, and Micro-Animations: https://slicker.me/python/game_feel_pygame.htm (not CC: URL used as evidence only, no content included)
+
+## Landing dust
+
+id: `landing-dust` · category: feedback · aliases: dust puff, dust cloud, landing puff
+
+### Definition
+
+A small puff of dust at the character's feet when they land, take off or turn sharply, which makes them look heavy and truly on the ground.
+
+### Definition (vi)
+
+Cụm bụi nhỏ toả ra dưới chân khi nhân vật chạm đất, bật nhảy hoặc đổi hướng gấp, làm nhân vật trông có sức nặng và thật sự đứng trên nền.
+
+### What users say
+
+Tiếng Việt:
+
+- "tiếp đất không có bụi gì cả"
+- "chân như không chạm đất"
+- "cho có khói bụi khi nhảy xuống"
+
+English:
+
+- "kick up some dust when I land"
+- "feet don't seem to touch the ground"
+- "landing looks empty"
+
+### Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `count`: 4–10
+- `lifespan_ms`: 200–400
+
+### How to implement
+
+General guidance, not a reference implementation.
+
+1. Detect the landing: on the ground this frame, in the air the frame before.
+2. Emit one small burst at the feet, spreading left and right and slightly up, in a colour close to the ground.
+3. Scale the amount with the fall speed, and skip it for tiny drops.
+4. Optionally add a smaller puff on takeoff and on sharp turns.
+5. Leave the dust in the world where it was made; it should not follow the character.
+6. In Phaser 3, use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
+
+### Common pitfalls
+
+- Emitting on every frame the character stands on the ground.
+- Reading `body.velocity.y` on the landing frame to judge the fall: it is already 0. Keep the value from the frame before.
+- A puff when the level starts, because the character spawns slightly above the ground.
+- Dust drawn in front of the character so it hides the feet: put it behind, or keep it faint.
+
+### When to ask the user
+
+- "Landing has no weight" can mean dust, squash and stretch, a small shake or a sound: propose dust with squash and stretch first.
+
+### Related terms
+
+- `squash-and-stretch` (references/terms/squash-and-stretch.md)
+- `hit-particles` (references/terms/hit-particles.md)
+- `screen-shake` (references/terms/screen-shake.md)
+
+### Reference games
+
+No game attached: the sources do not name one.
+
+### Sources
+
+- Fork Particle: https://en.wikipedia.org/wiki/Fork_Particle (CC BY-SA 4.0)
+- Squeezing more juice out of your game design!: https://www.gamedeveloper.com/design/squeezing-more-juice-out-of-your-game-design- (not CC: URL used as evidence only, no content included)
+- Game Feel in Pygame: Juice, Screenshake, and Micro-Animations: https://slicker.me/python/game_feel_pygame.htm (not CC: URL used as evidence only, no content included)
+
+## Hit flash
+
+id: `hit-flash` · category: feedback · aliases: damage flash, white flash, flash on hit
+
+### Definition
+
+The target's whole shape turns one solid colour (usually white) for a few frames when it is hit, so the player sees at once who took the hit.
+
+### Definition (vi)
+
+Tô cả hình của mục tiêu thành một màu đặc (thường là trắng) trong vài khung hình ngay khi trúng đòn, để người chơi thấy rõ ai vừa bị đánh.
+
+### What users say
+
+Tiếng Việt:
+
+- "không biết quái có dính đòn chưa"
+- "cho quái chớp trắng khi bị đánh"
+- "trúng đòn mà quái không đổi gì"
+
+English:
+
+- "can't tell if the enemy got hit"
+- "make enemies flash when hit"
+- "the enemy looks the same after a hit"
+
+### Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `duration_ms`: 50–120
+
+### How to implement
+
+General guidance, not a reference implementation.
+
+1. When damage is applied, fill the target's sprite with one flat colour, then restore its look after a short time.
+2. If a second hit lands during the flash, restart the timer instead of starting another one.
+3. Flash once per hit. Repeated blinking belongs to `mercy-invincibility`.
+4. Pair it with a sound or particles, so it does not rely on colour alone.
+5. In Phaser 3: `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
+
+### Common pitfalls
+
+- Using `setTint(0xffffff)` in Phaser 3: a normal tint multiplies colours, so white changes nothing. Use `setTintFill`.
+- Letting an old timer clear the flash after the target died or was reused for a new enemy: cancel it then.
+- Wiping a tint the sprite already had (for example poisoned) instead of restoring it.
+- Flashing the full screen, or flashing quickly many times: more than three flashes per second can trigger seizures.
+- In engines where sprites share one material, flashing it lights up every enemy at once: give each sprite its own.
+
+### When to ask the user
+
+- "I can't tell if I hit" may be a missing flash or a hit that did not connect: check that damage is applied before adding effects.
+
+### Related terms
+
+- `hit-particles` (references/terms/hit-particles.md)
+- `hitstop` (references/terms/hitstop.md)
+- `mercy-invincibility` (references/terms/mercy-invincibility.md)
+
+### Reference games
+
+No game attached: the sources do not name one.
+
+### Sources
+
+- Game Feel in Pygame: Juice, Screenshake, and Micro-Animations: https://slicker.me/python/game_feel_pygame.htm (not CC: URL used as evidence only, no content included)
+- Hit Flash Effect Shader: https://godotshaders.com/shader/hit-flash-effect-shader/ (not CC: URL used as evidence only, no content included)
 

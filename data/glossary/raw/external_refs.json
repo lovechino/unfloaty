@@ -236,6 +236,66 @@
       ],
       "title": "Knockback (Digital Game Mechanic Index)",
       "publisher": "Digital Game Mechanic Index (WPI)"
+    },
+    {
+      "url": "https://www.gamedeveloper.com/design/squeezing-more-juice-out-of-your-game-design-",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-27T00:02:43.841Z",
+      "terms_checked": [
+        "screen shake",
+        "squash and stretch",
+        "particles",
+        "dust"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "246441f8fd3a1151551a4adb9d2aaa4293f478925778f4e00031f6f08ab76847",
+      "terms_found": [
+        "screen shake",
+        "squash and stretch",
+        "particles",
+        "dust"
+      ],
+      "title": "Squeezing more juice out of your game design!",
+      "publisher": "Game Developer Blogs (bài cộng đồng)"
+    },
+    {
+      "url": "https://slicker.me/python/game_feel_pygame.htm",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-27T00:02:45.127Z",
+      "terms_checked": [
+        "screenshake",
+        "particles",
+        "dust",
+        "hit flash"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "39533acc913b081ba4af64540431aedde96fb22b7e69c8f307848dbd8ead34f1",
+      "terms_found": [
+        "screenshake",
+        "particles",
+        "dust",
+        "hit flash"
+      ],
+      "title": "Game Feel in Pygame: Juice, Screenshake, and Micro-Animations",
+      "publisher": "slicker.me"
+    },
+    {
+      "url": "https://godotshaders.com/shader/hit-flash-effect-shader/",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-27T00:02:47.707Z",
+      "terms_checked": [
+        "hit flash"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "d163dbc32c9d3a160f8cb8f15290017aaf517cf9ff6e3783925da73e47425ee5",
+      "terms_found": [
+        "hit flash"
+      ],
+      "title": "Hit Flash Effect Shader",
+      "publisher": "Godot Shaders"
     }
   ]
 }

@@ -1,17 +1,17 @@
 ---
 name: unfloaty
-description: "Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping (\"I pressed jump at the edge but fell\", \"every jump is the same height\", \"nhảy hụt mép oan\"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits (\"hits feel weak\", \"touching an enemy drains all my health\", \"đánh không có lực\"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Use when a user describes how a 2D platformer or action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing."
+description: "Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping (\"I pressed jump at the edge but fell\", \"every jump is the same height\", \"nhảy hụt mép oan\"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits (\"hits feel weak\", \"touching an enemy drains all my health\", \"đánh không có lực\"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Visual effects (\"explosions feel weak\", \"landing looks empty\"): screen shake, hit particles, hit flash, squash and stretch, landing dust. Use when a user describes how a 2D action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing."
 license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
 metadata:
   pack-version: "0.2.0"
-  glossary-version: "v0"
+  glossary-version: "v1"
   domain: "game"
   source: "https://github.com/lovechino/unfloaty"
 ---
 
 # Game feel vocabulary (2D platformer / action)
 
-Users often describe what they want by feel ("jump doesn't work at the edge", "chạy tới mép bấm nhảy mà không nhảy"). This skill maps that wording to the precise term, so you implement the right mechanic with sensible parameters. Scope: Phaser 3.90, 2D platformer (the scope the glossary was built and evaluated for).
+Users often describe what they want by feel ("jump doesn't work at the edge", "chạy tới mép bấm nhảy mà không nhảy"). This skill maps that wording to the precise term, so you implement the right mechanic with sensible parameters. Scope: Phaser 3.90, 2D platformer (the scope the glossary was built for). The visual effect terms are newer and have not been evaluated yet.
 
 ## Workflow
 
@@ -27,5 +27,6 @@ Users often describe what they want by feel ("jump doesn't work at the edge", "c
 
 - Each term has an English definition and the original Vietnamese one; user phrasing is listed in both languages for matching.
 - Do not invent terms that are not in the index; if nothing fits, ask the user.
+- These terms cover feel and effects, not artwork. A game drawn with plain placeholder shapes still looks like a prototype: say so, and ask whether to add art.
 - Machine-readable data: [assets/glossary.json](assets/glossary.json) (schema: [assets/glossary.schema.json](assets/glossary.schema.json)). The same file is meant for an MCP server and for agents without skill support.
 - Attribution for the vocabulary data: [ATTRIBUTION.md](ATTRIBUTION.md).

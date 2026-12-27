@@ -1,0 +1,31 @@
+{
+  "_about": "Lựa chọn cho glossary v1: 12 mục của v0 giữ nguyên, thêm 5 mục hiệu ứng hình ảnh (người dùng yêu cầu ngày 2026-12-27; nội dung chờ duyệt trong PR). Các mục mới chưa qua đánh giá A/B.",
+  "version": "v1",
+  "accepted": [
+    "coyote-time",
+    "jump-buffer",
+    "variable-jump-height",
+    "wall-jump",
+    "ledge-grab",
+    "mercy-invincibility",
+    "knockback",
+    "cooldown",
+    "hitbox",
+    "animation-priority",
+    "hitstop",
+    "delta-time",
+    "screen-shake",
+    "hit-particles",
+    "hit-flash",
+    "squash-and-stretch",
+    "landing-dust"
+  ],
+  "reserve": [
+    "checkpoint",
+    "double-jump",
+    "hitstun"
+  ],
+  "clarify_only": [
+    "game-feel"
+  ]
+}

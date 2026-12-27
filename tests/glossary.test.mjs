@@ -236,6 +236,28 @@ test('glossary_v0: đúng 12 mục accepted, 3 reserve, 1 clarify-only như ngư
   for (const t of g.terms) if (t.typical_params) assert.equal(t.typical_params_note, TYPICAL_PARAMS_NOTE, `${t.id}`);
 });
 
+// --- v1: v0 + hiệu ứng hình ảnh ---
+
+const V1 = [...ACCEPTED, 'screen-shake', 'hit-particles', 'hit-flash', 'squash-and-stretch', 'landing-dust'];
+
+test('glossary_v1 khớp lần build lại, giữ nguyên mọi mục đã chọn ở v0 và chỉ thêm 5 mục hiệu ứng', { skip: !hasData && 'chưa chạy collect' }, () => {
+  const files = ['candidates_v0.json', 'candidates_v1_visual.json'];
+  const { glossary, errors } = buildGlossary({
+    candidates: { candidates: files.flatMap(f => read(f).candidates) }, ...loadRaw(DIR), selection: read('selection_v1.json'),
+    meta: { version: 'v1', genre: '2d-platformer', built_from: [...files, 'selection_v1.json'].map(f => `data/glossary/${f}`) },
+  });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(read('glossary_v1.json'), glossary);
+  assert.deepEqual(glossary.terms.filter(t => t.review_status === 'accepted').map(t => t.id).sort(), [...V1].sort());
+  const v0 = read('glossary_v0.json').terms;
+  for (const id of ACCEPTED) assert.deepEqual(glossary.terms.find(t => t.id === id), v0.find(t => t.id === id), id);
+});
+
+test('định nghĩa mới của v1 không trùng cụm 6 từ với nguồn', { skip: !hasData && 'chưa chạy collect' }, () => {
+  const src = new Set(sourceTexts(loadRaw(DIR)).flatMap(([, text]) => [...ngrams(text, 6)]));
+  for (const t of read('candidates_v1_visual.json').candidates) assert.deepEqual([...ngrams(t.definition, 6)].filter(g => src.has(g)), [], t.id);
+});
+
 test('camera-dead-zone: không còn dựa vào mục "Dead zone" (free look / cần analog), không mang source_strength cc', { skip: !hasData && 'chưa chạy collect' }, () => {
   const t = read('glossary_v0.json').terms.find(x => x.id === 'camera-dead-zone');
   assert.notEqual(t.source_strength, 'cc');

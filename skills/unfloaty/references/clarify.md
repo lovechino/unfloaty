@@ -21,7 +21,8 @@ Từ ô dù; thường cần hỏi lại người dùng muốn cụ thể phần
 
 ## Options to offer, by area
 
+- **animation**: Squash and stretch (`squash-and-stretch`)
 - **combat**: Animation priority (`animation-priority`), Hitbox (`hitbox`), Knockback (`knockback`), Mercy invincibility (`mercy-invincibility`), Cooldown (`cooldown`)
-- **feedback**: Hitstop (`hitstop`)
+- **feedback**: Hitstop (`hitstop`), Screen shake (`screen-shake`), Hit particles (`hit-particles`), Landing dust (`landing-dust`), Hit flash (`hit-flash`)
 - **movement**: Coyote time (`coyote-time`), Jump buffer (`jump-buffer`), Variable jump height (`variable-jump-height`), Wall jump (`wall-jump`), Ledge grab (`ledge-grab`)
 - **tech**: Delta time (`delta-time`)

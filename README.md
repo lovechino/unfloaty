@@ -111,7 +111,7 @@ With `unfloaty`, in a Phaser or other 2D project:
 ## Terms included
 
 <details>
-<summary>unfloaty: 12 terms</summary>
+<summary>unfloaty: 17 terms</summary>
 
 | Term | What people say |
 |---|---|
@@ -127,6 +127,13 @@ With `unfloaty`, in a Phaser or other 2D project:
 | Knockback | "enemies don't get pushed back" |
 | Mercy invincibility | "touching an enemy drains all my health" |
 | Cooldown | "I can spam the ability" |
+| Screen shake | "explosions feel weak" |
+| Hit particles | "nothing flies off when I hit something" |
+| Hit flash | "can't tell if the enemy got hit" |
+| Squash and stretch | "character looks stiff" |
+| Landing dust | "landing looks empty" |
+
+The last five are visual effects, added after the evaluation, so they have not been measured yet.
 
 Full index with Vietnamese phrasing: [skills/unfloaty/references/INDEX.md](skills/unfloaty/references/INDEX.md).
 </details>

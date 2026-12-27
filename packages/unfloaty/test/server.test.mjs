@@ -84,7 +84,7 @@ for (const era of ['legacy', 'modern']) {
     test('list_terms, about, list_available_actions', async () => {
       const all = (await call(c.client, 'list_terms')).structuredContent.terms;
       const count = domain => all.filter(t => t.domain === domain && !t.clarify_only).length;
-      assert.equal(count('game'), 12);
+      assert.equal(count('game'), 17);
       assert.equal(count('ui-ux'), 32);
       const ui = (await call(c.client, 'suggest_terms', { text: 'the text jumps while I read', domain: 'ui-ux' })).structuredContent;
       assert.equal(ui.candidates[0].id, 'layout-shift');
@@ -121,7 +121,7 @@ for (const era of ['legacy', 'modern']) {
         assert.equal(c.asked.length, 1);
         assert.match(c.asked[0].message, /make it feel better/);
         assert.equal(r.status, 'matched');
-        assert.deepEqual(r.candidates.map(x => x.id), ['hitstop']);
+        assert.deepEqual(r.candidates.map(x => x.id), ['hitstop', 'screen-shake', 'hit-particles', 'landing-dust', 'hit-flash']);
         // Không bật ask_user thì không hỏi, kể cả khi client hỗ trợ.
         const quiet = (await call(c.client, 'suggest_terms', { text: 'make it feel better' })).structuredContent;
         assert.equal(quiet.status, 'needs_clarification');

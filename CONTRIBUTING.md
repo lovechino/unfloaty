@@ -26,6 +26,7 @@ npm run collect:offline           # read the cache only
 npm run collect:sources           # Wiktionary, Wikidata, Vietnamese Wikipedia, external sources (URL + SHA-256 only, honours robots.txt)
 npm run collect:sources:offline
 npm run build:glossary            # join candidates with raw sources -> glossary_v0.json
+npm run build:glossary -- --version=v1 --candidates=candidates_v0.json,candidates_v1_visual.json   # the version the game skill uses: v0 plus visual effects
 
 # Pack (M7)
 npm run build:pack                # generate skills/ and pack/ from the glossaries
