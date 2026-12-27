@@ -20,7 +20,18 @@ General guidance, not a reference implementation.
 1. While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.
 2. If so, stop movement and snap the character to a hanging position at the edge.
 3. Offer clear inputs to climb up or drop down, and play a short climb before control returns.
-4. In Phaser 3 Arcade Physics, hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
+
+**Godot 4**
+
+- Find the edge with two `RayCast2D` nodes, one at the hands that hits the wall and one above it that hits nothing. While hanging, set `velocity` to zero and skip gravity.
 
 ## Common pitfalls
 

@@ -3,7 +3,7 @@
 > Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
-- **unfloaty**: 2D platformer and action game feel. 12 terms. "the jump misses at the edge" is coyote time.
+- **unfloaty**: 2D platformer and action game feel. 17 terms. "the jump misses at the edge" is coyote time.
 
 No API key, no model calls, and the skills send nothing over the network. The page checker opens your page in a browser, which loads whatever that page links to. The installed skills also understand requests written in Vietnamese.
 
@@ -87,11 +87,16 @@ Early signs, no proof. In a 20-case test with one model, the game glossary raise
 - [Cooldown](https://lovechino.github.io/unfloaty/terms/cooldown.md): The minimum time a player must wait after using an ability before it can be used again.
 - [Coyote time](https://lovechino.github.io/unfloaty/terms/coyote-time.md): A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.
 - [Delta time](https://lovechino.github.io/unfloaty/terms/delta-time.md): The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.
+- [Hit flash](https://lovechino.github.io/unfloaty/terms/hit-flash.md): The target's whole shape turns one solid colour (usually white) for a few frames when it is hit, so the player sees at once who took the hit.
+- [Hit particles](https://lovechino.github.io/unfloaty/terms/hit-particles.md): A burst of small pieces (sparks, debris, drops) thrown from the point of impact that quickly disappears, showing where a hit landed and how strong it was.
 - [Hitbox](https://lovechino.github.io/unfloaty/terms/hitbox.md): The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.
 - [Hitstop](https://lovechino.github.io/unfloaty/terms/hitstop.md): When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.
 - [Jump buffer](https://lovechino.github.io/unfloaty/terms/jump-buffer.md): Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.
 - [Knockback](https://lovechino.github.io/unfloaty/terms/knockback.md): The character is pushed back by the force of a hit, usually losing control briefly while being pushed.
+- [Landing dust](https://lovechino.github.io/unfloaty/terms/landing-dust.md): A small puff of dust at the character's feet when they land, take off or turn sharply, which makes them look heavy and truly on the ground.
 - [Ledge grab](https://lovechino.github.io/unfloaty/terms/ledge-grab.md): When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.
 - [Mercy invincibility](https://lovechino.github.io/unfloaty/terms/mercy-invincibility.md): After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.
+- [Screen shake](https://lovechino.github.io/unfloaty/terms/screen-shake.md): A brief shake of the camera on a heavy impact, explosion or strong attack, to stress its force. Offer a way to turn it off.
+- [Squash and stretch](https://lovechino.github.io/unfloaty/terms/squash-and-stretch.md): An animation principle: a shape flattens on impact and lengthens when it moves fast, which gives a feeling of weight and elasticity.
 - [Variable jump height](https://lovechino.github.io/unfloaty/terms/variable-jump-height.md): Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.
 - [Wall jump](https://lovechino.github.io/unfloaty/terms/wall-jump.md): Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.

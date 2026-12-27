@@ -23,11 +23,24 @@ General guidance, not a reference implementation.
 3. Make the committed phase visible through animation so players can read it.
 4. Decide what the committed phase locks: facing, movement or both. Locking only the facing lets the character slide backwards during the action.
 
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- Keep one `queued_attack` flag and test it in `_physics_process`: fire when not committed and the cooldown is 0, then clear it.
+
+**Roblox**
+
+- Keep the queue in the LocalScript and send the request only when the cooldown is over, because the server refuses earlier ones.
+
 ## Common pitfalls
 
 - Commitment that is too long makes controls feel unresponsive ('I pressed dodge and nothing happened').
 - No commitment at all removes risk and weight from attacks.
 - Silently dropping inputs during commitment frustrates players; queuing one input usually feels better.
+- Dropping the queued press because something else still blocks it: with a 0.35 s commitment and a 0.5 s cooldown, a queued attack that fires at 0.35 s is refused and lost. Keep it until both have ended.
 
 ## When to ask the user
 

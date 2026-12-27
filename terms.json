@@ -2,7 +2,7 @@
  "source": "https://github.com/lovechino/unfloaty",
  "license": "CC BY-SA 4.0",
  "attribution": "Each term file lists its sources.",
- "count": 44,
+ "count": 49,
  "terms": [
   {
    "id": "autosave",
@@ -581,6 +581,42 @@
    "url": "https://lovechino.github.io/unfloaty/terms/delta-time.md"
   },
   {
+   "id": "hit-flash",
+   "name": "Hit flash",
+   "skill": "unfloaty",
+   "category": "feedback",
+   "aliases": [
+    "damage flash",
+    "white flash",
+    "flash on hit"
+   ],
+   "definition": "The target's whole shape turns one solid colour (usually white) for a few frames when it is hit, so the player sees at once who took the hit.",
+   "says": [
+    "can't tell if the enemy got hit",
+    "make enemies flash when hit",
+    "the enemy looks the same after a hit"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/hit-flash.md"
+  },
+  {
+   "id": "hit-particles",
+   "name": "Hit particles",
+   "skill": "unfloaty",
+   "category": "feedback",
+   "aliases": [
+    "impact particles",
+    "hit sparks",
+    "particle burst"
+   ],
+   "definition": "A burst of small pieces (sparks, debris, drops) thrown from the point of impact that quickly disappears, showing where a hit landed and how strong it was.",
+   "says": [
+    "nothing flies off when I hit something",
+    "add sparks on impact",
+    "hits need some debris"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/hit-particles.md"
+  },
+  {
    "id": "hitbox",
    "name": "Hitbox",
    "skill": "unfloaty",
@@ -646,6 +682,24 @@
    "url": "https://lovechino.github.io/unfloaty/terms/knockback.md"
   },
   {
+   "id": "landing-dust",
+   "name": "Landing dust",
+   "skill": "unfloaty",
+   "category": "feedback",
+   "aliases": [
+    "dust puff",
+    "dust cloud",
+    "landing puff"
+   ],
+   "definition": "A small puff of dust at the character's feet when they land, take off or turn sharply, which makes them look heavy and truly on the ground.",
+   "says": [
+    "kick up some dust when I land",
+    "feet don't seem to touch the ground",
+    "landing looks empty"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/landing-dust.md"
+  },
+  {
    "id": "ledge-grab",
    "name": "Ledge grab",
    "skill": "unfloaty",
@@ -675,6 +729,35 @@
     "taking damage every frame"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/mercy-invincibility.md"
+  },
+  {
+   "id": "screen-shake",
+   "name": "Screen shake",
+   "skill": "unfloaty",
+   "category": "feedback",
+   "aliases": [
+    "camera shake",
+    "screenshake"
+   ],
+   "definition": "A brief shake of the camera on a heavy impact, explosion or strong attack, to stress its force. Offer a way to turn it off.",
+   "says": [
+    "explosions feel weak",
+    "add some shake"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/screen-shake.md"
+  },
+  {
+   "id": "squash-and-stretch",
+   "name": "Squash and stretch",
+   "skill": "unfloaty",
+   "category": "animation",
+   "aliases": [],
+   "definition": "An animation principle: a shape flattens on impact and lengthens when it moves fast, which gives a feeling of weight and elasticity.",
+   "says": [
+    "character looks stiff",
+    "landing has no weight"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/squash-and-stretch.md"
   },
   {
    "id": "variable-jump-height",

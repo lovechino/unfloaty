@@ -25,9 +25,9 @@
 <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('wait','first');setTimeout(()=>d.classList.remove('wait'),2500)}</script>
-  <script type="module" crossorigin src="./assets/index-BD2QpWUY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DAXMWH4w.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lovechino.github.io/unfloaty/#site","url":"https://lovechino.github.io/unfloaty/","name":"unfloaty","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://lovechino.github.io/unfloaty/#app","name":"unfloaty","url":"https://lovechino.github.io/unfloaty/","description":"Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free and open source.","image":"https://lovechino.github.io/unfloaty/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"lovechino","url":"https://github.com/lovechino"},"downloadUrl":"https://www.npmjs.com/package/unfloaty","license":"https://github.com/lovechino/unfloaty/blob/main/LICENSE","sameAs":["https://github.com/lovechino/unfloaty","https://www.npmjs.com/package/unfloaty"]},{"@type":"FAQPage","@id":"https://lovechino.github.io/unfloaty/#faq","mainEntity":[{"@type":"Question","name":"Can’t the model just figure out what I mean?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Measuring how often is the point of the test above."}},{"@type":"Question","name":"Does it only work with Phaser?","acceptedAnswer":{"@type":"Answer","text":"No. The terms work in any engine. Our tests use Phaser because they need a real game to play."}},{"@type":"Question","name":"Does it send anything over the network?","acceptedAnswer":{"@type":"Answer","text":"The skills send nothing. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to."}},{"@type":"Question","name":"Where do the definitions come from?","acceptedAnswer":{"@type":"Answer","text":"Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0."}}]}]}</script>
+  <script type="module" crossorigin src="./assets/index-CyyhMWtZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Z1tSSq47.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lovechino.github.io/unfloaty/#site","url":"https://lovechino.github.io/unfloaty/","name":"unfloaty","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://lovechino.github.io/unfloaty/#app","name":"unfloaty","url":"https://lovechino.github.io/unfloaty/","description":"Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free and open source.","image":"https://lovechino.github.io/unfloaty/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"lovechino","url":"https://github.com/lovechino"},"downloadUrl":"https://www.npmjs.com/package/unfloaty","license":"https://github.com/lovechino/unfloaty/blob/main/LICENSE","sameAs":["https://github.com/lovechino/unfloaty","https://www.npmjs.com/package/unfloaty"]},{"@type":"FAQPage","@id":"https://lovechino.github.io/unfloaty/#faq","mainEntity":[{"@type":"Question","name":"Can’t the model just figure out what I mean?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Measuring how often is the point of the test above."}},{"@type":"Question","name":"Does it only work with Phaser?","acceptedAnswer":{"@type":"Answer","text":"No. The terms work in any engine. Our tests use Phaser because they need a real game to play."}},{"@type":"Question","name":"Does it send anything over the network?","acceptedAnswer":{"@type":"Answer","text":"The skills send nothing and need no API key. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to."}},{"@type":"Question","name":"Where do the definitions come from?","acceptedAnswer":{"@type":"Answer","text":"Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0."}}]}]}</script>
   <link rel="preload" as="font" type="font/woff2" href="./assets/be-vietnam-pro-latin-400-normal-CUeZSnpy.woff2" crossorigin="">
   <link rel="preload" as="font" type="font/woff2" href="./assets/dela-gothic-one-latin-400-normal-DnLczPp0.woff2" crossorigin="">
 </head>
@@ -50,8 +50,7 @@
     <canvas id="game"></canvas>
   </div>
   <div class="hero-copy">
-    <h1 id="headline">Say what feels wrong. Get the fix.</h1>
-    <p>“The jump misses at the edge” is <b>coyote time</b>. unfloaty teaches your coding agent the words for how games feel and how interfaces look.</p>
+    <h1 id="headline">Tell your coding agent what feels wrong. Get the fix.</h1>
   </div>
   <p class="bubble" id="bubble" hidden></p>
   <div class="dock">
@@ -75,7 +74,7 @@
 
 <section class="leap" id="leap" aria-label="Three frames decide it">
   <canvas id="leap-cv" aria-hidden="true"></canvas>
-  <div class="lp lp-open"><h2>Three frames decide it</h2><p>Scroll to move time. The coyote runs, and you press jump a moment too late.</p></div>
+  <div class="lp lp-open"><h2>Three frames decide it</h2></div>
   <div class="lp lp-edge"><p>Frames since the edge. No jump yet.</p></div>
   <div class="lp lp-press"><p>Jump pressed. 50 milliseconds late.</p></div>
   <span class="lp-num" aria-hidden="true"></span>
@@ -87,7 +86,6 @@
   <div class="wrap">
     <div class="split-head">
       <h2 data-land>Now try all four</h2>
-      <p>Same input, different game. Both sides get exactly the same button presses, frame for frame. Only one technique changes. Drag the timeline to find the frame where they part.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Technique">
       <button role="tab" id="t-coyote" aria-controls="replay" aria-selected="true" data-scene="coyote">Coyote time</button>
@@ -164,7 +162,6 @@
   <div class="wrap">
     <div class="split-head">
       <h2 data-land>It works on screens, too</h2>
-      <p>The second skill, uxvocab, does the same for interfaces. This made-up booking card has six problems. Tap what bothers you.</p>
     </div>
     <div class="fixer">
       <div class="complaints" id="complaints"></div>
@@ -179,24 +176,25 @@
             <div class="m-foot"><strong data-f>$36</strong><span class="m-btn" data-f>Book pitch</span><span class="m-link" data-f>Save</span></div>
           </div>
         </article>
-        <p class="fix-say" id="fix-say" aria-live="polite">Nothing fixed yet.</p>
+        <p class="fix-say" id="fix-say" aria-live="polite">This made-up card has six problems. Tap what bothers you.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="words" aria-label="Vocabulary">
-  <div class="words-head"><div><h2 data-land>Stomp the vague words</h2><p>Tap a beetle and the coyote jumps on it. These are 18 of the 44 terms.</p></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
+  <div class="words-head"><div><h2 data-land>Stomp the vague words</h2></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
   <canvas id="stomp" role="img" aria-label="Beetles carry vague complaints. A coyote stomps them and the matching term pops out. The same list follows as text."></canvas>
+  <p class="words-tip">Tap a beetle and the coyote jumps on it. These are 18 of the 49 terms.</p>
   <div id="rows"><div class="row"><div class="row" style="margin:0"><div class="chip"><span>“jump doesn’t work at the edge”</span><b>Coyote time</b></div><div class="chip"><span>“the layout feels cramped”</span><b>White space</b></div><div class="chip"><span>“hits feel weak”</span><b>Hitstop</b></div><div class="chip"><span>“the text jumps while I’m reading”</span><b>Layout shift</b></div><div class="chip"><span>“game runs faster on a fast PC”</span><b>Delta time</b></div><div class="chip"><span>“there’s no way to go back a step”</span><b>Undo</b></div><div class="chip"><span>“I barely missed the ledge and fell”</span><b>Ledge grab</b></div><div class="chip"><span>“the like button takes a second”</span><b>Optimistic UI</b></div><div class="chip"><span>“touching an enemy drains all my health”</span><b>Mercy invincibility</b></div></div><div class="row" style="margin:0" aria-hidden="true"><div class="chip"><span>“jump doesn’t work at the edge”</span><b>Coyote time</b></div><div class="chip"><span>“the layout feels cramped”</span><b>White space</b></div><div class="chip"><span>“hits feel weak”</span><b>Hitstop</b></div><div class="chip"><span>“the text jumps while I’m reading”</span><b>Layout shift</b></div><div class="chip"><span>“game runs faster on a fast PC”</span><b>Delta time</b></div><div class="chip"><span>“there’s no way to go back a step”</span><b>Undo</b></div><div class="chip"><span>“I barely missed the ledge and fell”</span><b>Ledge grab</b></div><div class="chip"><span>“the like button takes a second”</span><b>Optimistic UI</b></div><div class="chip"><span>“touching an enemy drains all my health”</span><b>Mercy invincibility</b></div></div><div class="row" style="margin:0" aria-hidden="true"><div class="chip"><span>“jump doesn’t work at the edge”</span><b>Coyote time</b></div><div class="chip"><span>“the layout feels cramped”</span><b>White space</b></div><div class="chip"><span>“hits feel weak”</span><b>Hitstop</b></div><div class="chip"><span>“the text jumps while I’m reading”</span><b>Layout shift</b></div><div class="chip"><span>“game runs faster on a fast PC”</span><b>Delta time</b></div><div class="chip"><span>“there’s no way to go back a step”</span><b>Undo</b></div><div class="chip"><span>“I barely missed the ledge and fell”</span><b>Ledge grab</b></div><div class="chip"><span>“the like button takes a second”</span><b>Optimistic UI</b></div><div class="chip"><span>“touching an enemy drains all my health”</span><b>Mercy invincibility</b></div></div></div><div class="row"><div class="row" style="margin:0"><div class="chip"><span>“I keep hitting the wrong button”</span><b>Touch target size</b></div><div class="chip"><span>“every jump is the same height”</span><b>Variable jump height</b></div><div class="chip"><span>“search reloads on every keystroke”</span><b>Debounce</b></div><div class="chip"><span>“I can spam the ability”</span><b>Cooldown</b></div><div class="chip"><span>“the page is blank while loading”</span><b>Skeleton screen</b></div><div class="chip"><span>“my hit didn’t connect”</span><b>Hitbox</b></div><div class="chip"><span>“the animations make me dizzy”</span><b>Reduced motion</b></div><div class="chip"><span>“I pressed dodge and nothing happened”</span><b>Animation priority</b></div><div class="chip"><span>“a single word on the last line”</span><b>Widows and orphans</b></div></div><div class="row" style="margin:0" aria-hidden="true"><div class="chip"><span>“I keep hitting the wrong button”</span><b>Touch target size</b></div><div class="chip"><span>“every jump is the same height”</span><b>Variable jump height</b></div><div class="chip"><span>“search reloads on every keystroke”</span><b>Debounce</b></div><div class="chip"><span>“I can spam the ability”</span><b>Cooldown</b></div><div class="chip"><span>“the page is blank while loading”</span><b>Skeleton screen</b></div><div class="chip"><span>“my hit didn’t connect”</span><b>Hitbox</b></div><div class="chip"><span>“the animations make me dizzy”</span><b>Reduced motion</b></div><div class="chip"><span>“I pressed dodge and nothing happened”</span><b>Animation priority</b></div><div class="chip"><span>“a single word on the last line”</span><b>Widows and orphans</b></div></div><div class="row" style="margin:0" aria-hidden="true"><div class="chip"><span>“I keep hitting the wrong button”</span><b>Touch target size</b></div><div class="chip"><span>“every jump is the same height”</span><b>Variable jump height</b></div><div class="chip"><span>“search reloads on every keystroke”</span><b>Debounce</b></div><div class="chip"><span>“I can spam the ability”</span><b>Cooldown</b></div><div class="chip"><span>“the page is blank while loading”</span><b>Skeleton screen</b></div><div class="chip"><span>“my hit didn’t connect”</span><b>Hitbox</b></div><div class="chip"><span>“the animations make me dizzy”</span><b>Reduced motion</b></div><div class="chip"><span>“I pressed dodge and nothing happened”</span><b>Animation priority</b></div><div class="chip"><span>“a single word on the last line”</span><b>Widows and orphans</b></div></div></div></div>
 </section>
 
 <section class="band sky" id="results">
   <div class="wrap results">
     <div class="res-copy">
-      <h2 data-land>Does it help? Early signs, no proof</h2>
+      <h2 data-land>Does it help? Games maybe, screens not yet</h2>
       <p>In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer.</p>
-      <p>The interface skill hasn’t been measured yet. When it is, the number goes here, good or bad.</p>
+      <p>For the interface skill, one person compared 8 pairs of pages without knowing which used it. Pages made with it won 0, lost 6 and tied 2. We have changed the skill since, and the new version hasn’t been tested.</p>
       <a href="https://github.com/lovechino/unfloaty#does-it-actually-help">Read how the test works</a>
     </div>
     <div class="cliffs" role="img" aria-label="Bar chart. Without the glossary 65 percent passed, with the glossary 82 percent passed.">
@@ -209,7 +207,7 @@
 
 <section class="band dark" id="install">
   <div class="wrap install">
-    <div><h2 data-land>Add it to your agent</h2><p>Run it inside your project. No API key and no model calls.</p>
+    <div><h2 data-land>Add it to your agent</h2>
       <fieldset class="pick"><legend>Which skill?</legend>
         <label><input type="radio" name="skill" value="uxvocab" checked><span>uxvocab, for interfaces</span></label>
         <label><input type="radio" name="skill" value="unfloaty"><span>unfloaty, for 2D games</span></label>
@@ -221,7 +219,7 @@
     </div>
   </div>
   <div class="wrap handoff" id="agents">
-    <div><h3>Or let your agent do it</h3><p>Paste this into Claude Code, Codex, Cursor or any other coding agent. It asks which skill you want, then installs it.</p>
+    <div><h3>Or paste this into your agent</h3>
       <div class="hand-links"><button class="btn small" id="copy-md">Copy page as Markdown</button><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Flovechino.github.io%2Funfloaty%2Findex.md%20and%20use%20its%20glossary%20to%20help%20me%20name%20what%20feels%20wrong%20in%20my%20game%20or%20interface.%20Ask%20me%20to%20describe%20it%20in%20my%20own%20words." rel="noopener">Try it in Claude</a><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Flovechino.github.io%2Funfloaty%2Findex.md%20and%20use%20its%20glossary%20to%20help%20me%20name%20what%20feels%20wrong%20in%20my%20game%20or%20interface.%20Ask%20me%20to%20describe%20it%20in%20my%20own%20words." rel="noopener">Try it in ChatGPT</a><a href="cursor://anysphere.cursor-deeplink/mcp/install?name=unfloaty&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInVuZmxvYXR5IiwibWNwIl19">Add MCP server to Cursor</a></div></div>
     <div class="hand-box"><p id="agent-prompt">Read https://lovechino.github.io/unfloaty/index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (web and app interfaces), unfloaty (2D game feel) or both. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.</p><button class="btn" id="copy-prompt">Copy prompt</button></div>
   </div>
@@ -233,7 +231,7 @@
     <div>
       <details open><summary>Can’t the model just figure out what I mean?</summary><p>Sometimes. Measuring how often is the point of the test above.</p></details>
       <details><summary>Does it only work with Phaser?</summary><p>No. The terms work in any engine. Our tests use Phaser because they need a real game to play.</p></details>
-      <details><summary>Does it send anything over the network?</summary><p>The skills send nothing. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to.</p></details>
+      <details><summary>Does it send anything over the network?</summary><p>The skills send nothing and need no API key. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to.</p></details>
       <details><summary>Where do the definitions come from?</summary><p>Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0.</p></details>
     </div>
   </div>

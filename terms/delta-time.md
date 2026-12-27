@@ -19,7 +19,23 @@ General guidance, not a reference implementation.
 
 1. Multiply velocities, timers and accelerations by the elapsed time since the last frame instead of assuming a fixed frame duration.
 2. For physics, prefer a fixed time step (accumulate elapsed time and advance in equal steps) so results are stable.
-3. In Phaser, use the delta passed to update or rely on the engine's physics, which already accounts for time.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Use the delta passed to update or rely on the engine's physics, which already accounts for time.
+
+**Godot 4**
+
+- `_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself.
+- A small difference in jump height between tick rates is normal: one test jump rose 70 px at 30 ticks and 65 px at 120.
+
+**Roblox**
+
+- Use the delta that `RunService.Heartbeat` passes in, and `task.wait()` instead of `wait()`.
 
 ## Common pitfalls
 

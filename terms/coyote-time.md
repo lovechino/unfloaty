@@ -29,6 +29,18 @@ General guidance, not a reference implementation.
 2. Allow a grounded jump while the timer is still running, then clear it immediately so the grace jump cannot be reused.
 3. Do not start the grace period when the character left the ground by jumping.
 
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- `is_on_floor()` gives the result of the last `move_and_slide()`. Update the timer from it at the start of `_physics_process`, then handle the jump.
+
+**Roblox**
+
+- Grounded means `Humanoid.FloorMaterial ~= Enum.Material.Air`. The Humanoid refuses to jump in mid-air, so start the late jump with `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` from a LocalScript.
+
 ## Common pitfalls
 
 - Granting the grace period after a jump turns it into a free double jump.

@@ -41,13 +41,13 @@ Before:
 After:
 
 ```css
-:root { /* example only: a tea shop; take the colours from the real brand */
-  --background: #faf8f3;
+:root { /* a swimming club: pool water, lane ropes. Take yours from the real subject */
+  --background: #bfe6ee;
   --surface: #ffffff;
-  --text: #22251f;
-  --text-muted: #5b6155;
-  --border: #dcd8cc;
-  --accent: #2f6b45;
+  --text: #0b2c3a;
+  --text-muted: #35525e;
+  --border: #7fbccb;
+  --accent: #b83a12;
 }
 .hero { background: var(--background); color: var(--text); }
 .hero .buy { background: var(--accent); color: #ffffff; }

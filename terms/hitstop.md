@@ -27,7 +27,26 @@ General guidance, not a reference implementation.
 1. On a successful hit, pause the affected objects' movement and animation for a short duration.
 2. Scale the duration with the strength of the hit.
 3. Resume exactly where they stopped; do not drop the knockback or damage that the hit applies.
-4. In Phaser 3 Arcade Physics, either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
+4. Keep reading input during the freeze, and apply it when the freeze ends.
+5. In multiplayer, freeze only the attacker and the target. Everyone else keeps moving.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
+
+**Godot 4**
+
+- For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`.
+- For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well.
+
+**Roblox**
+
+- Nothing pauses the world for one fight. Freeze the root parts of the attacker and the target with `Anchored = true`. Save `AssemblyLinearVelocity` for both first, and restore it for both.
+- Anchoring hands the part to the server, so expect a short delay for the player who controls it.
 
 ## Common pitfalls
 
@@ -35,6 +54,8 @@ General guidance, not a reference implementation.
 - Too long a freeze makes combat feel sluggish.
 - Freezing the whole game also freezes unrelated objects, which may or may not be wanted.
 - Losing the attacker's own speed: after a hit in mid-air, the jump or fall must continue with the speed it had before the freeze.
+- Losing input during the freeze: a jump pressed then never happens, and a release that is missed turns a short hop into a full jump.
+- Overlapping freezes, for example one swing that hits two targets: the second freeze saves the already frozen state, and the character stays stuck. Save the state only when it is not frozen yet, and count or extend the freeze.
 
 ## When to ask the user
 

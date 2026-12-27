@@ -22,7 +22,7 @@ Suggestions only, not sourced; confirm with the user or tune by trying them.
 General guidance, not a reference implementation.
 
 1. Use the user's own images when they exist.
-2. Without images, let type, colour or a real interface screenshot carry the page, or leave a labelled image slot with the right aspect ratio.
+2. Without images, draw the subject (SVG, CSS or canvas), or let type, colour or a real interface screenshot carry the page. Ask for photos in your reply, not on the page.
 
 ## Example
 
@@ -37,21 +37,18 @@ Before:
 After:
 
 ```html
-<div class="image-slot">Photo needed: the shop front, 3:2</div>
-<style>
-  .image-slot {
-    aspect-ratio: 3 / 2;
-    display: grid;
-    place-items: center;
-    border: 1px dashed #767676;
-    color: #595959;
-  }
-</style>
+<svg viewBox="0 0 300 200" role="img" aria-label="The shop front: a striped awning over a door">
+  <rect x="40" y="60" width="220" height="140" fill="#f4c95d"/>
+  <path d="M30 60h240l-16 34H46z" fill="#b5342b"/>
+  <rect x="180" y="110" width="50" height="90" fill="#3b2a20"/>
+  <rect x="66" y="112" width="88" height="54" fill="#cfe8ef"/>
+</svg>
 ```
 
 ## Common pitfalls
 
 - Abstract 3D shapes or blobs standing in for a real product.
+- An empty box that says a photo goes here.
 - Images of people or places that suggest something untrue.
 
 ## When to ask the user

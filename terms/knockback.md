@@ -20,7 +20,20 @@ General guidance, not a reference implementation.
 1. On hit, set a velocity away from the attacker, often with a small upward component.
 2. Disable or reduce player control for a short time so the push is visible.
 3. Scale the force with the attack's strength.
-4. While the push lasts, skip the code that sets horizontal speed from the movement keys, otherwise it cancels the push on the next frame.
+4. While the push lasts, switch off everything else that changes horizontal speed, for the player and for enemies: movement keys, friction, braking and AI movement. Otherwise the push is gone within a few frames.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.
+
+**Roblox**
+
+- Decide the hit on the server, then push with `ApplyImpulse()` on the target's root part. An impulse is divided by mass, so multiply the speed you want by `AssemblyMass`.
+- The default controls keep steering during the push, so set `Humanoid.WalkSpeed` to 0 for the stun. When stuns overlap, restore the original value, not 0.
 
 ## Common pitfalls
 
@@ -29,6 +42,7 @@ General guidance, not a reference implementation.
 - Applying knockback every frame of overlap launches the target off screen.
 - Pushing the wrong character: the one who takes the hit is pushed. If the player gets hurt by touching an enemy, push the player away from the enemy.
 - Adding a solid collision between characters that hurt each other on overlap: they are kept apart, so the overlap that deals the damage may never happen.
+- Guarding only the player's movement code: an enemy or training dummy with its own friction still cancels the push.
 
 ## When to ask the user
 

@@ -28,11 +28,24 @@ General guidance, not a reference implementation.
 2. Each step, if the countdown is still running and the character is now grounded, perform the jump and clear the countdown.
 3. Let the countdown expire on its own so old presses are not replayed.
 
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- A node that is paused, or whose `_physics_process` is off, misses `is_action_just_pressed()` for good. To catch presses during a freeze, record them in a node with `process_mode = PROCESS_MODE_ALWAYS`.
+
+**Roblox**
+
+- Read the key with `UserInputService.InputBegan` in a LocalScript and count the timer down in `RunService.Heartbeat` with its delta.
+
 ## Common pitfalls
 
 - A buffer that never expires makes the character jump unexpectedly on landing.
 - Not clearing the buffer after use produces two jumps from one press.
 - Combining with coyote time without care can allow a jump in mid-air; each mechanic should consume its own state.
+- Losing presses made during hitstop or a pause: keep reading input while the game is frozen, so the buffer still catches them.
 
 ## When to ask the user
 

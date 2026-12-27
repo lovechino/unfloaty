@@ -17,8 +17,18 @@ Check the finished page against this list. None of these is wrong in itself: kee
 | Frosted glass on many blocks | Keep it for at most two floating layers. | `glassmorphism` |
 | Every section fades in while scrolling | Show content at once; animate one meaningful moment and respect reduced motion. | `reduced-motion` |
 | Emoji used as interface icons | Use one icon set, or no icons. | `design-system` |
-| Lorem ipsum, invented names, numbers or testimonials | Write real copy; mark missing facts clearly and list them for the user. | `filler-text` |
-| Stock photos or abstract 3D shapes instead of the real product | Use real images or a labelled image slot. | `stock-photography` |
+| Lorem ipsum, gaps in brackets, invented figures or testimonials | Write the page as if it were live. List sample details and missing facts in your reply, not on the page. | `filler-text` |
+| Stock photos or abstract 3D shapes instead of the real product | Use real images, or draw the subject. No empty image slots. | `stock-photography` |
 | Small uppercase labels without letter spacing | Add a little letter spacing, or use sentence case. | `letter-spacing` |
 | A heading whose last line is a single word | Use text-wrap: balance and check several widths. | `widows-orphans` |
 | Default hero: small label, big headline, two buttons | Open with what is specific here: the product, a price, a photo or the main task. | `visual-hierarchy` |
+| A small subtitle under every heading | Delete it. Make the heading say it, and put instructions next to the control they explain. | `filler-text` |
+
+## Broken in any style
+
+Always fix these.
+
+| Fault | Do this instead | Terms |
+|---|---|---|
+| Text cut off by its box or by the edge of the screen | Let the box grow or the text wrap. Set a minimum size instead of a fixed height or width. | `responsive-design` |
+| Text partly hidden behind something else | Give the text its own space, or move or layer the thing in front of it. | `whitespace` |
