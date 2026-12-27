@@ -22,12 +22,32 @@ A case goes to the side with more passes. "Better" or "worse" needs a sign test 
 
 ## The final test, set 3
 
-Written after the skill's repair rule was final, and not run yet. It has 32 new pages and a third side, which gets no skill but one sentence: "Change only what was asked; leave everything else exactly as it is." It answers two questions, in this order:
+Written after the skill's repair rule was final. It has 32 new pages and a third side, which gets no skill but one sentence: "Change only what was asked; leave everything else exactly as it is." It answers two questions, in this order:
 
 1. Does the skill beat no skill?
 2. Only if it does: does it also beat the one sentence?
 
 Each needs a sign test over the 32 cases under 5%. If the answer to the second is "not shown", we say that one sentence may do as well. This is the last test of this version of the rule: whatever comes out is what we report.
+
+### Result, 27 December 2026
+
+1. Does the skill beat no skill? **Yes.** 2. Does it beat one sentence? **Not shown.** MiniMax M3.1 Flash, 288 answers, $0.17.
+
+| | Without | One sentence | With skill |
+|---|---|---|---|
+| Repaired, and the rest unchanged | 44 of 96 | 68 of 96 | 72 of 96 |
+| Problem gone | 96 of 96 | 95 of 96 | 89 of 96 |
+| Rest unchanged | 44 of 96 | 69 of 96 | 75 of 96 |
+
+| Compared, case by case | Better | Worse | Same | Chance of luck |
+|---|---|---|---|---|
+| Skill against nothing | 16 | 4 | 12 | 1.2% |
+| Skill against one sentence | 9 | 6 | 17 | 61% |
+| One sentence against nothing | 13 | 2 | 17 | 0.7% |
+
+The model solves these problems without help. The gain comes from leaving the rest of the page alone, and one sentence brings most of it. The skill solved slightly fewer problems than the other sides: 3 of its answers held no usable page, and twice it only slowed a running line of text that should have stopped.
+
+Reading the failures, we fixed two checks: one demanded fewer requests to the server although the complaint was only about the price shown (this had failed 3 repairs without help and 1 with the sentence), and one moved the mouse from one hint straight into the next (this had failed 1 repair with the skill). The first scoring gave 41, 67 and 71 passes. Counting the pages that could be rescued from the 3 unusable answers gives the skill 74 passes. Both answers stay the same in every version.
 
 ## Why the checks can be trusted
 

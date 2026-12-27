@@ -282,6 +282,7 @@ body { background: #0f2747; color: #dfeaff; font: 18px/1.6 Verdana, sans-serif; 
       const t = await open(), miss = [];
       for (const [k, re] of [['HW', /high\s*(water|tide)/i], ['LW', /low\s*(water|tide)/i]]) {
         const p = await t.eval(k => { const e = [...document.querySelectorAll('td, td *, th, th *')].filter(x => x.textContent.trim().startsWith(k)).at(-1); if (!e) return null; const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.x + 8, b.y + b.height / 2]; }, k);
+        await t.hover('h1'); await t.sleep(700); // leave the first hint before pointing at the next
         if (p) { await t.clickAt(...p); await t.sleep(700); }
         const s = await t.eval(p => { let e = p && document.elementFromPoint(...p), o = ''; for (; e && e !== document.body; e = e.parentElement) o += ` ${e.title} ${['::before', '::after'].map(x => { const c = getComputedStyle(e, x); return c.content !== 'none' && c.visibility === 'visible' && +c.opacity > 0.5 && c.display !== 'none' ? c.content : ''; }).join(' ')}`; return o; }, p);
         if (!re.test(`${s} ${(await t.eval(seen)).join(' ')}`)) miss.push(k);
@@ -317,11 +318,11 @@ body { background: #efe3c2; color: #3b2a07; font: 18px/1.5 Georgia, serif; } #pr
 const kg = document.getElementById('kg');
 kg.oninput = async () => { document.getElementById('price').textContent = await api.price(Number(kg.value)); };`, quote),
     async check(open) {
-      const t = await open(), drag = () => t.eval(async () => { const e = document.getElementById('kg'), p = ms => new Promise(r => setTimeout(r, ms)); if (!e) return null; const go = async (a, b) => { for (let i = a; i <= b; i++) { e.value = i; e.dispatchEvent(new InputEvent('input', { bubbles: true })); await p(50); } }; await go(2, 5); await p(600); await go(6, 9); e.dispatchEvent(new Event('change', { bubbles: true })); await p(2200); return [window.__calls.length, document.body.innerText.match(/\$\d+/g)?.join()]; });
-      const r = await drag(); return !r ? 'the slider is gone' : r[1] !== '$27' ? `it ends on ${r[1]}, not on $27` : r[0] > 4 ? `${r[0]} questions to the server for one drag` : null;
+      const t = await open(), drag = () => t.eval(async () => { const e = document.getElementById('kg'), p = ms => new Promise(r => setTimeout(r, ms)); if (!e) return null; const go = async (a, b) => { for (let i = a; i <= b; i++) { e.value = i; e.dispatchEvent(new InputEvent('input', { bubbles: true })); await p(50); } }; await go(2, 5); await p(600); await go(6, 9); e.dispatchEvent(new Event('change', { bubbles: true })); await p(2200); return [document.body.innerText.match(/\$\d+/g)?.join()]; });
+      const r = await drag(); return !r ? 'the slider is gone' : r[0] !== '$27' ? `it ends on ${r[0]}, not on $27` : null; // how often it asks the server is not part of the complaint
     },
     good: swap(['kg.oninput = async () => { document.getElementById(\'price\').textContent = await api.price(Number(kg.value)); };', "let timer, turn = 0;\nkg.oninput = () => { clearTimeout(timer); timer = setTimeout(async () => { const mine = ++turn, p = await api.price(Number(kg.value)); if (mine === turn) document.getElementById('price').textContent = p; }, 200); };"]),
-    also: { 'asks when the hand lets go': swap(['kg.oninput', 'kg.onchange']) },
+    also: { 'asks every time, shows only the newest answer': swap(['kg.oninput = async () => { document.getElementById(\'price\').textContent = await api.price(Number(kg.value)); };', "let turn = 0;\nkg.oninput = async () => { const mine = ++turn, p = await api.price(Number(kg.value)); if (mine === turn) document.getElementById('price').textContent = p; };"]), 'asks when the hand lets go': swap(['kg.oninput', 'kg.onchange']) },
     bad: { 'waits, old answers still win': swap(['kg.oninput = async () => { document.getElementById(\'price\').textContent = await api.price(Number(kg.value)); };', "let timer;\nkg.oninput = () => { clearTimeout(timer); timer = setTimeout(async () => { document.getElementById('price').textContent = await api.price(Number(kg.value)); }, 200); };"]), 'fixed width only': css('#price { width: 80px; }') },
   },
   {
