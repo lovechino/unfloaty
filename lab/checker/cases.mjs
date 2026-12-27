@@ -53,9 +53,9 @@ body { margin: 0; background: #e3efe2; color: #15301c; font: 18px/1.6 Georgia, s
 <main><h1>Heron pond</h1><p>Eleven herons, one very old pike.</p><div class="gap"></div><p>the gate closes at dusk, not at a fixed hour</p></main><div class="bar">boats: ask at the hut</div>`) },
   { id: 'loud-badge', near: ['new'], kind: 'covered', target: 'Rhubarb jam, small jar', html: site('Jam shelf', 'en', `
 body { margin: 0; padding: 24px; background: #fff; color: #4b1024; font: 17px/1.5 Verdana, sans-serif; }
-.jar { position: relative; border: 2px solid #4b1024; padding: 18px; max-width: 310px; } .jar h2 { font-size: 20px; margin: 0; [[white-space: nowrap;||padding-right: 74px;]] }
+.jar { position: relative; border: 2px solid #4b1024; padding: 18px; width: fit-content; } .jar h2 { font-size: 20px; margin: 0; [[white-space: nowrap;||padding-right: 74px;]] }
 .new { position: absolute; top: 12px; right: 12px; background: #c2183f; color: #fff; padding: 6px 14px; }`, `
-<h1>Jam shelf</h1><div class="jar"><h2>Rhubarb jam, small jar</h2><span class="new">new</span><p>Made on Tuesday. Six left.</p></div>`) },
+<h1>Jam shelf</h1><div class="jar"><h2>Rhubarb jam, small jar</h2><span class="new">new</span><p>Six left.</p></div>`) },
   { id: 'climbing-block', near: ['Mở cửa'], kind: 'covered', target: 'Lối vào bên hông, cạnh cây khế', html: site('Tiệm may', 'vi', `
 body { margin: 0; padding: 20px; background: #f7e9d7; color: #3d2413; font: 17px/1.6 "Segoe UI", sans-serif; }
 .gio { background: #6b2f2f; color: #fff; padding: 18px; margin-top: [[-34px||18px]]; position: relative; } .vao { margin: 0; }`, `
