@@ -124,7 +124,8 @@ export async function measurePage() {
   const linesOf = el => { const g = document.createRange(); return textNodes(el).flatMap(n => { g.selectNodeContents(n); return [...g.getClientRects()]; }).filter(b => b.width > 2 && b.height > 2); };
   const inside = (b, x, y) => x > b.left && x < b.right && y > b.top + b.height * 0.2 && y < b.bottom - b.height * 0.2;
   const under = (e, sure) => { for (let p = e; p; p = up(p)) if (sure(st(p), p)) return p; return null; };
-  const opaque = t => +t.opacity > 0.5 && (rgba(t.backgroundColor)[3] > 0.5 || /url/.test(t.backgroundImage));
+  const shown = e => { let o = 1; for (let p = e; p; p = up(p)) o *= +st(p).opacity; return o > 0.5; };
+  const opaque = t => (rgba(t.backgroundColor)[3] > 0.5 || /url/.test(t.backgroundImage));
   // Slides and the two sides of a card lie on each other on purpose: two boxes of the same size in the same place.
   const stacked = (a, b) => {
     let p = a; while (p.parentElement && !p.parentElement.contains(b)) p = p.parentElement; let q = b; while (q.parentElement && !q.parentElement.contains(a)) q = q.parentElement;
@@ -136,7 +137,10 @@ export async function measurePage() {
     for (const e of stack.slice(0, i)) {
       const t = st(e);
       if (e.contains(el)) { if (['::before', '::after'].some(p => { const c = getComputedStyle(e, p); return c.content !== 'none' && /absolute|fixed/.test(c.position) && opaque(c); })) return e; continue; } // its own ornament lies on top
-      if (opaque(t) || /^(IMG|VIDEO|CANVAS)$/.test(e.tagName) || (e instanceof SVGElement && e.tagName !== 'svg' && t.fill !== 'none' && rgba(t.fill)[3] * t.opacity * t.fillOpacity > 0.5) || (textNodes(e).length && linesOf(e).some(b => inside(b, x, y)))) return e;
+      if (!shown(e)) continue;
+      if (opaque(t) || /^(IMG|VIDEO)$/.test(e.tagName) // a canvas may be empty where the text is
+        || (e instanceof SVGElement && e.tagName !== 'svg' && t.fill !== 'none' && rgba(t.fill)[3] * t.opacity * t.fillOpacity > 0.5)
+        || (textNodes(e).length && !under(e, (t, p) => t.transform !== 'none' || t.rotate !== 'none' || p.getAttribute('aria-hidden') === 'true') && linesOf(e).some(b => inside(b, x, y)))) return e;
     }
     return null;
   };
@@ -169,7 +173,7 @@ export async function measurePage() {
     const x = q.left + Math.min(q.width / 2, 200), mid = q.top + q.height / 2;
     if (!q || x < 0 || x >= innerWidth || mid < 0 || mid >= innerHeight) continue;
     const front = layered(el), box = front.by;
-    if (front.covered > 1 && !(curtain && under(box, t => t.position === 'fixed')) && !box.closest(POPUP) && !stacked(el, box)) covered.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}"`);
+    if (front.covered > 1 && !(curtain && under(box, t => t.position === 'fixed')) && !box.closest(POPUP) && !stacked(el, box)) covered.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}" (under ${name(box)})`);
     if (front.clipped > 1 && under(el, t => t.clipPath !== 'none' || (px(t.borderTopLeftRadius) + px(t.borderBottomRightRadius) > 0 && /hidden|clip/.test(t.overflowX)))) shaped.add(el);
     q = range.getClientRects()[0]; if (!q) continue; const y = q.top + q.height / 2;
     const stack = el.getRootNode().elementsFromPoint(x, y), i = stack.indexOf(el);
