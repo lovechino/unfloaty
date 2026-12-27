@@ -2,7 +2,7 @@
 
 > Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
-- **uxvocab**: web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
+- **uxvocab**: fixing and checking existing web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
 - **unfloaty**: 2D platformer and action game feel. 17 terms. "the jump misses at the edge" is coyote time.
 
 No API key, no model calls, and the skills send nothing over the network. The page checker opens your page in a browser, which loads whatever that page links to. The installed skills also understand requests written in Vietnamese.
@@ -38,7 +38,7 @@ Tools: `suggest_terms` (user's words to terms, or a question to ask), `lookup_te
 
 ## Does it help?
 
-Games maybe, screens not yet. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. For the interface skill, one person compared 8 pairs of pages without knowing which used it. Pages made with it won 0, lost 6 and tied 2. The skill has been changed since, and the new version hasn't been tested.
+Games maybe, new pages no. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones, which hasn't been measured yet.
 
 ## Links
 

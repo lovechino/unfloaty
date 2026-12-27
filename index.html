@@ -161,7 +161,7 @@
 <section class="band pink" id="interfaces">
   <div class="wrap">
     <div class="split-head">
-      <h2 data-land>It works on screens, too</h2>
+      <h2 data-land>Fix a screen you already have</h2>
     </div>
     <div class="fixer">
       <div class="complaints" id="complaints"></div>
@@ -192,9 +192,9 @@
 <section class="band sky" id="results">
   <div class="wrap results">
     <div class="res-copy">
-      <h2 data-land>Does it help? Games maybe, screens not yet</h2>
+      <h2 data-land>Does it help? Games maybe, new pages no</h2>
       <p>In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer.</p>
-      <p>For the interface skill, one person compared 8 pairs of pages without knowing which used it. Pages made with it won 0, lost 6 and tied 2. We have changed the skill since, and the new version hasn’t been tested.</p>
+      <p>In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks the ones you have, which we haven’t measured yet.</p>
       <a href="https://github.com/lovechino/unfloaty#does-it-actually-help">Read how the test works</a>
     </div>
     <div class="cliffs" role="img" aria-label="Bar chart. Without the glossary 65 percent passed, with the glossary 82 percent passed.">
@@ -209,7 +209,7 @@
   <div class="wrap install">
     <div><h2 data-land>Add it to your agent</h2>
       <fieldset class="pick"><legend>Which skill?</legend>
-        <label><input type="radio" name="skill" value="uxvocab" checked><span>uxvocab, for interfaces</span></label>
+        <label><input type="radio" name="skill" value="uxvocab" checked><span>uxvocab, to fix interfaces</span></label>
         <label><input type="radio" name="skill" value="unfloaty"><span>unfloaty, for 2D games</span></label>
       </fieldset></div>
     <div class="term-box">
@@ -221,7 +221,7 @@
   <div class="wrap handoff" id="agents">
     <div><h3>Or paste this into your agent</h3>
       <div class="hand-links"><button class="btn small" id="copy-md">Copy page as Markdown</button><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Flovechino.github.io%2Funfloaty%2Findex.md%20and%20use%20its%20glossary%20to%20help%20me%20name%20what%20feels%20wrong%20in%20my%20game%20or%20interface.%20Ask%20me%20to%20describe%20it%20in%20my%20own%20words." rel="noopener">Try it in Claude</a><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Flovechino.github.io%2Funfloaty%2Findex.md%20and%20use%20its%20glossary%20to%20help%20me%20name%20what%20feels%20wrong%20in%20my%20game%20or%20interface.%20Ask%20me%20to%20describe%20it%20in%20my%20own%20words." rel="noopener">Try it in ChatGPT</a><a href="cursor://anysphere.cursor-deeplink/mcp/install?name=unfloaty&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInVuZmxvYXR5IiwibWNwIl19">Add MCP server to Cursor</a></div></div>
-    <div class="hand-box"><p id="agent-prompt">Read https://lovechino.github.io/unfloaty/index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (web and app interfaces), unfloaty (2D game feel) or both. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.</p><button class="btn" id="copy-prompt">Copy prompt</button></div>
+    <div class="hand-box"><p id="agent-prompt">Read https://lovechino.github.io/unfloaty/index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (fixes and checks existing web and app interfaces), unfloaty (2D game feel) or both. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.</p><button class="btn" id="copy-prompt">Copy prompt</button></div>
   </div>
 </section>
 
