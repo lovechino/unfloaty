@@ -38,7 +38,7 @@ Tools: `suggest_terms` (user's words to terms, or a question to ask), `lookup_te
 
 ## Does it help?
 
-Early signs, no proof. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. The interface skill hasn't been measured yet.
+Games maybe, screens not yet. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. For the interface skill, one person compared 8 pairs of pages without knowing which used it. Pages made with it won 0, lost 6 and tied 2. The skill has been changed since, and the new version hasn't been tested.
 
 ## Links
 
