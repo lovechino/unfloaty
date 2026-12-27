@@ -30,7 +30,7 @@ To compare results from another agent, skip `build` and put your own files in `<
 
 - `build` pastes the skill into one request. The model cannot run the skill's scripts, ask a question or look at its own result, so an agent with tools may do better or worse.
 - `routing` asks a model to choose from short descriptions. Real apps may present skills differently.
-- uxvocab no longer covers new pages, so the page prompts here do not test what it is for. A test of repairs, starting from a page and a complaint, still has to be written.
+- uxvocab no longer covers new pages, so the page prompts here do not test what it is for. Repairs, starting from a page and a complaint, have their own test: [lab/repair](../repair/README.md).
 - One person's picks are one person's taste.
 - `used_to_tune` in a prompt file is false while its prompts are fresh (neither set is fresh any more). Set it to true as soon as a skill is changed because of what they showed. After that they only guard against getting worse; a new claim needs new prompts.
 - Result pages are model output. The sheet runs them in a sandbox without network access.

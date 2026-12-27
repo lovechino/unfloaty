@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// Repair test: does uxvocab help to fix an existing page? See README.md here.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { getConfig, loadDotEnv } from '../core/config.mjs';
+import { assertNodeVersion, isMainModule } from '../core/node-version.mjs';
+import { estimateUpperBound } from '../eval/cost.mjs';
+import { createOpenRouterClient } from '../eval/openrouter.mjs';
+import { runRequests, saveBuild } from '../compare/cli.mjs';
+import { failedFile, outputFile } from '../compare/sheet.mjs';
+import { launchBrowser } from '../harness/index.mjs';
+import { CASES } from './cases.mjs';
+import { gate, gradePage, pool } from './grade.mjs';
+import { formatRepairs, repairRequests, scoreRepairs } from './run.mjs';
+
+const USAGE = 'Usage: npm run repair -- gate [--only id,id] | build --out <run folder> [--run --max-usd <limit>] | score --out <run folder>';
+
+export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
+  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, only: { type: 'string' } } });
+  if (!['gate', 'build', 'score'].includes(cmd) || (cmd !== 'gate' && !v.out)) throw new Error(USAGE);
+  const browse = async fn => { const b = await launchBrowser(); try { return await fn(b); } finally { await b.close(); } };
+
+  if (cmd === 'gate') {
+    const pick = v.only?.split(','), cases = CASES.filter(c => !pick || pick.includes(c.id));
+    if (!cases.length) throw new Error(`Unknown case: ${v.only}`);
+    const all = await browse(b => gate(b, cases)), wrong = all.filter(r => !r.ok);
+    print(`${all.length - wrong.length} of ${all.length} pages judged as they should be.${wrong.map(r => `\n- ${r.id}, ${r.name}: ${r.problem ?? 'counted as repaired'}${r.changed.length ? `; ${r.changed.join('; ')}` : ''}`).join('')}`);
+    if (wrong.length) process.exitCode = 1;
+    return;
+  }
+  const dir = resolve(v.out); mkdirSync(dir, { recursive: true });
+  const { model, baseUrl, dataCollection } = getConfig(env).openrouter, requests = await repairRequests(CASES, { model });
+  if (cmd === 'build') {
+    if (!v.run) {
+      writeFileSync(join(dir, 'build-requests.jsonl'), requests.map(r => JSON.stringify(r)).join('\n') + '\n');
+      let most = 'unknown (the price list could not be read)';
+      try { most = `$${(Math.ceil(estimateUpperBound(null, requests, { price: await createOpenRouterClient({ apiKey: 'price-only', baseUrl }).price(model), batch: false }) * 100) / 100).toFixed(2)}`; } catch {}
+      return print(`Dry run: ${requests.length} requests for ${model} written to ${dir}. Nothing was sent. Most it could cost: ${most}. Add --run --max-usd <limit> to send them.`);
+    }
+    const maxUsd = Number(v['max-usd']); if (!(maxUsd > 0)) throw new Error('--run needs --max-usd <limit>');
+    const client = createOpenRouterClient({ apiKey: env.OPENROUTER_API_KEY, baseUrl, dataCollection });
+    const r = await runRequests({ name: 'build', requests, dir, client, price: await client.price(model), maxUsd, log: m => console.error(m), onResult: (id, x) => saveBuild(dir, id, x) });
+    return print(`${r.sent} sent, ${r.failed} failed (run the same command again to retry). Spent in this folder: $${r.cost.toFixed(3)}.`);
+  }
+  const jobs = requests.map(({ custom_id: id }) => async b => {
+    const [name, side] = id.split('.'), c = CASES.find(x => name.replace(/-\d+$/, '') === x.id), file = outputFile(dir, name, side);
+    if (!existsSync(file)) { if (existsSync(failedFile(dir, name, side))) return [id, { fixed: false, kept: false, pass: false, problem: 'no page in the answer', changed: [] }]; throw new Error(`Not generated yet: ${id}`); }
+    return [id, await gradePage(b, c, readFileSync(file, 'utf8'))];
+  });
+  const grades = Object.fromEntries(await browse(b => pool(jobs.map(j => () => j(b)))));
+  const text = formatRepairs(scoreRepairs(CASES, grades));
+  writeFileSync(join(dir, 'grades.json'), JSON.stringify(grades, null, 1)); writeFileSync(join(dir, 'score.md'), text); print(text);
+}
+
+if (isMainModule(import.meta)) {
+  assertNodeVersion(); loadDotEnv();
+  main().catch(e => { console.error(e.message); process.exitCode = 1; });
+}

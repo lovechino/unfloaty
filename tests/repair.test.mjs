@@ -1,0 +1,74 @@
+// Repair test for uxvocab (lab/repair). No test here calls a model. CI also runs the whole gate: npm run repair -- gate.
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { CASES } from '../lab/repair/cases.mjs';
+import { formatRepairs, repairRequests, scoreRepairs } from '../lab/repair/run.mjs';
+import { sideEffects } from '../lab/repair/page.mjs';
+import { gate } from '../lab/repair/grade.mjs';
+import { main } from '../lab/repair/cli.mjs';
+import { findBrowser, launchBrowser } from '../lab/harness/index.mjs';
+
+const glossary = JSON.parse(readFileSync(new URL('../skills/uxvocab/assets/glossary.json', import.meta.url), 'utf8'));
+
+test('cases: 16 different terms, and complaints that name no term and repeat nothing from the skill', () => {
+  assert.equal(CASES.length, 16);
+  for (const k of ['id', 'term', 'complaint']) assert.equal(new Set(CASES.map(c => c[k])).size, 16, k);
+  const known = [...glossary.terms.flatMap(t => [t.term, t.id.replaceAll('-', ' '), ...t.triggers.en, ...t.triggers.vi])].filter(x => typeof x === 'string' && x.length > 3).map(x => x.toLowerCase());
+  for (const c of CASES) {
+    assert.ok(glossary.terms.some(t => t.id === c.term), c.term);
+    assert.ok(Object.keys(c.bad).length >= 2, c.id);
+    for (const k of known) assert.ok(!c.complaint.toLowerCase().includes(k), `${c.id} repeats "${k}"`);
+    assert.ok(!c.page.includes(c.term) && !/problem|broken on purpose|test/i.test(c.page), `${c.id}: the page gives the answer away`);
+  }
+});
+
+test('requests: both sides get the same page and complaint; only the skill differs', async () => {
+  const r = await repairRequests(CASES, { model: 'm' });
+  assert.equal(r.length, 96); assert.equal(new Set(r.map(x => x.custom_id)).size, 96);
+  for (let i = 0; i < r.length; i += 2) {
+    assert.deepEqual(r[i].params.messages, r[i + 1].params.messages);
+    const [plain, full] = [r[i], r[i + 1]].map(x => x.params.system[0].text);
+    assert.ok(full.startsWith(plain) && !/skill|uxvocab/i.test(plain));
+    for (const t of glossary.terms) assert.ok(full.includes(`references/terms/${t.id}.md">`), t.id);
+  }
+});
+
+test('score: counts cases, needs p < 5%, and says when there was no room to improve', () => {
+  const run = f => scoreRepairs(CASES, Object.fromEntries(CASES.flatMap((c, i) => [1, 2, 3].flatMap(a => ['without', 'with'].map(side => { const pass = f(i, a, side); return [`${c.id}-${a}.${side}`, { pass, fixed: pass, kept: true }]; })))));
+  const lead = n => run((i, a, side) => side === 'with' ? i < n : false);
+  assert.deepEqual([lead(6).verdict, lead(5).verdict, run((i, a, side) => side === 'without' && i < 6).verdict], ['better', 'not shown', 'worse']);
+  const easy = run(() => true); assert.deepEqual([easy.verdict, easy.tooEasy], ['not shown', true]); assert.match(formatRepairs(easy), /little room/);
+  assert.throws(() => scoreRepairs(CASES, {}), /No grade/);
+});
+
+test('side effects: a lost text, a lost picture or a new look counts; what the repair must touch does not', () => {
+  const text = (text, o = {}) => ({ text, color: 'red', background: 'white', font: 'a', size: 16, weight: '400', ...o });
+  const before = { texts: [text('one'), text('two'), text('three')], pictures: 2 };
+  assert.deepEqual(sideEffects(before, before), []);
+  assert.match(sideEffects(before, { ...before, texts: before.texts.slice(1) })[0], /text is gone: "one"/);
+  assert.match(sideEffects(before, { ...before, pictures: 1 })[0], /1 picture/);
+  const recoloured = { ...before, texts: [text('one', { color: 'blue' }), text('two'), text('three')] };
+  assert.match(sideEffects(before, recoloured)[0], /new look for 1 of 3/);
+  assert.deepEqual(sideEffects(before, recoloured, [[/one/, ['color']]]), []);
+});
+
+test('without --run nothing is sent, and --run needs a limit', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'repair-')), out = [], real = globalThis.fetch, methods = [];
+  globalThis.fetch = async (u, o) => { methods.push(o?.method ?? 'GET'); throw new Error('offline'); };
+  try {
+    await main(['build', '--out', dir], {}, t => out.push(t));
+    await assert.rejects(main(['build', '--out', dir, '--run'], {}), /--max-usd/);
+  } finally { globalThis.fetch = real; rmSync(dir, { recursive: true, force: true }); }
+  assert.match(out[0], /^Dry run: 96 requests .*Nothing was sent/); assert.ok(!methods.includes('POST'));
+});
+
+const skip = !process.env.CI && !findBrowser() ? 'no browser' : false;
+let browser; before(async () => { if (!skip) browser = await launchBrowser(); }); after(() => browser?.close());
+test('checks tell a good repair from a plausible bad one, in the browser', { skip, timeout: 120000 }, async () => {
+  const quick = ['swim-footer', 'nursery-hours', 'photo-heart'], all = await gate(browser, CASES.filter(c => quick.includes(c.id)), 4);
+  assert.deepEqual(all.filter(r => !r.ok).map(r => `${r.id}: ${r.name}: ${r.problem}`), []);
+  assert.ok(all.length >= 11);
+});
