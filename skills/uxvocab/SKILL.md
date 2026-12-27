@@ -23,7 +23,7 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
    - type: 5 to 7 sizes (`type-scale`), line height (`leading`), text width (`line-length`)
    - space and layout: one spacing scale (`design-token`, `whitespace`), one container and grid (`grid-system`)
    Open `references/terms/<id>.md` for the ones you are unsure about.
-5. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
+5. Build it with real content about the subject. Do not put a small subtitle under each heading: make the heading say it, and put instructions next to the control they explain. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
 6. Before finishing, run `node scripts/check.mjs <page.html or http://localhost:port>`. It opens the page in Chrome or Edge and measures it against [references/slop-signs.md](references/slop-signs.md). It also finds text that is cut off or covered. Fix what it lists unless the user asked for it, run it again, and check by eye what it says a script cannot tell. If it cannot run, go through that list by hand.
 7. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why, and list any content they still need to supply.
 

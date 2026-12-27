@@ -1,5 +1,5 @@
 {
-  "version": "v0",
+  "version": "v1",
   "signs": {
     "violet-gradient": {
       "sign": "Violet or indigo gradient in the hero, buttons or headings",
@@ -148,6 +148,14 @@
       "scored": false,
       "terms": [
         "visual-hierarchy"
+      ]
+    },
+    "subtitle-under-heading": {
+      "sign": "A small subtitle under every heading",
+      "fix": "Delete it. Make the heading say it, and put instructions next to the control they explain.",
+      "scored": true,
+      "terms": [
+        "filler-text"
       ]
     }
   },

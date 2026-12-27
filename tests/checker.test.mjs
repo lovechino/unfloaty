@@ -23,12 +23,13 @@ const pages = ['generic', 'considered'].map(n => found(at(`fixtures/checker/${n}
 const layout = Promise.allSettled(pages).then(() => Promise.all(['broken', 'intact'].map(n => found(at(`fixtures/checker/${n}.html`))))); // sau hai trang đầu, vẫn tối đa hai trình duyệt
 for (const p of [...pages, layout]) p.catch(() => {});
 
-test('trang mẫu đủ 18 dấu hiệu: tìm ra cả 18, số đo đúng', async () => {
+test('trang mẫu đủ 19 dấu hiệu: tìm ra cả 19, số đo đúng', async () => {
   const { found: f } = await pages[0];
   assert.deepEqual(Object.keys(f).sort(), Object.keys(signs).sort());
   assert.match(f['low-contrast-text'].examples[0], /^2\.3:1, needs 4\.5:1: p .*#aaaaaa on #ffffff/);
   assert.match(f['heading-widow'].examples[0], /ends with "today"/);
   assert.equal(f['centered-everything'].count, 3);
+  assert.deepEqual(f['subtitle-under-heading'].examples, ['"Build better products faster than ever", then "Everything you need in one place."', '"Pricing", then "Simple plans for teams of every size."']);
 });
 
 test('trang làm có chủ ý: không báo nhầm dấu hiệu nào', async () => {

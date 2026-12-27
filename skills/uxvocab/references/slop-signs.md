@@ -22,6 +22,7 @@ Check the finished page against this list. None of these is wrong in itself: kee
 | Small uppercase labels without letter spacing | Add a little letter spacing, or use sentence case. | `letter-spacing` |
 | A heading whose last line is a single word | Use text-wrap: balance and check several widths. | `widows-orphans` |
 | Default hero: small label, big headline, two buttons | Open with what is specific here: the product, a price, a photo or the main task. | `visual-hierarchy` |
+| A small subtitle under every heading | Delete it. Make the heading say it, and put instructions next to the control they explain. | `filler-text` |
 
 ## Broken in any style
 

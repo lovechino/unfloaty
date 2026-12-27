@@ -10,6 +10,7 @@ Khác các skill chống slop hiện có (ví dụ Taste Skill, MIT): họ đưa
 |---|---|---|
 | `candidates_design_v0.json` | 17 thuật ngữ (chữ, lưới, màu, design system, phong cách, nội dung), cùng định dạng `candidates_v0.json` của PR #9, không trùng 28 mục của #9 | Chưa duyệt, chưa qua collector |
 | `vague_asks_v0.json` | 5 từ ô dù (hiện đại, sạch, sang, chuyên nghiệp, đỡ giống AI): vì sao mơ hồ, các hướng cụ thể, câu hỏi lại, mặc định an toàn | Chưa duyệt |
+| `slop_signs_v1.json` | Bản đang dùng: thêm `subtitle-under-heading` (19 dấu hiệu, 15 `scored`) | Ngưỡng là mặc định tạm |
 | `slop_signs_v0.json` | 18 dấu hiệu slop, mỗi dấu hiệu nối với thuật ngữ sửa nó và một phép đo trên DOM/computed style. 14 dấu hiệu `scored`, 4 dấu hiệu `signal_only` (chỉ báo, không tính điểm) | Ngưỡng là mặc định tạm |
 | `case_candidates_v0.json` | 10 case ứng viên (8 `implement`, 2 `clarify`) chỉ ở dạng đặc tả | Chưa có test, starter, reference, mutant |
 | `ui-case.schema.json` | Schema riêng cho case UI (đo theo độ rộng viewport); `case_candidates_v0.json` qua schema này | Nháp |

@@ -7,7 +7,7 @@ Two vocabulary skills for coding agents. They turn vague requests into precise t
 
 This package installs the skills and contains an optional MCP server. Neither calls a model or the network, and no API key is needed. Requires Node 24.2 or newer.
 
-uxvocab includes a page checker that measures a finished page against 18 signs of generic, AI-made design, and finds text that is cut off or partly covered. It needs Chrome or Edge, and opening a page loads whatever that page links to:
+uxvocab includes a page checker that measures a finished page against 19 signs of generic, AI-made design, and finds text that is cut off or partly covered. It needs Chrome or Edge, and opening a page loads whatever that page links to:
 
 ```
 node .claude/skills/uxvocab/scripts/check.mjs http://localhost:3000
