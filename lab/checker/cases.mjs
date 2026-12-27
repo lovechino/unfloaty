@@ -3,13 +3,13 @@
 import { css, page, swap } from '../repair/cases.mjs';
 import { SCREENS, unreadable } from './see.mjs';
 
-const site = (title, lang, style, body) => page(title, lang, style.trim(), body.trim());
+export const site = (title, lang, style, body) => page(title, lang, style.trim(), body.trim());
 const pick = (html, i) => html.replace(/\[\[([^]*?)\|\|([^]*?)\]\]/g, (_, ...m) => m[i]);
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Every text of the page, one per element. */
 export const texts = html => html.replace(/^[^]*<body>/, '').replace(/<script[^]*?<\/script>/g, '').split(/<[^>]*>/).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
-const hills = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50' preserveAspectRatio='none'%3E%3Crect width='100' height='50' fill='%23f3ead2'/%3E%3Cpath d='M0 50 30 34 60 44 100 30V50z' fill='%23243b2c'/%3E%3C/svg%3E")`;
+export const hills = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50' preserveAspectRatio='none'%3E%3Crect width='100' height='50' fill='%23f3ead2'/%3E%3Cpath d='M0 50 30 34 60 44 100 30V50z' fill='%23243b2c'/%3E%3C/svg%3E")`;
 
 const FAULTS = [
   /* ---------- cut off ---------- */
@@ -110,16 +110,18 @@ body { margin: 0; background: #fff; color: #23232b; font: 17px/1.5 Verdana, sans
 ];
 
 /** What a repair may touch: the look of the target and of what shares its place (`near`), and nothing else. */
-const PLACE = ['size', 'align', 'box', 'background'];
+const PLACE = ['size', 'spacing', 'align', 'box', 'background'];
 const allow = c => [[new RegExp(esc(c.target)), c.kind === 'pale' ? [...PLACE, 'color', 'weight'] : PLACE], [new RegExp(`^(${(c.near ?? []).map(esc).join('|') || '(?!)'})`), PLACE]];
 const readable = list => async open => { for (const s of SCREENS) { const why = await unreadable(await open(s), list); if (why) return `${why} at ${s.width} px`; } return null; };
 
-export const CASES = FAULTS.map(({ html, ...c }) => {
+export const build = list => list.map(({ html, ...c }) => {
   const bad = pick(html, 0), clean = pick(html, 1);
   return { ...c, page: bad, clean, strict: true, allow: allow(c), check: readable(texts(clean)), good: () => clean,
     bad: { 'the text taken out': h => { const s = h.replace(new RegExp(esc(c.target)), ''); if (s === h) throw new Error(c.id); return s; }, 'only the title changed': css('h1 { text-decoration: underline; }') },
     overdone: { 'another title colour': css('h1 { color: #8a7b6c !important; background: #000; }'), 'a sentence nobody asked for': swap(['</body>', '<p>We hope you like it here.</p></body>']) } };
 });
+
+export const CASES = build(FAULTS);
 
 /** Clean pages with something that looks like a fault but is meant: a checker should stay silent. */
 export const DECOYS = [
