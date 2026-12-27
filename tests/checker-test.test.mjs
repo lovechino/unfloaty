@@ -2,15 +2,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CASES, DECOYS, texts } from '../lab/checker/cases.mjs';
+import * as second from '../lab/checker/cases-2.mjs';
 import { HINT, SIDES, checkerRequests, formatChecker, formatModel, runChecker, scoreChecker, scoreModel } from '../lab/checker/run.mjs';
 import { SCREENS, unreadable } from '../lab/checker/see.mjs';
 import { openPage } from '../lab/repair/page.mjs';
 import { launchBrowser } from '../lab/harness/index.mjs';
 
-test('pages: 8 of each fault, 12 decoys, and the only difference from the clean twin is the fault', () => {
-  assert.deepEqual(['cut', 'covered', 'pale'].map(k => CASES.filter(c => c.kind === k).length), [8, 8, 8]); assert.equal(DECOYS.length, 12);
-  assert.equal(new Set([...CASES, ...DECOYS].map(c => c.id)).size, 36);
-  for (const c of CASES) {
+test('pages: two sets with 8 of each fault, decoys, and the only difference from the clean twin is the fault', () => {
+  for (const set of [CASES, second.CASES]) assert.deepEqual(['cut', 'covered', 'pale'].map(k => set.filter(c => c.kind === k).length), [8, 8, 8]);
+  assert.deepEqual([DECOYS.length, second.DECOYS.length], [12, 16]);
+  assert.equal(new Set([CASES, DECOYS, second.CASES, second.DECOYS].flat().map(c => c.id)).size, 76);
+  for (const c of [...CASES, ...second.CASES]) {
     assert.notEqual(c.page, c.clean); assert.deepEqual(texts(c.page), texts(c.clean), c.id); assert.ok(texts(c.clean).some(t => t.includes(c.target)), c.id);
     assert.ok(![c.page, c.clean].some(h => /\[\[|\|\||\]\]|fault|broken|test/i.test(h)), `${c.id}: the page gives the answer away`);
   }

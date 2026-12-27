@@ -15,12 +15,12 @@ export const HINT = 'Look for text that is cut off, covered by something else or
 const node = args => new Promise(done => { const p = spawn(process.execPath, args); let out = '', err = ''; p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { err += d; }); p.on('close', code => done({ code, out, err })); });
 
 /** Runs the shipped script on pages, as a user would. pages: { name: html }. Text or JSON for each name; the path on this computer is taken out. */
-export async function runChecker(pages, { json = true, n = 3 } = {}) {
+export async function runChecker(pages, { json = true, n = 3, script = SCRIPT } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'checker-'));
   try {
     return Object.fromEntries(await pool(Object.entries(pages).map(([name, html], i) => async () => {
       const file = join(dir, `p${i}.html`); writeFileSync(file, html);
-      const r = await node([SCRIPT, file, ...json ? ['--json'] : []]); if (r.code !== 0) throw new Error(`${name}: ${r.err}`);
+      const r = await node([script, file, ...json ? ['--json'] : []]); if (r.code !== 0) throw new Error(`${name}: ${r.err}`);
       return [name, json ? JSON.parse(r.out) : r.out.replace(/file:\/\/\S+/, 'page.html').trim()];
     }), n));
   } finally { rmSync(dir, { recursive: true, force: true }); }

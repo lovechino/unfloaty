@@ -77,6 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        set: [1, 2]
         part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
@@ -84,7 +85,21 @@ jobs:
         with:
           node-version: 24
       - run: google-chrome --version
-      - run: npm run checker -- gate --part ${{ matrix.part }}/3
+      - run: npm run checker -- gate --set ${{ matrix.set }} --part ${{ matrix.part }}/3
+
+  checker-measure:
+    # Bộ kiểm trang không được tụt so với lần đo ngày 27/12/2026 và không được báo nhầm. Không gọi model.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{ set: 1, min: 24 }, { set: 2, min: 20 }]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run checker -- measure --set ${{ matrix.set }} --min ${{ matrix.min }}
 
   test:
     # Ghim ubuntu-24.04: image này cài sẵn Google Chrome, harness trình duyệt (lab/harness) dùng nó.
