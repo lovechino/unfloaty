@@ -46,8 +46,7 @@
     <canvas id="game"></canvas>
   </div>
   <div class="hero-copy">
-    <h1 id="headline">Say what feels wrong. Get the fix.</h1>
-    <p>“The jump misses at the edge” is <b>coyote time</b>. unfloaty teaches your coding agent the words for how games feel and how interfaces look.</p>
+    <h1 id="headline">Tell your coding agent what feels wrong. Get the fix.</h1>
   </div>
   <p class="bubble" id="bubble" hidden></p>
   <div class="dock">
@@ -71,7 +70,7 @@
 
 <section class="leap" id="leap" aria-label="Three frames decide it">
   <canvas id="leap-cv" aria-hidden="true"></canvas>
-  <div class="lp lp-open"><h2>Three frames decide it</h2><p>Scroll to move time. The coyote runs, and you press jump a moment too late.</p></div>
+  <div class="lp lp-open"><h2>Three frames decide it</h2></div>
   <div class="lp lp-edge"><p>Frames since the edge. No jump yet.</p></div>
   <div class="lp lp-press"><p>Jump pressed. 50 milliseconds late.</p></div>
   <span class="lp-num" aria-hidden="true"></span>
@@ -83,7 +82,6 @@
   <div class="wrap">
     <div class="split-head">
       <h2 data-land>Now try all four</h2>
-      <p>Same input, different game. Both sides get exactly the same button presses, frame for frame. Only one technique changes. Drag the timeline to find the frame where they part.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Technique">
       <button role="tab" id="t-coyote" aria-controls="replay" aria-selected="true" data-scene="coyote">Coyote time</button>
@@ -160,7 +158,6 @@
   <div class="wrap">
     <div class="split-head">
       <h2 data-land>It works on screens, too</h2>
-      <p>The second skill, uxvocab, does the same for interfaces. This made-up booking card has six problems. Tap what bothers you.</p>
     </div>
     <div class="fixer">
       <div class="complaints" id="complaints"></div>
@@ -175,15 +172,16 @@
             <div class="m-foot"><strong data-f>$36</strong><span class="m-btn" data-f>Book pitch</span><span class="m-link" data-f>Save</span></div>
           </div>
         </article>
-        <p class="fix-say" id="fix-say" aria-live="polite">Nothing fixed yet.</p>
+        <p class="fix-say" id="fix-say" aria-live="polite">This made-up card has six problems. Tap what bothers you.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="words" aria-label="Vocabulary">
-  <div class="words-head"><div><h2 data-land>Stomp the vague words</h2><p>Tap a beetle and the coyote jumps on it. These are 18 of the 49 terms.</p></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
+  <div class="words-head"><div><h2 data-land>Stomp the vague words</h2></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
   <canvas id="stomp" role="img" aria-label="Beetles carry vague complaints. A coyote stomps them and the matching term pops out. The same list follows as text."></canvas>
+  <p class="words-tip">Tap a beetle and the coyote jumps on it. These are 18 of the 49 terms.</p>
   <div id="rows"></div>
 </section>
 
@@ -205,7 +203,7 @@
 
 <section class="band dark" id="install">
   <div class="wrap install">
-    <div><h2 data-land>Add it to your agent</h2><p>Run it inside your project. No API key and no model calls.</p>
+    <div><h2 data-land>Add it to your agent</h2>
       <fieldset class="pick"><legend>Which skill?</legend>
         <label><input type="radio" name="skill" value="uxvocab" checked><span>uxvocab, for interfaces</span></label>
         <label><input type="radio" name="skill" value="unfloaty"><span>unfloaty, for 2D games</span></label>
@@ -217,7 +215,7 @@
     </div>
   </div>
   <div class="wrap handoff" id="agents">
-    <div><h3>Or let your agent do it</h3><p>Paste this into Claude Code, Codex, Cursor or any other coding agent. It asks which skill you want, then installs it.</p>
+    <div><h3>Or paste this into your agent</h3>
       <div class="hand-links"><button class="btn small" id="copy-md">Copy page as Markdown</button><a href="{{CLAUDE}}" rel="noopener">Try it in Claude</a><a href="{{CHATGPT}}" rel="noopener">Try it in ChatGPT</a><a href="{{CURSOR}}">Add MCP server to Cursor</a></div></div>
     <div class="hand-box"><p id="agent-prompt">{{PROMPT}}</p><button class="btn" id="copy-prompt">Copy prompt</button></div>
   </div>
@@ -229,7 +227,7 @@
     <div>
       <details open><summary>Can’t the model just figure out what I mean?</summary><p>Sometimes. Measuring how often is the point of the test above.</p></details>
       <details><summary>Does it only work with Phaser?</summary><p>No. The terms work in any engine. Our tests use Phaser because they need a real game to play.</p></details>
-      <details><summary>Does it send anything over the network?</summary><p>The skills send nothing. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to.</p></details>
+      <details><summary>Does it send anything over the network?</summary><p>The skills send nothing and need no API key. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to.</p></details>
       <details><summary>Where do the definitions come from?</summary><p>Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0.</p></details>
     </div>
   </div>
