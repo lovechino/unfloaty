@@ -26,9 +26,9 @@ test('prompts: unique, both kinds, and fresh (no wording taken from the skills)'
   for (const p of prompts.routing) for (const q of quotes) assert.ok(!p.prompt.toLowerCase().includes(q), `${p.id} repeats "${q}" from the skill`);
 });
 
-test('prompt set 2: eight new pages, not used to change a skill, no subject the skill shows as an example', () => {
+test('prompt set 2: eight new pages, marked as used, no subject the skill shows as an example', () => {
   const two = loadPrompts('2'), dir = new URL('../skills/uxvocab/', import.meta.url);
-  assert.equal(two.used_to_tune, false); assert.equal(two.builds.length, 8);
+  assert.equal(two.used_to_tune, true); assert.equal(two.builds.length, 8);
   assert.ok(two.builds.every(b => b.kind === 'page' && !prompts.builds.some(x => x.id === b.id || x.prompt === b.prompt)));
   const shown = readdirSync(new URL('references/terms/', dir)).map(f => readFileSync(new URL(`references/terms/${f}`, dir), 'utf8')).join('\n') + readFileSync(new URL('SKILL.md', dir), 'utf8');
   assert.doesNotMatch(shown, /\b(kite|choir|bird|laundry|washing machine|nurse|homestay|milk tea|trà sữa)s?\b/i);

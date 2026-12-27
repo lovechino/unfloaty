@@ -44,6 +44,7 @@ test('chữ bị cắt hoặc bị che: tìm ra cả bốn lỗi cài sẵn, đ�
   assert.deepEqual(cut.examples.map(e => e.replace(/ ".*" /, ' ')), ['div#side (side)', 'div#bottom (top or bottom)', 'p#screen (edge of the screen) at 390 px wide']);
   assert.deepEqual(under.examples, ['p#under "Closed on Mondays and in August"']);
   assert.deepEqual([cut.at, under.at], [[1440, 768, 390], [1440, 768, 390]]);
+  assert.doesNotMatch(report(r, signs, faults), /unless the user asked/);
   assert.match(report(r, signs, faults), /Broken, fix these first:\n- Text cut off by its box[^\n]*\[text-cut-off\]/);
   assert.deepEqual(r.found, {}, 'lỗi không tính là dấu hiệu thiết kế chung chung');
 });

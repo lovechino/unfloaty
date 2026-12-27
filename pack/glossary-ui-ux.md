@@ -2,21 +2,9 @@
 
 For agents and chat models without skill support: save this file in your project (for example docs/uxvocab/glossary.md) and reference it from AGENTS.md / CLAUDE.md, or attach it to the chat. Generated from the unfloaty glossary v0; licence CC BY-SA 4.0, sources listed per term.
 
-Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). Left alone, a model fills the gaps with the average template: violet gradient, default font, three identical cards, invented testimonials. This skill turns the wording into precise design decisions. Scope: Web front-end (HTML/CSS/JS), framework-agnostic.
+Users describe interfaces by feel ("the text jumps while I read", "nhìn rối mắt"). This skill turns the wording into a precise change to an interface that already exists, and checks it for faults. Scope: Web front-end (HTML/CSS/JS), framework-agnostic.
 
-## Creating a new page, screen or component
-
-1. Work out the subject, the audience and the one main action. If the project already has tokens or components, reuse them and skip steps 3 and 4.
-2. If a missing answer would change the whole design (no idea what the product is, or only "make it modern"), ask one short question from "When to ask instead of guessing" below. Otherwise choose, and say what you chose.
-3. Name the default before you design. Say in one line what most pages for this kind of subject look like: first screen, layout, colour, type. Then build something else, starting from a fact about this subject: what people come to do, the material, the place, the hour it is used. Give the reason in one sentence; if the page would suit another business after changing the name, choose again. The opposite of the default (dark instead of light, empty instead of busy) is a default too. This is about the look and the structure of the page: keep forms, links, labels and controls where people expect them. If the user described the look, follow that instead.
-4. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
-   - colour: the background is a choice too. Take it from the subject, and do not fall back on cream, off-white or near-black because they feel safe. Then neutrals and one accent (`color-scheme`, `tint-shade`), readable on that background (`color-contrast`)
-   - type: 5 to 7 sizes (`type-scale`), line height (`leading`), text width (`line-length`)
-   - space and layout: one spacing scale (`design-token`, `whitespace`), one container and grid (`grid-system`)
-5. Give people something to look at. Removing the usual signs is not enough: a page with nothing wrong and nothing to see is worse than a lively one. Make at least one large visual for this subject and put it on the first screen: a drawing, a map, a diagram, live data, something to try. Give the other sections their own visuals where they help, and give controls hover, focus and pressed states. For an app screen, the visual is the state of the work: what is waiting, what is done, what is late.
-6. Write it as if it goes live today, in the language of the user's request (or the one they ask for), whatever languages this skill quotes. No brackets, "placeholder" labels, empty image slots or notes to the owner on the page. For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones and keep them together in the code so they are easy to change. Never make up what could mislead: reviews, awards, years in business, customer numbers, qualifications, or a phone number or address. Leave those out (`filler-text`). Do not put a small subtitle under each heading: make the heading say it, and put instructions next to the control they explain. Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
-7. Before finishing, go through "Signs of a generic, AI-made interface" below and fix every sign the user did not ask for.
-8. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why. Then list every sample detail you wrote and everything you left out, so they can replace or supply it before the page goes live.
+It is not a guide for designing a new page. In two blind tests, pages designed with earlier versions of this skill were never preferred over pages made without it. For a new page, follow the user's brief and your own design judgement. Come back here when they say what feels wrong, or to check for faults.
 
 ## Fixing or changing an existing interface
 
@@ -24,9 +12,16 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
 2. Read the matching term below.
 3. Restate your reading in one line, keeping their words: "I read '<their words>' as <term>: <what you will change, with the default value>."
 4. If the request is too broad or two terms fit, ask: see "When to ask instead of guessing" below.
-5. Change only what the request covers, follow "How to implement" and avoid the listed pitfalls.
+5. Change only what the request covers, follow "How to implement" and avoid the listed pitfalls. Keep the rest of the design as it is: a complaint about spacing is no reason to remove colour, cards, shadows, pictures or motion.
+6. Check the result as described below.
 
 If the user already used the correct term, skip the restating and implement it.
+
+## Checking an interface for faults
+
+1. Look at the page at desktop, tablet and phone width for the faults under "Broken in any style" below, pale text and very long lines.
+2. If the user asked for a check or a repair, fix what is broken or hard to read, then look again. After a small change, fix only what that change caused and tell the user about the rest.
+3. There is also a list of signs of a generic look ("Signs of a generic, AI-made interface" below). These are observations, not faults, and many people like them. Change one only when the user says the page looks generic or AI-made, or complains about that very thing. Ask which one bothers them before changing several.
 
 ## When to ask instead of guessing
 
@@ -201,7 +196,7 @@ Typical phrasing:
 
 ## Signs of a generic, AI-made interface
 
-Check the finished page against this list. None of these is wrong in itself: keep one when the user asked for it or the subject calls for it, and be able to say why.
+Use this list when a user says a page looks generic or AI-made: find which signs they mean, and change those. Apart from text that is hard to read, none of these is a fault, and many people like them. In two blind tests, pages with fewer of these signs were not preferred.
 
 | Sign | Do this instead | Terms |
 |---|---|---|

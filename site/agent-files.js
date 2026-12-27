@@ -3,10 +3,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const URL = 'https://lovechino.github.io/unfloaty/', REPO = 'https://github.com/lovechino/unfloaty';
-export const PROMPT = `Read ${URL}index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (web and app interfaces), unfloaty (2D game feel) or both. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.`;
+export const PROMPT = `Read ${URL}index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (fixes and checks existing web and app interfaces), unfloaty (2D game feel) or both. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.`;
 const ASK = `Read ${URL}index.md and use its glossary to help me name what feels wrong in my game or interface. Ask me to describe it in my own words.`;
 export const LINKS = { claude: `https://claude.ai/new?q=${encodeURIComponent(ASK)}`, chatgpt: `https://chatgpt.com/?q=${encodeURIComponent(ASK)}`, cursor: `cursor://anysphere.cursor-deeplink/mcp/install?name=unfloaty&config=${encodeURIComponent(Buffer.from('{"command":"npx","args":["-y","unfloaty","mcp"]}').toString('base64'))}` };
-const SKILLS = { uxvocab: 'web and app interfaces', unfloaty: '2D platformer and action game feel' };
+const SKILLS = { uxvocab: 'fixing and checking existing web and app interfaces', unfloaty: '2D platformer and action game feel' };
 
 // The site is in English. The skills also carry Vietnamese text; it is left out here, and the build stops if any slips through.
 const VI = /[\u00c0-\u00c3\u00c8-\u00ca\u00d2-\u00d5\u00e0-\u00e3\u00e8-\u00ea\u00ec\u00ed\u00f2-\u00f5\u00f9\u00fa\u00fd\u0102\u0103\u0110\u0111\u0128\u0129\u0168\u0169\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]/;
@@ -75,7 +75,7 @@ Tools: \`suggest_terms\` (user's words to terms, or a question to ask), \`lookup
 
 ## Does it help?
 
-Games maybe, screens not yet. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. For the interface skill, one person compared 8 pairs of pages without knowing which used it. Pages made with it won 0, lost 6 and tied 2. The skill has been changed since, and the new version hasn't been tested.
+Games maybe, new pages no. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones, which hasn't been measured yet.
 
 ## Links
 

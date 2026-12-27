@@ -225,6 +225,6 @@ export function runInstall(argv, { log = console.log, error = console.error, cwd
   for (const [k, n] of shown) log(`${dry ? '[dry run] ' : ''}${k}${n > 1 ? ` (${n} files)` : ''}`);
   if (!ops.length) log('Nothing to change.');
   for (const n of notes) log(`Note: ${n}`);
-  if (command === 'init' && ops.length && !dry) log('Done. Restart your agent, then try: "Use the uxvocab skill. Make a landing page for a small coffee roastery."');
+  if (command === 'init' && ops.length && !dry) log('Done. Restart your agent, then try: "Use the uxvocab skill to check this page for faults."');
   return 0;
 }

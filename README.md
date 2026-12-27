@@ -4,7 +4,7 @@
 
 | Skill | Use it for | Example |
 |---|---|---|
-| `uxvocab` | Creating and fixing web or app interfaces that don't look like a generic AI template | "make it look modern", "the text jumps while I read" → layout shift |
+| `uxvocab` | Fixing and checking web or app interfaces you already have | "the text jumps while I read" → layout shift, "buttons are too small" → touch target size |
 | `unfloaty` | 2D platformer and action game feel | "the jump misses at the edge" → coyote time, "hits feel weak" → hitstop |
 
 [![ci](https://github.com/lovechino/unfloaty/actions/workflows/ci.yml/badge.svg)](https://github.com/lovechino/unfloaty/actions/workflows/ci.yml)
@@ -14,7 +14,7 @@
 
 ## What it does
 
-You describe how something should look or feel. The skill names the technique, with suggested values, and asks back when the request is too broad. For a new page, `uxvocab` has the agent decide colours, type sizes, spacing and layout before writing code, then check the result against 18 common signs of AI-made design.
+You describe how something should look or feel. The skill names the technique, with suggested values, and asks back when the request is too broad. `uxvocab` works on pages that already exist; it doesn't design new ones ([why](#does-it-actually-help)).
 
 Behind each skill is a lookup script. For `unfloaty`:
 
@@ -97,8 +97,8 @@ Attach [pack/glossary-ui-ux.md](pack/glossary-ui-ux.md) (or [pack/glossary-game.
 
 With `uxvocab`:
 
-- "Use the uxvocab skill. Make a landing page for a small coffee roastery in Da Lat."
-- "This page looks AI-generated. Fix it."
+- "Use the uxvocab skill to check this page for faults."
+- "This page looks AI-generated." (it should ask what looks that way to you)
 - "The text jumps while I'm reading."
 - "Nút nhỏ quá, bấm hay trượt."
 - "Make it look modern." (with nothing else to go on, it should ask what you mean)
@@ -155,9 +155,9 @@ Full index with Vietnamese phrasing: [skills/uxvocab/references/INDEX.md](skills
 
 unfloaty includes small Godot 4 and Phaser 3 files for the mechanics that most often break each other: queued attacks, input during hitstop, knockback, screen shake, and an example character that uses them. The tests drive that character in the real engines (Godot 4.8, Phaser 3.90). There is no tested Roblox code yet. See [skills/unfloaty/assets/code](skills/unfloaty/assets/code/README.md).
 
-### Check a finished page
+### Check a page
 
-uxvocab can also measure a page against 19 signs of generic, AI-made design. It opens the page in your installed Chrome or Edge at three widths and lists what it found and how to fix it. It also reports text that is cut off or partly covered. Your agent runs it before finishing a page, or you can run it yourself from the skill's folder:
+uxvocab can also check a page for text that is cut off, partly covered or hard to read. It opens the page in your installed Chrome or Edge at three widths and lists what it found and how to fix it. It also lists signs of a generic, AI-made look, out of 19 it knows, as observations and not faults. Your agent can run it, or you can run it yourself from the skill's folder:
 
 ```console
 $ node scripts/check.mjs http://localhost:3000
@@ -172,9 +172,11 @@ The limits, such as 7 text sizes or 90 characters per line, are starting points 
 
 For the game skill, maybe. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer, so treat it as early evidence, not proof.
 
-For the UI skill, not yet. On 27 December 2026 one person compared 8 pairs of pages, made by one small model with and without the skill, without knowing which was which. The pages made with it won 0, lost 6 and tied 2. They had fewer signs of generic design but showed gaps like "[shop name]", kept using the same cream background and looked plainer. The skill has been changed since; the new version hasn't been tested. A blind test of 8 game prompts told us little, because most of the games crashed on both sides.
+For new pages made with the UI skill, no. On 27 December 2026 one person compared 16 pairs of pages in two tests, made by one small model with and without the skill, without knowing which was which. Pages made with it won 0, lost 11 and tied 5. We changed the skill between the tests, which removed visible gaps such as "[shop name]", but its pages still looked paler and plainer. They also had fewer signs of generic design, so having fewer signs did not make a page better liked. The skill therefore no longer covers designing new pages.
 
-For the game skill, the lab in this repository runs each request two ways, with and without the vocabulary, plays the resulting game in a headless browser with scripted input, and checks behaviour frame by frame (for example: run off a ledge, press jump 3 frames later, did the character jump?). Each test must fail on a deliberately broken version before we trust it. What tests can't check will go to an LLM judge, used only once it agrees with human scores. Tests for the UI skill are planned; its values and checklist are v0 and open to correction. Status: [CONTRIBUTING.md](CONTRIBUTING.md#status).
+What it does now, turning a complaint into a fix and finding faults, hasn't been measured yet. A blind test of 8 game prompts told us little, because most of the games crashed on both sides.
+
+For the game skill, the lab in this repository runs each request two ways, with and without the vocabulary, plays the resulting game in a headless browser with scripted input, and checks behaviour frame by frame (for example: run off a ledge, press jump 3 frames later, did the character jump?). Each test must fail on a deliberately broken version before we trust it. What tests can't check will go to an LLM judge, used only once it agrees with human scores. Tests for repairs with the UI skill are planned; its values and checklist are v0 and open to correction. Status: [CONTRIBUTING.md](CONTRIBUTING.md#status).
 
 ## FAQ
 

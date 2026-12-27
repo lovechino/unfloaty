@@ -1,6 +1,6 @@
 # Signs of a generic, AI-made interface
 
-Check the finished page against this list. None of these is wrong in itself: keep one when the user asked for it or the subject calls for it, and be able to say why.
+Use this list when a user says a page looks generic or AI-made: find which signs they mean, and change those. Apart from text that is hard to read, none of these is a fault, and many people like them. In two blind tests, pages with fewer of these signs were not preferred.
 
 | Sign | Do this instead | Terms |
 |---|---|---|
