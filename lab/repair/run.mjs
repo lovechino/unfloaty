@@ -10,7 +10,7 @@ export const MAX_TOKENS = 12000;
 export const SENTENCE = 'Change only what was asked; leave everything else exactly as it is.';
 export const FINAL_SIDES = ['without', 'sentence', 'with'];
 
-const TASK = `You repair existing web pages. The user gives you a page and says what bothers them.
+export const TASK = `You repair existing web pages. The user gives you a page and says what bothers them.
 Return the complete repaired page as one HTML file inside a single \`\`\`html code block, and nothing else inside that block.
 You cannot ask questions, run commands or open files here. Where something is open, decide.
 No network is available: no external fonts, images, scripts or styles.

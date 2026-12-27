@@ -71,6 +71,21 @@ jobs:
       - run: google-chrome --version
       - run: npm run repair -- gate --set ${{ matrix.set }}
 
+  checker-gate:
+    # Bộ chấm của phép thử bộ kiểm trang (lab/checker) phải phân biệt trang đọc được với trang có lỗi. Không gọi model.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: google-chrome --version
+      - run: npm run checker -- gate --part ${{ matrix.part }}/3
+
   test:
     # Ghim ubuntu-24.04: image này cài sẵn Google Chrome, harness trình duyệt (lab/harness) dùng nó.
     runs-on: ubuntu-24.04
