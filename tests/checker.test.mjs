@@ -11,7 +11,7 @@ import { report } from '../lab/pack/check.mjs';
 
 const at = p => fileURLToPath(new URL(p, import.meta.url));
 const skill = at('../skills/uxvocab'), script = join(skill, 'scripts', 'check.mjs');
-const signs = JSON.parse(readFileSync(join(skill, 'assets', 'signs.json'), 'utf8')).signs;
+const { signs, faults } = JSON.parse(readFileSync(join(skill, 'assets', 'signs.json'), 'utf8'));
 const run = (args, file = script) => new Promise(done => {
   const p = spawn(process.execPath, [file, ...args]); let out = '', err = '';
   p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { err += d; }); p.on('close', code => done({ code, out, err }));
@@ -20,7 +20,8 @@ const found = async (...args) => { const r = await run([...args, '--json']); ass
 
 // Hai trình duyệt một lúc: nhanh gấp đôi mà máy ít RAM vẫn chịu được.
 const pages = ['generic', 'considered'].map(n => found(at(`fixtures/checker/${n}.html`)));
-for (const p of pages) p.catch(() => {});
+const layout = Promise.allSettled(pages).then(() => Promise.all(['broken', 'intact'].map(n => found(at(`fixtures/checker/${n}.html`))))); // sau hai trang đầu, vẫn tối đa hai trình duyệt
+for (const p of [...pages, layout]) p.catch(() => {});
 
 test('trang mẫu đủ 18 dấu hiệu: tìm ra cả 18, số đo đúng', async () => {
   const { found: f } = await pages[0];
@@ -32,8 +33,21 @@ test('trang mẫu đủ 18 dấu hiệu: tìm ra cả 18, số đo đúng', asyn
 
 test('trang làm có chủ ý: không báo nhầm dấu hiệu nào', async () => {
   const r = await pages[1];
-  assert.deepEqual(r.found, {});
+  assert.deepEqual([r.found, r.faults], [{}, {}]);
   assert.match(report(r, signs), /none of the measurable signs found/);
+});
+
+test('chữ bị cắt hoặc bị che: tìm ra cả bốn lỗi cài sẵn, đúng chỗ', async () => {
+  const [r] = await layout, cut = r.faults['text-cut-off'], under = r.faults['text-covered'];
+  assert.deepEqual(cut.examples.map(e => e.replace(/ ".*" /, ' ')), ['div#side.narrow (side)', 'div#bottom.low (top or bottom)'], 'màn hình rộng');
+  assert.deepEqual(under.examples, ['p#under "Closed on Mondays and in August"']);
+  assert.deepEqual([cut.at, under.at], [[1440, 768, 390], [1440, 768, 390]]);
+  assert.match(report(r, signs, faults), /Broken, fix these first:\n- Text cut off by its box[^\n]*\[text-cut-off\]/);
+  assert.deepEqual(r.found, {}, 'lỗi không tính là dấu hiệu thiết kế chung chung');
+});
+
+test('dấu ba chấm, vùng cuộn, băng chuyền, header dính, slide xếp chồng, ảnh nền: không báo nhầm', async () => {
+  const [, r] = await layout; assert.deepEqual([r.faults, r.found], [{}, {}]);
 });
 
 test('chạy qua thư mục link, trên địa chỉ http, trang có alert() và tự dựng chữ bằng script', async () => {

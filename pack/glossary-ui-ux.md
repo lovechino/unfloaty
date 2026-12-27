@@ -6,15 +6,16 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
 
 ## Creating a new page, screen or component
 
-1. Work out the subject, the audience and the one main action. If the project already has tokens or components, reuse them and skip step 3.
+1. Work out the subject, the audience and the one main action. If the project already has tokens or components, reuse them and skip steps 3 and 4.
 2. If a missing answer would change the whole design (no idea what the product is, or only "make it modern"), ask one short question from "When to ask instead of guessing" below. Otherwise choose, and say what you chose.
-3. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
+3. Name the default before you design. Say in one line what most pages for this kind of subject look like: first screen, layout, colour, type. Then build something else, starting from a fact about this subject: what people come to do, the material, the place, the hour it is used. Give the reason in one sentence; if the page would suit another business after changing the name, choose again. The opposite of the default (dark instead of light, empty instead of busy) is a default too. This is about the look and the structure of the page: keep forms, links, labels and controls where people expect them. If the user described the look, follow that instead.
+4. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
    - colour: neutrals plus one accent (`color-scheme`, `tint-shade`), readable on its background (`color-contrast`)
    - type: 5 to 7 sizes (`type-scale`), line height (`leading`), text width (`line-length`)
    - space and layout: one spacing scale (`design-token`, `whitespace`), one container and grid (`grid-system`)
-4. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
-5. Before finishing, go through "Signs of a generic, AI-made interface" below and fix every sign the user did not ask for.
-6. Tell the user the main choices in two or three lines, using plain words, and list any content they still need to supply.
+5. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (`filler-text`). Make it work on a phone (`responsive-design`) and with a keyboard (`focus-indicator`, `touch-target-size`).
+6. Before finishing, go through "Signs of a generic, AI-made interface" below and fix every sign the user did not ask for.
+7. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why, and list any content they still need to supply.
 
 ## Fixing or changing an existing interface
 
@@ -221,6 +222,15 @@ Check the finished page against this list. None of these is wrong in itself: kee
 | Small uppercase labels without letter spacing | Add a little letter spacing, or use sentence case. | `letter-spacing` |
 | A heading whose last line is a single word | Use text-wrap: balance and check several widths. | `widows-orphans` |
 | Default hero: small label, big headline, two buttons | Open with what is specific here: the product, a price, a photo or the main task. | `visual-hierarchy` |
+
+### Broken in any style
+
+Always fix these.
+
+| Fault | Do this instead | Terms |
+|---|---|---|
+| Text cut off by its box or by the edge of the screen | Let the box grow or the text wrap. Set a minimum size instead of a fixed height or width. | `responsive-design` |
+| Text partly hidden behind something else | Give the text its own space, or move or layer the thing in front of it. | `whitespace` |
 
 ## Terms
 

@@ -307,16 +307,17 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
 
 ## Creating a new page, screen or component
 
-1. Work out the subject, the audience and the one main action. If the project already has tokens or components, reuse them and skip step 3.
+1. Work out the subject, the audience and the one main action. If the project already has tokens or components, reuse them and skip steps 3 and 4.
 2. If a missing answer would change the whole design (no idea what the product is, or only "make it modern"), ask one short question from [references/clarify.md](references/clarify.md). Otherwise choose, and say what you chose.
-3. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
+3. Name the default before you design. Say in one line what most pages for this kind of subject look like: first screen, layout, colour, type. Then build something else, starting from a fact about this subject: what people come to do, the material, the place, the hour it is used. Give the reason in one sentence; if the page would suit another business after changing the name, choose again. The opposite of the default (dark instead of light, empty instead of busy) is a default too. This is about the look and the structure of the page: keep forms, links, labels and controls where people expect them. If the user described the look, follow that instead.
+4. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
    - colour: neutrals plus one accent (\`color-scheme\`, \`tint-shade\`), readable on its background (\`color-contrast\`)
    - type: 5 to 7 sizes (\`type-scale\`), line height (\`leading\`), text width (\`line-length\`)
    - space and layout: one spacing scale (\`design-token\`, \`whitespace\`), one container and grid (\`grid-system\`)
    Open \`references/terms/<id>.md\` for the ones you are unsure about.
-4. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (\`filler-text\`). Make it work on a phone (\`responsive-design\`) and with a keyboard (\`focus-indicator\`, \`touch-target-size\`).
-5. Before finishing, run \`node scripts/check.mjs <page.html or http://localhost:port>\`. It opens the page in Chrome or Edge and measures it against [references/slop-signs.md](references/slop-signs.md). Fix what it lists unless the user asked for it, run it again, and check by eye what it says a script cannot tell. If it cannot run, go through that list by hand.
-6. Tell the user the main choices in two or three lines, using plain words, and list any content they still need to supply.
+5. Build it with real content about the subject. Mark missing facts clearly instead of inventing them (\`filler-text\`). Make it work on a phone (\`responsive-design\`) and with a keyboard (\`focus-indicator\`, \`touch-target-size\`).
+6. Before finishing, run \`node scripts/check.mjs <page.html or http://localhost:port>\`. It opens the page in Chrome or Edge and measures it against [references/slop-signs.md](references/slop-signs.md). It also finds text that is cut off or covered. Fix what it lists unless the user asked for it, run it again, and check by eye what it says a script cannot tell. If it cannot run, go through that list by hand.
+7. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why, and list any content they still need to supply.
 
 ## Fixing or changing an existing interface
 
@@ -338,7 +339,7 @@ If the user already used the correct term, skip the restating and implement it.
 }
 
 /** Danh mục dấu hiệu "AI slop" kèm cách sửa, bản tiếng Anh ở pack_notes.signs_en. */
-export function slopSignsMarkdown(g, signs, packNotes) {
+export function slopSignsMarkdown(g, signs, packNotes, faults) {
   const known = new Set([...g.terms, ...g.clarify_only].map(t => t.id));
   const rows = signs.signs.map(s => {
     const en = packNotes?.signs_en?.[s.id];
@@ -348,16 +349,18 @@ export function slopSignsMarkdown(g, signs, packNotes) {
   });
   return ['# Signs of a generic, AI-made interface', '',
     'Check the finished page against this list. None of these is wrong in itself: keep one when the user asked for it or the subject calls for it, and be able to say why.', '',
-    '| Sign | Do this instead | Terms |', '|---|---|---|', ...rows, ''].join('\n');
+    '| Sign | Do this instead | Terms |', '|---|---|---|', ...rows, '',
+    '## Broken in any style', '', 'Always fix these.', '', '| Fault | Do this instead | Terms |', '|---|---|---|',
+    ...Object.values(faults).map(f => `| ${f.fault} | ${f.fix} | ${f.terms.map(x => `\`${x}\``).join(', ')} |`), ''].join('\n');
 }
 
 /** Bản máy đọc của danh mục dấu hiệu, cho scripts/check.mjs. scored = máy đo được đủ chắc để bảo sửa. */
-export function signsJson(g, signs, packNotes) {
+export function signsJson(g, signs, packNotes, faults) {
   const known = new Set([...g.terms, ...g.clarify_only].map(t => t.id));
   return JSON.stringify({ version: signs.version, signs: Object.fromEntries(signs.signs.map(s => [s.id, {
     sign: packNotes.signs_en[s.id][0], fix: packNotes.signs_en[s.id][1], scored: s.scoring === 'scored',
     terms: s.term_ids.map(x => x.replace(/ \(#\d+\)$/, '')).filter(x => known.has(x)),
-  }])) }, null, 2) + '\n';
+  }])), faults }, null, 2) + '\n';
 }
 
 export function attributionMarkdown(cfg, g) {
@@ -382,7 +385,7 @@ export function singleFileMarkdown(cfg, g, extra = []) {
     const demote = s => s.replace(/^(#+) /gm, '#$1 ');
     const workflow = uiSkillMarkdown(cfg, g).replace(/^---\n[\s\S]*?\n---\n/, '').split('## Notes')[0]
       .replace(/^# .*\n/m, '').replace(/\[references\/clarify\.md\]\([^)]*\)/g, '"When to ask instead of guessing" below')
-      .replace(/^5\. Before finishing, run .*$/m, '5. Before finishing, go through [references/slop-signs.md](references/slop-signs.md) and fix every sign the user did not ask for.')
+      .replace(/^6\. Before finishing, run .*$/m, '6. Before finishing, go through [references/slop-signs.md](references/slop-signs.md) and fix every sign the user did not ask for.')
       .replace(/\[references\/slop-signs\.md\]\([^)]*\)/g, '"Signs of a generic, AI-made interface" below')
       .replace(/\[references\/INDEX\.md\]\([^)]*\), or run .*\./g, 'the term list below.')
       .replace(/ *Open `references\/terms\/<id>\.md` for the ones you are unsure about\.\n/, '').replace(/Open the matching `references\/terms\/<id>\.md`\./, 'Read the matching term below.');
@@ -434,9 +437,9 @@ export function buildPackFiles(root = ROOT) {
     files[`${base}/references/clarify.md`] = clarifyMarkdown(cfg, g);
     if (cfg.testing) files[`${base}/references/testing.md`] = readFileSync(join(root, cfg.dir, cfg.testing), 'utf8').replace(/\r\n/g, '\n');
     if (cfg.ui) {
-      const signs = read(join(root, cfg.dir, 'slop_signs_v0.json'));
-      files[`${base}/references/slop-signs.md`] = slopSignsMarkdown(g, signs, notes);
-      files[`${base}/assets/signs.json`] = signsJson(g, signs, notes);
+      const signs = read(join(root, cfg.dir, 'slop_signs_v0.json')), { faults } = read(join(root, cfg.dir, 'faults_v0.json'));
+      files[`${base}/references/slop-signs.md`] = slopSignsMarkdown(g, signs, notes, faults);
+      files[`${base}/assets/signs.json`] = signsJson(g, signs, notes, faults);
       files[`${base}/scripts/check.mjs`] = readFileSync(join(root, 'lab', 'pack', 'check.mjs'), 'utf8');
     }
     for (const t of g.terms) files[`${base}/references/terms/${t.id}.md`] = termMarkdown(t);

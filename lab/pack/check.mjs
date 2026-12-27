@@ -107,7 +107,7 @@ export async function measurePage() {
 
   /* contrast, measured on what is painted behind the middle of the text */
   const passThrough = document.createElement('style'); passThrough.textContent = '*{pointer-events:auto!important}'; document.head.append(passThrough);
-  const low = [], cannot = []; const seen = new Set();
+  const low = [], cannot = [], covered = []; const seen = new Set();
   for (const { el, s, o } of texts.slice(0, 800)) {
     if (el.closest('[aria-hidden=true],:disabled,[aria-disabled=true]')) continue;
     if (/text/.test(s.webkitBackgroundClip + s.backgroundClip)) continue;
@@ -116,6 +116,16 @@ export async function measurePage() {
     if (q.top < 0 || q.bottom > innerHeight || q.top < innerHeight * 0.2) { scrollTo({ top: scrollY + q.top - innerHeight / 2, behavior: 'instant' }); q = range.getClientRects()[0]; }
     const x = q.left + Math.min(q.width / 2, 200), y = q.top + q.height / 2;
     if (!q || x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) continue;
+    // Partly covered, measured at five points along the first line. Text covered from end to end is left alone: it is usually a hidden slide or the back of a card.
+    const hiddenAt = [0.05, 0.27, 0.5, 0.73, 0.95].filter(k => {
+      for (const e of el.getRootNode().elementsFromPoint(q.left + q.width * k, y)) {
+        if (el.contains(e) || e.contains(el)) return false;
+        const t = st(e); let fixed = false; for (let p = e; p; p = up(p)) if (/fixed|sticky/.test(st(p).position)) { fixed = true; break; }
+        if (!fixed && +t.opacity > 0.5 && (rgba(t.backgroundColor)[3] > 0.5 || /url/.test(t.backgroundImage) || /^(IMG|VIDEO|CANVAS)$/.test(e.tagName))) return true;
+      }
+      return false;
+    });
+    if (hiddenAt.length > 1 && hiddenAt.length < 5) covered.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}"`);
     const stack = el.getRootNode().elementsFromPoint(x, y), i = stack.indexOf(el);
     if (i < 0) continue;
     if (stack.slice(0, i).some(e => !el.contains(e) && rgba(st(e).backgroundColor)[3] > 0.5)) continue; // covered by something else
@@ -139,10 +149,35 @@ export async function measurePage() {
   passThrough.remove(); scrollTo({ top: 0, behavior: 'instant' });
   add('low-contrast-text', low);
 
+  /* text that is cut off: by a box that hides what does not fit, or by the edge of the screen */
+  const cut = [], screen = document.documentElement.clientWidth;
+  for (const { el, s } of texts) {
+    if (el.closest('[aria-hidden=true]') || s.textOverflow === 'ellipsis' || s.webkitLineClamp !== 'none') continue;
+    const range = document.createRange(), lines = textNodes(el).flatMap(n => { range.selectNodeContents(n); return [...range.getClientRects()]; }).filter(r => r.width > 2 && r.height > 2);
+    let edge = null;
+    for (let e = el; e && !edge; e = up(e)) {
+      const t = st(e);
+      if (t.transform !== 'none' || t.translate !== 'none' || t.maskImage !== 'none' || t.animationName !== 'none' || t.textOverflow === 'ellipsis' || t.webkitLineClamp !== 'none') { edge = 'moving'; break; } // a carousel, a ticker or a deliberate fade
+      if (/auto|scroll/.test(t.overflowX + t.overflowY) && !/^(BODY|HTML)$/.test(e.tagName)) { edge = 'scrolls'; break; }
+      if (t.display === 'inline' || !/hidden|clip/.test(t.overflowX + t.overflowY) || /^(BODY|HTML)$/.test(e.tagName)) continue;
+      const b = e.getBoundingClientRect();
+      for (const r of lines) {
+        const w = Math.min(r.right, b.right) - Math.max(r.left, b.left), h = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+        if (w <= 0 || h <= 0) continue; // fully outside: hidden on purpose, or out of sight anyway
+        if (/hidden|clip/.test(t.overflowX) && r.width - w > 4) edge = 'side';
+        else if (/hidden|clip/.test(t.overflowY) && lines.length <= 3 && r.height - h > r.height * 0.3) edge = 'top or bottom';
+      }
+    }
+    if (!edge && lines.some(r => (r.right > screen + 4 && r.left < screen) || (r.left < -4 && r.right > 0))) edge = 'edge of the screen';
+    if (edge && !/moving|scrolls/.test(edge)) cut.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}" (${edge})`);
+  }
+  const faults = {};
+  for (const [id, items] of [['text-cut-off', cut], ['text-covered', covered]]) if (items.length) faults[id] = { count: items.length, examples: items.slice(0, 4) };
+
   /* headings whose last line is one word */
   const headings = blockList.filter(b => b.el.closest('h1,h2,h3'));
   add('heading-widow', headings.filter(b => b.lines.length > 1 && b.lines.at(-1).words.length === 1 && b.lines.flatMap(l => l.words).length > 3 && !/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Thai}]/u.test(b.full)).map(b => `"${b.text}" ends with "${b.lines.at(-1).words[0]}"`));
-  if (innerWidth < 1000) return { found, cannot: cannot.length };
+  if (innerWidth < 1000) return { found, faults, cannot: cannot.length };
 
   /* colour */
   const stops = image => (image.match(/(?:rgba?|hsla?|oklch|oklab|lab|lch|color)\([^()]*\)/g) ?? []).map(rgba);
@@ -217,7 +252,7 @@ export async function measurePage() {
   const stock = /(?:^|\.)(?:unsplash\.com|pexels\.com|pixabay\.com|picsum\.photos|placehold\.co|placeholder\.com|via\.placeholder\.com|placekitten\.com|pravatar\.cc|randomuser\.me|istockphoto\.com|shutterstock\.com)$/;
   const urls = all.flatMap(({ el, s }) => [el.currentSrc, ...[...s.backgroundImage.matchAll(/url\("([^"]+)"\)/g)].map(m => m[1])].filter(Boolean).map(u => [u, el]));
   add('generic-imagery', urls.flatMap(([u, el]) => { try { const h = new URL(u, location.href).hostname; return stock.test(h) ? [`${name(el)} from ${h}`] : []; } catch { return []; } }));
-  return { found, cannot: cannot.length, texts: texts.length, title: document.title, modules: location.protocol === 'file:' && !!document.querySelector('script[type=module][src]') };
+  return { found, faults, cannot: cannot.length, texts: texts.length, title: document.title, modules: location.protocol === 'file:' && !!document.querySelector('script[type=module][src]') };
 }
 
 /* ---------- Browser ---------- */
@@ -275,7 +310,7 @@ export function pageUrl(target) {
   return pathToFileURL(path).href;
 }
 
-/** Opens the page at three widths and returns { page, texts, cannot, found: { <sign id>: { count, examples, at } } }. */
+/** Opens the page at three widths and returns { page, texts, cannot, found: { <sign id>: { count, examples, at } }, faults: { <fault id>: same } }. */
 export async function checkPage(target, options = {}) {
   const url = pageUrl(target), b = await openBrowser(options);
   try {
@@ -303,8 +338,8 @@ export async function checkPage(target, options = {}) {
       await run('() => Promise.race([document.fonts.ready.then(() => 1), new Promise(r => setTimeout(r, 3000, 1))])');
       await sleep(1000);
     };
-    const found = {};
-    const merge = (r, width) => { for (const [id, f] of Object.entries(r.found)) if (found[id]) found[id].at.push(width); else found[id] = { ...f, at: [width] }; };
+    const found = {}, faults = {};
+    const merge = (r, width) => { for (const [from, to] of [[r.found, found], [r.faults, faults]]) for (const [id, f] of Object.entries(from)) if (to[id]) to[id].at.push(width); else to[id] = { ...f, at: [width] }; };
     await open(DESKTOP);
     if (status >= 400) throw fail(`${url} answered with status ${status}.`);
     const hidden = await run(hiddenBelowFold);
@@ -312,7 +347,7 @@ export async function checkPage(target, options = {}) {
     if (!main.texts) throw fail('The page has no visible text. If it is an app, give the address of its dev server.');
     if (hidden.out.length >= 3 && hidden.out.length >= hidden.of / 4) found['fade-on-scroll'] = { count: hidden.out.length, of: hidden.of, examples: hidden.out.slice(0, 4).map(t => `"${t}" is invisible until scrolled to`), at: [DESKTOP.width] };
     for (const size of [TABLET, PHONE]) { await open(size); merge(await run(measurePage, 60000), size.width); }
-    return { page: url, title: main.title, texts: main.texts, cannot: main.cannot, modules: main.modules, found };
+    return { page: url, title: main.title, texts: main.texts, cannot: main.cannot, modules: main.modules, found, faults };
   } finally { await b.close(); }
 }
 
@@ -321,15 +356,17 @@ export async function checkPage(target, options = {}) {
 // Signs that a script can only see part of
 const BY_EYE = ['Invented names, numbers, quotes or testimonials', 'Images that do not show the real product', 'Whether the opening of the page is specific to this subject'];
 
-export function report(result, signs) {
+export function report(result, signs, faults = {}) {
   const ids = Object.keys(signs).filter(id => result.found[id]), scored = ids.filter(id => signs[id].scored), rest = ids.filter(id => !signs[id].scored);
+  const broken = Object.keys(faults).filter(id => result.faults?.[id]);
   const section = id => {
-    const f = result.found[id], s = signs[id];
-    return [`- ${s.sign} [${id}]${f.of ? ` (${f.count} of ${f.of})` : f.count > f.examples.length ? ` (${f.count})` : ''}${f.at.includes(DESKTOP.width) ? '' : ` at ${f.at.join(' and ')} px wide`}`,
+    const f = result.found[id] ?? result.faults[id], s = signs[id] ?? faults[id];
+    return [`- ${s.sign ?? s.fault} [${id}]${f.of ? ` (${f.count} of ${f.of})` : f.count > f.examples.length ? ` (${f.count})` : ''}${f.at.includes(DESKTOP.width) ? '' : ` at ${f.at.join(' and ')} px wide`}`,
       ...f.examples.map(e => `    ${e}`), `    Do: ${s.fix}${s.terms.length ? ` See ${s.terms.map(t => `references/terms/${t}.md`).join(', ')}` : ''}`];
   };
   return [`Checked ${result.page} at ${DESKTOP.width}, ${TABLET.width} and ${PHONE.width} px: ${ids.length ? `${ids.length} of ${Object.keys(signs).length} signs found` : 'none of the measurable signs found'}.`,
     ...(result.modules ? ['Note: this page loads module scripts, and browsers do not run those from a file. Check it again through its dev or preview server.'] : []),
+    ...(broken.length ? ['', 'Broken, fix these first:', ...broken.flatMap(section)] : []),
     ...(scored.length ? ['', 'Fix these, unless the user asked for them:', ...scored.flatMap(section)] : []),
     ...(rest.length ? ['', 'Look at these and decide; they can be right for the subject:', ...rest.flatMap(section)] : []),
     '', 'Check by eye, a script cannot tell:', ...BY_EYE.map(t => `- ${t}`),
@@ -345,9 +382,9 @@ if (process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.
     console.error(`${unknown.length ? `Unknown option ${unknown[0]}\n` : ''}Usage: node scripts/check.mjs <file.html | http://localhost:3000> [--json] [--browser=<path>] [--no-sandbox]`);
     process.exitCode = 2;
   } else try {
-    const signs = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'signs.json'), 'utf8')).signs;
+    const { signs, faults } = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'signs.json'), 'utf8'));
     const result = await checkPage(targets[0], { browser: value('browser'), noSandbox: args.includes('--no-sandbox') });
-    console.log(args.includes('--json') ? JSON.stringify(result, null, 2) : report(result, signs));
+    console.log(args.includes('--json') ? JSON.stringify(result, null, 2) : report(result, signs, faults));
   } catch (e) {
     if (!e.expected) throw e;
     console.error(`Not checked: ${e.message}\nGo through references/slop-signs.md by hand instead.`);

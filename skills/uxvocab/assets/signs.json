@@ -150,5 +150,21 @@
         "visual-hierarchy"
       ]
     }
+  },
+  "faults": {
+    "text-cut-off": {
+      "fault": "Text cut off by its box or by the edge of the screen",
+      "fix": "Let the box grow or the text wrap. Set a minimum size instead of a fixed height or width.",
+      "terms": [
+        "responsive-design"
+      ]
+    },
+    "text-covered": {
+      "fault": "Text partly hidden behind something else",
+      "fix": "Give the text its own space, or move or layer the thing in front of it.",
+      "terms": [
+        "whitespace"
+      ]
+    }
   }
 }
