@@ -151,6 +151,10 @@ Full index with Vietnamese phrasing: [skills/unfloaty/references/INDEX.md](skill
 Full index with Vietnamese phrasing: [skills/uxvocab/references/INDEX.md](skills/uxvocab/references/INDEX.md). Signs of AI-made design: [skills/uxvocab/references/slop-signs.md](skills/uxvocab/references/slop-signs.md).
 </details>
 
+### Tested engine code
+
+unfloaty includes small Godot 4 and Phaser 3 files for the mechanics that most often break each other: queued attacks, input during hitstop, knockback, screen shake, and an example character that uses them. The tests drive that character in the real engines (Godot 4.8, Phaser 3.90). There is no tested Roblox code yet. See [skills/unfloaty/assets/code](skills/unfloaty/assets/code/README.md).
+
 ### Check a finished page
 
 uxvocab can also measure a page against 18 signs of generic, AI-made design. It opens the page in your installed Chrome or Edge at three widths and lists what it found and how to fix it. Your agent runs it before finishing a page, or you can run it yourself from the skill's folder:

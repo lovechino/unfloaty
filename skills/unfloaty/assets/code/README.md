@@ -1,0 +1,18 @@
+# Engine code
+
+Small working pieces for the mechanics that most often break each other. Copy the files you need into the project and adapt names and values.
+
+| File (Godot, Phaser) | For |
+|---|---|
+| `press_memory.gd`, `press-memory.js` | presses that are not lost: `jump-buffer`, input during `hitstop`, `variable-jump-height` |
+| `attack_clock.gd`, `attack-clock.js` | a queued attack that fires: `animation-priority`, `cooldown` |
+| `knockback.gd`, `knockback.js` | a push that friction does not cancel: `knockback` |
+| `hitstop.gd`, `hitstop.js` | freezing two characters, also when one swing hits several: `hitstop` |
+| `screen_shake.gd`, `screen-shake.js` | a shake that ends where it began: `screen-shake` |
+| `player_example.gd`, `player-example.js` | one character that uses the pieces, with `coyote-time` |
+
+- Tested by driving the example character with scripted input in Godot 4.8 and Phaser 3.90. Other versions are not tested.
+- Godot: the files use `class_name`. Open the project in the editor once so that Godot finds the new classes.
+- Phaser: the files are ES modules. For a page without modules, paste them into one script and remove the words `import` (whole line) and `export`.
+- Roblox: there is no tested code yet. Follow the Roblox notes in the term files.
+- Default numbers are starting points, not sourced values.

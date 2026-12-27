@@ -38,6 +38,24 @@ jobs:
         # Mẫu dùng chung với .gitignore và test: lab/core/private-paths.mjs (so khớp không phân biệt hoa thường)
         run: node lab/core/private-paths.mjs
 
+  engine-code:
+    # data/code/godot chạy trong Godot thật (bản Phaser nằm trong npm test).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Godot 4.8 (kiểm SHA-512 của bản phát hành chính thức)
+        env:
+          GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+        run: |
+          curl -sSfL -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          echo "${GODOT_SHA512}  godot.zip" | sha512sum --check --strict -
+          unzip -q godot.zip -d "$RUNNER_TEMP/godot"
+          echo "COYOTE_GODOT=$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - run: node --test tests/engine-code-godot.test.mjs
+
   test:
     # Ghim ubuntu-24.04: image này cài sẵn Google Chrome, harness trình duyệt (lab/harness) dùng nó.
     runs-on: ubuntu-24.04

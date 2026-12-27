@@ -7,7 +7,7 @@
 // ghép theo id; chỉ được có mục accepted.
 // Đầu vào mỗi domain: <dir>/glossary_<v>.json + <dir>/selection_<v>.json (v = `version` của domain, mặc định v0). Chỉ lấy mục `accepted`; mục `clarify-only` chỉ vào references/clarify.md.
 // Đầu ra (xem docs/skill-pack.md):
-//   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md} (game thêm testing.md), assets/{glossary.json,glossary.schema.json},
+//   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md} (game thêm testing.md, assets/code/), assets/{glossary.json,glossary.schema.json},
 //   scripts/lookup.mjs, LICENSE.md, ATTRIBUTION.md; riêng uxvocab thêm references/slop-signs.md, assets/signs.json, scripts/check.mjs
 //   pack/glossary-<domain>.md   — một file Markdown cho agent không hỗ trợ skill/MCP
 //   pack/templates/agent-snippet.md — khối chèn vào CLAUDE.md / AGENTS.md / rules (giữa marker unfloaty)
@@ -27,6 +27,7 @@ export const DOMAINS = [
     dir: 'data/glossary',
     version: 'v1', // glossary/selection v1; pack_notes và lookup_cues = v0 + phần thêm v1
     testing: 'testing_v1.md', // → references/testing.md
+    code: 'data/code', // → assets/code/ (chép nguyên, đã chạy trên engine thật trong tests/engine-code-*.test.mjs)
     skill: 'unfloaty',
     title: 'Game feel vocabulary (2D platformer / action)',
     description: 'Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping ("I pressed jump at the edge but fell", "every jump is the same height", "nhảy hụt mép oan"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits ("hits feel weak", "touching an enemy drains all my health", "đánh không có lực"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Visual effects ("explosions feel weak", "landing looks empty"): screen shake, hit particles, hit flash, squash and stretch, landing dust. Use when a user describes how a 2D action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing.',
@@ -262,7 +263,7 @@ export function skillMarkdown(cfg, g) {
   return `---
 name: ${cfg.skill}
 description: ${JSON.stringify(cfg.description)}
-license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
+license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/${cfg.code ? ' and assets/code/' : ''}. See LICENSE.md
 metadata:
   pack-version: "${PACK_VERSION}"
   glossary-version: "${g.glossary_version}"
@@ -281,14 +282,14 @@ Users often describe what they want by feel ("${g.terms[0]?.triggers.en[0] ?? ''
 2. Open the matching \`references/terms/<id>.md\`: definition, typical phrasing, suggested parameters, how to implement, common pitfalls and when to ask.
 3. Before changing code, restate your reading in one line, keeping the user's words: "I read '<their words>' as <term>: <what you will change, with the default parameter>."
 4. If the request is too broad (for example only "make it feel better") or two terms fit, ask instead of guessing: see [references/clarify.md](references/clarify.md).
-5. Implement following "How to implement" and the notes for your engine, and avoid the listed pitfalls. Suggested parameters are unsourced starting points: say so, and make them easy to tune.
+5. Implement following "How to implement" and the notes for your engine, and avoid the listed pitfalls. For Godot and Phaser, start from the tested code in [assets/code/](assets/code/README.md) when it covers the mechanic, and adapt it to the project. Suggested parameters are unsourced starting points: say so, and make them easy to tune.
 6. Test it by playing or with scripted input: see [references/testing.md](references/testing.md). Reading the code is not enough, and several mechanics together can break each other.
 7. If the user already used the correct term, skip step 3 and just implement.
 
 ## Notes
 
 - Each term has an English definition and the original Vietnamese one; user phrasing is listed in both languages for matching.
-- Engine notes: Phaser 3.90 is the main target. The Godot 4 notes were partly checked in Godot 4.8. The Roblox notes come from its documentation and have not been run.
+- Engine notes: Phaser 3.90 is the main target. The Godot 4 notes were partly checked in Godot 4.8. The code in \`assets/code/\` was run in both. The Roblox notes come from its documentation and have not been run.
 - Do not invent terms that are not in the index; if nothing fits, ask the user.
 - These terms cover feel and effects, not artwork. A game drawn with plain placeholder shapes still looks like a prototype: say so, and ask whether to add art.
 - Machine-readable data: [assets/glossary.json](assets/glossary.json) (schema: [assets/glossary.schema.json](assets/glossary.schema.json)). The same file is meant for an MCP server and for agents without skill support.
@@ -371,10 +372,10 @@ export function attributionMarkdown(cfg, g) {
   return ['# Attribution', '', `Vocabulary data in this skill was written by the unfloaty project (https://github.com/lovechino/unfloaty) and adapts material from the sources below. The definitions are Vietnamese paraphrases; sources marked CC BY-SA require attribution and share-alike. Sources that are not CC were used only as evidence (URL), and none of their content is included.`, '', ...rows, ''].join('\n');
 }
 
-export function licenseMarkdown() {
+export function licenseMarkdown(cfg = {}) {
   return ['# Licence', '',
-    '- Vocabulary data (`SKILL.md`, `references/`, `assets/`, `ATTRIBUTION.md`): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ . Attribution: see ATTRIBUTION.md.',
-    '- Code (`scripts/`): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , same as the unfloaty repository.', ''].join('\n');
+    `- Vocabulary data (\`SKILL.md\`, \`references/\`, \`assets/\`${cfg.code ? ' except `assets/code/`' : ''}, \`ATTRIBUTION.md\`): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ . Attribution: see ATTRIBUTION.md.`,
+    `- Code (\`scripts/\`${cfg.code ? ', `assets/code/`' : ''}): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , same as the unfloaty repository.`, ''].join('\n');
 }
 
 export function singleFileMarkdown(cfg, g, extra = []) {
@@ -443,7 +444,8 @@ export function buildPackFiles(root = ROOT) {
     files[`${base}/assets/glossary.json`] = JSON.stringify(g, null, 2) + '\n';
     files[`${base}/assets/glossary.schema.json`] = JSON.stringify(GLOSSARY_SCHEMA, null, 2) + '\n';
     files[`${base}/scripts/lookup.mjs`] = lookupSrc;
-    files[`${base}/LICENSE.md`] = licenseMarkdown();
+    files[`${base}/LICENSE.md`] = licenseMarkdown(cfg);
+    if (cfg.code) for (const f of listFiles(join(root, cfg.code))) files[`${base}/assets/code/${relative(join(root, cfg.code), f).replaceAll('\\', '/')}`] = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
     files[`${base}/ATTRIBUTION.md`] = attributionMarkdown(cfg, g);
     files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], files[`${base}/references/slop-signs.md`]] : cfg.testing ? [files[`${base}/references/testing.md`]] : []);
     built.push(`${cfg.domain} → ${cfg.skill} (${g.terms.length} mục)`);

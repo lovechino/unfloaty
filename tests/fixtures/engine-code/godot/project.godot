@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="engine-code-test"
+run/main_scene="res://main.tscn"
+[input]
+move_left={"deadzone":0.2,"events":[]}
+move_right={"deadzone":0.2,"events":[]}
+jump={"deadzone":0.2,"events":[]}
+attack={"deadzone":0.2,"events":[]}
+[physics]
+common/physics_ticks_per_second=60
