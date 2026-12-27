@@ -19,6 +19,7 @@ Requires Node ≥ 24.2 (uses the built-in `node:sqlite` and `import.meta.main`; 
 
 ```
 npm test                          # all tests
+npm run test:godot                # engine code in Godot 4.8; set COYOTE_GODOT to its (console) executable
 
 # Glossary (M1)
 npm run collect                   # fetch the English Wikipedia glossary page via the API (cached in .cache/, ~1 req/s)

@@ -10,6 +10,7 @@
   },
   "scripts": {
     "test": "node --test --test-reporter=spec \"tests/**/*.test.mjs\"",
+    "test:godot": "node --test tests/engine-code-godot.test.mjs",
     "db:init": "node lab/core/db.mjs init",
     "collect": "node lab/collect/run.mjs",
     "collect:offline": "node lab/collect/run.mjs --offline",
