@@ -2,7 +2,7 @@
 
 Two vocabulary skills for coding agents. They turn vague requests into precise techniques with sensible defaults, in English and Vietnamese.
 
-- **uxvocab**: fix and check web or app interfaces you already have ("the text jumps while I read", "buttons are too small"). It does not design new pages.
+- **uxvocab**: fix and check web or app interfaces you already have ("the text jumps while I read", "buttons are too small"). It does not design new pages. In a test of 32 small repairs with one small model, 72 of 96 attempts passed with it and 44 without. With only the sentence "Change only what was asked; leave everything else exactly as it is.", 68 passed, so try that first if you want to install nothing.
 - **unfloaty**: 2D platformer and action game feel ("the jump misses at the edge", "hits feel weak").
 
 This package installs the skills and contains an optional MCP server. Neither calls a model or the network, and no API key is needed. Requires Node 24.2 or newer.
