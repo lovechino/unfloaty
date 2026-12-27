@@ -1,0 +1,14 @@
+{
+  "_about": "Second set, pages only. Written on 27 December 2026, after the skill was changed because of the first set and before any run. Set used_to_tune to true once a skill is changed because of what these show.",
+  "used_to_tune": false,
+  "builds": [
+    { "id": "p2-kites", "kind": "page", "prompt": "Make a website for a man who builds kites by hand and teaches children to fly them on Saturdays." },
+    { "id": "p2-choir", "kind": "page", "prompt": "Make a page for our choir's winter concert. People need to know when it is, what we sing and how to get a ticket." },
+    { "id": "p2-birds", "kind": "page", "prompt": "Make a landing page for an app that tells you which bird you are hearing." },
+    { "id": "p2-laundry", "kind": "page", "prompt": "Make a page where the people in our building book the one washing machine we share." },
+    { "id": "p2-ward", "kind": "page", "prompt": "Make the screen a night nurse uses to see which of twelve patients needs medicine next." },
+    { "id": "p2-boats", "kind": "page", "prompt": "Làm trang web cho xưởng đóng ghe gỗ ở Cần Thơ. Khách muốn xem ghe đã đóng và biết cách đặt." },
+    { "id": "p2-homestay", "kind": "page", "prompt": "Làm trang cho homestay trên đồi chè, coi xong là muốn đặt phòng liền." },
+    { "id": "p2-milk-tea", "kind": "page", "prompt": "Làm màn hình cho quán trà sữa lúc đông khách, nhân viên liếc qua là biết phải pha ly nào trước." }
+  ]
+}

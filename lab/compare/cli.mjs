@@ -61,9 +61,10 @@ export async function measure(dir, builds, browsers = 2) {
 }
 
 export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
-  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, answers: { type: 'string' }, only: { type: 'string' } } });
-  if (!['build', 'sheet', 'score', 'routing'].includes(cmd) || !v.out) throw new Error('Usage: npm run compare -- <build|sheet|score|routing> --out <run folder> [--run] [--max-usd 1] [--answers answers.json] [--only id,id]');
-  const dir = resolve(v.out), all = loadPrompts(), cfg = getConfig(env);
+  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, answers: { type: 'string' }, only: { type: 'string' }, set: { type: 'string', default: '1' } } });
+  if (!['build', 'sheet', 'score', 'routing'].includes(cmd) || !v.out) throw new Error('Usage: npm run compare -- <build|sheet|score|routing> --out <run folder> [--run] [--max-usd 1] [--answers answers.json] [--only id,id] [--set 1|2]');
+  const dir = resolve(v.out), all = loadPrompts(v.set), cfg = getConfig(env);
+  if (cmd === 'routing' && !all.routing) throw new Error('Only prompt set 1 has skill-selection questions.');
   const pick = v.only?.split(',');
   const unknown = pick?.filter(id => !all.builds.some(b => b.id === id)); if (unknown?.length) throw new Error(`Unknown prompt: ${unknown.join(', ')}`);
   const prompts = { ...all, builds: pick ? all.builds.filter(b => pick.includes(b.id)) : all.builds };
