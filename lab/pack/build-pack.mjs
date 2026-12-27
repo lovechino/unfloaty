@@ -38,7 +38,7 @@ export const DOMAINS = [
     dir: 'data/domains/ui-ux',
     skill: 'uxvocab',
     title: 'UI/UX design vocabulary',
-    description: 'Designs and fixes web and app interfaces so they look intentional instead of generic or AI-made. Use when creating a page, screen, component or landing page, or when a user says how a UI should look or behave without naming the technique: "make it look modern", "it looks AI-generated", "font sizes are all over the place", "the text jumps while I read", "the like button takes a second to change", "nút nhỏ quá bấm hay trượt", "nhìn rối mắt", "làm cho sang hơn". Maps the wording to precise terms with defaults, how-to steps and pitfalls: type scale, grid, colour scheme, contrast, line length, whitespace, design tokens, layout shift, skeleton screen, optimistic UI, debounce, toast, modal, focus indicator, touch target, reduced motion. Includes a checklist of common AI-design signs to avoid. Asks back when the request is too broad. Covers Vietnamese and English phrasing.',
+    description: 'Fixes and checks web and app interfaces that already exist. Use when a user says how a UI should look or behave without naming the technique, or asks to check a page for text that is cut off, covered or hard to read: "make it look modern", "it looks AI-generated", "font sizes are all over the place", "the text jumps while I read", "the like button takes a second to change", "nút nhỏ quá bấm hay trượt", "nhìn rối mắt", "làm cho sang hơn". Maps the wording to precise terms with defaults, how-to steps and pitfalls: type scale, grid, colour scheme, contrast, line length, whitespace, design tokens, layout shift, skeleton screen, optimistic UI, debounce, toast, modal, focus indicator, touch target, reduced motion. Asks back when the request is too broad. Not for designing a new page from nothing. Covers Vietnamese and English phrasing.',
     ui: true,
     engine_note: 'Web front-end (HTML/CSS/JS), framework-agnostic.',
   },
@@ -299,27 +299,14 @@ Users often describe what they want by feel ("${g.terms[0]?.triggers.en[0] ?? ''
 
 const frontmatter = (cfg, g) => skillMarkdown({ ...cfg, ui: false }, g).split('\n---\n')[0] + '\n---\n';
 
-/** SKILL.md của domain UI: hai việc khác nhau, dựng giao diện mới và sửa giao diện theo lời than phiền. */
+/** SKILL.md của domain UI: sửa giao diện có sẵn theo lời than phiền, và kiểm lỗi. Không hướng dẫn dựng trang mới: hai lần so sánh mù, trang dựng theo skill không thắng lần nào. */
 export function uiSkillMarkdown(cfg, g) {
   return `${frontmatter(cfg, g)}
 # ${cfg.title}
 
-Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). Left alone, a model fills the gaps with the average template: violet gradient, default font, three identical cards, invented testimonials. This skill turns the wording into precise design decisions. Scope: ${cfg.engine_note}
+Users describe interfaces by feel ("the text jumps while I read", "nhìn rối mắt"). This skill turns the wording into a precise change to an interface that already exists, and checks it for faults. Scope: ${cfg.engine_note}
 
-## Creating a new page, screen or component
-
-1. Work out the subject, the audience and the one main action. If the project already has tokens or components, reuse them and skip steps 3 and 4.
-2. If a missing answer would change the whole design (no idea what the product is, or only "make it modern"), ask one short question from [references/clarify.md](references/clarify.md). Otherwise choose, and say what you chose.
-3. Name the default before you design. Say in one line what most pages for this kind of subject look like: first screen, layout, colour, type. Then build something else, starting from a fact about this subject: what people come to do, the material, the place, the hour it is used. Give the reason in one sentence; if the page would suit another business after changing the name, choose again. The opposite of the default (dark instead of light, empty instead of busy) is a default too. This is about the look and the structure of the page: keep forms, links, labels and controls where people expect them. If the user described the look, follow that instead.
-4. Write the design decisions before the code, as CSS variables, each with a reason tied to the subject:
-   - colour: the background is a choice too. Take it from the subject, and do not fall back on cream, off-white or near-black because they feel safe. Then neutrals and one accent (\`color-scheme\`, \`tint-shade\`), readable on that background (\`color-contrast\`)
-   - type: 5 to 7 sizes (\`type-scale\`), line height (\`leading\`), text width (\`line-length\`)
-   - space and layout: one spacing scale (\`design-token\`, \`whitespace\`), one container and grid (\`grid-system\`)
-   Open \`references/terms/<id>.md\` for the ones you are unsure about.
-5. Give people something to look at. Removing the usual signs is not enough: a page with nothing wrong and nothing to see is worse than a lively one. Make at least one large visual for this subject and put it on the first screen: a drawing, a map, a diagram, live data, something to try. Give the other sections their own visuals where they help, and give controls hover, focus and pressed states. For an app screen, the visual is the state of the work: what is waiting, what is done, what is late.
-6. Write it as if it goes live today, in the language of the user's request (or the one they ask for), whatever languages this skill quotes. No brackets, "placeholder" labels, empty image slots or notes to the owner on the page. For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones and keep them together in the code so they are easy to change. Never make up what could mislead: reviews, awards, years in business, customer numbers, qualifications, or a phone number or address. Leave those out (\`filler-text\`). Do not put a small subtitle under each heading: make the heading say it, and put instructions next to the control they explain. Make it work on a phone (\`responsive-design\`) and with a keyboard (\`focus-indicator\`, \`touch-target-size\`).
-7. Before finishing, run \`node scripts/check.mjs <page.html or http://localhost:port>\`. It opens the page in Chrome or Edge and measures it against [references/slop-signs.md](references/slop-signs.md). It also finds text that is cut off or covered. Fix what it lists unless the user asked for it, run it again, and check by eye what it says a script cannot tell. If it cannot run, go through that list by hand.
-8. Tell the user the main choices in two or three lines, using plain words, including the default you moved away from and why. Then list every sample detail you wrote and everything you left out, so they can replace or supply it before the page goes live.
+It is not a guide for designing a new page. In two blind tests, pages designed with earlier versions of this skill were never preferred over pages made without it. For a new page, follow the user's brief and your own design judgement. Come back here when they say what feels wrong, or to check for faults.
 
 ## Fixing or changing an existing interface
 
@@ -327,9 +314,16 @@ Users describe interfaces by feel ("make it look modern", "nhìn rối mắt"). 
 2. Open the matching \`references/terms/<id>.md\`.
 3. Restate your reading in one line, keeping their words: "I read '<their words>' as <term>: <what you will change, with the default value>."
 4. If the request is too broad or two terms fit, ask: see [references/clarify.md](references/clarify.md).
-5. Change only what the request covers, follow "How to implement" and avoid the listed pitfalls.
+5. Change only what the request covers, follow "How to implement" and avoid the listed pitfalls. Keep the rest of the design as it is: a complaint about spacing is no reason to remove colour, cards, shadows, pictures or motion.
+6. Check the result as described below.
 
 If the user already used the correct term, skip the restating and implement it.
+
+## Checking an interface for faults
+
+1. Run \`node scripts/check.mjs <page.html or http://localhost:port>\`. It opens the page in Chrome or Edge at three widths. If it cannot run, look at the page at those widths yourself.
+2. If the user asked for a check or a repair, fix what it lists as broken or hard to read, then run it again. After a small change, fix only what that change caused and tell the user about the rest.
+3. It also lists signs of a generic look ([references/slop-signs.md](references/slop-signs.md)). These are observations, not faults, and many people like them. Change one only when the user says the page looks generic or AI-made, or complains about that very thing. Ask which one bothers them before changing several.
 
 ## Notes
 
@@ -350,7 +344,7 @@ export function slopSignsMarkdown(g, signs, packNotes, faults) {
     return `| ${en[0]} | ${en[1]} | ${ids.map(x => `\`${x}\``).join(', ')} |`;
   });
   return ['# Signs of a generic, AI-made interface', '',
-    'Check the finished page against this list. None of these is wrong in itself: keep one when the user asked for it or the subject calls for it, and be able to say why.', '',
+    'Use this list when a user says a page looks generic or AI-made: find which signs they mean, and change those. Apart from text that is hard to read, none of these is a fault, and many people like them. In two blind tests, pages with fewer of these signs were not preferred.', '',
     '| Sign | Do this instead | Terms |', '|---|---|---|', ...rows, '',
     '## Broken in any style', '', 'Always fix these.', '', '| Fault | Do this instead | Terms |', '|---|---|---|',
     ...Object.values(faults).map(f => `| ${f.fault} | ${f.fix} | ${f.terms.map(x => `\`${x}\``).join(', ')} |`), ''].join('\n');
@@ -387,10 +381,11 @@ export function singleFileMarkdown(cfg, g, extra = []) {
     const demote = s => s.replace(/^(#+) /gm, '#$1 ');
     const workflow = uiSkillMarkdown(cfg, g).replace(/^---\n[\s\S]*?\n---\n/, '').split('## Notes')[0]
       .replace(/^# .*\n/m, '').replace(/\[references\/clarify\.md\]\([^)]*\)/g, '"When to ask instead of guessing" below')
-      .replace(/^7\. Before finishing, run .*$/m, '7. Before finishing, go through [references/slop-signs.md](references/slop-signs.md) and fix every sign the user did not ask for.')
+      .replace(/^1\. Run `node scripts\/check\.mjs.*$/m, '1. Look at the page at desktop, tablet and phone width for the faults under "Broken in any style" below, pale text and very long lines.')
+      .replace('fix what it lists as broken or hard to read, then run it again.', 'fix what is broken or hard to read, then look again.').replace('3. It also lists signs', '3. There is also a list of signs')
       .replace(/\[references\/slop-signs\.md\]\([^)]*\)/g, '"Signs of a generic, AI-made interface" below')
       .replace(/\[references\/INDEX\.md\]\([^)]*\), or run .*\./g, 'the term list below.')
-      .replace(/ *Open `references\/terms\/<id>\.md` for the ones you are unsure about\.\n/, '').replace(/Open the matching `references\/terms\/<id>\.md`\./, 'Read the matching term below.');
+      .replace(/Open the matching `references\/terms\/<id>\.md`\./, 'Read the matching term below.');
     return [`# ${cfg.title} (single-file version)`, '',
       `For agents and chat models without skill support: save this file in your project (for example docs/${cfg.skill}/glossary.md) and reference it from AGENTS.md / CLAUDE.md, or attach it to the chat. Generated from the unfloaty glossary ${g.glossary_version}; licence CC BY-SA 4.0, sources listed per term.`, '',
       workflow.trim(), '', ...extra.map(demote), '## Terms', '',

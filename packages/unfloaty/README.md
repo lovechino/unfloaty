@@ -2,12 +2,12 @@
 
 Two vocabulary skills for coding agents. They turn vague requests into precise techniques with sensible defaults, in English and Vietnamese.
 
-- **uxvocab**: create and fix web or app interfaces that don't look like a generic AI template ("make it look modern", "the text jumps while I read").
+- **uxvocab**: fix and check web or app interfaces you already have ("the text jumps while I read", "buttons are too small"). It does not design new pages.
 - **unfloaty**: 2D platformer and action game feel ("the jump misses at the edge", "hits feel weak").
 
 This package installs the skills and contains an optional MCP server. Neither calls a model or the network, and no API key is needed. Requires Node 24.2 or newer.
 
-uxvocab includes a page checker that measures a finished page against 19 signs of generic, AI-made design, and finds text that is cut off or partly covered. It needs Chrome or Edge, and opening a page loads whatever that page links to:
+uxvocab includes a page checker that finds text that is cut off, partly covered or hard to read. It also lists signs of a generic, AI-made look, out of 19 it knows, as observations. It needs Chrome or Edge, and opening a page loads whatever that page links to:
 
 ```
 node .claude/skills/uxvocab/scripts/check.mjs http://localhost:3000

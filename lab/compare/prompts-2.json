@@ -1,6 +1,6 @@
 {
-  "_about": "Second set, pages only. Written on 27 December 2026, after the skill was changed because of the first set and before any run. Set used_to_tune to true once a skill is changed because of what these show.",
-  "used_to_tune": false,
+  "_about": "Second set, pages only. Written on 27 December 2026, after the skill was changed because of the first set and before any run. Run once that day: with the skill 0 better, 5 worse, 3 the same. The skill then stopped covering new pages, so this set is no longer a clean measurement.",
+  "used_to_tune": true,
   "builds": [
     { "id": "p2-kites", "kind": "page", "prompt": "Make a website for a man who builds kites by hand and teaches children to fly them on Saturdays." },
     { "id": "p2-choir", "kind": "page", "prompt": "Make a page for our choir's winter concert. People need to know when it is, what we sing and how to get a ticket." },

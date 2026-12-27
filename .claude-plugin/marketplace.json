@@ -8,7 +8,7 @@
     {
       "name": "unfloaty",
       "source": "./",
-      "description": "Two skills: unfloaty (2D game feel) and uxvocab (UI/UX design, avoiding generic AI-looking pages). English and Vietnamese.",
+      "description": "Two skills: unfloaty (2D game feel) and uxvocab (fixing and checking existing interfaces). English and Vietnamese.",
       "version": "0.2.0",
       "homepage": "https://github.com/lovechino/unfloaty",
       "repository": "https://github.com/lovechino/unfloaty",

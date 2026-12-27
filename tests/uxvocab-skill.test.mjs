@@ -59,8 +59,15 @@ test('tra cứu: lời than phiền ra đúng thuật ngữ, từ ô dù thì h�
 
 test('bản một file có quy trình, dấu hiệu slop, và không trỏ tới file của skill', () => {
   const md = files['pack/glossary-ui-ux.md'];
-  for (const s of ['## Creating a new page', '## Signs of a generic', '## When to ask', '### Color scheme']) assert.ok(md.includes(s), s);
+  for (const s of ['## Fixing or changing', '## Checking an interface', '## Broken in any style', '## Signs of a generic', '## When to ask', '### Color scheme']) assert.ok(md.includes(s), s);
   assert.doesNotMatch(md, /references\/|scripts\/lookup/);
+});
+
+test('chỉ sửa và kiểm giao diện có sẵn: không hứa dựng trang mới, không bắt gỡ dấu hiệu khi người dùng không than phiền', () => {
+  const md = files[`${base}/SKILL.md`], one = files['pack/glossary-ui-ux.md'];
+  assert.match(md.split('\n---\n')[0], /Not for designing a new page/);
+  for (const t of [md, one]) { assert.doesNotMatch(t, /## Creating|when creating a page|Name the default before you design/i); assert.match(t, /observations, not faults/); }
+  assert.doesNotMatch(one, /check\.mjs|it lists as/);
 });
 
 test('plugin: marketplace trỏ gốc repo, có thư mục skills/', () => {
