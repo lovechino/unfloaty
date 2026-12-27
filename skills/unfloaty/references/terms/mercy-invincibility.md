@@ -37,6 +37,18 @@ General guidance, not a reference implementation.
 2. Show it clearly, usually by blinking the sprite.
 3. Decide whether the character can still hurt enemies or pass through them during this time.
 
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor.
+
+**Roblox**
+
+- Keep the timer and the damage check on the server, and play the blinking on each client.
+
 ## Common pitfalls
 
 - Forgetting the timer lets touching an enemy remove all health in a moment.

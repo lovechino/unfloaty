@@ -30,12 +30,31 @@ General guidance, not a reference implementation.
 2. Show the remaining time in the interface (an icon that fills or a number).
 3. Count the time in game time so pausing does not end cooldowns.
 4. Start with the ability ready and begin the wait when it is used, so the first use is not delayed unless the user asks for it.
+5. Use the same clock as the other gameplay timers: count down with the game's delta time, or use the engine's game clock.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Use the `time` passed to `update()` or `this.time`, not `Date.now()`.
+
+**Godot 4**
+
+- Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`.
+- `get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that.
+
+**Roblox**
+
+- Check the cooldown on the server. A client-side check is only for quick feedback, because a player can change it.
 
 ## Common pitfalls
 
 - Starting the cooldown when the button is pressed even if the ability failed to fire.
 - Using real-time clocks so cooldowns expire while the game is paused.
 - No visual feedback, so players think the input was ignored.
+- Mixing clocks: a cooldown on the system clock and other timers on game time drift apart in slow motion, during a pause or when frames drop.
 
 ## When to ask the user
 

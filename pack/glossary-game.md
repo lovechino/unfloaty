@@ -47,6 +47,18 @@ General guidance, not a reference implementation.
 2. Allow a grounded jump while the timer is still running, then clear it immediately so the grace jump cannot be reused.
 3. Do not start the grace period when the character left the ground by jumping.
 
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- `is_on_floor()` gives the result of the last `move_and_slide()`. Update the timer from it at the start of `_physics_process`, then handle the jump.
+
+**Roblox**
+
+- Grounded means `Humanoid.FloorMaterial ~= Enum.Material.Air`. The Humanoid refuses to jump in mid-air, so start the late jump with `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` from a LocalScript.
+
 ### Common pitfalls
 
 - Granting the grace period after a jump turns it into a free double jump.
@@ -119,11 +131,24 @@ General guidance, not a reference implementation.
 2. Each step, if the countdown is still running and the character is now grounded, perform the jump and clear the countdown.
 3. Let the countdown expire on its own so old presses are not replayed.
 
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- A node that is paused, or whose `_physics_process` is off, misses `is_action_just_pressed()` for good. To catch presses during a freeze, record them in a node with `process_mode = PROCESS_MODE_ALWAYS`.
+
+**Roblox**
+
+- Read the key with `UserInputService.InputBegan` in a LocalScript and count the timer down in `RunService.Heartbeat` with its delta.
+
 ### Common pitfalls
 
 - A buffer that never expires makes the character jump unexpectedly on landing.
 - Not clearing the buffer after use produces two jumps from one press.
 - Combining with coyote time without care can allow a jump in mid-air; each mechanic should consume its own state.
+- Losing presses made during hitstop or a pause: keep reading input while the game is frozen, so the buffer still catches them.
 
 ### When to ask the user
 
@@ -178,15 +203,32 @@ General guidance, not a reference implementation.
 1. When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.
 2. Only react to the release while rising; releasing on the way down should change nothing.
 3. Keep the full-height jump unchanged so existing level design still works.
-4. In Phaser 3 Arcade Physics, read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
+- Avoid `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.
+- Clear the "jumping" flag only with `onFloor && body.velocity.y >= 0`.
+
+**Godot 4**
+
+- Up is negative: cut with `if velocity.y < 0: velocity.y *= 0.45` when `Input.is_action_just_released("jump")`.
+
+**Roblox**
+
+- Up is positive Y: on release, scale the Y part of the root part's `AssemblyLinearVelocity` in a LocalScript.
 
 ### Common pitfalls
 
 - Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.
 - Applying the cut while falling causes a sudden stop in mid-air.
 - Reading the button state only on press events misses the release.
-- Reading `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.
-- Clearing a "jumping" flag with a bare `if (onFloor)`: the character still counts as grounded on the takeoff frame, so the flag is wiped at once and the release never cuts the jump. Clear it only when grounded and not rising (`onFloor && body.velocity.y >= 0`).
+- Clearing a "jumping" flag as soon as the character counts as grounded: it still counts as grounded on the takeoff frame, so the flag is wiped at once and the release never cuts the jump. Clear it only when grounded and not rising.
+- Missing a release that happens during hitstop: the short hop becomes a full jump. When the freeze ends, check whether the button is still held.
 
 ### When to ask the user
 
@@ -298,7 +340,18 @@ General guidance, not a reference implementation.
 1. While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.
 2. If so, stop movement and snap the character to a hanging position at the edge.
 3. Offer clear inputs to climb up or drop down, and play a short climb before control returns.
-4. In Phaser 3 Arcade Physics, hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
+
+**Godot 4**
+
+- Find the edge with two `RayCast2D` nodes, one at the hands that hits the wall and one above it that hits nothing. While hanging, set `velocity` to zero and skip gravity.
 
 ### Common pitfalls
 
@@ -363,11 +416,24 @@ General guidance, not a reference implementation.
 3. Make the committed phase visible through animation so players can read it.
 4. Decide what the committed phase locks: facing, movement or both. Locking only the facing lets the character slide backwards during the action.
 
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- Keep one `queued_attack` flag and test it in `_physics_process`: fire when not committed and the cooldown is 0, then clear it.
+
+**Roblox**
+
+- Keep the queue in the LocalScript and send the request only when the cooldown is over, because the server refuses earlier ones.
+
 ### Common pitfalls
 
 - Commitment that is too long makes controls feel unresponsive ('I pressed dodge and nothing happened').
 - No commitment at all removes risk and weight from attacks.
 - Silently dropping inputs during commitment frustrates players; queuing one input usually feels better.
+- Dropping the queued press because something else still blocks it: with a 0.35 s commitment and a 0.5 s cooldown, a queued attack that fires at 0.35 s is refused and lost. Keep it until both have ended.
 
 ### When to ask the user
 
@@ -420,7 +486,23 @@ General guidance, not a reference implementation.
 
 1. Multiply velocities, timers and accelerations by the elapsed time since the last frame instead of assuming a fixed frame duration.
 2. For physics, prefer a fixed time step (accumulate elapsed time and advance in equal steps) so results are stable.
-3. In Phaser, use the delta passed to update or rely on the engine's physics, which already accounts for time.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Use the delta passed to update or rely on the engine's physics, which already accounts for time.
+
+**Godot 4**
+
+- `_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself.
+- A small difference in jump height between tick rates is normal: one test jump rose 70 px at 30 ticks and 65 px at 120.
+
+**Roblox**
+
+- Use the delta that `RunService.Heartbeat` passes in, and `task.wait()` instead of `wait()`.
 
 ### Common pitfalls
 
@@ -482,14 +564,30 @@ General guidance, not a reference implementation.
 1. Create a separate area for each attack, active only during the frames when the attack should hit.
 2. Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.
 3. Draw hitboxes in a debug mode so their size and timing can be tuned.
-4. In Phaser 3, compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.
+- Avoid `Phaser.Geom.Rectangle.Intersects` and `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack.
+
+**Godot 4**
+
+- For a one-frame check, use `get_world_2d().direct_space_state.intersect_shape()` with the attacker in `exclude`. For a hitbox that stays active for several frames, use an `Area2D`.
+
+**Roblox**
+
+- Use a 3D box: `workspace:GetPartBoundsInBox(cframe, size, overlapParams)`, placed in front of the attacker's root part. It returns parts, and one character has many, so collect characters first and hit each once.
+- Check hits on the server, and test distance and cooldown there. Never trust a hit reported by a client.
 
 ### Common pitfalls
 
 - Leaving the hitbox active for the whole animation makes attacks hit before or after they visibly connect.
 - Not tracking which targets were already hit causes one swing to deal damage every frame.
 - Hitboxes that do not follow the character's facing direction.
-- Calling `Phaser.Geom.Rectangle.Intersects` or `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack.
 
 ### When to ask the user
 
@@ -552,7 +650,26 @@ General guidance, not a reference implementation.
 1. On a successful hit, pause the affected objects' movement and animation for a short duration.
 2. Scale the duration with the strength of the hit.
 3. Resume exactly where they stopped; do not drop the knockback or damage that the hit applies.
-4. In Phaser 3 Arcade Physics, either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
+4. Keep reading input during the freeze, and apply it when the freeze ends.
+5. In multiplayer, freeze only the attacker and the target. Everyone else keeps moving.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
+
+**Godot 4**
+
+- For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`.
+- For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well.
+
+**Roblox**
+
+- Nothing pauses the world for one fight. Freeze the root parts of the attacker and the target with `Anchored = true`. Save `AssemblyLinearVelocity` for both first, and restore it for both.
+- Anchoring hands the part to the server, so expect a short delay for the player who controls it.
 
 ### Common pitfalls
 
@@ -560,6 +677,8 @@ General guidance, not a reference implementation.
 - Too long a freeze makes combat feel sluggish.
 - Freezing the whole game also freezes unrelated objects, which may or may not be wanted.
 - Losing the attacker's own speed: after a hit in mid-air, the jump or fall must continue with the speed it had before the freeze.
+- Losing input during the freeze: a jump pressed then never happens, and a release that is missed turns a short hop into a full jump.
+- Overlapping freezes, for example one swing that hits two targets: the second freeze saves the already frozen state, and the character stays stuck. Save the state only when it is not frozen yet, and count or extend the freeze.
 
 ### When to ask the user
 
@@ -619,7 +738,20 @@ General guidance, not a reference implementation.
 1. On hit, set a velocity away from the attacker, often with a small upward component.
 2. Disable or reduce player control for a short time so the push is visible.
 3. Scale the force with the attack's strength.
-4. While the push lasts, skip the code that sets horizontal speed from the movement keys, otherwise it cancels the push on the next frame.
+4. While the push lasts, switch off everything else that changes horizontal speed, for the player and for enemies: movement keys, friction, braking and AI movement. Otherwise the push is gone within a few frames.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.
+
+**Roblox**
+
+- Decide the hit on the server, then push with `ApplyImpulse()` on the target's root part. An impulse is divided by mass, so multiply the speed you want by `AssemblyMass`.
+- The default controls keep steering during the push, so set `Humanoid.WalkSpeed` to 0 for the stun. When stuns overlap, restore the original value, not 0.
 
 ### Common pitfalls
 
@@ -628,6 +760,7 @@ General guidance, not a reference implementation.
 - Applying knockback every frame of overlap launches the target off screen.
 - Pushing the wrong character: the one who takes the hit is pushed. If the player gets hurt by touching an enemy, push the player away from the enemy.
 - Adding a solid collision between characters that hurt each other on overlap: they are kept apart, so the overlap that deals the damage may never happen.
+- Guarding only the player's movement code: an enemy or training dummy with its own friction still cancels the push.
 
 ### When to ask the user
 
@@ -687,6 +820,18 @@ General guidance, not a reference implementation.
 1. When the character takes damage, start an invincibility timer and ignore damage while it runs.
 2. Show it clearly, usually by blinking the sprite.
 3. Decide whether the character can still hurt enemies or pass through them during this time.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Godot 4**
+
+- Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor.
+
+**Roblox**
+
+- Keep the timer and the damage check on the server, and play the blinking on each client.
 
 ### Common pitfalls
 
@@ -750,12 +895,31 @@ General guidance, not a reference implementation.
 2. Show the remaining time in the interface (an icon that fills or a number).
 3. Count the time in game time so pausing does not end cooldowns.
 4. Start with the ability ready and begin the wait when it is used, so the first use is not delayed unless the user asks for it.
+5. Use the same clock as the other gameplay timers: count down with the game's delta time, or use the engine's game clock.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Use the `time` passed to `update()` or `this.time`, not `Date.now()`.
+
+**Godot 4**
+
+- Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`.
+- `get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that.
+
+**Roblox**
+
+- Check the cooldown on the server. A client-side check is only for quick feedback, because a player can change it.
 
 ### Common pitfalls
 
 - Starting the cooldown when the button is pressed even if the ability failed to fire.
 - Using real-time clocks so cooldowns expire while the game is paused.
 - No visual feedback, so players think the input was ignored.
+- Mixing clocks: a cooldown on the system clock and other timers on game time drift apart in slow motion, during a pause or when frames drop.
 
 ### When to ask the user
 
@@ -817,11 +981,26 @@ General guidance, not a reference implementation.
 3. Scale strength and length with the size of the event.
 4. Draw health bars and text on a layer that does not shake.
 5. Add a setting to reduce or turn off the shake, and follow the system's reduced-motion preference when the platform has one.
-6. In Phaser 3: `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
+- Avoid passing pixels as the intensity: `shake(120, 4)` throws the picture completely off screen.
+
+**Godot 4**
+
+- Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.
+
+**Roblox**
+
+- Shake on the client only: change `Humanoid.CameraOffset` slightly in a LocalScript and set it back to zero.
 
 ### Common pitfalls
 
-- Passing pixels as the Phaser intensity: `shake(120, 4)` throws the picture completely off screen.
 - Shaking on every small hit, which tires the player and hides what matters.
 - Restarting a full shake on every hit of a combo, so the screen never settles.
 - Leaving the camera slightly off position when the shake ends.
@@ -879,11 +1058,23 @@ General guidance, not a reference implementation.
 3. Pivot at the feet so the character stays on the ground.
 4. Change only the picture. The collision box keeps its size.
 5. Scale the amount with the landing speed, and start small (10 to 25%).
-6. In Phaser 3 Arcade Physics, `setScale()` on a physics sprite also resizes its body. Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- `setScale()` on a physics sprite also resizes its body: the character leaves the floor for a moment, which breaks jumping and coyote time.
+- Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing.
+
+**Godot 4**
+
+- Scale the `Sprite2D`, never the `CharacterBody2D`. Put the sprite under a `Node2D` at the feet and scale that node.
 
 ### Common pitfalls
 
-- Scaling the physics sprite itself: in Phaser 3.90 the body shrinks with it and the character leaves the floor for a moment, which breaks jumping and coyote time.
+- Scaling the object that carries the collision shape: the character can leave the floor or get stuck in it.
 - Starting a new tween while the old one runs, so the character ends up the wrong size: stop the old one and start from the normal scale.
 - Overwriting a negative horizontal scale used for facing left, which flips the character.
 - Overdoing it, so a solid or heavy character looks like rubber.
@@ -947,7 +1138,23 @@ General guidance, not a reference implementation.
 3. Let each piece shrink or fade, and vanish within half a second.
 4. Use more pieces for stronger hits, and colours that fit what was hit.
 5. Reuse one emitter or a pool instead of creating objects on every hit.
-6. In Phaser 3.60 or later, create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.
+- This needs Phaser 3.60 or later. The older `this.add.particles('dot').createEmitter()` no longer exists.
+
+**Godot 4**
+
+- Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit.
+
+**Roblox**
+
+- Put a `ParticleEmitter` with `Enabled = false` in an Attachment at the hit point and call `:Emit(8)`.
 
 ### Common pitfalls
 
@@ -955,7 +1162,6 @@ General guidance, not a reference implementation.
 - Emitting on every frame of overlap: tie the burst to the same once-per-attack check as the damage.
 - Bursting from the target's centre or feet instead of the contact point.
 - So many or such large pieces that they hide the characters or the next attack.
-- Using the pre-3.60 Phaser call `this.add.particles('dot').createEmitter()`, which no longer exists.
 
 ### When to ask the user
 
@@ -1020,12 +1226,27 @@ General guidance, not a reference implementation.
 3. Scale the amount with the fall speed, and skip it for tiny drops.
 4. Optionally add a smaller puff on takeoff and on sharp turns.
 5. Leave the dust in the world where it was made; it should not follow the character.
-6. In Phaser 3, use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
+
+**Godot 4**
+
+- Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player.
+
+**Roblox**
+
+- Listen to `Humanoid.StateChanged` for `Enum.HumanoidStateType.Landed`, and emit from an Attachment at the feet.
 
 ### Common pitfalls
 
 - Emitting on every frame the character stands on the ground.
-- Reading `body.velocity.y` on the landing frame to judge the fall: it is already 0. Keep the value from the frame before.
+- Reading the fall speed on the landing frame: it is already 0. Keep the value from the frame before.
 - A puff when the level starts, because the character spawns slightly above the ground.
 - Dust drawn in front of the character so it hides the feet: put it behind, or keep it faint.
 
@@ -1089,11 +1310,26 @@ General guidance, not a reference implementation.
 2. If a second hit lands during the flash, restart the timer instead of starting another one.
 3. Flash once per hit. Repeated blinking belongs to `mercy-invincibility`.
 4. Pair it with a sound or particles, so it does not rely on colour alone.
-5. In Phaser 3: `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
+
+### In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
+- Avoid `setTint(0xffffff)`: a normal tint multiplies colours, so white changes nothing.
+
+**Godot 4**
+
+- `modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on "Local to Scene" for its material so that enemies do not all flash together.
+
+**Roblox**
+
+- Add a `Highlight` to the character for about 0.1 s.
 
 ### Common pitfalls
 
-- Using `setTint(0xffffff)` in Phaser 3: a normal tint multiplies colours, so white changes nothing. Use `setTintFill`.
 - Letting an old timer clear the flash after the target died or was reused for a new enemy: cancel it then.
 - Wiping a tint the sprite already had (for example poisoned) instead of restoring it.
 - Flashing the full screen, or flashing quickly many times: more than three flashes per second can trigger seizures.
@@ -1117,4 +1353,47 @@ No game attached: the sources do not name one.
 
 - Game Feel in Pygame: Juice, Screenshake, and Micro-Animations: https://slicker.me/python/game_feel_pygame.htm (not CC: URL used as evidence only, no content included)
 - Hit Flash Effect Shader: https://godotshaders.com/shader/hit-flash-effect-shader/ (not CC: URL used as evidence only, no content included)
+
+## Test your work
+
+Run these checks in the real game, by hand or with scripted input. Use the ones that match what you changed. When one fails, find out first whether the game or the test is wrong.
+
+### Movement
+
+| Do this | It should |
+|---|---|
+| Run off a ledge and press jump just after leaving it | jump, once only (`coyote-time`) |
+| Do the same long after the grace period | fall |
+| Press jump just before landing | jump on landing, once (`jump-buffer`) |
+| Tap jump, then hold jump | give a clearly lower and a full jump (`variable-jump-height`) |
+
+### Combat
+
+| Do this | It should |
+|---|---|
+| Hit a target once | take damage once, not on every frame (`hitbox`) |
+| Hit two targets with one swing | hurt both, and everyone can move again afterwards (`hitstop`) |
+| Press attack again during an attack | attack again as soon as both the commitment and the cooldown are over (`animation-priority`, `cooldown`) |
+| Press, and separately release, jump during hitstop | still count after the freeze |
+| Hold a movement key while being knocked back | not cancel the push, and control returns afterwards (`knockback`) |
+| Hit an enemy that has its own friction or AI | push it visibly, not just for a few frames |
+| Get hit again at once | lose no more health until the protection ends (`mercy-invincibility`) |
+
+### Timing
+
+- Run the game in slow motion and with a pause in the middle: all gameplay timers must slow down or stop together.
+- Try two physics or frame rates. Jump height may differ by a few pixels; a large difference is a bug (`delta-time`).
+
+### Effects
+
+- Each effect plays once per event, not on every frame.
+- After many hits in a row, the camera, colour and size of every character are back to normal.
+- Characters still stand, jump and collide as before.
+
+### When the test is wrong
+
+- **Simulated keys can arrive one step late.** Check for the result over a few steps instead of on one exact step.
+- **Measure from the event, not from the key press.** For example, count from the step when the character left the ground. For jump height, hold the button for the same time in every run: releasing it early cuts the jump.
+- **Counters inside callbacks.** GDScript lambdas copy local numbers, so `func(): hits += 1` never changes the outer `hits`. Use a dictionary or a member variable, or check the health directly.
+- **Time must advance the same way for the test and the game.** Do not wait in real time while the simulation runs faster than real time.
 

@@ -32,11 +32,23 @@ General guidance, not a reference implementation.
 3. Pivot at the feet so the character stays on the ground.
 4. Change only the picture. The collision box keeps its size.
 5. Scale the amount with the landing speed, and start small (10 to 25%).
-6. In Phaser 3 Arcade Physics, `setScale()` on a physics sprite also resizes its body. Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- `setScale()` on a physics sprite also resizes its body: the character leaves the floor for a moment, which breaks jumping and coyote time.
+- Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing.
+
+**Godot 4**
+
+- Scale the `Sprite2D`, never the `CharacterBody2D`. Put the sprite under a `Node2D` at the feet and scale that node.
 
 ## Common pitfalls
 
-- Scaling the physics sprite itself: in Phaser 3.90 the body shrinks with it and the character leaves the floor for a moment, which breaks jumping and coyote time.
+- Scaling the object that carries the collision shape: the character can leave the floor or get stuck in it.
 - Starting a new tween while the old one runs, so the character ends up the wrong size: stop the old one and start from the normal scale.
 - Overwriting a negative horizontal scale used for facing left, which flips the character.
 - Overdoing it, so a solid or heavy character looks like rubber.
