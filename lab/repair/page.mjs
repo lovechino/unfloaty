@@ -73,6 +73,8 @@ export async function openPage(browser, html, { width = 1280, height = 800, touc
     },
     async key(k) { for (const type of ['keyDown', 'keyUp']) await S('Input.dispatchKeyEvent', { type, key: k, code: k, windowsVirtualKeyCode: KEYS[k] }); },
     reload: () => go('Page.reload', {}),
+    /** What is on the screen now, as a PNG. */
+    shot: async () => Buffer.from((await S('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true })).data, 'base64'),
   };
   try {
     await S('Fetch.enable', { patterns: [{ urlPattern: '*' }] }); await S('Page.enable'); await S('Runtime.enable');
