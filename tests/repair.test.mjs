@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CASES } from '../lab/repair/cases.mjs';
 import { CASES as SECOND } from '../lab/repair/cases-2.mjs';
-import { formatRepairs, repairRequests, scoreRepairs } from '../lab/repair/run.mjs';
+import { CASES as FINAL } from '../lab/repair/cases-3.mjs';
+import { FINAL_SIDES, SENTENCE, formatFinal, formatRepairs, repairRequests, scoreFinal, scoreRepairs } from '../lab/repair/run.mjs';
 import { sideEffects } from '../lab/repair/page.mjs';
 import { gate } from '../lab/repair/grade.mjs';
 import { main } from '../lab/repair/cli.mjs';
@@ -14,11 +15,11 @@ import { findBrowser, launchBrowser } from '../lab/harness/index.mjs';
 
 const glossary = JSON.parse(readFileSync(new URL('../skills/uxvocab/assets/glossary.json', import.meta.url), 'utf8'));
 
-test('cases: 16 a set, and complaints that name no term and repeat nothing from the skill', () => {
-  const both = [...CASES, ...SECOND];
-  assert.deepEqual([CASES.length, SECOND.length, new Set(CASES.map(c => c.term)).size], [16, 16, 16]);
-  for (const k of ['id', 'complaint']) assert.equal(new Set(both.map(c => c[k])).size, 32, k);
-  assert.ok(SECOND.every(c => c.strict && Object.keys(c.overdone).length >= 2));
+test('cases: 16, 16 and 32, and complaints that name no term and repeat nothing from the skill', () => {
+  const both = [...CASES, ...SECOND, ...FINAL];
+  assert.deepEqual([CASES.length, SECOND.length, FINAL.length, new Set(CASES.map(c => c.term)).size], [16, 16, 32, 16]);
+  for (const k of ['id', 'complaint']) assert.equal(new Set(both.map(c => c[k])).size, 64, k);
+  assert.ok([...SECOND, ...FINAL].every(c => c.strict && Object.keys(c.overdone).length >= 2));
   const known = [...glossary.terms.flatMap(t => [t.term, t.id.replaceAll('-', ' '), ...t.triggers.en, ...t.triggers.vi])].filter(x => typeof x === 'string' && x.length > 3).map(x => x.toLowerCase());
   for (const c of both) {
     assert.ok(glossary.terms.some(t => t.id === c.term), c.term);
@@ -45,6 +46,15 @@ test('score: counts cases, needs p < 5%, and says when there was no room to impr
   assert.deepEqual([lead(6).verdict, lead(5).verdict, run((i, a, side) => side === 'without' && i < 6).verdict], ['better', 'not shown', 'worse']);
   const easy = run(() => true); assert.deepEqual([easy.verdict, easy.tooEasy], ['not shown', true]); assert.match(formatRepairs(easy), /little room/);
   assert.throws(() => scoreRepairs(CASES, {}), /No grade/);
+});
+
+test('final test: a third side with one sentence, and question 2 only after a yes to question 1', async () => {
+  const r = await repairRequests(FINAL, { model: 'm', sides: FINAL_SIDES }), [plain, one, full] = r.slice(0, 3).map(x => x.params.system[0].text);
+  assert.equal(r.length, 288); assert.equal(one, `${plain}\n${SENTENCE}`); assert.ok(full.startsWith(plain) && !full.startsWith(one));
+  for (let i = 0; i < r.length; i += 3) assert.ok([1, 2].every(k => JSON.stringify(r[i].params.messages) === JSON.stringify(r[i + k].params.messages)));
+  const run = (none, sentence, skill) => scoreFinal(FINAL, Object.fromEntries(FINAL.flatMap((c, i) => [1, 2, 3].flatMap(a => [['without', none], ['sentence', sentence], ['with', skill]].map(([side, n]) => { const pass = i < n; return [`${c.id}-${a}.${side}`, { pass, fixed: pass, kept: true }]; })))));
+  assert.deepEqual([run(5, 12, 20), run(5, 18, 20), run(5, 28, 20), run(5, 0, 8), run(20, 0, 5)].map(x => x.verdict), ['skill', 'either', 'sentence', 'not shown', 'worse']);
+  assert.match(formatFinal(run(5, 18, 20)), /does not show that it does more than one sentence/);
 });
 
 test('side effects: a lost text, a lost picture or a new look counts; what the repair must touch does not', () => {
@@ -75,7 +85,7 @@ test('without --run nothing is sent, and --run needs a limit', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'repair-')), out = [], real = globalThis.fetch, methods = [];
   globalThis.fetch = async (u, o) => { methods.push(o?.method ?? 'GET'); throw new Error('offline'); };
   try {
-    await main(['build', '--out', dir], {}, t => out.push(t));
+    await main(['build', '--set', '2', '--out', dir], {}, t => out.push(t));
     await assert.rejects(main(['build', '--out', dir, '--run'], {}), /--max-usd/);
   } finally { globalThis.fetch = real; rmSync(dir, { recursive: true, force: true }); }
   assert.match(out[0], /^Dry run: 96 requests .*Nothing was sent/); assert.ok(!methods.includes('POST'));
