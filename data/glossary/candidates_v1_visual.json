@@ -1,0 +1,139 @@
+{
+  "_about": "Ứng viên hiệu ứng hình ảnh cho glossary v1, cùng định dạng candidates_v0.json. screen-shake và squash-and-stretch đã có sẵn trong candidates_v0.json nên không lặp lại ở đây. Build: npm run build:glossary -- --version=v1 --candidates=candidates_v0.json,candidates_v1_visual.json",
+  "version": "v1-visual",
+  "prepared": "2026-12-27",
+  "candidates": [
+    {
+      "id": "hit-particles",
+      "term": "Hit particles",
+      "aliases": [
+        "impact particles",
+        "hit sparks",
+        "particle burst"
+      ],
+      "category": "feedback",
+      "definition": "Một chùm mảnh nhỏ (tia lửa, mảnh vụn, giọt) bắn ra từ điểm trúng đòn rồi biến mất nhanh, cho thấy đòn trúng ở đâu và mạnh cỡ nào.",
+      "vague_phrases": {
+        "vi": [
+          "đánh trúng mà không thấy tia lửa gì",
+          "cho văng mảnh vụn khi trúng",
+          "muốn toé lửa lúc chém trúng"
+        ],
+        "en": [
+          "nothing flies off when I hit something",
+          "add sparks on impact",
+          "hits need some debris"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "No game attached: the sources do not name one.",
+      "typical_params": {
+        "count": "5–15",
+        "lifespan_ms": "150–400"
+      },
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "particle effects",
+          "title": "Particle system"
+        },
+        {
+          "kind": "external",
+          "url": "https://www.gamedeveloper.com/design/squeezing-more-juice-out-of-your-game-design-",
+          "term": "particles"
+        },
+        {
+          "kind": "external",
+          "url": "https://slicker.me/python/game_feel_pygame.htm",
+          "term": "particles"
+        }
+      ]
+    },
+    {
+      "id": "landing-dust",
+      "term": "Landing dust",
+      "aliases": [
+        "dust puff",
+        "dust cloud",
+        "landing puff"
+      ],
+      "category": "feedback",
+      "definition": "Cụm bụi nhỏ toả ra dưới chân khi nhân vật chạm đất, bật nhảy hoặc đổi hướng gấp, làm nhân vật trông có sức nặng và thật sự đứng trên nền.",
+      "vague_phrases": {
+        "vi": [
+          "tiếp đất không có bụi gì cả",
+          "chân như không chạm đất",
+          "cho có khói bụi khi nhảy xuống"
+        ],
+        "en": [
+          "kick up some dust when I land",
+          "feet don't seem to touch the ground",
+          "landing looks empty"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "No game attached: the sources do not name one.",
+      "typical_params": {
+        "count": "4–10",
+        "lifespan_ms": "200–400"
+      },
+      "sources": [
+        {
+          "kind": "page",
+          "phrase": "particle effects",
+          "title": "Fork Particle"
+        },
+        {
+          "kind": "external",
+          "url": "https://www.gamedeveloper.com/design/squeezing-more-juice-out-of-your-game-design-",
+          "term": "dust"
+        },
+        {
+          "kind": "external",
+          "url": "https://slicker.me/python/game_feel_pygame.htm",
+          "term": "dust"
+        }
+      ]
+    },
+    {
+      "id": "hit-flash",
+      "term": "Hit flash",
+      "aliases": [
+        "damage flash",
+        "white flash",
+        "flash on hit"
+      ],
+      "category": "feedback",
+      "definition": "Tô cả hình của mục tiêu thành một màu đặc (thường là trắng) trong vài khung hình ngay khi trúng đòn, để người chơi thấy rõ ai vừa bị đánh.",
+      "vague_phrases": {
+        "vi": [
+          "không biết quái có dính đòn chưa",
+          "cho quái chớp trắng khi bị đánh",
+          "trúng đòn mà quái không đổi gì"
+        ],
+        "en": [
+          "can't tell if the enemy got hit",
+          "make enemies flash when hit",
+          "the enemy looks the same after a hit"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "No game attached: the sources do not name one.",
+      "typical_params": {
+        "duration_ms": "50–120"
+      },
+      "sources": [
+        {
+          "kind": "external",
+          "url": "https://slicker.me/python/game_feel_pygame.htm",
+          "term": "hit flash"
+        },
+        {
+          "kind": "external",
+          "url": "https://godotshaders.com/shader/hit-flash-effect-shader/",
+          "term": "hit flash"
+        }
+      ]
+    }
+  ]
+}

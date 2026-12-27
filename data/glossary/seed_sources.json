@@ -266,6 +266,36 @@
           "hollow knight",
           "super smash bros"
         ]
+      },
+      {
+        "url": "https://www.gamedeveloper.com/design/squeezing-more-juice-out-of-your-game-design-",
+        "title": "Squeezing more juice out of your game design!",
+        "publisher": "Game Developer Blogs (bài cộng đồng)",
+        "terms": [
+          "screen shake",
+          "squash and stretch",
+          "particles",
+          "dust"
+        ]
+      },
+      {
+        "url": "https://slicker.me/python/game_feel_pygame.htm",
+        "title": "Game Feel in Pygame: Juice, Screenshake, and Micro-Animations",
+        "publisher": "slicker.me",
+        "terms": [
+          "screenshake",
+          "particles",
+          "dust",
+          "hit flash"
+        ]
+      },
+      {
+        "url": "https://godotshaders.com/shader/hit-flash-effect-shader/",
+        "title": "Hit Flash Effect Shader",
+        "publisher": "Godot Shaders",
+        "terms": [
+          "hit flash"
+        ]
       }
     ],
     "_skipped": "Đã thử nhưng trang trả HTTP 403 cho client tự động (không vượt): gamedev.net/news/4298-your-players-hate-missed-jump-inputs-heres-why, gamespot.com/articles/celeste-dev-explains-how-they-made-their-game-feel/1100-6474775, coddy.tech/learn/godot/input_and_movement/variable_jump. Không phân giải được tên miền (NXDOMAIN trên DNS của ISP, 8.8.8.8 và 1.1.1.1, ngày 2026-12-19): 3m-phaser.flossmanuals.net/docs/ch012 (đề xuất trong PR #10 cho variable-jump-height)."

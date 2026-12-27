@@ -1,6 +1,6 @@
 # Index: Game feel vocabulary (2D platformer / action)
 
-12 terms (glossary v0). Search this table (or run `node scripts/lookup.mjs "<user sentence>"`), then open the term file.
+17 terms (glossary v1). Search this table (or run `node scripts/lookup.mjs "<user sentence>"`), then open the term file.
 
 | id | term | category | typical user phrasing | file |
 |---|---|---|---|---|
@@ -16,3 +16,8 @@
 | `knockback` | Knockback | combat | "đánh trúng mà quái đứng im"; "bị đánh không văng ra"; "enemies don't get pushed back" | [terms/knockback.md](terms/knockback.md) |
 | `mercy-invincibility` | Mercy invincibility | combat | "chạm quái một cái mất sạch máu"; "bị trừ máu liên tục khi đứng gần quái"; "touching an enemy drains all my health" | [terms/mercy-invincibility.md](terms/mercy-invincibility.md) |
 | `cooldown` | Cooldown | combat | "spam kỹ năng liên tục được"; "dash hoài không giới hạn"; "I can spam the ability" | [terms/cooldown.md](terms/cooldown.md) |
+| `screen-shake` | Screen shake | feedback | "nổ mà không thấy đã"; "cho màn hình rung lên"; "explosions feel weak" | [terms/screen-shake.md](terms/screen-shake.md) |
+| `squash-and-stretch` | Squash and stretch | animation | "nhân vật cứng như tượng"; "đáp đất nhìn không có lực"; "character looks stiff" | [terms/squash-and-stretch.md](terms/squash-and-stretch.md) |
+| `hit-particles` | Hit particles | feedback | "đánh trúng mà không thấy tia lửa gì"; "cho văng mảnh vụn khi trúng"; "nothing flies off when I hit something" | [terms/hit-particles.md](terms/hit-particles.md) |
+| `landing-dust` | Landing dust | feedback | "tiếp đất không có bụi gì cả"; "chân như không chạm đất"; "kick up some dust when I land" | [terms/landing-dust.md](terms/landing-dust.md) |
+| `hit-flash` | Hit flash | feedback | "không biết quái có dính đòn chưa"; "cho quái chớp trắng khi bị đánh"; "can't tell if the enemy got hit" | [terms/hit-flash.md](terms/hit-flash.md) |

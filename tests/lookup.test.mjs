@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lookup } from '../lab/pack/lookup.mjs';
-import { toPackGlossary, DOMAINS } from '../lab/pack/build-pack.mjs';
+import { mergeAdditions, toPackGlossary, DOMAINS } from '../lab/pack/build-pack.mjs';
 
 const read = f => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const g = read('skills/unfloaty/assets/glossary.json');
@@ -27,6 +27,16 @@ test('lookup: câu dài không chứa câu mẫu vẫn ra đúng thuật ngữ t
     ['hitbox', 'the sword clearly goes through the monster but it does not count'],
     ['hitstop', 'mỗi nhát chém nhẹ tênh, chẳng thấy lực gì'],
     ['knockback', 'when I hit an enemy it should get pushed away from me'],
+    ['screen-shake', 'when the bomb explodes I want the whole screen to rumble a bit'],
+    ['screen-shake', 'đánh mạnh thì rung camera một chút'],
+    ['hit-particles', 'chém trúng quái thì toé lửa ra cho đẹp'],
+    ['hit-particles', 'I want little bits of debris when my sword hits a crate'],
+    ['hit-flash', 'quái nên chớp trắng một cái lúc bị đánh'],
+    ['hit-flash', 'I hit the slime but there is no feedback at all'],
+    ['squash-and-stretch', 'the hero looks like cardboard when he moves'],
+    ['squash-and-stretch', 'lúc nhảy lên thì kéo dài ra, lúc đáp thì nhún xuống cho mềm'],
+    ['landing-dust', 'nhảy xuống đất thì có tí bụi bay lên'],
+    ['landing-dust', 'a little puff of smoke under his feet as he touches down'],
     ['mercy-invincibility', 'chạm vào quái là thanh máu tụt sạch trong nháy mắt'],
   ]) assert.ok(ids(s).includes(id), `${id}: "${s}" → ${ids(s)}`);
 });
@@ -40,6 +50,7 @@ test('lookup: yêu cầu không liên quan thì không ra mục nào; câu mẫu
 test('lookup_cues: mọi mục đã duyệt có tổ hợp ý; tham chiếu sai thì build báo lỗi', () => {
   assert.deepEqual(Object.keys(g.cues.rules).sort(), g.terms.map(t => t.id).sort());
   const build = cues => toPackGlossary(DOMAINS[0], read('data/glossary/glossary_v0.json'), read('data/glossary/selection_v0.json'), null, null, cues);
+  assert.throws(() => mergeAdditions({ notes: { hitstop: {} } }, { notes: { hitstop: {} } }, ['notes']), /đã có ở bản trước/);
   assert.throws(() => build({ concepts: {}, rules: { 'khong-co': [] } }), /không accepted/);
   assert.throws(() => build({ concepts: {}, rules: { hitstop: [['x']] } }), /chưa khai báo/);
 });

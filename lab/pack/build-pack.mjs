@@ -5,8 +5,7 @@
 //
 // Tuỳ chọn: <dir>/pack_notes_v0.json (định nghĩa tiếng Anh, cách cài, lỗi hay gặp, khi nào hỏi lại, liên quan),
 // ghép theo id; chỉ được có mục accepted.
-// Đầu vào mỗi domain: <dir>/glossary_v0.json + <dir>/selection_v0.json. Chỉ lấy mục `accepted`
-// (lựa chọn của người duyệt ngày 2026-12-19); mục `clarify-only` chỉ vào references/clarify.md.
+// Đầu vào mỗi domain: <dir>/glossary_<v>.json + <dir>/selection_<v>.json (v = `version` của domain, mặc định v0). Chỉ lấy mục `accepted`; mục `clarify-only` chỉ vào references/clarify.md.
 // Đầu ra (xem docs/skill-pack.md):
 //   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md}, assets/{glossary.json,glossary.schema.json},
 //   scripts/lookup.mjs, LICENSE.md, ATTRIBUTION.md; riêng uxvocab thêm references/slop-signs.md, assets/signs.json, scripts/check.mjs
@@ -26,10 +25,11 @@ export const DOMAINS = [
   {
     domain: 'game',
     dir: 'data/glossary',
+    version: 'v1', // glossary/selection v1; pack_notes và lookup_cues = v0 + phần thêm v1
     skill: 'unfloaty',
     title: 'Game feel vocabulary (2D platformer / action)',
-    description: 'Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping ("I pressed jump at the edge but fell", "every jump is the same height", "nhảy hụt mép oan"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits ("hits feel weak", "touching an enemy drains all my health", "đánh không có lực"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Use when a user describes how a 2D platformer or action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing.',
-    engine_note: 'Phaser 3.90, 2D platformer (the scope the glossary was built and evaluated for).',
+    description: 'Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping ("I pressed jump at the edge but fell", "every jump is the same height", "nhảy hụt mép oan"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits ("hits feel weak", "touching an enemy drains all my health", "đánh không có lực"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Visual effects ("explosions feel weak", "landing looks empty"): screen shake, hit particles, hit flash, squash and stretch, landing dust. Use when a user describes how a 2D action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing.',
+    engine_note: 'Phaser 3.90, 2D platformer (the scope the glossary was built for). The visual effect terms are newer and have not been evaluated yet.',
   },
   {
     domain: 'ui-ux',
@@ -46,6 +46,17 @@ const read = f => JSON.parse(readFileSync(f, 'utf8'));
 
 /** Giấy phép của một nguồn, viết lại cho người dùng quốc tế (nguồn ngoài CC chỉ được dùng làm bằng chứng URL). */
 export const packLicense = p => p.source === 'external' ? 'not CC: URL used as evidence only, no content included' : (p.license ?? null);
+
+/** Ghép phần thêm của phiên bản mới vào bản v0. Trùng id thì báo lỗi, để không lặng lẽ ghi đè bản cũ. */
+export function mergeAdditions(base, extra, keys) {
+  if (!base || !extra) return base ?? extra;
+  const out = { ...base };
+  for (const k of keys) {
+    for (const id of Object.keys(extra[k] ?? {})) if (base[k]?.[id]) throw new Error(`${k}: "${id}" đã có ở bản trước`);
+    out[k] = { ...base[k], ...extra[k] };
+  }
+  return out;
+}
 const uniq = a => [...new Set(a)];
 
 /** Hàm thuần: glossary + selection → dữ liệu gọn cho người dùng (bỏ trường chỉ pipeline cần). */
@@ -267,6 +278,7 @@ Users often describe what they want by feel ("${g.terms[0]?.triggers.en[0] ?? ''
 
 - Each term has an English definition and the original Vietnamese one; user phrasing is listed in both languages for matching.
 - Do not invent terms that are not in the index; if nothing fits, ask the user.
+- These terms cover feel and effects, not artwork. A game drawn with plain placeholder shapes still looks like a prototype: say so, and ask whether to add art.
 - Machine-readable data: [assets/glossary.json](assets/glossary.json) (schema: [assets/glossary.schema.json](assets/glossary.schema.json)). The same file is meant for an MCP server and for agents without skill support.
 - Attribution for the vocabulary data: [ATTRIBUTION.md](ATTRIBUTION.md).
 `;
@@ -393,13 +405,14 @@ export function buildPackFiles(root = ROOT) {
   const skipped = [];
   const lookupSrc = readFileSync(join(root, 'lab', 'pack', 'lookup.mjs'), 'utf8');
   for (const cfg of DOMAINS) {
-    const gf = join(root, cfg.dir, 'glossary_v0.json');
-    const sf = join(root, cfg.dir, 'selection_v0.json');
+    const v = cfg.version ?? 'v0';
+    const readOpt = f => existsSync(join(root, cfg.dir, f)) ? read(join(root, cfg.dir, f)) : null;
+    const withAdditions = (name, keys) => mergeAdditions(readOpt(`${name}_v0.json`), v === 'v0' ? null : readOpt(`${name}_${v}.json`), keys);
+    const gf = join(root, cfg.dir, `glossary_${v}.json`);
+    const sf = join(root, cfg.dir, `selection_${v}.json`);
     if (!existsSync(gf) || !existsSync(sf)) { skipped.push(`${cfg.domain}: thiếu ${relative(root, existsSync(gf) ? sf : gf)}`); continue; }
-    const nf = join(root, cfg.dir, 'pack_notes_v0.json');
-    const notes = existsSync(nf) ? read(nf) : null;
-    const cf = join(root, cfg.dir, 'lookup_cues_v0.json');
-    const g = toPackGlossary(cfg, read(gf), read(sf), notes, cfg.ui ? read(join(root, cfg.dir, 'vague_asks_v0.json')) : null, existsSync(cf) ? read(cf) : null);
+    const notes = withAdditions('pack_notes', ['notes']);
+    const g = toPackGlossary(cfg, read(gf), read(sf), notes, cfg.ui ? read(join(root, cfg.dir, 'vague_asks_v0.json')) : null, withAdditions('lookup_cues', ['concepts', 'rules']));
     if (!g.terms.length) { skipped.push(`${cfg.domain}: chưa có mục accepted`); continue; }
     const xf = join(root, cfg.dir, 'snippets_v0.md');
     if (existsSync(xf)) addExamples(g, parseSnippets(readFileSync(xf, 'utf8')));

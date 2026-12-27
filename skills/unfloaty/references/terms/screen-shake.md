@@ -1,0 +1,68 @@
+# Screen shake
+
+id: `screen-shake` · category: feedback · aliases: camera shake, screenshake
+
+## Definition
+
+A brief shake of the camera on a heavy impact, explosion or strong attack, to stress its force. Offer a way to turn it off.
+
+## Definition (vi)
+
+Rung camera ngắn khi có va chạm mạnh, nổ hoặc đòn đánh lớn để nhấn mạnh lực tác động. Nên có tuỳ chọn tắt vì lý do tiếp cận.
+
+## What users say
+
+Tiếng Việt:
+
+- "nổ mà không thấy đã"
+- "cho màn hình rung lên"
+- "đòn mạnh mà nhìn nhẹ hều"
+
+English:
+
+- "explosions feel weak"
+- "add some shake"
+
+## Suggested parameters
+
+Suggestions only, not sourced; confirm with the user or tune by trying them.
+
+- `duration_ms`: 80–250
+- `intensity_px`: 2–8
+
+## How to implement
+
+General guidance, not a reference implementation.
+
+1. Trigger it only on big moments (heavy hit, explosion, hard landing), so it keeps its meaning.
+2. Offset the camera by a small random amount each frame, start at full strength and fade to zero. Never move the characters or the physics world.
+3. Scale strength and length with the size of the event.
+4. Draw health bars and text on a layer that does not shake.
+5. Add a setting to reduce or turn off the shake, and follow the system's reduced-motion preference when the platform has one.
+6. In Phaser 3: `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
+
+## Common pitfalls
+
+- Passing pixels as the Phaser intensity: `shake(120, 4)` throws the picture completely off screen.
+- Shaking on every small hit, which tires the player and hides what matters.
+- Restarting a full shake on every hit of a combo, so the screen never settles.
+- Leaving the camera slightly off position when the shake ends.
+
+## When to ask the user
+
+- "Explosions feel weak" can also be fixed with particles, sound or hitstop: ask what is missing, or propose a small shake with particles first.
+
+## Related terms
+
+- `hitstop` (references/terms/hitstop.md)
+- `hit-particles` (references/terms/hit-particles.md)
+- `knockback` (references/terms/knockback.md)
+
+## Reference games
+
+- Nuclear Throne
+
+## Sources
+
+- Game feel: https://en.wikipedia.org/wiki/Game_feel (CC BY-SA 4.0)
+- Glitch (Minnesota company): https://en.wikipedia.org/wiki/Glitch_(Minnesota_company) (CC BY-SA 4.0)
