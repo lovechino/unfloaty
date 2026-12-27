@@ -56,6 +56,17 @@ jobs:
           echo "COYOTE_GODOT=$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" >> "$GITHUB_ENV"
       - run: npm run test:godot
 
+  repair-gate:
+    # Bộ chấm của phép thử sửa giao diện (lab/repair) phải phân biệt bản sửa đúng với bản sửa sai. Không gọi model.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: google-chrome --version
+      - run: npm run repair -- gate
+
   test:
     # Ghim ubuntu-24.04: image này cài sẵn Google Chrome, harness trình duyệt (lab/harness) dùng nó.
     runs-on: ubuntu-24.04

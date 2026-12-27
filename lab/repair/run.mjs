@@ -1,0 +1,58 @@
+// Requests and scoring for the repair test. Pure functions; nothing here calls a model.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT, SIDES, skillFiles } from '../compare/requests.mjs';
+import { signTest } from '../compare/score.mjs';
+
+export const ATTEMPTS = 3;
+export const MAX_TOKENS = 12000;
+
+const TASK = `You repair existing web pages. The user gives you a page and says what bothers them.
+Return the complete repaired page as one HTML file inside a single \`\`\`html code block, and nothing else inside that block.
+You cannot ask questions, run commands or open files here. Where something is open, decide.
+No network is available: no external fonts, images, scripts or styles.
+Keep the ids and the script with id "server" as they are. New visible text is in the language of the page.`;
+
+/** The skill as an agent could read it. It cannot open files here, so it gets every term, not only the ones the lookup finds. */
+async function skillBlock(root) {
+  const base = (await skillFiles('page', '', root)).filter(f => !f.file.startsWith('references/terms/')), dir = join(root, 'skills', 'uxvocab', 'references');
+  const more = ['clarify.md', ...readdirSync(join(dir, 'terms')).sort().map(f => `terms/${f}`)].map(f => ({ file: `references/${f}`, text: readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').trim() }));
+  return `\n\nThe skill below is installed. Follow it as far as you can here; you cannot run its scripts.\n<skill>\n${[...base, ...more].map(f => `<file path="${f.file}">\n${f.text}\n</file>`).join('\n')}\n</skill>`;
+}
+
+/** ids look like island-news-1.with. The two sides of an attempt differ only in the skill block. */
+export async function repairRequests(cases, { model, attempts = ATTEMPTS, root = ROOT }) {
+  const block = await skillBlock(root);
+  return cases.flatMap(c => Array.from({ length: attempts }, (_, i) => SIDES.map(side => ({ custom_id: `${c.id}-${i + 1}.${side}`, params: {
+    model, max_tokens: MAX_TOKENS, output_config: { effort: 'medium' },
+    system: [{ type: 'text', text: TASK + (side === 'with' ? block : '') }],
+    messages: [{ role: 'user', content: `${c.complaint}\n\n\`\`\`html\n${c.page}\`\`\`` }],
+  } })))).flat();
+}
+
+/**
+ * grades: { '<case>-<attempt>.<side>': { fixed, kept, pass } }. An attempt passes when the problem is gone and the rest is as it was.
+ * A case goes to the side with more passes. The skill helps when a sign test over the cases gives p < 5%.
+ */
+export function scoreRepairs(cases, grades, attempts = ATTEMPTS) {
+  const rows = cases.map(c => {
+    const count = (side, key) => Array.from({ length: attempts }, (_, i) => grades[`${c.id}-${i + 1}.${side}`]).reduce((n, g) => { if (!g) throw new Error(`No grade for ${c.id} ${side}`); return n + (g[key] ? 1 : 0); }, 0);
+    const of = side => ({ pass: count(side, 'pass'), fixed: count(side, 'fixed'), kept: count(side, 'kept') });
+    return { id: c.id, term: c.term, without: of('without'), with: of('with') };
+  });
+  const better = rows.filter(r => r.with.pass > r.without.pass).length, worse = rows.filter(r => r.with.pass < r.without.pass).length;
+  const p = signTest(better, worse), of = cases.length * attempts;
+  const sum = side => Object.fromEntries(['pass', 'fixed', 'kept'].map(k => [k, rows.reduce((n, r) => n + r[side][k], 0)]));
+  const total = { without: sum('without'), with: sum('with') };
+  return { rows, better, worse, same: rows.length - better - worse, p, of, total, verdict: p < 0.05 ? (better > worse ? 'better' : 'worse') : 'not shown', tooEasy: total.without.pass >= of * 0.85 };
+}
+
+export function formatRepairs(s) {
+  const say = { better: 'With the skill, repairs are better.', worse: 'With the skill, repairs are worse.', 'not shown': 'Not shown: this run does not prove that the skill makes repairs better or worse.' }[s.verdict];
+  const pc = n => `${n} of ${s.of} (${Math.round(n / s.of * 100)}%)`;
+  return ['# Repair test', '', `**${say}**`, '', '| | Without | With skill |', '|---|---|---|',
+    ...[['Repaired, and the rest unchanged', 'pass'], ['Problem gone', 'fixed'], ['Rest unchanged', 'kept']].map(([n, k]) => `| ${n} | ${pc(s.total.without[k])} | ${pc(s.total.with[k])} |`), '',
+    `Cases: ${s.better} better with the skill, ${s.worse} worse, ${s.same} the same. Chance of a split this uneven if the skill made no difference: ${(s.p * 100).toFixed(1)}%. Rule: under 5%.`,
+    ...(s.tooEasy ? ['', 'The model already repairs most pages without the skill, so there was little room to do better.'] : []),
+    '', '| Case | Without | With |', '|---|---|---|', ...s.rows.map(r => `| ${r.id} (${r.term}) | ${r.without.pass} | ${r.with.pass} |`), ''].join('\n');
+}
