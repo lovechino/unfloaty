@@ -92,7 +92,7 @@ const paint = () => {
 const setPaused = p => { $('#cmp-play').classList.toggle('paused', p); $('#cmp-play').setAttribute('aria-label', p ? 'Play' : 'Pause'); };
 function loadScene(id) {
   scene = id; const d = SCENES[id], n = d.frames - 1, pc = f => `${f / n * 100}%`;
-  scrub.max = n; $('#cap-off').textContent = d.off; $('#cap-on').textContent = d.on; $('#note').textContent = d.note;
+  scrub.max = n; $('#cap-off').textContent = d.off; $('#cap-on').textContent = d.on; $('#note').textContent = `${d.note} Both sides get the same presses.`;
   $('#presses').innerHTML = d.jump.map(([a, b]) => `<i style="left:${pc(a)};width:${pc(b - a)}">${b - a > 9 ? 'jump' : ''}</i>`).join('');
   $('#mark').style.left = pc(d.mark); $('#mark span').textContent = d.markText;
   $$('[data-scene]').forEach(b => { const on = b.dataset.scene === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
@@ -224,7 +224,7 @@ $('#copy').addEventListener('click', async () => {
 document.fonts.ready.then(() => {
   const early = document.documentElement.classList.contains('wait'); // false when a slow load already showed the text
   document.documentElement.classList.remove('wait');
-  if (reduced) { $('#leap').classList.add('rest'); $('.lp-open p').textContent = 'The coyote runs off the edge, and you press jump a moment too late.'; bigLeap({ section: $('#leap'), canvas: $('#leap-cv'), still: true }); return; }
+  if (reduced) { $('#leap').classList.add('rest'); bigLeap({ section: $('#leap'), canvas: $('#leap-cv'), still: true }); return; }
   // the level builds itself, then the words drop onto it
   if (early) {
   const h1 = SplitText.create('#headline', { type: 'words,chars' });
