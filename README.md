@@ -55,6 +55,8 @@ As a Claude Code plugin with both skills:
 /plugin install unfloaty@unfloaty
 ```
 
+The `/plugin` commands need Claude Code in a terminal. In the Claude desktop app, use the skills CLI above or `npx unfloaty init` in your project folder, then start a new session.
+
 <details>
 <summary>With npm (update, uninstall, MCP server)</summary>
 
@@ -179,7 +181,7 @@ Sometimes. Measuring how often, against a strong prompt without the vocabulary, 
 <details>
 <summary>Does it only work with Phaser?</summary>
 
-No. The terms are engine-agnostic. The lab's tests use Phaser 3.90 because they need a real game to play.
+No. The terms and steps work in any engine, and most game terms also have short notes for Phaser, Godot and Roblox. Phaser 3.90 is the one our lab tests with. The Godot notes were partly checked in Godot 4.8, and the Roblox notes have not been run.
 </details>
 
 <details>

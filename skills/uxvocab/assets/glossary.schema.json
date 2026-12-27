@@ -159,6 +159,30 @@
             "type": "string"
           }
         },
+        "engines": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "phaser": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "godot": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "roblox": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
         "pitfalls": {
           "type": "array",
           "items": {

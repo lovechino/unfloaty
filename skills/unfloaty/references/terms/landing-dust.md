@@ -40,12 +40,27 @@ General guidance, not a reference implementation.
 3. Scale the amount with the fall speed, and skip it for tiny drops.
 4. Optionally add a smaller puff on takeoff and on sharp turns.
 5. Leave the dust in the world where it was made; it should not follow the character.
-6. In Phaser 3, use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
+
+**Godot 4**
+
+- Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player.
+
+**Roblox**
+
+- Listen to `Humanoid.StateChanged` for `Enum.HumanoidStateType.Landed`, and emit from an Attachment at the feet.
 
 ## Common pitfalls
 
 - Emitting on every frame the character stands on the ground.
-- Reading `body.velocity.y` on the landing frame to judge the fall: it is already 0. Keep the value from the frame before.
+- Reading the fall speed on the landing frame: it is already 0. Keep the value from the frame before.
 - A puff when the level starts, because the character spawns slightly above the ground.
 - Dust drawn in front of the character so it hides the feet: put it behind, or keep it faint.
 

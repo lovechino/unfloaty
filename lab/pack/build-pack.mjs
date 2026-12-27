@@ -7,7 +7,7 @@
 // ghép theo id; chỉ được có mục accepted.
 // Đầu vào mỗi domain: <dir>/glossary_<v>.json + <dir>/selection_<v>.json (v = `version` của domain, mặc định v0). Chỉ lấy mục `accepted`; mục `clarify-only` chỉ vào references/clarify.md.
 // Đầu ra (xem docs/skill-pack.md):
-//   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md}, assets/{glossary.json,glossary.schema.json},
+//   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md} (game thêm testing.md), assets/{glossary.json,glossary.schema.json},
 //   scripts/lookup.mjs, LICENSE.md, ATTRIBUTION.md; riêng uxvocab thêm references/slop-signs.md, assets/signs.json, scripts/check.mjs
 //   pack/glossary-<domain>.md   — một file Markdown cho agent không hỗ trợ skill/MCP
 //   pack/templates/agent-snippet.md — khối chèn vào CLAUDE.md / AGENTS.md / rules (giữa marker unfloaty)
@@ -26,6 +26,7 @@ export const DOMAINS = [
     domain: 'game',
     dir: 'data/glossary',
     version: 'v1', // glossary/selection v1; pack_notes và lookup_cues = v0 + phần thêm v1
+    testing: 'testing_v1.md', // → references/testing.md
     skill: 'unfloaty',
     title: 'Game feel vocabulary (2D platformer / action)',
     description: 'Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping ("I pressed jump at the edge but fell", "every jump is the same height", "nhảy hụt mép oan"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits ("hits feel weak", "touching an enemy drains all my health", "đánh không có lực"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Visual effects ("explosions feel weak", "landing looks empty"): screen shake, hit particles, hit flash, squash and stretch, landing dust. Use when a user describes how a 2D action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing.',
@@ -47,12 +48,12 @@ const read = f => JSON.parse(readFileSync(f, 'utf8'));
 /** Giấy phép của một nguồn, viết lại cho người dùng quốc tế (nguồn ngoài CC chỉ được dùng làm bằng chứng URL). */
 export const packLicense = p => p.source === 'external' ? 'not CC: URL used as evidence only, no content included' : (p.license ?? null);
 
-/** Ghép phần thêm của phiên bản mới vào bản v0. Trùng id thì báo lỗi, để không lặng lẽ ghi đè bản cũ. */
+/** Ghép phần thêm của phiên bản mới vào bản v0. Trùng id mà không ghi rõ trong `replaces` thì báo lỗi, để không lặng lẽ ghi đè bản cũ. */
 export function mergeAdditions(base, extra, keys) {
   if (!base || !extra) return base ?? extra;
   const out = { ...base };
   for (const k of keys) {
-    for (const id of Object.keys(extra[k] ?? {})) if (base[k]?.[id]) throw new Error(`${k}: "${id}" đã có ở bản trước`);
+    for (const id of Object.keys(extra[k] ?? {})) if (base[k]?.[id] && !extra.replaces?.includes(id)) throw new Error(`${k}: "${id}" đã có ở bản trước`);
     out[k] = { ...base[k], ...extra[k] };
   }
   return out;
@@ -95,6 +96,7 @@ export function toPackGlossary(cfg, glossary, selection, packNotes = null, vague
       ...(t.reference_games_note && !cfg.ui ? { reference_games_note: t.reference_games_note } : {}),
       ...(t.notes && !cfg.ui ? { notes: t.notes } : {}), // notes của domain UI là ghi chú nội bộ cho người duyệt
       ...(notes[t.id]?.how_to?.length ? { how_to: notes[t.id].how_to } : {}),
+      ...(notes[t.id]?.engines ? { engines: notes[t.id].engines } : {}),
       ...(notes[t.id]?.pitfalls?.length ? { pitfalls: notes[t.id].pitfalls } : {}),
       ...(notes[t.id]?.ask_when?.length ? { ask_when: notes[t.id].ask_when } : {}),
       ...(notes[t.id]?.related?.length ? { related: notes[t.id].related } : {}),
@@ -148,6 +150,9 @@ export function addExamples(g, snippets) {
   }
 }
 
+/** Engine có ghi chú riêng trong pack_notes (`engines`). */
+export const ENGINES = { phaser: 'Phaser 3', godot: 'Godot 4', roblox: 'Roblox' };
+
 export const GLOSSARY_SCHEMA = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   title: 'unfloaty pack glossary',
@@ -180,6 +185,7 @@ export const GLOSSARY_SCHEMA = {
         reference_games_note: { type: 'string' },
         notes: { type: 'string' },
         how_to: { type: 'array', items: { type: 'string' } },
+        engines: { type: 'object', additionalProperties: false, properties: Object.fromEntries(Object.keys(ENGINES).map(k => [k, { type: 'array', items: { type: 'string' } }])) },
         pitfalls: { type: 'array', items: { type: 'string' } },
         example: { type: 'object', required: ['lang', 'before', 'after'], properties: { lang: { enum: ['html', 'css', 'js'] }, before: { type: 'string' }, after: { type: 'string' } } },
         ask_when: { type: 'array', items: { type: 'string' } },
@@ -207,6 +213,10 @@ export function termMarkdown(t) {
     parts.push(bullets(Object.entries(t.params).map(([k, v]) => `\`${k}\`: ${v.range}`)), '');
   }
   if (t.how_to) parts.push('## How to implement', '', 'General guidance, not a reference implementation.', '', t.how_to.map((x, i) => `${i + 1}. ${x}`).join('\n'), '');
+  if (t.engines) {
+    parts.push('## In your engine', '', 'Using another engine? Follow the steps above.', '');
+    for (const [k, name] of Object.entries(ENGINES)) if (t.engines[k]) parts.push(`**${name}**`, '', bullets(t.engines[k]), '');
+  }
   if (t.example) {
     const code = s => ['```' + t.example.lang, s, '```'].join('\n');
     parts.push('## Example', '', 'Shows the change only. Adapt names and values to the project.', '', 'Before:', '', code(t.example.before), '', 'After:', '', code(t.example.after), '');
@@ -271,12 +281,14 @@ Users often describe what they want by feel ("${g.terms[0]?.triggers.en[0] ?? ''
 2. Open the matching \`references/terms/<id>.md\`: definition, typical phrasing, suggested parameters, how to implement, common pitfalls and when to ask.
 3. Before changing code, restate your reading in one line, keeping the user's words: "I read '<their words>' as <term>: <what you will change, with the default parameter>."
 4. If the request is too broad (for example only "make it feel better") or two terms fit, ask instead of guessing: see [references/clarify.md](references/clarify.md).
-5. Implement following "How to implement" and avoid the listed pitfalls. Suggested parameters are unsourced starting points: say so, and make them easy to tune.
-6. If the user already used the correct term, skip step 3 and just implement.
+5. Implement following "How to implement" and the notes for your engine, and avoid the listed pitfalls. Suggested parameters are unsourced starting points: say so, and make them easy to tune.
+6. Test it by playing or with scripted input: see [references/testing.md](references/testing.md). Reading the code is not enough, and several mechanics together can break each other.
+7. If the user already used the correct term, skip step 3 and just implement.
 
 ## Notes
 
 - Each term has an English definition and the original Vietnamese one; user phrasing is listed in both languages for matching.
+- Engine notes: Phaser 3.90 is the main target. The Godot 4 notes were partly checked in Godot 4.8. The Roblox notes come from its documentation and have not been run.
 - Do not invent terms that are not in the index; if nothing fits, ask the user.
 - These terms cover feel and effects, not artwork. A game drawn with plain placeholder shapes still looks like a prototype: say so, and ask whether to add art.
 - Machine-readable data: [assets/glossary.json](assets/glossary.json) (schema: [assets/glossary.schema.json](assets/glossary.schema.json)). The same file is meant for an MCP server and for agents without skill support.
@@ -382,7 +394,7 @@ export function singleFileMarkdown(cfg, g, extra = []) {
   return [`# ${cfg.title} (single-file version)`, '',
     `For agents without skill or MCP support: put this file in your project (for example docs/${cfg.skill}/glossary.md) and reference it from AGENTS.md / CLAUDE.md. Generated from the unfloaty glossary ${g.glossary_version}; licence CC BY-SA 4.0, sources listed per term.`, '',
     'How to use: when a request describes a feel instead of a technique, find the matching term below, restate "I read <their words> as <term>", ask if it is ambiguous, then implement.', '',
-    ...g.terms.map(t => termMarkdown(t).replace(/^# /, '## ').replace(/\n## /g, '\n### ')), ''].join('\n');
+    ...g.terms.map(t => termMarkdown(t).replace(/^# /, '## ').replace(/\n## /g, '\n### ')), ...extra.map(x => x.replace(/^(#+) /gm, '#$1 ')), ''].join('\n');
 }
 
 export function snippetMarkdown() {
@@ -420,6 +432,7 @@ export function buildPackFiles(root = ROOT) {
     files[`${base}/SKILL.md`] = skillMarkdown(cfg, g);
     files[`${base}/references/INDEX.md`] = indexMarkdown(cfg, g);
     files[`${base}/references/clarify.md`] = clarifyMarkdown(cfg, g);
+    if (cfg.testing) files[`${base}/references/testing.md`] = readFileSync(join(root, cfg.dir, cfg.testing), 'utf8').replace(/\r\n/g, '\n');
     if (cfg.ui) {
       const signs = read(join(root, cfg.dir, 'slop_signs_v0.json'));
       files[`${base}/references/slop-signs.md`] = slopSignsMarkdown(g, signs, notes);
@@ -432,7 +445,7 @@ export function buildPackFiles(root = ROOT) {
     files[`${base}/scripts/lookup.mjs`] = lookupSrc;
     files[`${base}/LICENSE.md`] = licenseMarkdown();
     files[`${base}/ATTRIBUTION.md`] = attributionMarkdown(cfg, g);
-    files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], files[`${base}/references/slop-signs.md`]] : []);
+    files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], files[`${base}/references/slop-signs.md`]] : cfg.testing ? [files[`${base}/references/testing.md`]] : []);
     built.push(`${cfg.domain} → ${cfg.skill} (${g.terms.length} mục)`);
   }
   files['pack/templates/agent-snippet.md'] = snippetMarkdown();

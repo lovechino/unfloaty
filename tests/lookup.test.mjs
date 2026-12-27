@@ -51,6 +51,7 @@ test('lookup_cues: mọi mục đã duyệt có tổ hợp ý; tham chiếu sai 
   assert.deepEqual(Object.keys(g.cues.rules).sort(), g.terms.map(t => t.id).sort());
   const build = cues => toPackGlossary(DOMAINS[0], read('data/glossary/glossary_v0.json'), read('data/glossary/selection_v0.json'), null, null, cues);
   assert.throws(() => mergeAdditions({ notes: { hitstop: {} } }, { notes: { hitstop: {} } }, ['notes']), /đã có ở bản trước/);
+  assert.deepEqual(mergeAdditions({ notes: { a: 1, b: 1 } }, { replaces: ['a'], notes: { a: 2 } }, ['notes']).notes, { a: 2, b: 1 });
   assert.throws(() => build({ concepts: {}, rules: { 'khong-co': [] } }), /không accepted/);
   assert.throws(() => build({ concepts: {}, rules: { hitstop: [['x']] } }), /chưa khai báo/);
 });
@@ -75,4 +76,15 @@ test('import lookup.mjs thì không chạy CLI, kể cả khi argv[1] không ph�
   const url = new URL('../lab/pack/lookup.mjs', import.meta.url).href;
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(url)}); console.log('ok')`, 'khong-phai-file'], { encoding: 'utf8' });
   assert.deepEqual([r.status, r.stdout.trim(), r.stderr], [0, 'ok', '']);
+});
+
+test('skill game: bước chung không nhắc engine cụ thể, ghi chú engine nằm riêng và có trang testing', () => {
+  for (const t of g.terms) {
+    const names = /Phaser|Godot|Roblox|body\.velocity/;
+    for (const x of [...t.how_to, ...t.pitfalls]) assert.doesNotMatch(x, names, `${t.id}: ${x}`);
+    const md = readFileSync(new URL(`../skills/unfloaty/references/terms/${t.id}.md`, import.meta.url), 'utf8');
+    for (const list of Object.values(t.engines ?? {})) for (const x of list) assert.ok(md.includes(`- ${x}`), `${t.id}: thiếu "${x}"`);
+  }
+  const testing = readFileSync(new URL('../skills/unfloaty/references/testing.md', import.meta.url), 'utf8');
+  for (const [row] of testing.matchAll(/^\|.*\|$/gm)) for (const [, id] of row.matchAll(/`([^`]+)`/g)) assert.ok(g.terms.some(t => t.id === id), `testing.md nhắc id lạ "${id}"`);
 });

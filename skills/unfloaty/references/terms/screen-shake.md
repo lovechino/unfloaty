@@ -39,11 +39,26 @@ General guidance, not a reference implementation.
 3. Scale strength and length with the size of the event.
 4. Draw health bars and text on a layer that does not shake.
 5. Add a setting to reduce or turn off the shake, and follow the system's reduced-motion preference when the platform has one.
-6. In Phaser 3: `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
+- Avoid passing pixels as the intensity: `shake(120, 4)` throws the picture completely off screen.
+
+**Godot 4**
+
+- Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.
+
+**Roblox**
+
+- Shake on the client only: change `Humanoid.CameraOffset` slightly in a LocalScript and set it back to zero.
 
 ## Common pitfalls
 
-- Passing pixels as the Phaser intensity: `shake(120, 4)` throws the picture completely off screen.
 - Shaking on every small hit, which tires the player and hides what matters.
 - Restarting a full shake on every hit of a combo, so the screen never settles.
 - Leaving the camera slightly off position when the shake ends.

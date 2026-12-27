@@ -21,6 +21,8 @@ Agents other than Claude Code have it in `.agents/skills/uxvocab/scripts/`.
 npx unfloaty init
 ```
 
+This also works in the Claude desktop app, where the `/plugin` commands are not available: run it in your project folder, then start a new session.
+
 By default this adds both skills to `.agents/skills/` (Codex, Cursor, Gemini CLI, OpenCode and others) and `.claude/skills/` (Claude Code), and a short marked block to `AGENTS.md` or `CLAUDE.md`.
 
 | Option | Effect |

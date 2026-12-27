@@ -38,11 +38,26 @@ General guidance, not a reference implementation.
 2. If a second hit lands during the flash, restart the timer instead of starting another one.
 3. Flash once per hit. Repeated blinking belongs to `mercy-invincibility`.
 4. Pair it with a sound or particles, so it does not rely on colour alone.
-5. In Phaser 3: `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
+- Avoid `setTint(0xffffff)`: a normal tint multiplies colours, so white changes nothing.
+
+**Godot 4**
+
+- `modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on "Local to Scene" for its material so that enemies do not all flash together.
+
+**Roblox**
+
+- Add a `Highlight` to the character for about 0.1 s.
 
 ## Common pitfalls
 
-- Using `setTint(0xffffff)` in Phaser 3: a normal tint multiplies colours, so white changes nothing. Use `setTintFill`.
 - Letting an old timer clear the flash after the target died or was reused for a new enemy: cancel it then.
 - Wiping a tint the sprite already had (for example poisoned) instead of restoring it.
 - Flashing the full screen, or flashing quickly many times: more than three flashes per second can trigger seizures.

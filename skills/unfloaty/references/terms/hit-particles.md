@@ -40,7 +40,23 @@ General guidance, not a reference implementation.
 3. Let each piece shrink or fade, and vanish within half a second.
 4. Use more pieces for stronger hits, and colours that fit what was hit.
 5. Reuse one emitter or a pool instead of creating objects on every hit.
-6. In Phaser 3.60 or later, create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.
+
+## In your engine
+
+Using another engine? Follow the steps above.
+
+**Phaser 3**
+
+- Create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.
+- This needs Phaser 3.60 or later. The older `this.add.particles('dot').createEmitter()` no longer exists.
+
+**Godot 4**
+
+- Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit.
+
+**Roblox**
+
+- Put a `ParticleEmitter` with `Enabled = false` in an Attachment at the hit point and call `:Emit(8)`.
 
 ## Common pitfalls
 
@@ -48,7 +64,6 @@ General guidance, not a reference implementation.
 - Emitting on every frame of overlap: tie the burst to the same once-per-attack check as the damage.
 - Bursting from the target's centre or feet instead of the contact point.
 - So many or such large pieces that they hide the characters or the next attack.
-- Using the pre-3.60 Phaser call `this.add.particles('dot').createEmitter()`, which no longer exists.
 
 ## When to ask the user
 
