@@ -219,7 +219,7 @@ ${piers.map((p, i) => `<div class="stop"><span class="name">${p}</span><span cla
       return null;
     },
     good: css('.name { width: auto; white-space: normal; overflow: visible; }'),
-    bad: { 'no dots, still cut': css('.name { text-overflow: clip; }'), 'slightly wider': css('.name { width: 180px; }') },
+    bad: { 'no dots, still cut': css('.name { text-overflow: clip; }'), 'slightly wider': css('.name { width: 140px; }') },
     overdone: { 'bold names': css('.name { font-weight: 700; }'), 'other time format': swap(['>07:05<', '>7:05 am<'], ['no boats on 1 january', 'No boats on 1 January']) },
   },
   {
