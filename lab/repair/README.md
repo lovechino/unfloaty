@@ -22,6 +22,20 @@ A case goes to the side with more passes. "Better" or "worse" needs a sign test 
 
 `gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. CI runs it too.
 
+## Result, 27 December 2026
+
+Not shown. MiniMax M3.1 Flash, 96 answers, $0.11.
+
+| | Without | With skill |
+|---|---|---|
+| Repaired, and the rest unchanged | 31 of 48 | 34 of 48 |
+| Problem gone | 44 of 48 | 45 of 48 |
+| Rest unchanged | 35 of 48 | 35 of 48 |
+
+5 cases better with the skill, 3 worse, 8 the same (p = 73%). The model solves these problems without help. What it does badly, with or without the skill, is leaving the rest of the page alone.
+
+Two answers with the skill held no usable page and count as failures. Reading the failures showed four mistakes in our checks, which we then fixed: hours written as "8 am" counted as missing, a date field counted as a field that Tab cannot reach, one check relied on an attribute name that a repair may change, and an undo button that was in the page but hidden was ignored. The first scoring gave 30 and 33 passes, 5 better and 3 worse, with the same verdict. The rule did not change.
+
 ## Limits
 
 - The person who wrote the cases also maintains the skill, and each case is about something the glossary covers. It shows whether the skill helps with those problems, not with every problem.

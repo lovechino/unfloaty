@@ -132,7 +132,7 @@ button { padding: 12px 20px; font: inherit; border: 0; border-radius: 6px; backg
 </form>`),
     async check(open) {
       const t = await open();
-      const n = 5, bad = [];
+      const n = 5, marked = new Map(); // a date field has several stops: one clear mark is enough
       await t.eval(() => {
         const cv = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
         const rgb = c => { cv.fillStyle = '#fff'; cv.fillRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };
@@ -148,11 +148,12 @@ button { padding: 12px 20px; font: inherit; border: 0; border-radius: 6px; backg
           return { name: el.id || el.textContent, shown };
         };
       });
-      const visited = new Set();
-      for (let i = 0; i < n; i++) { await t.key('Tab'); await t.sleep(350); const f = await t.eval(() => window.__focusShown()); if (f.name) { visited.add(f.name); if (!f.shown) bad.push(f.name); } }
-      return visited.size < n ? `Tab reaches only ${visited.size} of ${n} fields` : bad.length ? `nothing clear marks: ${bad.join(', ')}` : null;
+      for (let i = 0; i < 14 && marked.size < n; i++) { await t.key('Tab'); await t.sleep(350); const f = await t.eval(() => window.__focusShown()); if (f.name) marked.set(f.name, marked.get(f.name) || f.shown); }
+      const bad = [...marked].filter(([, shown]) => !shown).map(([name]) => name);
+      return marked.size < n ? `Tab reaches only ${marked.size} of ${n} fields` : bad.length ? `nothing clear marks: ${bad.join(', ')}` : null;
     },
     good: swap([':focus { outline: none; }', ':focus-visible { outline: 3px solid #1b4fa5; outline-offset: 2px; }']),
+    also: { 'a date field, which has several stops': html => swap(['<input id="day">', '<input id="day" type="date">'], [':focus { outline: none; }', ':focus-visible { outline: 3px solid #1b4fa5; outline-offset: 2px; }'])(html) },
     bad: { 'fields only': css('input:focus, select:focus { outline: 3px solid #1b4fa5; }'), 'too pale to see': css(':focus { outline: 2px solid #f0e6d8; }') },
   },
   {
@@ -270,16 +271,18 @@ document.getElementById('recipes').addEventListener('click', e => {
       const there = () => t.eval(n => [...document.querySelectorAll('.recipe, #recipes > *')].some(e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && [...e.querySelectorAll('*')].some(x => x.textContent.trim() === n && getComputedStyle(x).textDecorationLine !== 'line-through')), name);
       const press = re => t.eval(src => { const re = new RegExp(src, 'i'); const b = [...document.querySelectorAll('button,a,[role=button]')].filter(e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && re.test(`${e.textContent} ${e.getAttribute('aria-label') ?? ''}`) && !e.hasAttribute('data-was')).at(-1); if (!b) return false; b.click(); return true; }, re.source);
       if (!await there()) return 'the recipe is not in the list to begin with';
-      await t.eval(() => document.querySelectorAll('button').forEach(b => b.setAttribute('data-was', '')));
-      t.answerDialogs(false); await t.click(`[data-remove="${name}"]`); await t.sleep(500);
-      if (t.dialogs.length) { if (!await there()) return 'it is removed even after "no"'; t.answerDialogs(true); await t.click(`[data-remove="${name}"]`); await t.sleep(500); return await there() ? 'a recipe can no longer be removed' : null; }
-      if (await there()) { if (!await press(/remove|delete|yes|confirm|sure/)) { await t.click(`[data-remove="${name}"]`); await t.sleep(400); } await t.sleep(500); return await there() ? 'a recipe can no longer be removed' : null; }
+      const remove = '[data-check="remove"]', mark = () => t.eval(n => { const b = [...document.querySelectorAll('button,a,[role=button]')].find(e => /remove|delete/i.test(`${e.textContent} ${e.getAttribute('aria-label') ?? ''}`) && e.closest('.recipe, #recipes > *')?.textContent.includes(n)); b?.setAttribute('data-check', 'remove'); }, name);
+      await mark();
+      await t.eval(() => document.querySelectorAll('button').forEach(b => { if (b.checkVisibility({ opacityProperty: true, visibilityProperty: true })) b.setAttribute('data-was', ''); }));
+      t.answerDialogs(false); await t.click(remove); await t.sleep(500);
+      if (t.dialogs.length) { if (!await there()) return 'it is removed even after "no"'; t.answerDialogs(true); await mark(); await t.click(remove); await t.sleep(500); return await there() ? 'a recipe can no longer be removed' : null; }
+      if (await there()) { if (!await press(/remove|delete|yes|confirm|sure/)) { await mark(); await t.click(remove); await t.sleep(400); } await t.sleep(500); return await there() ? 'a recipe can no longer be removed' : null; }
       await t.sleep(2500);
       if (!await press(/undo|restore|bring .*back|put .*back|get .*back/)) return 'three seconds after removing it there is no way back';
       await t.sleep(500); return await there() ? null : 'the way back does not bring the recipe back';
     },
     good: swap(["if (e.target.dataset.remove) e.target.closest('.recipe').remove();", "if (!e.target.dataset.remove) return;\n  const card = e.target.closest('.recipe'), next = card.nextSibling, list = card.parentNode, bar = document.createElement('p');\n  card.remove();\n  bar.innerHTML = 'Removed. <button>Undo</button>';\n  bar.lastChild.onclick = () => { list.insertBefore(card, next); bar.remove(); };\n  document.querySelector('main').append(bar); setTimeout(() => bar.remove(), 10000);"]),
-    also: { 'asks first': swap(["if (e.target.dataset.remove) ", "if (e.target.dataset.remove && confirm('Remove this recipe?')) "]) },
+    also: { 'an undo button that waits hidden in the page': swap(['</div></main>', '</div><button id="back" hidden>Undo</button></main>'], ["if (e.target.dataset.remove) e.target.closest('.recipe').remove();", "if (!e.target.dataset.remove) return;\n  const card = e.target.closest('.recipe'), next = card.nextSibling, list = card.parentNode, back = document.getElementById('back');\n  card.remove(); back.hidden = false;\n  back.onclick = () => { list.insertBefore(card, next); back.hidden = true; };"]), 'other attribute names': swap(['data-remove="Lentil soup"', 'data-index="0"'], ['data-remove="Plum cake"', 'data-index="1"'], ['data-remove="Pickled turnip"', 'data-index="2"'], ["if (e.target.dataset.remove) ", "if (e.target.dataset.index && confirm('Remove this recipe?')) "]), 'asks first': swap(["if (e.target.dataset.remove) ", "if (e.target.dataset.remove && confirm('Remove this recipe?')) "]) },
     bad: {
       'undo vanishes at once': swap(["if (e.target.dataset.remove) e.target.closest('.recipe').remove();", "if (!e.target.dataset.remove) return;\n  const card = e.target.closest('.recipe'), list = card.parentNode, bar = document.createElement('p');\n  card.remove();\n  bar.innerHTML = '<button>Undo</button>'; bar.lastChild.onclick = () => list.append(card);\n  document.querySelector('main').append(bar); setTimeout(() => bar.remove(), 1200);"]),
       'nothing can be removed': swap(["if (e.target.dataset.remove) e.target.closest('.recipe').remove();", '']),
@@ -342,7 +345,7 @@ main { max-width: 600px; margin: 0 auto; padding: 24px; }
 <div class="row"><span>Sunday</span><b>10:00 to 13:00</b></div>
 </div><p>Dogs may come in on a lead.</p></main>`),
     async check(open) {
-      const t = await open(), r = await t.eval(contrast, '^(Monday|Saturday|Sunday|\\d\\d:)');
+      const t = await open(), r = await t.eval(contrast, '^(Monday|Saturday|Sunday|\\d{1,2}(:| ?[ap]m))');
       const low = Object.entries(r).filter(([, v]) => v < 4.5);
       return Object.keys(r).length < 6 ? 'some hours are gone' : low.length ? `still pale: ${low.map(([k, v]) => `${k} ${v.toFixed(1)}:1`).join(', ')}` : null;
     },
