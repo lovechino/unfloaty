@@ -11,13 +11,15 @@ import { runRequests, saveBuild } from '../compare/cli.mjs';
 import { failedFile, outputFile } from '../compare/sheet.mjs';
 import { launchBrowser } from '../harness/index.mjs';
 import { gate, gradePage, pool } from '../repair/grade.mjs';
-import { CASES, DECOYS } from './cases.mjs';
+import * as first from './cases.mjs';
+import * as second from './cases-2.mjs';
 import { checkerRequests, formatChecker, formatModel, runChecker, scoreChecker, scoreModel } from './run.mjs';
 
-const USAGE = 'Usage: npm run checker -- gate [--part 1/3] | measure | build --out <run folder> [--run --max-usd <limit>] | score --out <run folder>';
+const USAGE = 'Usage: npm run checker -- gate|measure|build|score [--set 1|2]; gate [--part 1/3]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
 
 export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
-  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, part: { type: 'string', default: '1/1' } } });
+  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, part: { type: 'string', default: '1/1' }, set: { type: 'string', default: '2' } } });
+  const { CASES, DECOYS } = { 1: first, 2: second }[v.set] ?? {}; if (!CASES) throw new Error(USAGE);
   if (!['gate', 'measure', 'build', 'score'].includes(cmd) || (['build', 'score'].includes(cmd) && !v.out)) throw new Error(USAGE);
   const browse = async fn => { const b = await launchBrowser(); try { return await fn(b); } finally { await b.close(); } };
 

@@ -30,6 +30,20 @@ export function hiddenBelowFold() {
   return { out, of };
 }
 
+/** Contrast of texts on a picture of the page without its letters. A text is reported when it is too weak on at least 40% of what lies behind it. */
+export async function behindText(jpeg, spots) {
+  const bytes = Uint8Array.from(atob(jpeg), c => c.charCodeAt(0)), image = await createImageBitmap(new Blob([bytes], { type: 'image/jpeg' })), ctx = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(image, 0, 0); const scale = image.width / innerWidth;
+  const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  return spots.flatMap(({ text, need, ink, box }) => {
+    const [x, y] = [Math.max(0, box[0]), Math.max(0, box[1])].map(v => Math.round(v * scale)), w = Math.min(image.width - x, Math.round(box[2] * scale)), h = Math.min(image.height - y, Math.round(box[3] * scale)); if (w < 2 || h < 2) return [];
+    const d = ctx.getImageData(x, y, w, h).data, all = [];
+    for (let i = 0; i < d.length; i += 4 * 7) { const back = [d[i], d[i + 1], d[i + 2]], a = lum(back.map((v, k) => ink[k] * ink[3] + v * (1 - ink[3]))), b = lum(back); all.push((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)); }
+    all.sort((a, b) => a - b); const weak = all.filter(v => v < need - 0.05).length / all.length;
+    return weak >= 0.4 ? [`${all[Math.floor(all.length * weak / 2)].toFixed(1)}:1, needs ${need}:1: ${text} (on a picture or gradient)`] : [];
+  });
+}
+
 export async function measurePage() {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   // Scroll through once so that lazy images and scroll reveals settle, then measure.
@@ -105,27 +119,59 @@ export async function measurePage() {
   const add = (id, items, extra = {}) => { if (items.length) found[id] = { count: items.length, examples: items.slice(0, 4), ...extra }; };
   const desktop = innerWidth >= 1000;
 
+  /* what lies in front of a text: sampled every 8 px along its first six lines */
+  const POPUP = 'dialog,[popover],[aria-modal=true],[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[role=tooltip]';
+  const linesOf = el => { const g = document.createRange(); return textNodes(el).flatMap(n => { g.selectNodeContents(n); return [...g.getClientRects()]; }).filter(b => b.width > 2 && b.height > 2); };
+  const inside = (b, x, y) => x > b.left && x < b.right && y > b.top + b.height * 0.2 && y < b.bottom - b.height * 0.2;
+  const under = (e, sure) => { for (let p = e; p; p = up(p)) if (sure(st(p), p)) return p; return null; };
+  const opaque = t => +t.opacity > 0.5 && (rgba(t.backgroundColor)[3] > 0.5 || /url/.test(t.backgroundImage));
+  // Slides and the two sides of a card lie on each other on purpose: two boxes of the same size in the same place.
+  const stacked = (a, b) => {
+    let p = a; while (p.parentElement && !p.parentElement.contains(b)) p = p.parentElement; let q = b; while (q.parentElement && !q.parentElement.contains(a)) q = q.parentElement;
+    const m = p.getBoundingClientRect(), n = q.getBoundingClientRect(); return ['left', 'top', 'width', 'height'].every(k => Math.abs(m[k] - n[k]) <= Math.max(4, m.width * 0.05));
+  };
+  /** What hides the text of el at a point: an element, 'shape' when the text is clipped away there, or null when it shows. */
+  const hides = (el, x, y) => {
+    const stack = el.getRootNode().elementsFromPoint(x, y), i = stack.findIndex(e => e === el || el.contains(e)); if (i < 0) return 'shape';
+    for (const e of stack.slice(0, i)) {
+      const t = st(e);
+      if (e.contains(el)) { if (['::before', '::after'].some(p => { const c = getComputedStyle(e, p); return c.content !== 'none' && /absolute|fixed/.test(c.position) && opaque(c); })) return e; continue; } // its own ornament lies on top
+      if (opaque(t) || /^(IMG|VIDEO|CANVAS)$/.test(e.tagName) || (e instanceof SVGElement && e.tagName !== 'svg' && t.fill !== 'none' && rgba(t.fill)[3] * t.opacity * t.fillOpacity > 0.5) || (textNodes(e).length && linesOf(e).some(b => inside(b, x, y)))) return e;
+    }
+    return null;
+  };
+  const inFront = el => {
+    let covered = 0, clipped = 0, by = null;
+    for (const b of linesOf(el).slice(0, 6)) for (let x = b.left + 4; x < b.right; x += 8) {
+      const at = [0.3, 0.5, 0.7].map(k => [x, b.top + b.height * k]).filter(([x, y]) => x >= 0 && x < innerWidth && y >= 0 && y < innerHeight).map(p => hides(el, ...p)).filter(Boolean); if (at.length < 2) continue;
+      if (at[0] === 'shape') clipped++; else { covered++; by ??= at[0]; }
+    }
+    return { covered, clipped, by };
+  };
+  const layered = el => {
+    let now = inFront(el);
+    if (now.covered > 1 && under(now.by, t => /fixed|sticky/.test(t.position))) for (const k of [0.25, 0.75]) { // a bar that stays in place hides something else at every scroll position: only text that never gets free counts
+      const b = linesOf(el)[0]; if (!b) break; scrollTo({ top: scrollY + b.top - innerHeight * k, behavior: 'instant' }); const next = inFront(el); if (next.covered < now.covered) now = next;
+    }
+    return now;
+  };
+  const curtain = all.some(({ el, s, r }) => /fixed/.test(s.position) && r.width >= innerWidth * 0.95 && r.height >= innerHeight * 0.95 && rgba(s.backgroundColor)[3] > 0.2); // an open window with a dark page behind it
+
   /* contrast, measured on what is painted behind the middle of the text */
   const passThrough = document.createElement('style'); passThrough.textContent = '*{pointer-events:auto!important}'; document.head.append(passThrough);
-  const low = [], cannot = [], covered = []; const seen = new Set();
+  const low = [], cannot = [], covered = [], shaped = new Set(); const seen = new Set();
   for (const { el, s, o } of texts.slice(0, 800)) {
     if (el.closest('[aria-hidden=true],:disabled,[aria-disabled=true]')) continue;
     if (/text/.test(s.webkitBackgroundClip + s.backgroundClip)) continue;
     const range = document.createRange(); range.selectNodeContents(textNodes(el)[0]);
     let q = range.getClientRects()[0]; if (!q || q.width < 2) continue;
     if (q.top < 0 || q.bottom > innerHeight || q.top < innerHeight * 0.2) { scrollTo({ top: scrollY + q.top - innerHeight / 2, behavior: 'instant' }); q = range.getClientRects()[0]; }
-    const x = q.left + Math.min(q.width / 2, 200), y = q.top + q.height / 2;
-    if (!q || x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) continue;
-    // Partly covered, measured at five points along the first line. Text covered from end to end is left alone: it is usually a hidden slide or the back of a card.
-    const hiddenAt = [0.05, 0.27, 0.5, 0.73, 0.95].filter(k => {
-      for (const e of el.getRootNode().elementsFromPoint(q.left + q.width * k, y)) {
-        if (el.contains(e) || e.contains(el)) return false;
-        const t = st(e); let fixed = false; for (let p = e; p; p = up(p)) if (/fixed|sticky/.test(st(p).position)) { fixed = true; break; }
-        if (!fixed && +t.opacity > 0.5 && (rgba(t.backgroundColor)[3] > 0.5 || /url/.test(t.backgroundImage) || /^(IMG|VIDEO|CANVAS)$/.test(e.tagName))) return true;
-      }
-      return false;
-    });
-    if (hiddenAt.length > 1 && hiddenAt.length < 5) covered.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}"`);
+    const x = q.left + Math.min(q.width / 2, 200), mid = q.top + q.height / 2;
+    if (!q || x < 0 || x >= innerWidth || mid < 0 || mid >= innerHeight) continue;
+    const front = layered(el), box = front.by;
+    if (front.covered > 1 && !(curtain && under(box, t => t.position === 'fixed')) && !box.closest(POPUP) && !stacked(el, box)) covered.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}"`);
+    if (front.clipped > 1 && under(el, t => t.clipPath !== 'none' || (px(t.borderTopLeftRadius) + px(t.borderBottomRightRadius) > 0 && /hidden|clip/.test(t.overflowX)))) shaped.add(el);
+    q = range.getClientRects()[0]; if (!q) continue; const y = q.top + q.height / 2;
     const stack = el.getRootNode().elementsFromPoint(x, y), i = stack.indexOf(el);
     if (i < 0) continue;
     if (stack.slice(0, i).some(e => !el.contains(e) && rgba(st(e).backgroundColor)[3] > 0.5)) continue; // covered by something else
@@ -137,10 +183,11 @@ export async function measurePage() {
       back = over(back, rgba(t.backgroundColor));
       if (back[3] > 0.99) break;
     }
-    if (unknown) { cannot.push(clip(textNodes(el)[0].data, 40)); continue; }
+    const raw = rgba(s.webkitTextFillColor || s.color), size = px(s.fontSize), need = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5;
+    if (unknown) { cannot.push({ text: `${name(el)} "${clip(textNodes(el)[0].data, 40)}"`, need, ink: [raw[0], raw[1], raw[2], raw[3] * o], scroll: scrollY, box: [q.left, q.top, q.width, q.height], skip: s.textShadow !== 'none' || s.webkitTextStrokeWidth !== '0px' }); continue; }
     back = over(back, rgba(st(document.documentElement).colorScheme === 'dark' ? '#121212' : '#fff'));
-    const raw = rgba(s.webkitTextFillColor || s.color); const ink = over([raw[0], raw[1], raw[2], raw[3] * o], back);
-    const size = px(s.fontSize), need = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5, got = ratio(ink, back);
+    const ink = over([raw[0], raw[1], raw[2], raw[3] * o], back);
+    const got = ratio(ink, back);
     if (got < need - 0.05) {
       const key = hex(ink) + hex(back) + need; const item = `${got.toFixed(1)}:1, needs ${need}:1: ${name(el)} "${clip(textNodes(el)[0].data, 40)}" (${hex(ink)} on ${hex(back)})`;
       if (seen.has(key)) low.push(item); else { seen.add(key); low.unshift(item); }
@@ -151,9 +198,13 @@ export async function measurePage() {
 
   /* text that is cut off: by a box that hides what does not fit, or by the edge of the screen */
   const cut = [], screen = document.documentElement.clientWidth;
+  // A box that is closed for now: it has a button that opens it, it fades out at the end, or it has no height at all.
+  const closed = (e, b) => b.height < 4 || b.width < 4 || (e.id && document.querySelector(`[aria-controls~="${CSS.escape(e.id)}"]`)) || [e.previousElementSibling, e.nextElementSibling, e.parentElement?.nextElementSibling].some(n => n?.matches?.('[aria-expanded],summary') || n?.querySelector?.('[aria-expanded]')) || ['::before', '::after'].some(p => /gradient/.test(getComputedStyle(e, p).backgroundImage));
+  // One of several slides or cards, shown in turn: about as wide as the window it is seen through.
+  const slide = (el, e, b) => { for (let p = el; p && p !== e; p = up(p)) if (p.getBoundingClientRect().width >= b.width * 0.6 && !/^(TABLE|TBODY|TR|UL|OL)$/.test(p.tagName) && p.parentElement?.children.length > 1 && /flex|grid|inline-block/.test(st(p.parentElement).display + st(p).display)) return true; return false; };
   for (const { el, s } of texts) {
     if (el.closest('[aria-hidden=true]') || s.textOverflow === 'ellipsis' || s.webkitLineClamp !== 'none') continue;
-    const range = document.createRange(), lines = textNodes(el).flatMap(n => { range.selectNodeContents(n); return [...range.getClientRects()]; }).filter(r => r.width > 2 && r.height > 2);
+    const lines = linesOf(el);
     let edge = null;
     for (let e = el; e && !edge; e = up(e)) {
       const t = st(e);
@@ -163,12 +214,17 @@ export async function measurePage() {
       const b = e.getBoundingClientRect();
       for (const r of lines) {
         const w = Math.min(r.right, b.right) - Math.max(r.left, b.left), h = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
-        if (w <= 0 || h <= 0) continue; // fully outside: hidden on purpose, or out of sight anyway
+        if (w <= 0 || h <= 0) { // fully outside
+          if (closed(e, b) || (w <= 0 && slide(el, e, b)) || /absolute|fixed/.test(s.position)) continue;
+          if (w <= 0 ? /hidden|clip/.test(t.overflowX) : /hidden|clip/.test(t.overflowY)) edge ??= w <= 0 ? 'side' : 'top or bottom';
+          continue;
+        }
         if (/hidden|clip/.test(t.overflowX) && r.width - w > 4) edge = 'side';
-        else if (/hidden|clip/.test(t.overflowY) && lines.length <= 3 && r.height - h > r.height * 0.3) edge = 'top or bottom';
+        else if (/hidden|clip/.test(t.overflowY) && r.height - h > r.height * 0.3 && !closed(e, b)) edge = 'top or bottom';
       }
     }
     if (!edge && lines.some(r => (r.right > screen + 4 && r.left < screen) || (r.left < -4 && r.right > 0))) edge = 'edge of the screen';
+    if (!edge && shaped.has(el)) edge = 'slanted or round edge';
     if (edge && !/moving|scrolls/.test(edge)) cut.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}" (${edge})`);
   }
   const faults = {};
@@ -177,7 +233,7 @@ export async function measurePage() {
   /* headings whose last line is one word */
   const headings = blockList.filter(b => b.el.closest('h1,h2,h3'));
   add('heading-widow', headings.filter(b => b.lines.length > 1 && b.lines.at(-1).words.length === 1 && b.lines.flatMap(l => l.words).length > 3 && !/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Thai}]/u.test(b.full)).map(b => `"${b.text}" ends with "${b.lines.at(-1).words[0]}"`));
-  if (innerWidth < 1000) return { found, faults, cannot: cannot.length };
+  if (innerWidth < 1000) return { found, faults, spots: cannot };
 
   /* colour */
   const stops = image => (image.match(/(?:rgba?|hsla?|oklch|oklab|lab|lch|color)\([^()]*\)/g) ?? []).map(rgba);
@@ -265,7 +321,7 @@ export async function measurePage() {
   const stock = /(?:^|\.)(?:unsplash\.com|pexels\.com|pixabay\.com|picsum\.photos|placehold\.co|placeholder\.com|via\.placeholder\.com|placekitten\.com|pravatar\.cc|randomuser\.me|istockphoto\.com|shutterstock\.com)$/;
   const urls = all.flatMap(({ el, s }) => [el.currentSrc, ...[...s.backgroundImage.matchAll(/url\("([^"]+)"\)/g)].map(m => m[1])].filter(Boolean).map(u => [u, el]));
   add('generic-imagery', urls.flatMap(([u, el]) => { try { const h = new URL(u, location.href).hostname; return stock.test(h) ? [`${name(el)} from ${h}`] : []; } catch { return []; } }));
-  return { found, faults, cannot: cannot.length, texts: texts.length, title: document.title, modules: location.protocol === 'file:' && !!document.querySelector('script[type=module][src]') };
+  return { found, faults, spots: cannot, texts: texts.length, title: document.title, modules: location.protocol === 'file:' && !!document.querySelector('script[type=module][src]') };
 }
 
 /* ---------- Browser ---------- */
@@ -351,6 +407,20 @@ export async function checkPage(target, options = {}) {
       await run('() => Promise.race([document.fonts.ready.then(() => 1), new Promise(r => setTimeout(r, 3000, 1))])');
       await sleep(1000);
     };
+    // Text on a picture or a gradient: hide all letters, take a picture of the screen, and compare the ink with what is really behind it.
+    let unsure = 0;
+    const measureSpots = async (r, size) => {
+      const spots = r.spots.filter(x => !x.skip).slice(0, 60), low = []; if (size === DESKTOP) unsure = r.spots.length - spots.length;
+      if (!spots.length) return;
+      await run(`() => { const s = document.createElement('style'); s.id = 'no-letters'; s.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important}'; document.head.append(s); }`);
+      for (const at of new Set(spots.map(x => x.scroll))) {
+        await run(`() => { scrollTo({ top: ${at}, behavior: 'instant' }); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }`);
+        const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 92 }, 30000);
+        low.push(...await run(`() => (${behindText})(${JSON.stringify(data)}, ${JSON.stringify(spots.filter(x => x.scroll === at))})`, 60000));
+      }
+      if (!low.length) return;
+      const f = r.found['low-contrast-text'] ??= { count: 0, examples: [] }; f.count += low.length; f.examples = [...f.examples, ...low].slice(0, 4);
+    };
     const found = {}, faults = {};
     const merge = (r, width) => {
       for (const [id, f] of Object.entries(r.found)) if (found[id]) found[id].at.push(width); else found[id] = { ...f, at: [width] };
@@ -362,12 +432,12 @@ export async function checkPage(target, options = {}) {
     await open(DESKTOP);
     if (status >= 400) throw fail(`${url} answered with status ${status}.`);
     const hidden = await run(hiddenBelowFold);
-    const main = await run(measurePage, 60000); merge(main, DESKTOP.width);
+    const main = await run(measurePage, 60000); await measureSpots(main, DESKTOP); merge(main, DESKTOP.width);
     if (!main.texts) throw fail('The page has no visible text. If it is an app, give the address of its dev server.');
     if (hidden.out.length >= 3 && hidden.out.length >= hidden.of / 4) found['fade-on-scroll'] = { count: hidden.out.length, of: hidden.of, examples: hidden.out.slice(0, 4).map(t => `"${t}" is invisible until scrolled to`), at: [DESKTOP.width] };
-    for (const size of [TABLET, PHONE]) { await open(size); merge(await run(measurePage, 60000), size.width); }
+    for (const size of [TABLET, PHONE]) { await open(size); const r = await run(measurePage, 60000); await measureSpots(r, size); merge(r, size.width); }
     for (const f of Object.values(faults)) { delete f.seen; f.examples = f.examples.slice(0, 8); }
-    return { page: url, title: main.title, texts: main.texts, cannot: main.cannot, modules: main.modules, found, faults };
+    return { page: url, title: main.title, texts: main.texts, cannot: unsure, modules: main.modules, found, faults };
   } finally { await b.close(); }
 }
 
