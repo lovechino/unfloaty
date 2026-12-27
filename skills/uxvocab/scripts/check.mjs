@@ -172,7 +172,7 @@ export async function measurePage() {
     if (edge && !/moving|scrolls/.test(edge)) cut.push(`${name(el)} "${clip(textNodes(el)[0].data, 40)}" (${edge})`);
   }
   const faults = {};
-  for (const [id, items] of [['text-cut-off', cut], ['text-covered', covered]]) if (items.length) faults[id] = { count: items.length, examples: items.slice(0, 4) };
+  for (const [id, items] of [['text-cut-off', cut], ['text-covered', covered]]) if (items.length) faults[id] = items;
 
   /* headings whose last line is one word */
   const headings = blockList.filter(b => b.el.closest('h1,h2,h3'));
@@ -339,7 +339,13 @@ export async function checkPage(target, options = {}) {
       await sleep(1000);
     };
     const found = {}, faults = {};
-    const merge = (r, width) => { for (const [from, to] of [[r.found, found], [r.faults, faults]]) for (const [id, f] of Object.entries(from)) if (to[id]) to[id].at.push(width); else to[id] = { ...f, at: [width] }; };
+    const merge = (r, width) => {
+      for (const [id, f] of Object.entries(r.found)) if (found[id]) found[id].at.push(width); else found[id] = { ...f, at: [width] };
+      for (const [id, all] of Object.entries(r.faults)) { // a fault may exist on a phone only: keep each one, with the width where it first shows
+        const f = faults[id] ??= { count: 0, examples: [], at: [], seen: new Set() }; f.at.push(width);
+        for (const x of all) if (!f.seen.has(x)) { f.seen.add(x); f.count++; f.examples.push(`${x}${width === DESKTOP.width ? '' : ` at ${width} px wide`}`); }
+      }
+    };
     await open(DESKTOP);
     if (status >= 400) throw fail(`${url} answered with status ${status}.`);
     const hidden = await run(hiddenBelowFold);
@@ -347,6 +353,7 @@ export async function checkPage(target, options = {}) {
     if (!main.texts) throw fail('The page has no visible text. If it is an app, give the address of its dev server.');
     if (hidden.out.length >= 3 && hidden.out.length >= hidden.of / 4) found['fade-on-scroll'] = { count: hidden.out.length, of: hidden.of, examples: hidden.out.slice(0, 4).map(t => `"${t}" is invisible until scrolled to`), at: [DESKTOP.width] };
     for (const size of [TABLET, PHONE]) { await open(size); merge(await run(measurePage, 60000), size.width); }
+    for (const f of Object.values(faults)) { delete f.seen; f.examples = f.examples.slice(0, 8); }
     return { page: url, title: main.title, texts: main.texts, cannot: main.cannot, modules: main.modules, found, faults };
   } finally { await b.close(); }
 }
@@ -364,7 +371,7 @@ export function report(result, signs, faults = {}) {
     return [`- ${s.sign ?? s.fault} [${id}]${f.of ? ` (${f.count} of ${f.of})` : f.count > f.examples.length ? ` (${f.count})` : ''}${f.at.includes(DESKTOP.width) ? '' : ` at ${f.at.join(' and ')} px wide`}`,
       ...f.examples.map(e => `    ${e}`), `    Do: ${s.fix}${s.terms.length ? ` See ${s.terms.map(t => `references/terms/${t}.md`).join(', ')}` : ''}`];
   };
-  return [`Checked ${result.page} at ${DESKTOP.width}, ${TABLET.width} and ${PHONE.width} px: ${ids.length ? `${ids.length} of ${Object.keys(signs).length} signs found` : 'none of the measurable signs found'}.`,
+  return [`Checked ${result.page} at ${DESKTOP.width}, ${TABLET.width} and ${PHONE.width} px: ${ids.length ? `${ids.length} of ${Object.keys(signs).length} signs found` : `none of the measurable signs${broken.length ? ' of a generic look' : ''} found`}${broken.length ? ', but some text is cut off or covered' : ''}.`,
     ...(result.modules ? ['Note: this page loads module scripts, and browsers do not run those from a file. Check it again through its dev or preview server.'] : []),
     ...(broken.length ? ['', 'Broken, fix these first:', ...broken.flatMap(section)] : []),
     ...(scored.length ? ['', 'Fix these, unless the user asked for them:', ...scored.flatMap(section)] : []),
