@@ -26,6 +26,19 @@ test('prompts: unique, both kinds, and fresh (no wording taken from the skills)'
   for (const p of prompts.routing) for (const q of quotes) assert.ok(!p.prompt.toLowerCase().includes(q), `${p.id} repeats "${q}" from the skill`);
 });
 
+test('prompt set 2: eight new pages, not used to change a skill, no subject the skill shows as an example', () => {
+  const two = loadPrompts('2'), dir = new URL('../skills/uxvocab/', import.meta.url);
+  assert.equal(two.used_to_tune, false); assert.equal(two.builds.length, 8);
+  assert.ok(two.builds.every(b => b.kind === 'page' && !prompts.builds.some(x => x.id === b.id || x.prompt === b.prompt)));
+  const shown = readdirSync(new URL('references/terms/', dir)).map(f => readFileSync(new URL(`references/terms/${f}`, dir), 'utf8')).join('\n') + readFileSync(new URL('SKILL.md', dir), 'utf8');
+  assert.doesNotMatch(shown, /\b(kite|choir|bird|laundry|washing machine|nurse|homestay|milk tea|trà sữa)s?\b/i);
+  assert.throws(() => loadPrompts('3'), /Unknown prompt set/);
+});
+
+test('sides are balanced for any number of pairs', () => {
+  for (const n of [1, 2, 7, 8]) { const d = folder(), builds = prompts.builds.slice(0, n); for (const b of builds) for (const s of ['without', 'with']) put(d, b.id, s); writeSheet(d, builds); const left = Object.values(JSON.parse(readFileSync(join(d, 'key.json'), 'utf8'))).filter(v => v.left === 'with').length; assert.ok(left === Math.floor(n / 2) || left === Math.ceil(n / 2), `${n}: ${left}`); }
+});
+
 test('the two requests of a pair differ only in the skill', async () => {
   const reqs = await buildRequests(prompts, { model: 'm' });
   assert.equal(reqs.length, prompts.builds.length * 2);
@@ -42,14 +55,13 @@ test('the two requests of a pair differ only in the skill', async () => {
 test('sheet: hides which side used the skill, and cannot be reshuffled afterwards', () => {
   const d = folder(), builds = prompts.builds.slice(6, 10);
   for (const b of builds) for (const s of ['without', 'with']) put(d, b.id, s, `<!doctype html><p>${s === 'with' ? 'AAA' : 'BBB'}`);
-  const flips = [1, 0, 1, 0]; let k = 0;
-  writeSheet(d, builds, { phaser: 'x', random: m => m === 2 ? flips[k++] : 0 });
+  writeSheet(d, builds, { phaser: 'x' });
   const key = JSON.parse(readFileSync(join(d, 'key.json'), 'utf8')), served = readdirSync(join(d, 'sheet'));
   assert.equal(served.length, 9);
   assert.ok(!served.some(f => /with|key/.test(f)));
   for (const f of ['index.html']) assert.ok(!/without|"with"|"id"/.test(readFileSync(join(d, 'sheet', f), 'utf8')));
   for (const [p, v] of Object.entries(key)) for (const side of ['left', 'right']) assert.match(readFileSync(join(d, 'sheet', `${p}-${side}.html`), 'utf8'), v[side] === 'with' ? /AAA/ : /BBB/);
-  assert.deepEqual(new Set(Object.values(key).map(v => v.left)), new Set(['with', 'without']));
+  assert.equal(Object.values(key).filter(v => v.left === 'with').length, 2, 'half of the pairs on each side');
   assert.throws(() => writeSheet(d, builds), /already has a sheet/);
 });
 
@@ -76,6 +88,7 @@ test('score: the reader decides, by a rule that a small lead does not pass', () 
     for (const [r, m] of [['with', wins], ['without', losses], ['same', same]]) for (let j = 0; j < m; j++) { const p = `p${++i}`; key[p] = { id: p, kind: i % 2 ? 'game' : 'page', left: i % 3 ? 'with' : 'without', right: i % 3 ? 'without' : 'with' }; answers[p] = { pick: r === 'same' ? r : key[p].left === r ? 'left' : 'right' }; }
     return scoreBuilds(key, answers);
   };
+  assert.deepEqual([make(8, 0), make(7, 0, 1), make(6, 0, 2), make(7, 1), make(5, 0, 3)].map(s => s.verdict), ['better', 'better', 'better', 'not shown', 'not shown'], 'eight pairs');
   assert.ok(Math.abs(signTest(13, 3) - 0.0213) < 1e-3 && Math.abs(signTest(12, 4) - 0.0768) < 1e-3 && signTest(0, 0) === 1 && signTest(8, 8) === 1);
   assert.deepEqual([make(13, 3), make(12, 4), make(3, 13), make(0, 0, 16)].map(s => s.verdict), ['better', 'not shown', 'worse', 'not shown']);
   const s = make(13, 3); assert.deepEqual(s.total, { with: 13, without: 3, same: 0, unanswered: 0 });

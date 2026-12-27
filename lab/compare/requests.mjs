@@ -7,7 +7,11 @@ import { pathToFileURL } from 'node:url';
 export const ROOT = join(import.meta.dirname, '..', '..');
 export const SIDES = ['without', 'with'];
 export const SKILL_FOR = { game: 'unfloaty', page: 'uxvocab' };
-export const loadPrompts = () => JSON.parse(readFileSync(join(import.meta.dirname, 'prompts.json'), 'utf8'));
+/** Set 1 is prompts.json, set 2 is prompts-2.json. Only set 1 has the skill-selection questions. */
+export const loadPrompts = (set = '1') => {
+  if (!/^[12]$/.test(set)) throw new Error(`Unknown prompt set: ${set}. Use 1 or 2.`);
+  return JSON.parse(readFileSync(join(import.meta.dirname, set === '1' ? 'prompts.json' : `prompts-${set}.json`), 'utf8'));
+};
 const text = f => readFileSync(f, 'utf8').replace(/\r\n/g, '\n').trim();
 export const sha12 = s => createHash('sha256').update(s).digest('hex').slice(0, 12);
 
