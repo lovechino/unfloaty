@@ -50,7 +50,7 @@ Not shown, but promising. MiniMax M3.1 Flash, 96 answers, $0.06.
 | Problem gone | 46 of 48 | 48 of 48 |
 | Rest unchanged | 28 of 48 | 39 of 48 |
 
-6 cases better with the skill, 1 worse, 9 the same (p = 12.5%). Under the rule, 7 cases would have needed to go one way with none against. Nearly the whole difference is in leaving the rest of the page alone.
+6 cases better with the skill, 1 worse, 9 the same (p = 12.5%). With one case worse, the rule needs 8 better. Nearly the whole difference is in leaving the rest of the page alone.
 
 We again read the failures and fixed the checks: a transparent border counted as a new look, a title split over two elements was not found or not compared, and a reworded message counted as gone. The first scoring gave 27 and 39 passes, with the same cases better and worse. One judgement call was left as it was: when a letter is set to the left, moving its signature along with it counts as an extra change. Allowing it would give 7 better and 1 worse (p = 7%), still not enough.
 
