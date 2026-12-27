@@ -22,6 +22,7 @@
     "dataset:seal": "node lab/dataset/seal.mjs",
     "harness:fetch": "node lab/harness/phaser.mjs",
     "dataset:mutation": "node lab/dataset/mutation.mjs",
-    "eval": "node lab/eval/cli.mjs"
+    "eval": "node lab/eval/cli.mjs",
+    "compare": "node lab/compare/cli.mjs"
   }
 }

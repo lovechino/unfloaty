@@ -49,6 +49,7 @@ The glossary commands accept `--dir`, `--version`, `--candidates` and `--selecti
 | [lab/harness/README.md](lab/harness/README.md) | Behaviour-test harness API |
 | [lab/harness/game-contract.md](lab/harness/game-contract.md) | Contract a game must follow so the harness can test it |
 | [lab/eval/README.md](lab/eval/README.md) | A/B eval runner |
+| [lab/compare/README.md](lab/compare/README.md) | Blind before/after comparison and skill selection |
 | [lab/dataset/case.schema.json](lab/dataset/case.schema.json) | Dataset case format |
 | [packages/unfloaty/README.md](packages/unfloaty/README.md) | Installer and MCP server |
 | [site/README.md](site/README.md) | Landing page source and how it is published |
