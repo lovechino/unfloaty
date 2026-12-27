@@ -1,22 +1,24 @@
-// data/code/godot must work in the real engine. Uses COYOTE_GODOT (required once set, as in CI) or a winget install.
+// data/code/godot must work in the real engine. Runs when COYOTE_GODOT points to Godot 4.8 (the console exe
+// on Windows), as in its own CI job: npm run test:godot. Importing the project is slow, so npm test skips it otherwise.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, globSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '..');
-const exe = process.env.COYOTE_GODOT ?? (process.env.LOCALAPPDATA ? globSync('Microsoft/WinGet/Packages/GodotEngine.GodotEngine_*/*_console.exe', { cwd: process.env.LOCALAPPDATA }).map(f => join(process.env.LOCALAPPDATA, f)).sort().at(-1) : undefined);
+const exe = process.env.COYOTE_GODOT;
 
-test('Godot code: nothing is lost, frozen for good or cancelled', { skip: !exe && 'Godot not found (set COYOTE_GODOT)' }, () => {
+test('Godot code: nothing is lost, frozen for good or cancelled', { skip: !exe && 'set COYOTE_GODOT to run it' }, () => {
   assert.ok(existsSync(exe), `COYOTE_GODOT: no file at ${exe}`);
   const dir = mkdtempSync(join(tmpdir(), 'engine-code-'));
   try {
     cpSync(join(root, 'tests/fixtures/engine-code/godot'), dir, { recursive: true });
     cpSync(join(root, 'data/code/godot'), join(dir, 'code'), { recursive: true });
     const run = (...args) => { const r = spawnSync(exe, ['--headless', '--path', dir, ...args], { encoding: 'utf8', timeout: 120000 }); return `${r.stdout}\n${r.stderr}`; };
-    run('--import'); // registers the class_name classes
+    const imported = run('--import'); // registers the class_name classes
+    assert.ok(existsSync(join(dir, '.godot', 'global_script_class_cache.cfg')), `Godot could not import the project:\n${imported}`);
     const log = run('--fixed-fps', '60'), line = log.match(/^RESULT (.+)$/m);
     assert.ok(line, log); assert.doesNotMatch(log, /SCRIPT ERROR|Parse Error|WARNING/, log);
     const r = JSON.parse(line[1]);

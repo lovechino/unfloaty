@@ -11,7 +11,7 @@ const dir = join(import.meta.dirname, '..', 'data', 'code', 'phaser');
 const files = readdirSync(dir).sort((a, b) => a.includes('example') - b.includes('example'));
 // The way the README says to use the files on a page without modules.
 const code = files.map(f => readFileSync(join(dir, f), 'utf8').replace(/^import .*$/gm, '').replace(/^export /gm, '')).join('\n');
-const scene = readFileSync(join(import.meta.dirname, 'fixtures', 'engine-code', 'phaser.js'), 'utf8');
+const scene = readFileSync(join(import.meta.dirname, 'fixtures', 'engine-code', 'game.js'), 'utf8');
 
 let browser; before(async () => { if (!skip) browser = await launchBrowser(); }); after(() => browser?.close());
 const play = async (config, fn) => {

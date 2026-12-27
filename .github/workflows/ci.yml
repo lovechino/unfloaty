@@ -54,7 +54,7 @@ jobs:
           echo "${GODOT_SHA512}  godot.zip" | sha512sum --check --strict -
           unzip -q godot.zip -d "$RUNNER_TEMP/godot"
           echo "COYOTE_GODOT=$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" >> "$GITHUB_ENV"
-      - run: node --test tests/engine-code-godot.test.mjs
+      - run: npm run test:godot
 
   test:
     # Ghim ubuntu-24.04: image này cài sẵn Google Chrome, harness trình duyệt (lab/harness) dùng nó.
