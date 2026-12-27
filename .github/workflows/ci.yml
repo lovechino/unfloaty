@@ -65,7 +65,8 @@ jobs:
         with:
           node-version: 24
       - run: google-chrome --version
-      - run: npm run repair -- gate
+      - run: npm run repair -- gate --set 1
+      - run: npm run repair -- gate --set 2
 
   test:
     # Ghim ubuntu-24.04: image này cài sẵn Google Chrome, harness trình duyệt (lab/harness) dùng nó.

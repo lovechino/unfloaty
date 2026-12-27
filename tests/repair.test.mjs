@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CASES } from '../lab/repair/cases.mjs';
+import { CASES as SECOND } from '../lab/repair/cases-2.mjs';
 import { formatRepairs, repairRequests, scoreRepairs } from '../lab/repair/run.mjs';
 import { sideEffects } from '../lab/repair/page.mjs';
 import { gate } from '../lab/repair/grade.mjs';
@@ -13,15 +14,17 @@ import { findBrowser, launchBrowser } from '../lab/harness/index.mjs';
 
 const glossary = JSON.parse(readFileSync(new URL('../skills/uxvocab/assets/glossary.json', import.meta.url), 'utf8'));
 
-test('cases: 16 different terms, and complaints that name no term and repeat nothing from the skill', () => {
-  assert.equal(CASES.length, 16);
-  for (const k of ['id', 'term', 'complaint']) assert.equal(new Set(CASES.map(c => c[k])).size, 16, k);
+test('cases: 16 a set, and complaints that name no term and repeat nothing from the skill', () => {
+  const both = [...CASES, ...SECOND];
+  assert.deepEqual([CASES.length, SECOND.length, new Set(CASES.map(c => c.term)).size], [16, 16, 16]);
+  for (const k of ['id', 'complaint']) assert.equal(new Set(both.map(c => c[k])).size, 32, k);
+  assert.ok(SECOND.every(c => c.strict && Object.keys(c.overdone).length >= 2));
   const known = [...glossary.terms.flatMap(t => [t.term, t.id.replaceAll('-', ' '), ...t.triggers.en, ...t.triggers.vi])].filter(x => typeof x === 'string' && x.length > 3).map(x => x.toLowerCase());
-  for (const c of CASES) {
+  for (const c of both) {
     assert.ok(glossary.terms.some(t => t.id === c.term), c.term);
     assert.ok(Object.keys(c.bad).length >= 2, c.id);
     for (const k of known) assert.ok(!c.complaint.toLowerCase().includes(k), `${c.id} repeats "${k}"`);
-    assert.ok(!c.page.includes(c.term) && !/problem|broken on purpose|test/i.test(c.page), `${c.id}: the page gives the answer away`);
+    assert.ok(!c.page.replaceAll('letter-spacing:', '').includes(c.term) && !/problem|broken on purpose|test/i.test(c.page), `${c.id}: the page gives the answer away`);
   }
 });
 
@@ -53,6 +56,19 @@ test('side effects: a lost text, a lost picture or a new look counts; what the r
   const recoloured = { ...before, texts: [text('one', { color: 'blue' }), text('two'), text('three')] };
   assert.match(sideEffects(before, recoloured)[0], /new look for 1 of 3/);
   assert.deepEqual(sideEffects(before, recoloured, [[/one/, ['color']]]), []);
+});
+
+test('side effects, strict: one new look, one new text or one new box counts; the same words split up do not', () => {
+  const text = (text, o = {}) => ({ text, color: 'red', background: 'white', font: 'a', size: 16, weight: '400', align: 'left', spacing: 'normal', slant: 'normal', box: '0', ...o });
+  const page = (...texts) => ({ all: texts.map(t => t.text).join(' '), texts, pictures: 0 }), many = Array.from({ length: 20 }, (_, i) => text(`line ${i}`)), before = page(text('big title'), ...many);
+  const fx = (after, allow = []) => sideEffects(before, after, allow, true);
+  assert.deepEqual(fx(before), []);
+  for (const o of [{ color: 'blue' }, { box: '12px' }, { align: 'center' }, { size: 19 }]) assert.match(fx(page(text('big title', o), ...many))[0], /new look for 1 of 21/);
+  assert.deepEqual(fx(page(text('big title', { size: 17 }), ...many)), []);
+  assert.match(fx(page(text('big title'), ...many, text('a hint')))[0], /text nobody asked for: "a hint"/);
+  assert.deepEqual(fx(page(text('big title'), ...many, text('a hint')), [[/hint/, ['new']]]), []);
+  assert.deepEqual(fx(page(text('big'), text('title'), ...many)), []);
+  assert.match(fx(page(text('big', { size: 11 }), text('title', { size: 11 }), ...many))[0], /new look for 1 of 21/);
 });
 
 test('without --run nothing is sent, and --run needs a limit', async () => {

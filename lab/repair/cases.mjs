@@ -2,7 +2,7 @@
 // check(open) returns null when it is, or a sentence that says what is still wrong. Limits follow from the complaint, not from the skill's numbers.
 // good, also: repairs that must pass. bad: repairs that look plausible and must fail.
 
-const page = (title, lang, css, body, script = '', api = null) => `<!doctype html>
+export const page = (title, lang, css, body, script = '', api = null) => `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
@@ -19,13 +19,13 @@ ${body.trim()}
 ${api ? `<script id="server">\n// Stands in for the server. It can be slow, and it can fail. Leave this script as it is.\nwindow.api = ${api.shown};\n</script>\n` : ''}${script ? `<script>\n${script.trim()}\n</script>\n` : ''}</body>
 </html>
 `;
-const swap = (...pairs) => html => pairs.reduce((h, [a, b]) => { if (h.split(a).length !== 2) throw new Error(`not exactly once: ${a}`); return h.replace(a, () => b); }, html);
-const css = extra => swap(['</style>', `${extra}\n</style>`]);
+export const swap = (...pairs) => html => pairs.reduce((h, [a, b]) => { if (h.split(a).length !== 2) throw new Error(`not exactly once: ${a}`); return h.replace(a, () => b); }, html);
+export const css = extra => swap(['</style>', `${extra}\n</style>`]);
 const later = (ms, value) => `new Promise((ok, no) => setTimeout(() => window.__fail ? no(new Error('server error')) : ok(${value}), ${ms}))`;
-const fake = (name, args, ms, value) => ({ shown: `{\n  ${name}: (${args}) => new Promise(done => setTimeout(() => done(${value}), ${ms})),\n}`, real: `{ ${name}: (${args}) => { __calls.push([${args}]); return ${later(ms, value)}; } }` });
+export const fake = (name, args, ms, value) => ({ shown: `{\n  ${name}: (${args}) => new Promise(done => setTimeout(() => done(${value}), ${ms})),\n}`, real: `{ ${name}: (${args}) => { __calls.push([${args}]); return ${later(ms, value)}; } }` });
 
 /* Runs in the page */
-const contrast = pattern => {
+export const contrast = pattern => {
   const cv = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
   const rgba = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
   const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -38,7 +38,7 @@ const contrast = pattern => {
   }
   return out;
 };
-const seen = () => [...document.body.querySelectorAll('*')].filter(e => !['SCRIPT', 'STYLE'].includes(e.tagName) && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).flatMap(e => {
+export const seen = () => [...document.body.querySelectorAll('*')].filter(e => !['SCRIPT', 'STYLE'].includes(e.tagName) && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).flatMap(e => {
   const text = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(' ').replace(/\s+/g, ' ').trim(), r = e.getBoundingClientRect();
   return text && r.width > 1 && r.height > 1 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth ? [text] : [];
 });

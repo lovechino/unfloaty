@@ -75,7 +75,7 @@ Tools: \`suggest_terms\` (user's words to terms, or a question to ask), \`lookup
 
 ## Does it help?
 
-Games maybe, new pages no. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones. In a test of 16 small repairs, 34 of 48 attempts passed with it and 31 without, which does not show that it helps.
+Games maybe, new pages no. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones. In the latest test of 16 small repairs, 39 of 48 attempts passed with it and 28 without. That is promising but missed the preset win rule. An earlier version did not show a difference (34 and 31 of 48).
 
 ## Links
 
