@@ -34,7 +34,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   function reset() {
     p = { x: 0, d: 0, y: 0, vx: 0, vd: 0, vy: 0, on: 0, last: 0, air: 0, jumped: false, cut: false, hold: 0, let: 0, buf: 99, missed: false, yaw: Math.PI, sq: 0, sqV: 0, run: 0, stun: 0, safeT: 0, step: 0, late: 0 };
     t = 0; safe = { x: 0, d: 0, i: 0 }; got = time = won = falls = 0; fireK = 0.62; told = {}; lastSay = -999; fx.clear();
-    plats.forEach(q => Object.assign(q, { x: q.x0, y: q.y0, t: 0, solid: true, dip: 0, dipV: 0 })); shards.forEach(s => Object.assign(s, { got: 0, fly: -1 })); walkers.forEach(b => { b.dead = 0; }); flyers.forEach(b => { b.hit = 0; });
+    plats.forEach(q => Object.assign(q, { x: q.x0, y: q.y0, t: 0, solid: true, dip: 0, dipV: 0 })); shards.forEach(s => Object.assign(s, { got: 0, fly: -1 })); walkers.forEach(b => { b.dead = 0; }); flyers.forEach(b => { b.hit = 0; b.up = 0; });
     cam = { x: 0, y: 0, d: 0, lx: 0, ld: 0, title: cam?.title ?? 1, win: 0 }; bot.wait = 0; bot.tries = 0; bot.late = 0;
     hud('shards', `Sun shards 0 of ${shards.length}`); hud('time', '0:00');
   }
@@ -113,7 +113,8 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
       else if (!p.safeT) { const k = 1 / (near || 1); p.vx = (p.x - b.x) * k * 0.13; p.vd = (p.d - b.d) * k * 0.13; p.vy = 0.12; p.on = -1; p.jumped = true; p.cut = true; p.air = 99; p.stun = 16; p.safeT = 50; sfx.play('hurt'); }
     }
     for (const f of flyers) {
-      f.x = f.x0 + Math.sin(t * 0.03 + f.phase) * 0.35; f.y = f.y0 + Math.sin(t * 0.07 + f.phase + f.x0) * 0.06; if (f.hit) f.hit--;
+      f.x = f.x0 + Math.sin(t * 0.03 + f.phase) * 0.35; f.up += ((bot.tries >= 3 ? 4 : 0) - f.up) * 0.05; f.y = f.y0 + f.up + Math.sin(t * 0.07 + f.phase + f.x0) * 0.06; // three falls in one place and they make room, so nobody stays stuck
+      if (f.hit) f.hit--;
       if (p.vy > -0.2 && p.on < 0 && p.y + TALL > f.y && p.y < f.y + 0.6 && Math.hypot(p.x - f.x, p.d - f.d) < 0.86 && !p.safeT) {
         const let_ = p.let; p.vy = -0.09; p.vx *= 0.3; p.vd *= 0.3; p.cut = true; p.stun = 14; p.safeT = 30; f.hit = 24; p.sq = opt['squash-and-stretch'] ? -0.22 : 0; p.sqV = 0; sfx.play('hurt'); fx.burst(p.x, p.y + 1.5, -p.d, { n: 7, color: [C.yellow, C.cream], power: 0.1, up: 0.07, size: 0.1, life: 24 });
         if (!opt['variable-jump-height']) speak('variable-jump-height', let_ ? `Let go after ${frames(let_)}, still went up into the beetle.` : 'A tap jumps as high as a hold, right into the beetle.', false);

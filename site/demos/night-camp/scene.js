@@ -1,5 +1,5 @@
 // The live camp behind the page. k is a place along the route (0 = first section, 5 = last); the page works it out from the scroll position.
-import { THREE, world, coyote3d, rockBlock, cactus3d, horizon, particles, mat, mesh, rnd, C } from '../_kit/kit3d.js';
+import { THREE, world, coyote3d, rockBlock, cactus3d, horizon, particles, mat, mesh, rnd, C, indexed } from '../_kit/kit3d.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -66,7 +66,7 @@ function flames(parent, x, z, k = 1) { const g = new THREE.Group(), geo = new TH
 /** Everything that never moves becomes one mesh per material. */
 function merge(group) {
   group.updateMatrixWorld(true); const by = new Map(), out = new THREE.Group();
-  group.traverse(o => { if (!o.isMesh) return; const key = o.material.uuid + o.castShadow + o.receiveShadow; if (!by.has(key)) by.set(key, { o, list: [] }); let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal') g.deleteAttribute(n); g.applyMatrix4(o.matrixWorld); by.get(key).list.push(g); });
+  group.traverse(o => { if (!o.isMesh) return; const key = o.material.uuid + o.castShadow + o.receiveShadow; if (!by.has(key)) by.set(key, { o, list: [] }); let g = indexed(o.geometry); for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal') g.deleteAttribute(n); g.applyMatrix4(o.matrixWorld); by.get(key).list.push(g); });
   for (const { o, list } of by.values()) { const m = new THREE.Mesh(mergeGeometries(list), o.material); m.castShadow = o.castShadow; m.receiveShadow = o.receiveShadow; out.add(m); list.forEach(g => g.dispose()); } return out;
 }
 const glowTex = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), l = g.createRadialGradient(64, 64, 0, 64, 64, 64); l.addColorStop(0, 'rgba(255,255,255,.9)'); l.addColorStop(0.3, 'rgba(255,255,255,.32)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); };

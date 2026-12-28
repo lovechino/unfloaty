@@ -173,9 +173,9 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   const near = [];
   function stepCam() {
     const tall = H > W, title = !playing; near.length = 0; for (const e of foes) if (alive(e) && (e.st !== 'enter' || e.f > 20)) near.push(e); near.sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z));
-    let x = P.x * 2, z = P.z * 2, w = 2, wide = 0, deep = 0; for (let i = 0; i < Math.min(3, near.length); i++) { const k = 0.7 - i * 0.18; x += near[i].x * k; z += near[i].z * k; w += k; wide = Math.max(wide, Math.abs(near[i].x - P.x)); deep = Math.max(deep, Math.abs(near[i].z - P.z)); }
+    let w = tall ? 4 : 2, x = P.x * w, z = P.z * w, wide = 0, deep = 0; for (let i = 0; i < Math.min(3, near.length); i++) { const k = 0.7 - i * 0.18; x += near[i].x * k; z += near[i].z * k; w += k; wide = Math.max(wide, Math.abs(near[i].x - P.x)); deep = Math.max(deep, Math.abs(near[i].z - P.z)); }
     x = x / w * 0.9 + P.vx * 7; z = z / w * 0.96 - 0.2 + P.vz * 7; const half = Math.tan(camera.fov * Math.PI / 360) * W / H, hw = Math.min(5.5, wide * 0.72) + (tall ? 2.2 : 3.4);
-    let d = Math.max(hw / half, 10.5 + deep * 0.85); d = Math.max(tall ? 17 : 11.5, Math.min(tall ? 22 : 17.5, d)); let pitch = 0.53; if (title) { pitch = tall ? 0.34 : 0.25; d = tall ? 18 : 11.6; }
+    let d = Math.max(hw / half, 10.5 + deep * 0.85); d = Math.max(tall ? 17 : 11.5, Math.min(tall ? 25 : 17.5, d)); let pitch = 0.53; if (title) { pitch = tall ? 0.34 : 0.25; d = tall ? 18 : 11.6; }
     if (phase === 'won' && !reduced()) { d *= 0.8; pitch = 0.36; x = P.x; z = P.z; }
     const sx = title && !tall && W > 700 ? -W * (W > 900 ? 0.2 : 0.25) : 0, sy = tall ? (title ? H * 0.1 : 40) : 0, k = cam.set ? 1 : 0, e = (a, b, r) => k ? a + (b - a) * r : b, slow = reduced() ? 0.5 : 1;
     cam.x = e(cam.x, x, 0.06 * slow); cam.z = e(cam.z, z, 0.06 * slow); cam.d = e(cam.d, d, 0.035 * slow); cam.pitch = e(cam.pitch, pitch, 0.05); cam.sx = e(cam.sx, sx, 0.08); cam.sy = e(cam.sy, sy, 0.08); cam.set = true;

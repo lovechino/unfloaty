@@ -12,12 +12,14 @@ export function mat(color, own = false) { if (!own && cache.has(color)) return c
 export const mesh = (geo, color, parent, { x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1, cast = true, receive = false } = {}) => { const m = new THREE.Mesh(geo, typeof color === 'object' ? color : mat(color)); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.set(sx, sy, sz); m.castShadow = cast; m.receiveShadow = receive; parent?.add(m); return m; };
 
 const painted = new THREE.MeshToonMaterial({ color: '#ffffff', vertexColors: true, gradientMap: ramp });
+/** A copy that always has an index, so joined meshes share corners instead of storing each one three times. */
+export const indexed = geo => { const g = geo.clone(); if (!g.index) g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i)); return g; };
 /** Joins the still parts inside each group into one mesh, colours kept as vertex colours. Groups you animate stay separate. Far fewer draw calls. */
 export function bake(root) {
   const nodes = []; root.traverse(o => { if (!o.isMesh) nodes.push(o); });
   for (const n of nodes) {
     const parts = n.children.filter(o => o.isMesh && !o.children.length && o.material.isMeshToonMaterial && !o.material.transparent && !o.material.vertexColors); if (parts.length < 2) continue;
-    const geos = parts.map(o => { o.updateMatrix(); let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); g.applyMatrix4(o.matrix); const c = o.material.color, a = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = c.r; a[i + 1] = c.g; a[i + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; });
+    const geos = parts.map(o => { o.updateMatrix(); let g = indexed(o.geometry); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); g.applyMatrix4(o.matrix); const c = o.material.color, a = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = c.r; a[i + 1] = c.g; a[i + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; });
     const m = new THREE.Mesh(mergeGeometries(geos), painted); m.castShadow = parts.some(p => p.castShadow); m.receiveShadow = parts.some(p => p.receiveShadow); parts.forEach(p => n.remove(p)); geos.forEach(g => g.dispose()); n.add(m);
   }
   return root;
@@ -38,7 +40,7 @@ export function world(canvas, { fov = 42, sky = C.sky, low = C.skyLow, fog = [38
     resize(a, b) { W = a; H = b; fit(); },
     follow(x, y, z) { key.target.position.set(x, y, z); key.position.set(x + sun[0], y + sun[1], z + sun[2]); },
     render() { const n = performance.now(), dt = n - last; last = n; slow = dt > 25 && dt < 120 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 40 && cap > 0.7) { cap = Math.min(cap, devicePixelRatio || 1) * 0.75; slow = 0; fit(); } renderer.render(scene, camera); } }; // a slow machine gets fewer pixels, not fewer frames
-  w.follow(0, 0, 0); globalThis.__world = w; return w;
+  w.follow(0, 0, 0); return w;
 }
 
 /**

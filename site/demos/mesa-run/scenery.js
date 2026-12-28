@@ -1,11 +1,11 @@
 // Everything you see but cannot touch the rules with: rocks, plants, clouds, the camp and the shards.
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { THREE, C, mat, mesh, rnd, rockBlock, cactus3d } from '../_kit/kit3d.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { THREE, C, mat, mesh, rnd, rockBlock, cactus3d, indexed } from '../_kit/kit3d.js';
 const painted = mat('#ffffff', true); painted.vertexColors = true;
 /** Turn a group of coloured parts into one mesh, so a decorated mesa costs one draw call. */
 export function bake(group, { cast = true } = {}) {
   group.updateMatrixWorld(true); const parts = [];
-  group.traverse(o => { if (!o.isMesh) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrixWorld); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); const n = g.attributes.position.count, c = o.material.color, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); parts.push(g); });
+  group.traverse(o => { if (!o.isMesh) return; const g = indexed(o.geometry); g.applyMatrix4(o.matrixWorld); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); const n = g.attributes.position.count, c = o.material.color, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); parts.push(g); });
   const m = new THREE.Mesh(mergeGeometries(parts), painted); m.castShadow = cast; m.receiveShadow = true; return m;
 }
 const ball = new THREE.SphereGeometry(1, 14, 10), cone = new THREE.ConeGeometry(1, 1, 5), log = new THREE.CapsuleGeometry(0.13, 1, 4, 8);
@@ -36,7 +36,7 @@ export function backdropRocks(scene) {
   const R = rnd(5); let g = new THREE.Group();
   for (let d = -10, k = 1; d < 310; d += 9, k++) { for (const s of [-1, 1]) { const mid = d > 104 ? 10 : 0, w = 5 + R() * 6, top = -8 + R() * 6, b = rockBlock(w, w * (0.8 + R() * 0.4), 9, d + s * 3 + 50); b.position.set(mid + s * (17 + w / 2 + R() * 17), top, -d - R() * 7); b.scale.y = 1.6; g.add(b); if (R() > 0.5) { const c = cactus3d(1.5, d); c.position.copy(b.position); g.add(c); } } if (k % 5 === 0 || d + 9 >= 310) { scene.add(bake(g, { cast: false })); g = new THREE.Group(); } } // a few chunks, so the ones behind the camera are skipped
   // a sea of clouds: each one is a few round puffs
-  const n = 400, im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), mat('#ffeedd'), n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), k = new THREE.Vector3(); let cx = 0, cz = 0, cy = 0, big = 1;
+  const puff = new THREE.IcosahedronGeometry(1, 2); puff.deleteAttribute('uv'); const n = 400, im = new THREE.InstancedMesh(mergeVertices(puff), mat('#ffeedd'), n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), k = new THREE.Vector3(); let cx = 0, cz = 0, cy = 0, big = 1;
   for (let i = 0; i < n; i++) { const j = i % 4; if (!j) { cx = (R() - 0.5) * 110 + 5; cz = 20 - R() * 330; cy = -14 - R() * 2.5; big = 2.2 + R() * 2.2; } const a = big * [1, 0.72, 0.66, 0.45][j]; m.compose(v.set(cx + [0, -1.15, 1.05, 1.9][j] * big, cy + [0.25, 0, 0, -0.1][j] * big, cz + (R() - 0.3) * big * 0.7), q, k.set(a * 1.25, a * 0.72, a)); im.setMatrixAt(i, m); }
   im.frustumCulled = false; scene.add(im); return im;
 }
