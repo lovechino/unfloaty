@@ -113,7 +113,7 @@ output{font:500 var(--t1)/1 var(--mono);min-width:9ch}.note{margin-top:var(--s2)
 .row{display:flex;width:max-content;will-change:transform;margin-block:10px}
 .chip{flex:none;display:flex;align-items:baseline;gap:12px;margin-right:12px;padding:16px 24px;border-radius:18px;background:#0a463d;white-space:nowrap}.chip b{font:400 var(--t3)/1.2 var(--disp);color:var(--yellow)}
 
-.results{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s5);align-items:end}.res-copy{display:grid;gap:var(--s2);padding-bottom:var(--s6)}.res-copy a{font-weight:600;padding-block:10px}
+.results{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s5);align-items:end}.results h2{grid-column:1/-1;margin-bottom:calc(var(--s2) - var(--s5))}.res-copy{display:grid;gap:var(--s2);padding-bottom:var(--s6)}.res-copy a{font-weight:600;padding-block:10px}
 #results{padding-bottom:0}
 .cliffs{position:relative;height:560px;display:grid;grid-template-columns:1fr 1fr;gap:16%;align-items:end}.cliffs canvas{position:absolute;inset:0;width:100%;height:100%}
 .cliff{height:calc(var(--v)*.82);position:relative;border-radius:16px 16px 0 0;background:var(--rock);color:#fff;border-top:9px solid #ffb86b;padding:22px 24px}.cliff b{display:block;font:400 clamp(2rem,4.4vw,4rem)/1.1 var(--disp)}.cliff span{font-weight:600}.cliffs .cliff{z-index:0}.cliffs canvas{z-index:1;pointer-events:none}
@@ -131,7 +131,7 @@ details{border-bottom:2px solid var(--ink)}summary{cursor:pointer;padding:20px 0
 .big{font:400 clamp(3.4rem,18.4vw,18rem)/1.16 var(--disp);letter-spacing:-.04em;text-align:center;color:var(--yellow);max-width:none;white-space:nowrap;margin:var(--s3) 0 0;cursor:default}
 .big div,h1 div,h2 div{will-change:auto}
 #runner{position:absolute;left:8px;right:8px;bottom:100%;width:calc(100% - 16px);height:40px;pointer-events:none;opacity:0;transition:opacity .3s}.running #runner{opacity:1}
-@media(max-width:900px){.fixer,.results,.install,.faq{grid-template-columns:1fr;gap:var(--s4)}.res-copy{padding-bottom:0}.cliffs{height:440px}.mock-stage{min-height:560px}}
+@media(max-width:900px){.fixer,.results,.install,.faq{grid-template-columns:1fr;gap:var(--s4)}.res-copy{padding-bottom:0}.results h2{margin-bottom:calc(var(--s2) - var(--s4))}.cliffs{height:440px}.mock-stage{min-height:560px}}
 @media(max-width:700px){.pair{grid-template-columns:1fr}.pair canvas{aspect-ratio:16/8.4}.timeline{flex-wrap:wrap}.track{order:-1;flex-basis:100%}.complaints button{padding:10px 16px}.words-head{flex-direction:column;align-items:start}.cliff{padding:16px}.complaints button em{display:none}.nav{gap:14px}}
 .still{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.still:hover{background:#ffe0a8}.still svg{width:22px;fill:currentColor}
 
