@@ -3,7 +3,7 @@ name: uxvocab
 description: "Fixes and checks web and app interfaces that already exist. Use when a user says how a UI should look or behave without naming the technique, or asks to check a page for text that is cut off, covered or hard to read: \"make it look modern\", \"it looks AI-generated\", \"font sizes are all over the place\", \"the text jumps while I read\", \"the like button takes a second to change\", \"nút nhỏ quá bấm hay trượt\", \"nhìn rối mắt\", \"làm cho sang hơn\". Maps the wording to precise terms with defaults, how-to steps and pitfalls: type scale, grid, colour scheme, contrast, line length, whitespace, design tokens, layout shift, skeleton screen, optimistic UI, debounce, toast, modal, focus indicator, touch target, reduced motion. Asks back when the request is too broad. Not for designing a new page from nothing. Covers Vietnamese and English phrasing."
 license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
 metadata:
-  pack-version: "0.3.1"
+  pack-version: "0.4.0"
   glossary-version: "v0"
   domain: "ui-ux"
   source: "https://github.com/lovechino/unfloaty"

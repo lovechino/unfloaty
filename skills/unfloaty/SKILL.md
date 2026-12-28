@@ -3,7 +3,7 @@ name: unfloaty
 description: "Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping (\"I pressed jump at the edge but fell\", \"every jump is the same height\", \"nhảy hụt mép oan\"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits (\"hits feel weak\", \"touching an enemy drains all my health\", \"đánh không có lực\"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Visual effects (\"explosions feel weak\", \"landing looks empty\"): screen shake, hit particles, hit flash, squash and stretch, landing dust. Use when a user describes how an action game or platformer should feel without naming the mechanic, or before implementing such mechanics. Engine notes and code are in unfloaty-2d and unfloaty-3d. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing."
 license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
 metadata:
-  pack-version: "0.3.1"
+  pack-version: "0.4.0"
   glossary-version: "v1"
   domain: "game"
   source: "https://github.com/lovechino/unfloaty"
