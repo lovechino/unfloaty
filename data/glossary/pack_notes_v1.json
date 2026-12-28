@@ -44,7 +44,8 @@
           "Avoid passing pixels as the intensity: `shake(120, 4)` throws the picture completely off screen."
         ],
         "godot": [
-          "Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`."
+          "Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.",
+          "In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player."
         ],
         "roblox": [
           "Shake on the client only: change `Humanoid.CameraOffset` slightly in a LocalScript and set it back to zero."
@@ -116,7 +117,8 @@
           "Avoid `setTint(0xffffff)`: a normal tint multiplies colours, so white changes nothing."
         ],
         "godot": [
-          "`modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on \"Local to Scene\" for its material so that enemies do not all flash together."
+          "`modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on \"Local to Scene\" for its material so that enemies do not all flash together.",
+          "In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white."
         ],
         "roblox": [
           "Add a `Highlight` to the character for about 0.1 s."
@@ -464,7 +466,8 @@
       ],
       "engines": {
         "godot": [
-          "Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script."
+          "Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.",
+          "In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`."
         ],
         "roblox": [
           "Decide the hit on the server, then push with `ApplyImpulse()` on the target's root part. An impulse is divided by mass, so multiply the speed you want by `AssemblyMass`.",

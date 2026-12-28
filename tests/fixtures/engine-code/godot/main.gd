@@ -83,3 +83,28 @@ func run() -> void:
 	for i in 30: await get_tree().process_frame; reach = maxf(reach, absf(cam.offset.x - 7.0))
 	out.shake = {"reach": reach, "back": cam.offset == Vector2(7, 3)}
 	shaker.strength = 0.0; shaker.shake(6.0, 0.2); await get_tree().process_frame; await get_tree().process_frame; out.shake.off = cam.offset == Vector2(7, 3)
+	await in_3d()
+
+func in_3d() -> void:
+	var cam := Camera3D.new(); cam.h_offset = 0.5; cam.v_offset = -0.25; cam.position = Vector3(0, 2, 8); add_child(cam); var shaker := ScreenShake3D.new(); cam.add_child(shaker)
+	shaker.shake(0.15, 0.2); shaker.shake(0.05, 5.0); var reach := 0.0; var still := true
+	for i in 6: await get_tree().process_frame
+	shaker.shake(0.15, 0.2) # again before the first one ended
+	for i in 30: await get_tree().process_frame; reach = maxf(reach, maxf(absf(cam.h_offset - 0.5), absf(cam.v_offset + 0.25))); still = still and cam.position == Vector3(0, 2, 8)
+	out.shake_3d = {"reach": reach, "back": cam.h_offset == 0.5 and cam.v_offset == -0.25, "still": still}
+	shaker.strength = 0.0; shaker.shake(0.15, 0.2); await get_tree().process_frame; await get_tree().process_frame; out.shake_3d.off = cam.h_offset == 0.5
+
+	out.push_3d = []
+	for from in [Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(1, 3, 1), Vector3.ZERO]: # the third attacker stands higher, the last one in the same place
+		var enemy := CharacterBody3D.new(); enemy.set_script(load("res://dummy_3d.gd")); add_child(enemy); enemy.knockback.start(enemy, from)
+		var v := enemy.velocity; await steps(20); out.push_3d.append({"flat": Vector2(v.x, v.z).length(), "up": v.y, "x": enemy.position.x, "z": enemy.position.z}); enemy.queue_free()
+
+	var hero := Node3D.new(); add_child(hero); var old := StandardMaterial3D.new(); var parts := []
+	for i in 3: var mesh := MeshInstance3D.new(); mesh.mesh = BoxMesh.new(); hero.add_child(mesh); parts.append(mesh)
+	parts[1].material_overlay = old
+	var other := MeshInstance3D.new(); add_child(other)
+	var flash := HitFlash3D.new(); hero.add_child(flash); flash.flash(0.1); await steps(3)
+	var white := parts.all(func(p): return p.material_overlay is StandardMaterial3D and p.material_overlay != old and p.material_overlay.albedo_color == Color.WHITE and p.material_overlay.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED)
+	flash.flash(0.1); await steps(4); var longer: bool = parts[0].material_overlay != null
+	parts[2].free(); await steps(10)
+	out.flash_3d = {"white": white, "longer": longer, "back": parts[0].material_overlay == null and parts[1].material_overlay == old, "other": other.material_overlay == null}
