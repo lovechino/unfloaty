@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { CASES } from '../lab/repair/cases.mjs';
 import { CASES as SECOND } from '../lab/repair/cases-2.mjs';
 import { CASES as FINAL } from '../lab/repair/cases-3.mjs';
-import { FINAL_SIDES, SENTENCE, formatFinal, formatRepairs, repairRequests, scoreFinal, scoreRepairs } from '../lab/repair/run.mjs';
+import { CASES as MOTION } from '../lab/repair/cases-motion.mjs';
+import { FINAL_SIDES, PILOT_SIDES, SENTENCE, formatFinal, formatPilot, formatRepairs, repairRequests, scoreFinal, scorePilot, scoreRepairs } from '../lab/repair/run.mjs';
 import { sideEffects } from '../lab/repair/page.mjs';
 import { gate } from '../lab/repair/grade.mjs';
 import { main } from '../lab/repair/cli.mjs';
@@ -55,6 +56,26 @@ test('final test: a third side with one sentence, and question 2 only after a ye
   const run = (none, sentence, skill) => scoreFinal(FINAL, Object.fromEntries(FINAL.flatMap((c, i) => [1, 2, 3].flatMap(a => [['without', none], ['sentence', sentence], ['with', skill]].map(([side, n]) => { const pass = i < n; return [`${c.id}-${a}.${side}`, { pass, fixed: pass, kept: true }]; })))));
   assert.deepEqual([run(5, 12, 20), run(5, 18, 20), run(5, 28, 20), run(5, 0, 8), run(20, 0, 5)].map(x => x.verdict), ['skill', 'either', 'sentence', 'not shown', 'worse']);
   assert.match(formatFinal(run(5, 18, 20)), /does not show that it does more than one sentence/);
+});
+
+test('motion pilot: 24 pages on 13 topics, and nothing in them names the technique', () => {
+  assert.deepEqual([MOTION.length, new Set(MOTION.map(c => c.term)).size, new Set([...CASES, ...SECOND, ...FINAL, ...MOTION].map(c => c.id)).size], [24, 13, 88]);
+  for (const c of MOTION) {
+    assert.ok(c.strict && Object.keys(c.bad).length >= 2 && Object.keys(c.overdone).length >= 2, c.id);
+    for (const word of [c.term, c.term.replaceAll('-', ' '), 'easing', 'stagger', 'transition', 'animation', 'duration', 'snap-', 'hijack', 'compositor']) assert.ok(!c.complaint.toLowerCase().includes(word), `${c.id}: "${word}" in the complaint`);
+    assert.ok(!/problem|broken on purpose|test|slow|janky/i.test(c.page), `${c.id}: the page gives the answer away`);
+    for (const repair of [c.good, ...Object.values(c.also ?? {}), ...Object.values(c.bad)]) assert.notEqual(repair(c.page), c.page, `${c.id}: a repair changes nothing`);
+  }
+});
+
+test('motion pilot: two sides without any skill, and the sentence side alone decides', async () => {
+  const r = await repairRequests(MOTION, { model: 'm', sides: PILOT_SIDES }); assert.equal(r.length, 144);
+  for (let i = 0; i < r.length; i += 2) { assert.deepEqual(r[i].params.messages, r[i + 1].params.messages); assert.equal(r[i + 1].params.system[0].text, `${r[i].params.system[0].text}\n${SENTENCE}`); }
+  assert.ok(!JSON.stringify(r).includes('<skill>'));
+  const run = f => scorePilot(MOTION, Object.fromEntries(MOTION.flatMap(c => [1, 2, 3].flatMap(a => PILOT_SIDES.map(side => { const pass = f(c.term, a, side); return [`${c.id}-${a}.${side}`, { pass, fixed: pass, kept: true }]; })))));
+  const hard = run((term, a, side) => side === 'without' || term !== 'easing'), some = run((term, a) => term !== 'easing' && (term !== 'stagger' || a > 1) && term !== 'auto-height');
+  assert.equal(hard.room, false); assert.match(formatPilot(hard), /Do not write this skill/); assert.ok(!formatPilot(hard).includes('| yes |'));
+  assert.equal(some.room, true); assert.deepEqual(some.topics.filter(t => t.keep).map(t => t.term), ['easing', 'auto-height', 'stagger']);
 });
 
 test('side effects: a lost text, a lost picture or a new look counts; what the repair must touch does not', () => {

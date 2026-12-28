@@ -9,6 +9,8 @@ export const MAX_TOKENS = 12000;
 /** The third side of the final test: is the whole skill worth more than this? */
 export const SENTENCE = 'Change only what was asked; leave everything else exactly as it is.';
 export const FINAL_SIDES = ['without', 'sentence', 'with'];
+/** A pilot runs before a skill exists: is there anything left for it to do? */
+export const PILOT_SIDES = ['without', 'sentence'];
 
 export const TASK = `You repair existing web pages. The user gives you a page and says what bothers them.
 Return the complete repaired page as one HTML file inside a single \`\`\`html code block, and nothing else inside that block.
@@ -25,7 +27,7 @@ async function skillBlock(root) {
 
 /** ids look like island-news-1.with. The sides of an attempt differ only in what is added to the task: nothing, one sentence, or the skill. */
 export async function repairRequests(cases, { model, attempts = ATTEMPTS, root = ROOT, sides = SIDES }) {
-  const extra = { without: '', sentence: `\n${SENTENCE}`, with: await skillBlock(root) };
+  const extra = { without: '', sentence: `\n${SENTENCE}`, with: sides.includes('with') ? await skillBlock(root) : '' };
   return cases.flatMap(c => Array.from({ length: attempts }, (_, i) => sides.map(side => ({ custom_id: `${c.id}-${i + 1}.${side}`, params: {
     model, max_tokens: MAX_TOKENS, output_config: { effort: 'medium' },
     system: [{ type: 'text', text: TASK + extra[side] }],
@@ -86,4 +88,26 @@ export function formatFinal({ skill, sentence, extra, verdict }) {
     '| Compared, case by case | Better | Worse | Same | Chance of luck |', '|---|---|---|---|---|', line('1. Skill against nothing', skill), line('2. Skill against one sentence', extra), line('For information: one sentence against nothing', sentence), '',
     'Rule: under 5%. Question 2 counts only when question 1 is a yes.', ...(skill.tooEasy ? ['', 'The model already repairs most pages without help, so there was little room to do better.'] : []),
     '', '| Case | Without | One sentence | With |', '|---|---|---|---|', ...skill.rows.map((r, i) => `| ${r.id} (${r.term}) | ${r.without.pass} | ${sentence.rows[i].with.pass} | ${r.with.pass} |`), ''].join('\n');
+}
+
+/**
+ * Pilot, rule fixed before the run. Only the side with the sentence decides, because a skill has to do more than one sentence.
+ * It passes 85% or more overall: too little room, no skill. Otherwise a topic is worth a place in the skill when at least a third of its attempts fail.
+ */
+export function scorePilot(cases, grades, attempts = ATTEMPTS) {
+  const { rows, total, of } = scoreRepairs(cases, grades, attempts, PILOT_SIDES);
+  const topics = [...new Set(cases.map(c => c.term))].map(term => {
+    const mine = rows.filter(r => r.term === term), n = mine.length * attempts, sum = (side, k) => mine.reduce((a, r) => a + r[side][k], 0);
+    return { term, of: n, without: sum('without', 'pass'), sentence: sum('with', 'pass'), fixed: sum('with', 'fixed'), keep: (n - sum('with', 'pass')) * 3 >= n };
+  });
+  return { rows, topics, of, total: { without: total.without, sentence: total.with }, room: total.with.pass < of * 0.85 };
+}
+
+export function formatPilot({ rows, topics, of, total, room }) {
+  const pc = n => `${n} of ${of} (${Math.round(n / of * 100)}%)`;
+  return ['# Pilot', '', `**${room ? 'There is room for a skill.' : 'Too little room: one sentence is nearly enough. Do not write this skill.'}**`, '', '| | Without | One sentence |', '|---|---|---|',
+    ...[['Repaired, and the rest unchanged', 'pass'], ['Problem gone', 'fixed'], ['Rest unchanged', 'kept']].map(([n, k]) => `| ${n} | ${pc(total.without[k])} | ${pc(total.sentence[k])} |`), '',
+    'A topic is worth a place in the skill when at least a third of the attempts with the sentence fail.', '',
+    '| Topic | Without | One sentence | Problem gone, one sentence | Worth a place |', '|---|---|---|---|---|', ...topics.map(t => `| ${t.term} | ${t.without} of ${t.of} | ${t.sentence} of ${t.of} | ${t.fixed} of ${t.of} | ${room && t.keep ? 'yes' : 'no'} |`), '',
+    '| Page | Without | One sentence |', '|---|---|---|', ...rows.map(r => `| ${r.id} (${r.term}) | ${r.without.pass} | ${r.with.pass} |`), ''].join('\n');
 }

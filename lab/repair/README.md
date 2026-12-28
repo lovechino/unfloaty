@@ -49,9 +49,27 @@ The model solves these problems without help. The gain comes from leaving the re
 
 Reading the failures, we fixed two checks: one demanded fewer requests to the server although the complaint was only about the price shown (this had failed 3 repairs without help and 1 with the sentence), and one moved the mouse from one hint straight into the next (this had failed 1 repair with the skill). The first scoring gave 41, 67 and 71 passes. Counting the pages that could be rescued from the 3 unusable answers gives the skill 74 passes. Both answers stay the same in every version.
 
+## Motion pilot, not run yet
+
+A skill for motion on web pages is planned. `--set motion` asks a question before it is written: is there anything left for a skill to do? 24 new pages, 13 topics, one annoying movement each: a drawer that takes forever, a note that is gone at once when closed, a page that fights the wheel. A model repairs each page 3 times without help and 3 times with the one sentence from the final test. No skill takes part.
+
+```console
+npm run repair -- gate --set motion             # about 3 minutes; --part 1/3 for a third
+npm run repair -- build --set motion --out .cache/repair/motion
+```
+
+Rule, set before the run. Only the side with the sentence decides:
+
+- It passes 85% or more: there is too little room, and we do not write this skill.
+- Otherwise a topic is worth a place in the skill when at least a third of its attempts fail.
+
+With 3 to 6 attempts per topic this is a rough choice, not a measurement. The pages are used up afterwards and never count as proof for the skill. The complaints are our own wording, not collected from users.
+
+The checks watch the page frame by frame in Chrome or Edge, so any technique may solve the complaint. They cannot tell whether a movement looks good, and they do not measure smoothness: for a stuttering page they check that only properties change that the browser can move without a new layout. Other browsers are not covered. When the computer is busy and frames are dropped, a check runs again, up to 3 times.
+
 ## Why the checks can be trusted
 
-`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In sets 2 and 3 it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
+`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In sets 2 and 3 and in the motion pilot it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
 
 ## Result of set 1, 27 December 2026
 
