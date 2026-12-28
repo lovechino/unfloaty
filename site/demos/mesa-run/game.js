@@ -22,7 +22,6 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   const shards = SHARDS.map(s => ({ ...s, ...shard(), got: 0, fly: -1 })); shards.forEach(s => scene.add(s.root));
   const walkers = WALKERS.map(b => ({ ...b, ...beetle3d({ r: 0.62 }), x: b.x0, dead: 0 })), flyers = FLYERS.map(b => { const k = beetle3d({ r: 0.5, color: '#c2335a', light: '#ff9aa0' }); return { ...b, ...k, wings: wings(k, 0.5), x: b.x0, y: b.y0, hit: 0 }; });
   for (const b of [...walkers, ...flyers]) scene.add(b.root);
-  flyers.forEach(f => f.root.traverse(o => { if (o.isMesh && o.material.color.getHexString() !== 'c2335a') o.castShadow = false; }));
   const fire = camp(FIRE); scene.add(fire.root);
   // the shadow straight below the feet, cut off at the edge of whatever it falls on
   const cuts = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].map(n => new THREE.Plane(new THREE.Vector3(...n), 0));
