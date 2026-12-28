@@ -26,9 +26,17 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Godot 4**
 
 - Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.
+
+### In 3D
+
+**Godot 4**
+
+- In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`.
 
 **Roblox**
 

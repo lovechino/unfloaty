@@ -34,14 +34,18 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
-
 **Godot 4**
 
 - For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`.
 - For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well.
+
+### In 2D
+
+**Phaser 3**
+
+- Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
+
+### In 3D
 
 **Roblox**
 

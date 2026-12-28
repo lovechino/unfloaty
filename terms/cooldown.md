@@ -27,14 +27,18 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Use the `time` passed to `update()` or `this.time`, not `Date.now()`.
-
 **Godot 4**
 
 - Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`.
 - `get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that.
+
+### In 2D
+
+**Phaser 3**
+
+- Use the `time` passed to `update()` or `this.time`, not `Date.now()`.
+
+### In 3D
 
 **Roblox**
 

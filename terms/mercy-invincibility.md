@@ -31,9 +31,13 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Godot 4**
 
 - Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor.
+
+### In 3D
 
 **Roblox**
 

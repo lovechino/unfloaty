@@ -26,6 +26,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - Read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
@@ -35,6 +37,8 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - Up is negative: cut with `if velocity.y < 0: velocity.y *= 0.45` when `Input.is_action_just_released("jump")`.
+
+### In 3D
 
 **Roblox**
 

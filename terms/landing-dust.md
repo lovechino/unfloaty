@@ -35,13 +35,17 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+**Godot 4**
+
+- Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player.
+
+### In 2D
+
 **Phaser 3**
 
 - Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
 
-**Godot 4**
-
-- Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player.
+### In 3D
 
 **Roblox**
 

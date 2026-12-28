@@ -34,6 +34,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
@@ -42,6 +44,12 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.
+
+### In 3D
+
+**Godot 4**
+
+- In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player.
 
 **Roblox**
 

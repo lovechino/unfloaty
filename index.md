@@ -1,9 +1,9 @@
 # unfloaty
 
-> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
+> Free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: fixing and checking existing web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
-- **unfloaty**: 2D platformer and action game feel. 17 terms. "the jump misses at the edge" is coyote time.
+- **unfloaty**: game feel in platformers and action games, 2D first and some 3D. 17 terms. "the jump misses at the edge" is coyote time.
 
 No API key, no model calls, and the skills send nothing over the network. The page checker opens your page in a browser, which loads whatever that page links to. The installed skills also understand requests written in Vietnamese.
 
@@ -15,16 +15,16 @@ No API key, no model calls, and the skills send nothing over the network. The pa
 
 ## Install
 
-Run inside the user's project. Replace `uxvocab` with `unfloaty` for the game skill.
+Run inside the user's project. For a game, `unfloaty` needs `unfloaty-2d` or `unfloaty-3d` next to it: they hold the engine notes and code.
 
 | Agent | Command |
 |---|---|
-| Most coding agents | `npx skills add lovechino/unfloaty --skill uxvocab` |
-| Claude Code plugin, both skills (the user types these) | `/plugin marketplace add lovechino/unfloaty` then `/plugin install unfloaty@unfloaty` |
+| npm, Node 24.2 or newer. Preview the changes first with `--dry-run` | `npx unfloaty init --target web`, or `npx unfloaty init --target game --dim 2d` (or `3d`) |
+| Most coding agents | `npx skills add lovechino/unfloaty --skill uxvocab`, or `npx skills add lovechino/unfloaty --skill unfloaty --skill unfloaty-2d` |
+| Claude Code plugin, every skill (the user types these) | `/plugin marketplace add lovechino/unfloaty` then `/plugin install unfloaty@unfloaty` |
 | GitHub CLI (preview). Agent names: codex, cursor, gemini-cli, opencode, claude-code | `gh skill install lovechino/unfloaty uxvocab --agent codex` |
-| npm, Node 24.2 or newer. Preview the changes first with `--dry-run` | `npx unfloaty init --skill uxvocab` |
 
-Remove an npm install with `npx unfloaty uninstall`.
+An npm install goes into the project; add `-g` for all the user's projects. Remove it with `npx unfloaty uninstall`.
 
 ## MCP server (optional)
 
@@ -81,7 +81,7 @@ Games maybe, new pages no. In a 20-case test with one model, the game glossary r
 - [White space](https://lovechino.github.io/unfloaty/terms/whitespace.md): Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.
 - [Widows and orphans](https://lovechino.github.io/unfloaty/terms/widows-orphans.md): A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.
 
-## Terms for 2D games (unfloaty)
+## Terms for games (unfloaty)
 
 - [Animation priority](https://lovechino.github.io/unfloaty/terms/animation-priority.md): An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.
 - [Cooldown](https://lovechino.github.io/unfloaty/terms/cooldown.md): The minimum time a player must wait after using an ability before it can be used again.

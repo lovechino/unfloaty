@@ -1,9 +1,9 @@
 # unfloaty
 
-> Two free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
+> Free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: fixing and checking existing web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
-- **unfloaty**: 2D platformer and action game feel. 17 terms. "the jump misses at the edge" is coyote time.
+- **unfloaty**: game feel in platformers and action games, 2D first and some 3D. 17 terms. "the jump misses at the edge" is coyote time.
 
 No API key, no model calls, and the skills send nothing over the network. The page checker opens your page in a browser, which loads whatever that page links to. The installed skills also understand requests written in Vietnamese.
 
@@ -15,16 +15,16 @@ No API key, no model calls, and the skills send nothing over the network. The pa
 
 ## Install
 
-Run inside the user's project. Replace `uxvocab` with `unfloaty` for the game skill.
+Run inside the user's project. For a game, `unfloaty` needs `unfloaty-2d` or `unfloaty-3d` next to it: they hold the engine notes and code.
 
 | Agent | Command |
 |---|---|
-| Most coding agents | `npx skills add lovechino/unfloaty --skill uxvocab` |
-| Claude Code plugin, both skills (the user types these) | `/plugin marketplace add lovechino/unfloaty` then `/plugin install unfloaty@unfloaty` |
+| npm, Node 24.2 or newer. Preview the changes first with `--dry-run` | `npx unfloaty init --target web`, or `npx unfloaty init --target game --dim 2d` (or `3d`) |
+| Most coding agents | `npx skills add lovechino/unfloaty --skill uxvocab`, or `npx skills add lovechino/unfloaty --skill unfloaty --skill unfloaty-2d` |
+| Claude Code plugin, every skill (the user types these) | `/plugin marketplace add lovechino/unfloaty` then `/plugin install unfloaty@unfloaty` |
 | GitHub CLI (preview). Agent names: codex, cursor, gemini-cli, opencode, claude-code | `gh skill install lovechino/unfloaty uxvocab --agent codex` |
-| npm, Node 24.2 or newer. Preview the changes first with `--dry-run` | `npx unfloaty init --skill uxvocab` |
 
-Remove an npm install with `npx unfloaty uninstall`.
+An npm install goes into the project; add `-g` for all the user's projects. Remove it with `npx unfloaty uninstall`.
 
 ## MCP server (optional)
 
@@ -81,7 +81,7 @@ Games maybe, new pages no. In a 20-case test with one model, the game glossary r
 - [White space](https://lovechino.github.io/unfloaty/terms/whitespace.md): Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.
 - [Widows and orphans](https://lovechino.github.io/unfloaty/terms/widows-orphans.md): A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.
 
-## Terms for 2D games (unfloaty)
+## Terms for games (unfloaty)
 
 - [Animation priority](https://lovechino.github.io/unfloaty/terms/animation-priority.md): An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.
 - [Cooldown](https://lovechino.github.io/unfloaty/terms/cooldown.md): The minimum time a player must wait after using an ability before it can be used again.
@@ -2461,6 +2461,8 @@ Using another engine? Follow the steps above.
 
 - Keep one `queued_attack` flag and test it in `_physics_process`: fire when not committed and the cooldown is 0, then clear it.
 
+### In 3D
+
 **Roblox**
 
 - Keep the queue in the LocalScript and send the request only when the cooldown is over, because the server refuses earlier ones.
@@ -2523,14 +2525,18 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Use the `time` passed to `update()` or `this.time`, not `Date.now()`.
-
 **Godot 4**
 
 - Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`.
 - `get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that.
+
+### In 2D
+
+**Phaser 3**
+
+- Use the `time` passed to `update()` or `this.time`, not `Date.now()`.
+
+### In 3D
 
 **Roblox**
 
@@ -2603,6 +2609,8 @@ Using another engine? Follow the steps above.
 
 - `is_on_floor()` gives the result of the last `move_and_slide()`. Update the timer from it at the start of `_physics_process`, then handle the jump.
 
+### In 3D
+
 **Roblox**
 
 - Grounded means `Humanoid.FloorMaterial ~= Enum.Material.Air`. The Humanoid refuses to jump in mid-air, so start the late jump with `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` from a LocalScript.
@@ -2665,14 +2673,21 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+**Godot 4**
+
+- `_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself.
+
+### In 2D
+
 **Phaser 3**
 
 - Use the delta passed to update or rely on the engine's physics, which already accounts for time.
 
 **Godot 4**
 
-- `_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself.
 - A small difference in jump height between tick rates is normal: one test jump rose 70 px at 30 ticks and 65 px at 120.
+
+### In 3D
 
 **Roblox**
 
@@ -2739,6 +2754,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
@@ -2747,6 +2764,12 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - `modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on "Local to Scene" for its material so that enemies do not all flash together.
+
+### In 3D
+
+**Godot 4**
+
+- In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white.
 
 **Roblox**
 
@@ -2817,14 +2840,18 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+**Godot 4**
+
+- Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit.
+
+### In 2D
+
 **Phaser 3**
 
 - Create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.
 - This needs Phaser 3.60 or later. The older `this.add.particles('dot').createEmitter()` no longer exists.
 
-**Godot 4**
-
-- Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit.
+### In 3D
 
 **Roblox**
 
@@ -2887,6 +2914,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - Compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.
@@ -2895,6 +2924,8 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - For a one-frame check, use `get_world_2d().direct_space_state.intersect_shape()` with the attacker in `exclude`. For a hitbox that stays active for several frames, use an `Area2D`.
+
+### In 3D
 
 **Roblox**
 
@@ -2966,14 +2997,18 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
-
 **Godot 4**
 
 - For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`.
 - For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well.
+
+### In 2D
+
+**Phaser 3**
+
+- Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
+
+### In 3D
 
 **Roblox**
 
@@ -3053,6 +3088,8 @@ Using another engine? Follow the steps above.
 
 - A node that is paused, or whose `_physics_process` is off, misses `is_action_just_pressed()` for good. To catch presses during a freeze, record them in a node with `process_mode = PROCESS_MODE_ALWAYS`.
 
+### In 3D
+
 **Roblox**
 
 - Read the key with `UserInputService.InputBegan` in a LocalScript and count the timer down in `RunService.Heartbeat` with its delta.
@@ -3113,9 +3150,17 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Godot 4**
 
 - Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.
+
+### In 3D
+
+**Godot 4**
+
+- In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`.
 
 **Roblox**
 
@@ -3190,13 +3235,17 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+**Godot 4**
+
+- Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player.
+
+### In 2D
+
 **Phaser 3**
 
 - Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
 
-**Godot 4**
-
-- Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player.
+### In 3D
 
 **Roblox**
 
@@ -3257,6 +3306,8 @@ General guidance, not a reference implementation.
 ## In your engine
 
 Using another engine? Follow the steps above.
+
+### In 2D
 
 **Phaser 3**
 
@@ -3328,9 +3379,13 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Godot 4**
 
 - Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor.
+
+### In 3D
 
 **Roblox**
 
@@ -3402,6 +3457,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
@@ -3410,6 +3467,12 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.
+
+### In 3D
+
+**Godot 4**
+
+- In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player.
 
 **Roblox**
 
@@ -3470,6 +3533,8 @@ General guidance, not a reference implementation.
 ## In your engine
 
 Using another engine? Follow the steps above.
+
+### In 2D
 
 **Phaser 3**
 
@@ -3533,6 +3598,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - Read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
@@ -3542,6 +3609,8 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - Up is negative: cut with `if velocity.y < 0: velocity.y *= 0.45` when `Input.is_action_just_released("jump")`.
+
+### In 3D
 
 **Roblox**
 

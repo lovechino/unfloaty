@@ -25,6 +25,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - Compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.
@@ -33,6 +35,8 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - For a one-frame check, use `get_world_2d().direct_space_state.intersect_shape()` with the attacker in `exclude`. For a hitbox that stays active for several frames, use an `Area2D`.
+
+### In 3D
 
 **Roblox**
 

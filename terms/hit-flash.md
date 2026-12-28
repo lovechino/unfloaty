@@ -33,6 +33,8 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+### In 2D
+
 **Phaser 3**
 
 - `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
@@ -41,6 +43,12 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - `modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on "Local to Scene" for its material so that enemies do not all flash together.
+
+### In 3D
+
+**Godot 4**
+
+- In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white.
 
 **Roblox**
 

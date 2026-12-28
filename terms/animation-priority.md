@@ -31,6 +31,8 @@ Using another engine? Follow the steps above.
 
 - Keep one `queued_attack` flag and test it in `_physics_process`: fire when not committed and the cooldown is 0, then clear it.
 
+### In 3D
+
 **Roblox**
 
 - Keep the queue in the LocalScript and send the request only when the cooldown is over, because the server refuses earlier ones.

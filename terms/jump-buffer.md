@@ -36,6 +36,8 @@ Using another engine? Follow the steps above.
 
 - A node that is paused, or whose `_physics_process` is off, misses `is_action_just_pressed()` for good. To catch presses during a freeze, record them in a node with `process_mode = PROCESS_MODE_ALWAYS`.
 
+### In 3D
+
 **Roblox**
 
 - Read the key with `UserInputService.InputBegan` in a LocalScript and count the timer down in `RunService.Heartbeat` with its delta.

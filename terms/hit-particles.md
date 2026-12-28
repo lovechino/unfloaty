@@ -35,14 +35,18 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
+**Godot 4**
+
+- Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit.
+
+### In 2D
+
 **Phaser 3**
 
 - Create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.
 - This needs Phaser 3.60 or later. The older `this.add.particles('dot').createEmitter()` no longer exists.
 
-**Godot 4**
-
-- Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit.
+### In 3D
 
 **Roblox**
 
