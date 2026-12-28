@@ -42,3 +42,5 @@ kbd{font:500 var(--t1)/1 var(--mono);padding:6px 8px;border-radius:7px;backgroun
 .d-next span{position:absolute;left:max(5vw,20px);bottom:36px;font:400 var(--t4)/1.1 var(--disp);color:var(--ink);background:var(--cream);padding:16px 24px;border-radius:20px}
 .d-next a:focus-visible{outline-offset:-6px}.d-foot{padding-bottom:24px}
 @media(max-width:800px){.d-terms li,.d-take{grid-template-columns:1fr;gap:12px}}
+/* a phone held sideways: one line, so the title clears the bar */
+@media(max-height:480px){.d-title h1{max-width:none}}
