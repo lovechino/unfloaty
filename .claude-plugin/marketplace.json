@@ -9,7 +9,7 @@
       "name": "unfloaty",
       "source": "./",
       "description": "Every skill: unfloaty with its 2D and 3D parts (game feel) and uxvocab (fixing and checking existing interfaces). English and Vietnamese.",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "homepage": "https://github.com/lovechino/unfloaty",
       "repository": "https://github.com/lovechino/unfloaty",
       "license": "Apache-2.0 AND CC-BY-SA-4.0",
@@ -25,7 +25,7 @@
       "name": "unfloaty-game-2d",
       "source": "./",
       "description": "2D game feel: the unfloaty vocabulary with Phaser 3 and Godot 4 notes and tested code. English and Vietnamese.",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "strict": false,
       "skills": [
         "./skills/unfloaty",
@@ -46,7 +46,7 @@
       "name": "unfloaty-game-3d",
       "source": "./",
       "description": "3D game feel: the unfloaty vocabulary with Godot 4 and Roblox notes, and tested Godot code for camera shake, knockback and hit flash. English and Vietnamese.",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "strict": false,
       "skills": [
         "./skills/unfloaty",
@@ -67,7 +67,7 @@
       "name": "unfloaty-web",
       "source": "./",
       "description": "uxvocab only: fixing and checking existing web and app interfaces. English and Vietnamese.",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "strict": false,
       "skills": [
         "./skills/uxvocab"

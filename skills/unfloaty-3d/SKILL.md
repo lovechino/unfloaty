@@ -3,7 +3,7 @@ name: unfloaty-3d
 description: "Engine notes for 3D game feel in Godot 4 and Roblox, with tested Godot code for camera shake, knockback in any direction along the ground, and hit flash on 3D meshes. Use together with the unfloaty skill when the game is 3D, after unfloaty has named the mechanic, or when the user already named it. Not for 2D games: use unfloaty-2d."
 license: CC-BY-SA-4.0 for the notes, Apache-2.0 for assets/code/. See LICENSE.md
 metadata:
-  pack-version: "0.3.1"
+  pack-version: "0.4.0"
   glossary-version: "v1"
   domain: "game"
   source: "https://github.com/lovechino/unfloaty"

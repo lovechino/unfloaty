@@ -3,7 +3,7 @@ name: unfloaty-2d
 description: "Engine notes and tested code for 2D game feel in Phaser 3 and Godot 4: coyote time, jump buffer, variable jump height, hitstop, knockback, screen shake, attack queue, hit flash. Use together with the unfloaty skill when the game is 2D, after unfloaty has named the mechanic, or when the user already named it. Not for 3D games: use unfloaty-3d."
 license: CC-BY-SA-4.0 for the notes, Apache-2.0 for assets/code/. See LICENSE.md
 metadata:
-  pack-version: "0.3.1"
+  pack-version: "0.4.0"
   glossary-version: "v1"
   domain: "game"
   source: "https://github.com/lovechino/unfloaty"
