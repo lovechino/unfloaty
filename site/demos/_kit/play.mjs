@@ -15,7 +15,7 @@ const out = mkdtempSync(join(tmpdir(), 'unfloaty-demo-')); let browser, server;
 const bye = async () => { try { await browser?.close(); } catch {} server?.close(); rmSync(out, { recursive: true, force: true }); rmSync(lock, { force: true }); };
 const guard = setTimeout(async () => { console.error('stopped after 110 s'); await bye(); process.exit(2); }, 110000);
 try {
-  if (!flag('all')) process.env.UNFLOATY_PAGE = path;
+  process.env.UNFLOATY_REPO ??= join(site, '..'); if (!flag('all')) process.env.UNFLOATY_PAGE = path;
   const { build } = await import('vite'); await build({ root: site, configFile: join(site, 'vite.config.js'), logLevel: 'error', build: { outDir: out, emptyOutDir: true, minify: false } });
   const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.json': 'application/json' };
   server = createServer((q, r) => { let f = join(out, decodeURIComponent(q.url.split('?')[0])); if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (!existsSync(f)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': MIME[extname(f)] ?? 'application/octet-stream' }).end(readFileSync(f)); }); await new Promise(r => server.listen(0, '127.0.0.1', r));
