@@ -12,6 +12,8 @@ It leaves draft status only after a final test on new pages, with a rule written
 
 A pilot on 24 pages (28 December 2026, set `motion` in `lab/repair/`) asked which motion complaints a model gets wrong without a skill. These five had a place by its rule. Speed, easing, closing animations, scroll snap and others did not: the model already handled them. For `view-transition` and `scroll-hijacking` the evidence is weak, because it rests on a few debatable failures.
 
+The final test on 32 new pages came out in favour of the skill: see `lab/repair/README.md`. The skill is still a draft until it is released.
+
 ## Files
 
 | File | Content |
