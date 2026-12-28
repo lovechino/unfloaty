@@ -1,0 +1,13 @@
+{
+  "_about": "The five topics the user chose on 28 December 2026 after the motion pilot (lab/repair/README.md).",
+  "version": "v0",
+  "accepted": [
+    "layout-animation",
+    "pause-control",
+    "stagger",
+    "view-transition",
+    "scroll-hijacking"
+  ],
+  "reserve": [],
+  "clarify_only": []
+}

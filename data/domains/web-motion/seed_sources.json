@@ -1,0 +1,95 @@
+{
+  "_note": "Collector input for the uxmotion skill. These sites are evidence only: robots.txt is checked, and only the URL, a hash and the words found are kept. Run: npm run collect:sources -- --dir=data/domains/web-motion --only=external",
+  "external": {
+    "refs": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API",
+        "title": "Using the Web Animations API",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "Web Animations API",
+          "animate"
+        ]
+      },
+      {
+        "url": "https://aerotwist.com/blog/flip-your-animations/",
+        "title": "FLIP Your Animations",
+        "publisher": "Paul Lewis (personal blog)",
+        "terms": [
+          "FLIP"
+        ]
+      },
+      {
+        "url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+        "title": "Understanding SC 2.2.2: Pause, Stop, Hide",
+        "publisher": "W3C",
+        "terms": [
+          "Pause, Stop, Hide",
+          "pause",
+          "auto-updating"
+        ]
+      },
+      {
+        "url": "https://css-tricks.com/different-approaches-for-creating-a-staggered-animation/",
+        "title": "Different Approaches for Creating a Staggered Animation",
+        "publisher": "CSS-Tricks",
+        "terms": [
+          "stagger",
+          "staggered animation"
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-delay",
+        "title": "animation-delay",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "animation-delay"
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+        "title": "View Transition API",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "view transition",
+          "View Transition API"
+        ]
+      },
+      {
+        "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+        "title": "Same-document view transitions for single-page applications",
+        "publisher": "Chrome for Developers",
+        "terms": [
+          "view transition",
+          "startViewTransition"
+        ]
+      },
+      {
+        "url": "https://www.nngroup.com/articles/scrolljacking-101/",
+        "title": "Scrolljacking 101",
+        "publisher": "Nielsen Norman Group",
+        "terms": [
+          "scrolljacking"
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event",
+        "title": "Element: wheel event",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "wheel",
+          "preventDefault"
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-type",
+        "title": "scroll-snap-type",
+        "publisher": "MDN Web Docs (Mozilla)",
+        "terms": [
+          "scroll-snap-type",
+          "proximity"
+        ]
+      }
+    ]
+  }
+}

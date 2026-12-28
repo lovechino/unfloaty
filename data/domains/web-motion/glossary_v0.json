@@ -1,0 +1,310 @@
+{
+  "version": "v0",
+  "license": "CC BY-SA 4.0",
+  "genre": "web-motion",
+  "built_from": [
+    "data/domains/web-motion/candidates_v0.json",
+    "data/domains/web-motion/selection_v0.json"
+  ],
+  "counts": {
+    "total": 5,
+    "sourced": 5,
+    "needs_source": 0,
+    "url_only": 5,
+    "review_status": {
+      "candidate": 0,
+      "accepted": 5,
+      "reserve": 0,
+      "clarify-only": 0
+    }
+  },
+  "terms": [
+    {
+      "id": "layout-animation",
+      "term": "Layout animation",
+      "aliases": [
+        "FLIP",
+        "FLIP animation",
+        "reorder animation"
+      ],
+      "category": "state-change",
+      "definition": "Khi các mục trong danh sách hoặc lưới đổi chỗ, mỗi mục trượt từ chỗ cũ sang chỗ mới thay vì nhảy ngay, để mắt theo được món nào đi đâu. FLIP là một cách làm: đo chỗ cũ, đổi thứ tự, đo chỗ mới, rồi cho chạy phần chênh lệch.",
+      "vague_phrases": {
+        "vi": [
+          "lọc xong các thẻ nhảy loạn lên",
+          "sắp xếp lại là không biết món nào đi đâu",
+          "xoá một dòng là mấy dòng dưới giật lên",
+          "danh sách đổi chỗ đột ngột quá",
+          "sap xep lai la roi mat"
+        ],
+        "en": [
+          "the cards jump around when I filter",
+          "I lose track of the row when the list is sorted",
+          "items teleport when the order changes",
+          "the rest of the list snaps up when I delete one"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "duration": "200-400 ms"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "FLIP Your Animations",
+          "publisher": "Paul Lewis (personal blog)",
+          "url": "https://aerotwist.com/blog/flip-your-animations/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:12.895Z",
+          "content_sha256": "71995f0786de2baa08716fe65f46fc1347fc46714b0fa0fad3b4416823e3075b",
+          "evidence": "term \"FLIP\" found on page (URL only)",
+          "match": "alias"
+        },
+        {
+          "source": "external",
+          "title": "Using the Web Animations API",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:11.701Z",
+          "content_sha256": "a723f03778c0ce6d74658b92c476d274bb67c5f443076d693190d0aa9492817b",
+          "evidence": "term \"Web Animations API\" found on page (URL only)",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "pause-control",
+      "term": "Pause control",
+      "aliases": [
+        "pause, stop, hide",
+        "stop autoplay"
+      ],
+      "category": "user-control",
+      "definition": "Cách để người xem tự dừng những thứ tự chuyển động hoặc tự thay nội dung, như băng ảnh tự chạy hay dòng tin chạy ngang. Phải dùng được bằng chuột, bàn phím và ngón tay, và khi đã dừng thì đứng yên cho tới khi được cho chạy lại.",
+      "vague_phrases": {
+        "vi": [
+          "băng ảnh tự chạy chưa kịp đọc đã qua",
+          "dòng chữ cứ chạy hoài không dừng được",
+          "làm sao giữ tấm này lại để đọc",
+          "ảnh tự nhảy hoài khó chịu",
+          "chua doc xong da chuyen"
+        ],
+        "en": [
+          "the banner moves on before I finish reading",
+          "I cannot stop the slideshow",
+          "the ticker never stands still",
+          "let me hold this slide"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "notes": "",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Understanding SC 2.2.2: Pause, Stop, Hide",
+          "publisher": "W3C",
+          "url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:14.306Z",
+          "content_sha256": "0c6cd4fb15e4b6341257c9839b910bdbd57bc67e184dcc27cabb07c30ca2df5d",
+          "evidence": "term \"Pause, Stop, Hide\" found on page (URL only)",
+          "match": "alias"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "stagger",
+      "term": "Stagger",
+      "aliases": [
+        "staggered animation",
+        "staggered entrance"
+      ],
+      "category": "timing",
+      "definition": "Cho nhiều mục hiện ra lệch nhau một chút thay vì cùng lúc. Tổng thời gian bằng độ lệch nhân với số mục, cộng thời gian của một mục, nên danh sách càng dài càng phải chờ lâu nếu không đặt mức trần.",
+      "vague_phrases": {
+        "vi": [
+          "từng món hiện ra lề mề",
+          "đợi mãi danh sách mới hiện đủ",
+          "mấy ô cứ lần lượt ló ra chậm quá",
+          "hien tung cai mot lau qua"
+        ],
+        "en": [
+          "the items trickle in one at a time",
+          "it takes forever until the whole list is there",
+          "the cards show up too slowly one after another"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "step": "20-50 ms",
+        "time_until_last_item_is_done": "at most about 500 ms"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Different Approaches for Creating a Staggered Animation",
+          "publisher": "CSS-Tricks",
+          "url": "https://css-tricks.com/different-approaches-for-creating-a-staggered-animation/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:16.847Z",
+          "content_sha256": "a84d31dfe70a91ec6fd44250b69ede3c1367bdbdb1728d4d8b8cd9e7ba199e9f",
+          "evidence": "term \"stagger\" found on page (URL only)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "animation-delay",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-delay",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:18.832Z",
+          "content_sha256": "28a8f1ec9e5285d8b89cbebb68b8c4f3ffdf06dbdfbe42f676f08bde301dede1",
+          "evidence": "term \"animation-delay\" found on page (URL only)",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "view-transition",
+      "term": "View transition",
+      "aliases": [
+        "View Transition API",
+        "cross-fade between views"
+      ],
+      "category": "state-change",
+      "definition": "Chuyển từ màn hình hay nội dung này sang nội dung khác mà không có lúc nào trống: cái cũ còn thấy cho tới khi cái mới đã hiện lên.",
+      "vague_phrases": {
+        "vi": [
+          "đổi tab là chớp trắng một cái",
+          "chuyển trang bị nháy",
+          "nội dung cũ mất rồi một lúc sau mới có cái mới",
+          "chuyen trang bi trang xoa"
+        ],
+        "en": [
+          "it flashes blank when I switch tabs",
+          "the page blinks between views",
+          "the old content disappears before the new one is there"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "typical_params": {
+        "duration": "150-300 ms"
+      },
+      "notes": "",
+      "typical_params_note": "Giá trị gợi ý, không có nguồn.",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "View Transition API",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:19.334Z",
+          "content_sha256": "98e5e412f252548642104fbde6f0a1980af23c7ab3659cd54d7214e3b59b1007",
+          "evidence": "term \"view transition\" found on page (URL only)",
+          "match": "term"
+        },
+        {
+          "source": "external",
+          "title": "Same-document view transitions for single-page applications",
+          "publisher": "Chrome for Developers",
+          "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:20.302Z",
+          "content_sha256": "eea54af64b91b6d371e4f359812ec6a6e3f23ac821218705f31aec2428ad0ab2",
+          "evidence": "term \"view transition\" found on page (URL only)",
+          "match": "term"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    },
+    {
+      "id": "scroll-hijacking",
+      "term": "Scroll hijacking",
+      "aliases": [
+        "scrolljacking",
+        "scroll-jacking"
+      ],
+      "category": "scrolling",
+      "definition": "Trang chặn thao tác cuộn của người dùng rồi tự quyết định cuộn bao xa, bao nhanh, nên bánh xe chuột hay ngón tay không còn điều khiển được trang. Thường nên bỏ, chứ không phải chỉnh cho êm hơn.",
+      "vague_phrases": {
+        "vi": [
+          "cuộn chuột mà trang không nghe lời",
+          "kéo một chút mà nhảy cả màn hình",
+          "cuộn cứ bị trôi quá đà",
+          "cuon trang bi giut"
+        ],
+        "en": [
+          "the page fights my scroll wheel",
+          "scrolling skips a whole screen",
+          "the page keeps gliding after I stop scrolling",
+          "I cannot scroll at my own speed"
+        ]
+      },
+      "reference_games": [],
+      "reference_games_note": "",
+      "notes": "",
+      "definition_license": "Diễn đạt lại bằng tiếng Việt dựa trên nguồn CC BY-SA (có chỗ dịch sát), ghi nguồn trong provenance.",
+      "provenance": [
+        {
+          "source": "external",
+          "title": "Scrolljacking 101",
+          "publisher": "Nielsen Norman Group",
+          "url": "https://www.nngroup.com/articles/scrolljacking-101/",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:25:23.908Z",
+          "content_sha256": "f8419170cfc2ecae991c9a715fb9e125c8b1161852ff985d77ca64f61ec29b49",
+          "evidence": "term \"scrolljacking\" found on page (URL only)",
+          "match": "alias"
+        },
+        {
+          "source": "external",
+          "title": "Element: wheel event",
+          "publisher": "MDN Web Docs (Mozilla)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event",
+          "revid": null,
+          "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+          "retrieved_at": "2026-12-28T09:26:24.713Z",
+          "content_sha256": "dcf7d012cfa953956ac5c66fada5d1c2e91b99c710cfd13d3f80f4ff479788ae",
+          "evidence": "term \"wheel\" found on page (URL only)",
+          "match": "related"
+        }
+      ],
+      "source_status": "sourced",
+      "source_strength": "url_only",
+      "review_status": "accepted"
+    }
+  ]
+}

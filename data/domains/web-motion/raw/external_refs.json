@@ -1,0 +1,182 @@
+{
+  "_license": "Không lưu nội dung các trang này (không phải CC). Chỉ có URL, ngày lấy, HTTP status, SHA-256 của nội dung lúc lấy và các thuật ngữ đã xác nhận có xuất hiện.",
+  "refs": [
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:11.701Z",
+      "terms_checked": [
+        "Web Animations API",
+        "animate"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "a723f03778c0ce6d74658b92c476d274bb67c5f443076d693190d0aa9492817b",
+      "terms_found": [
+        "Web Animations API",
+        "animate"
+      ],
+      "title": "Using the Web Animations API",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://aerotwist.com/blog/flip-your-animations/",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:12.895Z",
+      "terms_checked": [
+        "FLIP"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "71995f0786de2baa08716fe65f46fc1347fc46714b0fa0fad3b4416823e3075b",
+      "terms_found": [
+        "FLIP"
+      ],
+      "title": "FLIP Your Animations",
+      "publisher": "Paul Lewis (personal blog)"
+    },
+    {
+      "url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:14.306Z",
+      "terms_checked": [
+        "Pause, Stop, Hide",
+        "pause",
+        "auto-updating"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "0c6cd4fb15e4b6341257c9839b910bdbd57bc67e184dcc27cabb07c30ca2df5d",
+      "terms_found": [
+        "Pause, Stop, Hide",
+        "pause",
+        "auto-updating"
+      ],
+      "title": "Understanding SC 2.2.2: Pause, Stop, Hide",
+      "publisher": "W3C"
+    },
+    {
+      "url": "https://css-tricks.com/different-approaches-for-creating-a-staggered-animation/",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:16.847Z",
+      "terms_checked": [
+        "stagger",
+        "staggered animation"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "a84d31dfe70a91ec6fd44250b69ede3c1367bdbdb1728d4d8b8cd9e7ba199e9f",
+      "terms_found": [
+        "stagger",
+        "staggered animation"
+      ],
+      "title": "Different Approaches for Creating a Staggered Animation",
+      "publisher": "CSS-Tricks"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-delay",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:18.832Z",
+      "terms_checked": [
+        "animation-delay"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "28a8f1ec9e5285d8b89cbebb68b8c4f3ffdf06dbdfbe42f676f08bde301dede1",
+      "terms_found": [
+        "animation-delay"
+      ],
+      "title": "animation-delay",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:19.334Z",
+      "terms_checked": [
+        "view transition",
+        "View Transition API"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "98e5e412f252548642104fbde6f0a1980af23c7ab3659cd54d7214e3b59b1007",
+      "terms_found": [
+        "view transition",
+        "View Transition API"
+      ],
+      "title": "View Transition API",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:20.302Z",
+      "terms_checked": [
+        "view transition",
+        "startViewTransition"
+      ],
+      "final_url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document?hl=pt-br",
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "eea54af64b91b6d371e4f359812ec6a6e3f23ac821218705f31aec2428ad0ab2",
+      "terms_found": [
+        "view transition",
+        "startViewTransition"
+      ],
+      "title": "Same-document view transitions for single-page applications",
+      "publisher": "Chrome for Developers"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/scrolljacking-101/",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:25:23.908Z",
+      "terms_checked": [
+        "scrolljacking"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "f8419170cfc2ecae991c9a715fb9e125c8b1161852ff985d77ca64f61ec29b49",
+      "terms_found": [
+        "scrolljacking"
+      ],
+      "title": "Scrolljacking 101",
+      "publisher": "Nielsen Norman Group"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:26:24.713Z",
+      "terms_checked": [
+        "wheel",
+        "preventDefault"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "dcf7d012cfa953956ac5c66fada5d1c2e91b99c710cfd13d3f80f4ff479788ae",
+      "terms_found": [
+        "wheel",
+        "preventDefault"
+      ],
+      "title": "Element: wheel event",
+      "publisher": "MDN Web Docs (Mozilla)"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-type",
+      "license": "Không phải CC (bản quyền thuộc tác giả): chỉ ghi URL làm bằng chứng, không lưu nội dung",
+      "retrieved_at": "2026-12-28T09:26:24.901Z",
+      "terms_checked": [
+        "scroll-snap-type",
+        "proximity"
+      ],
+      "robots_allowed": true,
+      "http_status": 200,
+      "content_sha256": "0c5f78e949459b6cdf57cf68af54922cb4ed668721f6b26621896f0e1f5b24c6",
+      "terms_found": [
+        "scroll-snap-type",
+        "proximity"
+      ],
+      "title": "scroll-snap-type",
+      "publisher": "MDN Web Docs (Mozilla)"
+    }
+  ]
+}
