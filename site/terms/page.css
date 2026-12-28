@@ -39,7 +39,7 @@ mark{background:var(--ink);color:var(--yellow);border-radius:.18em;padding:0 .14
 
 /* the list: big words. For games, the line under each word is the ground the coyote runs on */
 .group{padding:var(--s6) 0 0}
-.g-head{padding-inline:max(5vw,20px);max-width:none;display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:var(--s4)}.g-head h2{font-size:var(--t5);line-height:1;max-width:18ch}.g-head p{display:flex;gap:24px}.g-head a{padding:10px 0;font-weight:600}
+.g-head{padding-inline:max(5vw,20px,(100% - 1240px)/2);max-width:none;display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:var(--s4)}.g-head h2{font-size:var(--t5);line-height:1;max-width:18ch}.g-head p{display:flex;gap:24px}.g-head a{padding:10px 0;font-weight:600}
 .g-games{background:var(--sky)}.g-pages{background:var(--cream)}.g-movement{background:var(--pink)}
 .term-row{--p:26px;position:relative;scroll-margin-top:0;padding-inline:max(5vw,20px)}
 .t-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 48px;padding-block:30px 26px}.is-game{--p:42px}
