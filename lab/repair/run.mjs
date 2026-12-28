@@ -1,7 +1,6 @@
 // Requests and scoring for the repair test. Pure functions; nothing here calls a model.
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { ROOT, SIDES, skillFiles } from '../compare/requests.mjs';
+import { buildPackFiles } from '../pack/build-pack.mjs';
+import { ROOT, SIDES } from '../compare/requests.mjs';
 import { signTest } from '../compare/score.mjs';
 
 export const ATTEMPTS = 3;
@@ -18,16 +17,20 @@ You cannot ask questions, run commands or open files here. Where something is op
 No network is available: no external fonts, images, scripts or styles.
 Keep the ids and the script with id "server" as they are. New visible text is in the language of the page.`;
 
-/** The skill as an agent could read it. It cannot open files here, so it gets every term, not only the ones the lookup finds. */
-async function skillBlock(root) {
-  const base = (await skillFiles('page', '', root)).filter(f => !f.file.startsWith('references/terms/')), dir = join(root, 'skills', 'uxvocab', 'references');
-  const more = ['clarify.md', ...readdirSync(join(dir, 'terms')).sort().map(f => `terms/${f}`)].map(f => ({ file: `references/${f}`, text: readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').trim() }));
-  return `\n\nThe skill below is installed. Follow it as far as you can here; you cannot run its scripts.\n<skill>\n${[...base, ...more].map(f => `<file path="${f.file}">\n${f.text}\n</file>`).join('\n')}\n</skill>`;
+/** What an agent could open in a skill: the main file, the references and the code. Not the scripts and their data, because it cannot run them here. */
+const READ = ['SKILL.md', 'references/INDEX.md', 'references/slop-signs.md', 'references/clarify.md', /^references\/terms\/[^/]+\.md$/, /^assets\/code\//];
+/** The files of one skill, released or still a draft, in the order of READ. */
+export function skillTexts(name, root = ROOT) {
+  const { files, drafts } = buildPackFiles(root), base = `skills/${name}/`, from = Object.keys(files).some(f => f.startsWith(base)) ? files : drafts;
+  const mine = Object.keys(from).filter(f => f.startsWith(base)).map(f => f.slice(base.length)).sort(); if (!mine.includes('SKILL.md')) throw new Error(`Unknown skill: ${name}`);
+  return READ.flatMap(r => mine.filter(f => typeof r === 'string' ? f === r : r.test(f))).map(file => ({ file, text: from[base + file].replace(/\r\n/g, '\n').trim() }));
 }
+/** The skill as an agent could read it. It cannot open files here, so it gets every term, not only the ones the lookup finds. */
+const skillBlock = (name, root) => `\n\nThe skill below is installed. Follow it as far as you can here; you cannot run its scripts.\n<skill>\n${skillTexts(name, root).map(f => `<file path="${f.file}">\n${f.text}\n</file>`).join('\n')}\n</skill>`;
 
 /** ids look like island-news-1.with. The sides of an attempt differ only in what is added to the task: nothing, one sentence, or the skill. */
-export async function repairRequests(cases, { model, attempts = ATTEMPTS, root = ROOT, sides = SIDES }) {
-  const extra = { without: '', sentence: `\n${SENTENCE}`, with: sides.includes('with') ? await skillBlock(root) : '' };
+export async function repairRequests(cases, { model, attempts = ATTEMPTS, root = ROOT, sides = SIDES, skill = 'uxvocab' }) {
+  const extra = { without: '', sentence: `\n${SENTENCE}`, with: sides.includes('with') ? skillBlock(skill, root) : '' };
   return cases.flatMap(c => Array.from({ length: attempts }, (_, i) => sides.map(side => ({ custom_id: `${c.id}-${i + 1}.${side}`, params: {
     model, max_tokens: MAX_TOKENS, output_config: { effort: 'medium' },
     system: [{ type: 'text', text: TASK + extra[side] }],

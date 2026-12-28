@@ -10,7 +10,7 @@ export async function gradePage(browser, c, html) {
     if (!before.has(c.page)) before.set(c.page, await rest(c.page));
     const check = c.check(openOne).catch(e => { if (!(e instanceof Missing) && e.code !== 'page') throw e; return e.message.split('\n')[0]; });
     const [problem, after] = await Promise.all([check, rest(html)]);
-    const changed = sideEffects(before.get(c.page), after, c.allow, c.strict);
+    const changed = sideEffects(before.get(c.page), after, c.allow, c.strict, c.shade);
     return { fixed: !problem, kept: !changed.length, pass: !problem && !changed.length, problem, changed };
   } finally { await Promise.all(open.map(t => t.close())); }
 }

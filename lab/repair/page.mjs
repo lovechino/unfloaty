@@ -2,7 +2,7 @@
 import { HarnessError } from '../harness/index.mjs';
 
 export const ORIGIN = 'http://page.coyote.test';
-const KEYS = { Tab: 9, Escape: 27, Enter: 13 };
+const KEYS = { Tab: 9, Escape: 27, Enter: 13, ArrowDown: 40, ArrowUp: 38 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const idle = new WeakMap(); // tabs to use again: opening one costs far more than loading a page in it
@@ -112,8 +112,11 @@ export function look() {
 /**
  * What a repair changed without being asked: missing texts or pictures, or a new look. `allow`: [pattern, [properties]] for what the repair has to touch.
  * strict (the second set of cases): one changed text is enough, more properties count, and so does new text that the repair does not need.
+ * shade: colours that differ by no more than this in red, green and blue count as the same. The first four sets do not use it.
  */
-export function sideEffects(before, after, allow = [], strict = false) {
+export function sideEffects(before, after, allow = [], strict = false, shade = 0) {
+  const rgb = c => /^rgba?\(/.test(c) ? c.match(/[\d.]+/g).map(Number) : null;
+  const near = (x, y) => { if (!shade) return false; const [a, b] = [rgb(x), rgb(y)]; return !!a && !!b && [0, 1, 2].every(i => Math.abs(a[i] - b[i]) <= shade) && (a[3] ?? 1) === (b[3] ?? 1); };
   const props = ['color', 'background', 'font', 'weight', ...strict ? ['align', 'spacing', 'slant', 'box'] : []];
   const ok = (a, p) => allow.some(([re, list]) => re.test(a.text) && list.includes(p));
   const out = [], left = [...after.texts], changed = [];
@@ -123,7 +126,7 @@ export function sideEffects(before, after, allow = [], strict = false) {
       same = left.map((b, i) => [b, i]).filter(([b]) => a.text.toLowerCase().includes(b.text.toLowerCase())); if (!same.length) continue;
     }
     if (!same.length) { if (ok(a, 'gone')) continue; out.push(`text is gone: "${a.text.slice(0, 50)}"`); continue; }
-    const diff = b => props.filter(p => a[p] !== b[p] && !ok(a, p)).concat(Math.abs(a.size - b.size) / a.size > (strict ? 0.12 : 0.25) && !ok(a, 'size') ? ['size'] : []);
+    const diff = b => props.filter(p => a[p] !== b[p] && !(['color', 'background'].includes(p) && near(a[p], b[p])) && !ok(a, p)).concat(Math.abs(a.size - b.size) / a.size > (strict ? 0.12 : 0.25) && !ok(a, 'size') ? ['size'] : []);
     const [b, i] = same.sort(([x], [y]) => diff(x).length - diff(y).length)[0]; left.splice(i, 1);
     if (diff(b).length) changed.push(`"${a.text.slice(0, 30)}" (${diff(b).join(', ')})`);
   }
