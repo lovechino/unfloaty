@@ -2,7 +2,7 @@
  "source": "https://github.com/lovechino/unfloaty",
  "license": "CC BY-SA 4.0",
  "attribution": "Each term file lists its sources.",
- "count": 49,
+ "count": 54,
  "terms": [
   {
    "id": "autosave",
@@ -516,6 +516,97 @@
     "a single word on the last line"
    ],
    "url": "https://lovechino.github.io/unfloaty/terms/widows-orphans.md"
+  },
+  {
+   "id": "layout-animation",
+   "name": "Layout animation",
+   "skill": "uxmotion",
+   "category": "state-change",
+   "aliases": [
+    "FLIP",
+    "FLIP animation",
+    "reorder animation"
+   ],
+   "definition": "When items in a list or grid change places, each one slides from its old place to its new one instead of jumping, so the eye can follow what went where. FLIP is one way to do it: measure the old places, change the order, measure the new places, then animate the difference.",
+   "says": [
+    "the cards jump around when I filter",
+    "I lose track of the row when the list is sorted",
+    "items teleport when the order changes",
+    "the rest of the list snaps up when I delete one"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/layout-animation.md"
+  },
+  {
+   "id": "pause-control",
+   "name": "Pause control",
+   "skill": "uxmotion",
+   "category": "user-control",
+   "aliases": [
+    "pause",
+    "stop",
+    "hide",
+    "stop autoplay"
+   ],
+   "definition": "A way for the viewer to stop things that move or change by themselves, such as a slideshow or a ticker. It works with mouse, keyboard and touch, and what is stopped stays still until it is started again.",
+   "says": [
+    "the banner moves on before I finish reading",
+    "I cannot stop the slideshow",
+    "the ticker never stands still",
+    "let me hold this slide"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/pause-control.md"
+  },
+  {
+   "id": "scroll-hijacking",
+   "name": "Scroll hijacking",
+   "skill": "uxmotion",
+   "category": "scrolling",
+   "aliases": [
+    "scrolljacking",
+    "scroll-jacking"
+   ],
+   "definition": "The page intercepts scrolling and decides itself how far and how fast to go, so the wheel or finger no longer controls it. Usually it should be removed, not made smoother.",
+   "says": [
+    "the page fights my scroll wheel",
+    "scrolling skips a whole screen",
+    "the page keeps gliding after I stop scrolling",
+    "I cannot scroll at my own speed"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/scroll-hijacking.md"
+  },
+  {
+   "id": "stagger",
+   "name": "Stagger",
+   "skill": "uxmotion",
+   "category": "timing",
+   "aliases": [
+    "staggered animation",
+    "staggered entrance"
+   ],
+   "definition": "Letting several items appear slightly after one another instead of all at once. The whole takes the step times the number of items, plus the time of one item, so a long list means a long wait unless there is a ceiling.",
+   "says": [
+    "the items trickle in one at a time",
+    "it takes forever until the whole list is there",
+    "the cards show up too slowly one after another"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/stagger.md"
+  },
+  {
+   "id": "view-transition",
+   "name": "View transition",
+   "skill": "uxmotion",
+   "category": "state-change",
+   "aliases": [
+    "View Transition API",
+    "cross-fade between views"
+   ],
+   "definition": "Changing from one screen or piece of content to another without an empty moment: the old one stays visible until the new one has appeared.",
+   "says": [
+    "it flashes blank when I switch tabs",
+    "the page blinks between views",
+    "the old content disappears before the new one is there"
+   ],
+   "url": "https://lovechino.github.io/unfloaty/terms/view-transition.md"
   },
   {
    "id": "animation-priority",

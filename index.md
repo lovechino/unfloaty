@@ -3,6 +3,7 @@
 > Free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: fixing and checking existing web and app interfaces. 32 terms. "the text jumps while I'm reading" is layout shift.
+- **uxmotion**: fixing movement on existing web pages: lists that jump, slideshows that cannot be stopped, items that trickle in, blank flashes between views, and pages that take over scrolling. 5 terms. "I lose track of the row when I sort" is layout animation.
 - **unfloaty**: game feel in platformers and action games, 2D first and some 3D. 17 terms. "the jump misses at the edge" is coyote time.
 
 No API key, no model calls, and the skills send nothing over the network. The page checker opens your page in a browser, which loads whatever that page links to. The installed skills also understand requests written in Vietnamese.
@@ -19,10 +20,10 @@ Run inside the user's project. For a game, `unfloaty` needs `unfloaty-2d` or `un
 
 | Agent | Command |
 |---|---|
-| npm, Node 24.2 or newer. Preview the changes first with `--dry-run` | `npx unfloaty init --target web`, or `npx unfloaty init --target game --dim 2d` (or `3d`) |
-| Most coding agents | `npx skills add lovechino/unfloaty --skill uxvocab`, or `npx skills add lovechino/unfloaty --skill unfloaty --skill unfloaty-2d` |
+| npm, Node 24.2 or newer. Preview the changes first with `--dry-run` | `npx unfloaty init --target web` (uxvocab and uxmotion), or `npx unfloaty init --target game --dim 2d` (or `3d`) |
+| Most coding agents | `npx skills add lovechino/unfloaty --skill uxvocab --skill uxmotion`, or `npx skills add lovechino/unfloaty --skill unfloaty --skill unfloaty-2d` |
 | Claude Code plugin, every skill (the user types these) | `/plugin marketplace add lovechino/unfloaty` then `/plugin install unfloaty@unfloaty` |
-| GitHub CLI (preview). Agent names: codex, cursor, gemini-cli, opencode, claude-code | `gh skill install lovechino/unfloaty uxvocab --agent codex` |
+| GitHub CLI (preview). Agent names: codex, cursor, gemini-cli, opencode, claude-code | `gh skill install lovechino/unfloaty uxvocab --agent codex`, and the same with `uxmotion` |
 
 An npm install goes into the project; add `-g` for all the user's projects. Remove it with `npx unfloaty uninstall`.
 
@@ -38,7 +39,9 @@ Tools: `suggest_terms` (user's words to terms, or a question to ask), `lookup_te
 
 ## Does it help?
 
-Games maybe, new pages no. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones. In the final test of 32 small repairs, 72 of 96 attempts passed with it, 44 without, and 68 with only this sentence: "Change only what was asked; leave everything else exactly as it is." The skill beat no help, but was not shown to beat the sentence.
+Fixing movement yes, games maybe, new pages no. In a test of 32 small movement repairs with one small model, 90 of 96 attempts passed with uxmotion, 36 without help, and 62 with only this sentence: "Change only what was asked; leave everything else exactly as it is." Other models and real projects have not been tested, and a little of the skill's advice changed after the test.
+
+In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with uxvocab won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones. In its final test of 32 other small repairs, 72 of 96 attempts passed with it, 44 without, and 68 with only that sentence. uxvocab beat no help, but was not shown to beat the sentence.
 
 ## Links
 
@@ -80,6 +83,14 @@ Games maybe, new pages no. In a 20-case test with one model, the game glossary r
 - [Undo](https://lovechino.github.io/unfloaty/terms/undo.md): Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.
 - [White space](https://lovechino.github.io/unfloaty/terms/whitespace.md): Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.
 - [Widows and orphans](https://lovechino.github.io/unfloaty/terms/widows-orphans.md): A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.
+
+## Terms for movement on web pages (uxmotion)
+
+- [Layout animation](https://lovechino.github.io/unfloaty/terms/layout-animation.md): When items in a list or grid change places, each one slides from its old place to its new one instead of jumping, so the eye can follow what went where. FLIP is one way to do it: measure the old places, change the order, measure the new places, then animate the difference.
+- [Pause control](https://lovechino.github.io/unfloaty/terms/pause-control.md): A way for the viewer to stop things that move or change by themselves, such as a slideshow or a ticker. It works with mouse, keyboard and touch, and what is stopped stays still until it is started again.
+- [Scroll hijacking](https://lovechino.github.io/unfloaty/terms/scroll-hijacking.md): The page intercepts scrolling and decides itself how far and how fast to go, so the wheel or finger no longer controls it. Usually it should be removed, not made smoother.
+- [Stagger](https://lovechino.github.io/unfloaty/terms/stagger.md): Letting several items appear slightly after one another instead of all at once. The whole takes the step times the number of items, plus the time of one item, so a long list means a long wait unless there is a ceiling.
+- [View transition](https://lovechino.github.io/unfloaty/terms/view-transition.md): Changing from one screen or piece of content to another without an empty moment: the old one stays visible until the new one has appeared.
 
 ## Terms for games (unfloaty)
 
