@@ -66,6 +66,7 @@ export const DOMAINS = [
     description: 'Fixes movement on web pages that already exist, for five complaints that are easy to repair wrongly: items that jump when a list is sorted, filtered or shortened ("I lose track of the row"), slideshows and tickers that cannot be stopped ("I cannot finish reading"), items that trickle in one by one ("mãi mới hiện đủ"), a blank flash between two views ("đổi tab là chớp trắng"), and pages that take over scrolling ("the page fights my scroll wheel", "cuộn bị trôi"). Maps the wording to layout animation, pause control, stagger, view transition or scroll hijacking, with steps, starting values and pitfalls. Asks back when the request is too broad. Not for designing new animations, for game feel (unfloaty), or for layout, colour and text (uxvocab). Covers Vietnamese and English phrasing.',
     ui: true,
     motion: true,
+    code: 'data/domains/web-motion/code', // → assets/code/, đã chạy trong trình duyệt ở tests/uxmotion-code.test.mjs
     draft: true, // chưa phát hành: thư mục skills/ trên main là thứ người dùng cài được ngay
     engine_note: 'Web front-end (HTML/CSS/JS), without a framework or animation library.',
   },
@@ -405,7 +406,7 @@ It covers ${g.terms.length} topics: ${g.terms.map(t => `\`${t.id}\``).join(', ')
 ## Workflow
 
 1. Look up the user's phrase in [references/INDEX.md](references/INDEX.md), or run \`node scripts/lookup.mjs "<the user's sentence>"\` (\`--json\` for machine output, \`--id=<id>\` for one entry).
-2. Open the matching \`references/terms/<id>.md\`.
+2. Open the matching \`references/terms/<id>.md\`. For lists that reorder and for changing views there is also tested code in [assets/code/](assets/code/README.md).
 3. Restate your reading in one line, keeping their words: "I read '<their words>' as <term>: <what you will change, with the default value>."
 4. If the request is too broad or two terms fit, ask: see [references/clarify.md](references/clarify.md).
 5. Say to yourself what the control did before: which item goes where, what is shown at the end. The repair must end in the same state. Only the way there changes.
@@ -460,10 +461,10 @@ export function attributionMarkdown(cfg, g) {
   return ['# Attribution', '', `Vocabulary data in this skill was written by the unfloaty project (https://github.com/lovechino/unfloaty) and adapts material from the sources below. The definitions are Vietnamese paraphrases; sources marked CC BY-SA require attribution and share-alike. Sources that are not CC were used only as evidence (URL), and none of their content is included.`, '', ...rows, ''].join('\n');
 }
 
-export function licenseMarkdown({ code = false } = {}) {
+export function licenseMarkdown({ code = false, scripts = !code } = {}) {
   return ['# Licence', '',
     `- Vocabulary data (\`SKILL.md\`, \`references/\`, \`assets/\`${code ? ' except `assets/code/`' : ''}, \`ATTRIBUTION.md\`): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ . Attribution: see ATTRIBUTION.md.`,
-    `- Code (\`${code ? 'assets/code' : 'scripts'}/\`): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , same as the unfloaty repository.`, ''].join('\n');
+    `- Code (${[code && '`assets/code/`', scripts && '`scripts/`'].filter(Boolean).join(', ')}): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , same as the unfloaty repository.`, ''].join('\n');
 }
 
 export function singleFileMarkdown(cfg, g, extra = []) {
@@ -475,6 +476,7 @@ export function singleFileMarkdown(cfg, g, extra = []) {
       .replace('fix what it lists as broken or hard to read, then run it again.', 'fix what is broken or hard to read, then look again.').replace('3. It also lists signs', '3. There is also a list of signs')
       .replace(/\[references\/slop-signs\.md\]\([^)]*\)/g, '"Signs of a generic, AI-made interface" below')
       .replace(/\[references\/INDEX\.md\]\([^)]*\), or run .*\./g, 'the term list below.')
+      .replace(/ For lists that reorder[^\n]*/, '')
       .replace(/Open the matching `references\/terms\/<id>\.md`\./, 'Read the matching term below.');
     return [`# ${cfg.title} (single-file version)`, '',
       `For agents and chat models without skill support: save this file in your project (for example docs/${cfg.skill}/glossary.md) and reference it from AGENTS.md / CLAUDE.md, or attach it to the chat. Generated from the unfloaty glossary ${g.glossary_version}; licence CC BY-SA 4.0, sources listed per term.`, '',
@@ -606,11 +608,12 @@ export function buildPackFiles(root = ROOT) {
       files[`${base}/assets/signs.json`] = signsJson(g, signs, notes, faults);
       files[`${base}/scripts/check.mjs`] = readFileSync(join(root, 'lab', 'pack', 'check.mjs'), 'utf8');
     }
+    if (cfg.code && !dims.length) for (const f of listFiles(join(root, cfg.code))) files[`${base}/assets/code/${relative(join(root, cfg.code), f).replaceAll('\\', '/')}`] = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
     for (const t of core.terms) files[`${base}/references/terms/${t.id}.md`] = termMarkdown(t, companions(t.id));
     files[`${base}/assets/glossary.json`] = JSON.stringify(core, null, 2) + '\n';
     files[`${base}/assets/glossary.schema.json`] = JSON.stringify(GLOSSARY_SCHEMA, null, 2) + '\n';
     files[`${base}/scripts/lookup.mjs`] = lookupSrc;
-    files[`${base}/LICENSE.md`] = licenseMarkdown();
+    files[`${base}/LICENSE.md`] = licenseMarkdown({ code: !!cfg.code && !dims.length, scripts: true });
     files[`${base}/ATTRIBUTION.md`] = attributionMarkdown(cfg, g);
     files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], ...cfg.signs ? [files[`${base}/references/slop-signs.md`]] : []] : cfg.testing ? [files[`${base}/references/testing.md`]] : []);
     built.push(`${cfg.domain} → ${[cfg.skill, ...dims.map(d => d.skill)].join(' + ')} (${g.terms.length} mục)${cfg.draft ? ' [nháp]' : ''}`);

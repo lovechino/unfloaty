@@ -24,7 +24,9 @@ test('the skill is well formed, and every link and id in it exists', () => {
     assert.ok(t.definition.en && t.how_to?.length && t.pitfalls?.length && t.sources.length, t.id);
     for (const r of t.related ?? []) assert.ok(ids.has(r), `${t.id} → ${r}`);
   }
-  assert.doesNotMatch(drafts['pack/glossary-web-motion.md'], /references\/|scripts\/lookup|check\.mjs/);
+  for (const f of ['README.md', 'reorder.js', 'change-view.js']) assert.ok(drafts[`${base}/assets/code/${f}`], f);
+  assert.match(drafts[`${base}/LICENSE.md`], /`assets\/code\/`, `scripts\/`\): Apache/);
+  assert.doesNotMatch(drafts['pack/glossary-web-motion.md'], /references\/|scripts\/lookup|check\.mjs|assets\/code\//);
 });
 
 test('no id lives in two web skills', () => {
