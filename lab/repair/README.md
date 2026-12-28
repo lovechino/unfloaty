@@ -49,9 +49,55 @@ The model solves these problems without help. The gain comes from leaving the re
 
 Reading the failures, we fixed two checks: one demanded fewer requests to the server although the complaint was only about the price shown (this had failed 3 repairs without help and 1 with the sentence), and one moved the mouse from one hint straight into the next (this had failed 1 repair with the skill). The first scoring gave 41, 67 and 71 passes. Counting the pages that could be rescued from the 3 unusable answers gives the skill 74 passes. Both answers stay the same in every version.
 
+## Motion pilot, 28 December 2026
+
+A skill for motion on web pages is planned. `--set motion` asked a question before writing it: is there anything left for a skill to do? 24 new pages, 13 topics, one annoying movement each: a drawer that takes forever, a note that is gone at once when closed, a page that fights the wheel. A model repairs each page 3 times without help and 3 times with the one sentence from the final test. No skill takes part.
+
+```console
+npm run repair -- gate --set motion             # about 3 minutes; --part 1/3 for a third
+npm run repair -- build --set motion --out .cache/repair/motion
+```
+
+Rule, set before the run. Only the side with the sentence decides:
+
+- It passes 85% or more: there is too little room, and we do not write this skill.
+- Otherwise a topic is worth a place in the skill when at least a third of its attempts fail.
+
+With 3 to 6 attempts per topic this is a rough choice, not a measurement. The pages are used up afterwards and never count as proof for the skill. The complaints are our own wording, not collected from users.
+
+The checks watch the page frame by frame in Chrome or Edge, so any technique may solve the complaint. They cannot tell whether a movement looks good, and they do not measure smoothness: for a stuttering page they check that only properties change that the browser can move without a new layout. Other browsers are not covered. When the computer is busy and frames are dropped, a check runs again, up to 3 times.
+
+### Result
+
+**There is room by the rule, but only in a few topics.** MiniMax M3.1 Flash, 144 answers, $0.10.
+
+| | Without | One sentence |
+|---|---|---|
+| Repaired, and the rest unchanged | 37 of 72 (51%) | 52 of 72 (72%) |
+| Problem gone | 54 of 72 (75%) | 61 of 72 (85%) |
+| Rest unchanged | 46 of 72 (64%) | 61 of 72 (85%) |
+
+| Topic | Passed with the sentence | Worth a place |
+|---|---|---|
+| layout-animation | 1 of 6 | yes |
+| pause-control | 0 of 3 | yes |
+| stagger | 3 of 6 | yes |
+| view-transition | 3 of 6 | yes, but it rests on one page and a strict check |
+| scroll-hijacking | 4 of 6 | yes, but one of the two failures is debatable |
+| easing, interruptible-animation, auto-height, scroll-reveal | 5 of 6 each | no |
+| motion-duration, exit-transition, compositor-animation, scroll-snap | all | no |
+
+**Checks corrected after the answers were read.** The first score was 48 of 72. Reading every failure showed mistakes in our checks, and we fixed those: a smaller bob counted as no movement, and slow bobs were not watched for whole rounds (buoy-bob); in a cross-fade the hidden copy of the words was looked at (room-change); hiding a sheet that was already out of sight counted as removed text (ticket-sheet); a dimmed row counted as gone (chore-list, no change to the score). The gate was run again and all answers were graded again. With the first score easing also had a place; now it has not. The verdict is the same.
+
+**Failures we left as they are, although one could argue.** Three form-steps repairs fade in from nothing without the wait, so the box is empty for less than a tenth of a second. One repair has its last pie after 1.1 seconds instead of 1. One removed the drift but still moves 360 px for one turn of the wheel. One changed a background colour by a shade nobody can see. If all six passed it would be 58 of 72 (81%), still under 85%, and only layout-animation, pause-control and stagger would keep a place.
+
+**What the failures are.** In 9 of the 20 the problem was gone but something else had changed, such as bigger names, a photo counter or new buttons. That is a lack of restraint, not of knowledge about motion. In 11 the problem was not solved.
+
+**The other way round, some passes are too kind.** The comparison of the rest sees words, colours, type and borders. It does not see padding or position, or words that appear only after a click.
+
 ## Why the checks can be trusted
 
-`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In sets 2 and 3 it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
+`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In sets 2 and 3 and in the motion pilot it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
 
 ## Result of set 1, 27 December 2026
 

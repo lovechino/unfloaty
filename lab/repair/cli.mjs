@@ -13,27 +13,29 @@ import { launchBrowser } from '../harness/index.mjs';
 import { CASES as FIRST } from './cases.mjs';
 import { CASES as SECOND } from './cases-2.mjs';
 import { CASES as FINAL } from './cases-3.mjs';
+import { CASES as MOTION } from './cases-motion.mjs';
 import { gate, gradePage, pool } from './grade.mjs';
-import { FINAL_SIDES, formatFinal, formatRepairs, repairRequests, scoreFinal, scoreRepairs } from './run.mjs';
+import { FINAL_SIDES, PILOT_SIDES, formatFinal, formatPilot, formatRepairs, repairRequests, scoreFinal, scorePilot, scoreRepairs } from './run.mjs';
 
-const USAGE = 'Usage: npm run repair -- gate|build|score [--set 1|2|3]; gate [--only id,id]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
+const USAGE = 'Usage: npm run repair -- gate|build|score [--set 1|2|3|motion]; gate [--only id,id] [--part 1/3]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
 
 export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
-  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, only: { type: 'string' }, set: { type: 'string', default: '3' } } });
-  const CASES = { 1: FIRST, 2: SECOND, 3: FINAL }[v.set]; if (!CASES) throw new Error(USAGE);
+  const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, only: { type: 'string' }, part: { type: 'string', default: '1/1' }, set: { type: 'string', default: '3' } } });
+  const CASES = { 1: FIRST, 2: SECOND, 3: FINAL, motion: MOTION }[v.set], atOnce = v.set === 'motion' ? 5 : 10; // moving pages need smooth frames
+  if (!CASES) throw new Error(USAGE);
   if (!['gate', 'build', 'score'].includes(cmd) || (cmd !== 'gate' && !v.out)) throw new Error(USAGE);
   const browse = async fn => { const b = await launchBrowser(); try { return await fn(b); } finally { await b.close(); } };
 
   if (cmd === 'gate') {
-    const pick = v.only?.split(','), cases = CASES.filter(c => !pick || pick.includes(c.id));
-    if (!cases.length) throw new Error(`Unknown case: ${v.only}`);
-    const all = await browse(b => gate(b, cases)), wrong = all.filter(r => !r.ok);
+    const pick = v.only?.split(','), [part, parts] = v.part.split('/').map(Number), cases = CASES.filter((c, i) => pick ? pick.includes(c.id) : i % parts === part - 1);
+    if (!cases.length) throw new Error(pick ? `Unknown case: ${v.only}` : USAGE);
+    const all = await browse(b => gate(b, cases, atOnce)), wrong = all.filter(r => !r.ok);
     print(`${all.length - wrong.length} of ${all.length} pages judged as they should be.${wrong.map(r => `\n- ${r.id}, ${r.name}: ${r.problem ?? 'counted as repaired'}${r.changed.length ? `; ${r.changed.join('; ')}` : ''}`).join('')}`);
     if (wrong.length) process.exitCode = 1;
     return;
   }
   const dir = resolve(v.out); mkdirSync(dir, { recursive: true });
-  const { model, baseUrl, dataCollection } = getConfig(env).openrouter, final = v.set === '3', requests = await repairRequests(CASES, { model, ...final && { sides: FINAL_SIDES } });
+  const { model, baseUrl, dataCollection } = getConfig(env).openrouter, final = v.set === '3', pilot = v.set === 'motion', requests = await repairRequests(CASES, { model, ...final && { sides: FINAL_SIDES }, ...pilot && { sides: PILOT_SIDES } });
   if (cmd === 'build') {
     if (!v.run) {
       writeFileSync(join(dir, 'build-requests.jsonl'), requests.map(r => JSON.stringify(r)).join('\n') + '\n');
@@ -51,8 +53,8 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
     if (!existsSync(file)) { if (existsSync(failedFile(dir, name, side))) return [id, { fixed: false, kept: false, pass: false, problem: 'no page in the answer', changed: [] }]; throw new Error(`Not generated yet: ${id}`); }
     return [id, await gradePage(b, c, readFileSync(file, 'utf8'))];
   });
-  const grades = Object.fromEntries(await browse(b => pool(jobs.map(j => () => j(b)))));
-  const text = final ? formatFinal(scoreFinal(CASES, grades)) : formatRepairs(scoreRepairs(CASES, grades));
+  const grades = Object.fromEntries(await browse(b => pool(jobs.map(j => () => j(b)), atOnce)));
+  const text = pilot ? formatPilot(scorePilot(CASES, grades)) : final ? formatFinal(scoreFinal(CASES, grades)) : formatRepairs(scoreRepairs(CASES, grades));
   writeFileSync(join(dir, 'grades.json'), JSON.stringify(grades, null, 1)); writeFileSync(join(dir, 'score.md'), text); print(text);
 }
 
