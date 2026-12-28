@@ -1,14 +1,25 @@
 import { defineConfig } from 'vite';
 import { rowsHtml } from './src/words.js';
+import { existsSync } from 'node:fs';
+import { DEMOS } from './demos/registry.js';
+import { gamePage } from './demos/_kit/template.js';
 import { agentFiles, LINKS, PROMPT, REPO, URL } from './agent-files.js';
 
 const text = s => s.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim();
 
 // Structured data is read from the page itself, so it always matches what visitors see.
+function demoPages() {
+  return { name: 'demo-pages', transformIndexHtml: { order: 'pre', handler(html, ctx) { const d = DEMOS.find(d => ctx.path === `/demos/${d.slug}/index.html`); return d && !d.ownPage ? gamePage(d, DEMOS) : html; } } };
+}
+// Pages other than the home page. UNFLOATY_PAGE builds just one of them, for quick checks.
+const pages = ['', 'demos/', 'terms/', ...DEMOS.map(d => `demos/${d.slug}/`)].filter(p => existsSync(new globalThis.URL(`./${p}index.html`, import.meta.url)));
+const only = process.env.UNFLOATY_PAGE, input = pages.filter(p => only === undefined || p === only).map(p => `${p}index.html`);
+
 function seo() {
   return {
     name: 'seo',
     transformIndexHtml: { order: 'post', handler(html, ctx) {
+      if (ctx.path !== '/index.html') return html;
       const description = html.match(/name="description" content="([^"]+)"/)[1];
       const faq = [...html.matchAll(/<details[^>]*><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)];
       const data = { '@context': 'https://schema.org', '@graph': [
@@ -24,8 +35,8 @@ function seo() {
     } },
     generateBundle() {
       for (const [fileName, source] of Object.entries(agentFiles())) this.emitFile({ type: 'asset', fileName, source });
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${URL}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n` });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${URL}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n${pages.filter(Boolean).map(p => `  <url><loc>${URL}${p}</loc></url>\n`).join('')}</urlset>\n` });
     },
   };
 }
-export default defineConfig({ base: './', plugins: [seo()] });
+export default defineConfig({ base: './', plugins: [demoPages(), seo()], build: { rolldownOptions: { input } } });
