@@ -35,13 +35,9 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
+More for this term, under `ledge-grab`, if the skill is installed next to this one:
 
-- Hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends.
-
-**Godot 4**
-
-- Find the edge with two `RayCast2D` nodes, one at the hands that hits the wall and one above it that hits nothing. While hanging, set `velocity` to zero and skip gravity.
+- 2D (Phaser 3, Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
 
 ## Common pitfalls
 

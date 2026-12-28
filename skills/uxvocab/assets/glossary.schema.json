@@ -38,6 +38,13 @@
         "$ref": "#/$defs/term"
       }
     },
+    "companions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Skills installed next to this one that add engine notes (assets/notes.json) to its terms"
+    },
     "cues": {
       "type": "object",
       "required": [

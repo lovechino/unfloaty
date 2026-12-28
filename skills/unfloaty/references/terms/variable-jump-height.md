@@ -37,19 +37,10 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
+More for this term, under `variable-jump-height`, if the skill is installed next to this one:
 
-- Read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.
-- Avoid `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.
-- Clear the "jumping" flag only with `onFloor && body.velocity.y >= 0`.
-
-**Godot 4**
-
-- Up is negative: cut with `if velocity.y < 0: velocity.y *= 0.45` when `Input.is_action_just_released("jump")`.
-
-**Roblox**
-
-- Up is positive Y: on release, scale the Y part of the root part's `AssemblyLinearVelocity` in a LocalScript.
+- 2D (Phaser 3, Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

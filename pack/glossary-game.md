@@ -1,4 +1,4 @@
-# Game feel vocabulary (2D platformer / action) (single-file version)
+# Game feel vocabulary (single-file version)
 
 For agents without skill or MCP support: put this file in your project (for example docs/unfloaty/glossary.md) and reference it from AGENTS.md / CLAUDE.md. Generated from the unfloaty glossary v1; licence CC BY-SA 4.0, sources listed per term.
 

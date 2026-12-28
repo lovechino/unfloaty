@@ -2,7 +2,7 @@
 // legacy (2025, initialize) và modern (2026-07-28, server/discover + _meta). Không có request mạng nào.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -161,10 +161,16 @@ test('suggest: hai ứng viên điểm gần nhau và khác category → needs_c
   assert.equal(suggest(sameCat, { text: 'abc' }).status, 'matched', 'cùng category thì không hỏi lại');
 });
 
+test('lookup_term có đủ ghi chú engine 2D và 3D, dù skill game đã tách', async () => {
+  const pack = await loadPack(), t = pack.byDomain.get('game').glossary.terms.find(x => x.id === 'screen-shake');
+  assert.deepEqual(Object.keys(t.engines).sort(), ['godot', 'phaser', 'roblox']);
+  assert.ok(t.engines.godot.some(l => l.includes('Camera2D')) && t.engines.godot.some(l => l.includes('Camera3D')));
+});
+
 test('không gọi mạng: mã server và pack không dùng fetch, http, net hay dns', () => {
   const dirs = [join(import.meta.dirname, '..', 'src'), join(import.meta.dirname, '..', 'bin')];
   const files = dirs.flatMap(d => readdirSync(d).map(f => join(d, f)));
-  files.push(...readdirSync(DEFAULT_SKILLS_DIR).map(s => join(DEFAULT_SKILLS_DIR, s, 'scripts', 'lookup.mjs')));
+  files.push(...readdirSync(DEFAULT_SKILLS_DIR).map(s => join(DEFAULT_SKILLS_DIR, s, 'scripts', 'lookup.mjs')).filter(f => existsSync(f)));
   for (const f of files) {
     const src = readFileSync(f, 'utf8');
     assert.doesNotMatch(src, /\bfetch\(|node:(https?|net|dns|tls|http2)|from ['"](https?|net|dns)['"]/, f);

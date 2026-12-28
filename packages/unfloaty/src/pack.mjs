@@ -20,8 +20,9 @@ export async function loadPack(skillsDir = process.env.UNFLOATY_SKILLS_DIR || DE
     const dir = join(skillsDir, skill);
     const glossaryFile = join(dir, 'assets', 'glossary.json');
     if (!existsSync(glossaryFile)) continue;
-    const glossary = JSON.parse(readFileSync(glossaryFile, 'utf8'));
-    const { lookup } = await import(pathToFileURL(join(dir, 'scripts', 'lookup.mjs')).href);
+    const raw = JSON.parse(readFileSync(glossaryFile, 'utf8'));
+    const { lookup, withCompanions } = await import(pathToFileURL(join(dir, 'scripts', 'lookup.mjs')).href);
+    const glossary = withCompanions ? withCompanions(raw, dir) : raw; // skill từ bản cũ hơn chưa tách
     const clarifyFile = join(dir, 'references', 'clarify.md');
     domains.push({
       domain: glossary.domain, skill, dir, glossary, lookup,

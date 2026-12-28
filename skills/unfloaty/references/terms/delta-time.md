@@ -34,18 +34,14 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Use the delta passed to update or rely on the engine's physics, which already accounts for time.
-
 **Godot 4**
 
 - `_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself.
-- A small difference in jump height between tick rates is normal: one test jump rose 70 px at 30 ticks and 65 px at 120.
 
-**Roblox**
+More for this term, under `delta-time`, if the skill is installed next to this one:
 
-- Use the delta that `RunService.Heartbeat` passes in, and `task.wait()` instead of `wait()`.
+- 2D (Phaser 3, Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

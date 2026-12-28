@@ -3,7 +3,7 @@
 // File này được chép nguyên vào skills/<skill>/scripts/lookup.mjs; nó đọc ../assets/glossary.json.
 // Dùng:  node scripts/lookup.mjs "<câu của người dùng>" [--top=3] [--json]
 //        node scripts/lookup.mjs --id=coyote-time
-import { readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -78,6 +78,16 @@ export function lookup(glossary, query, top = 3) {
   return out.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, top);
 }
 
+/** Thêm ghi chú engine của các skill đi kèm (glossary.companions) nếu chúng nằm cạnh thư mục skill này. Trả glossary mới. */
+export function withCompanions(glossary, skillDir) {
+  const extra = (glossary.companions ?? []).map(s => join(skillDir, '..', s, 'assets', 'notes.json')).filter(f => existsSync(f)).map(f => JSON.parse(readFileSync(f, 'utf8')).engines);
+  return { ...glossary, terms: glossary.terms.map(t => {
+    const engines = { ...t.engines };
+    for (const e of extra) for (const [k, lines] of Object.entries(e[t.id] ?? {})) engines[k] = [...(engines[k] ?? []), ...lines];
+    return Object.keys(engines).length ? { ...t, engines } : t;
+  }) };
+}
+
 // So đường dẫn thật: nhiều trình cài đặt chỉ tạo link tới thư mục skill, khi đó argv[1] là đường dẫn link.
 const real = p => { try { return realpathSync(p); } catch { return null; } };
 const isMain = !!process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url));
@@ -90,7 +100,7 @@ if (isMain) {
   const idArg = args.find(a => a.startsWith('--id='));
   const query = args.filter(a => !a.startsWith('--')).join(' ');
   if (idArg) {
-    const t = glossary.terms.find(x => x.id === idArg.slice(5));
+    const t = withCompanions(glossary, root).terms.find(x => x.id === idArg.slice(5));
     if (!t) { console.error(`No entry "${idArg.slice(5)}"`); process.exit(1); }
     console.log(JSON.stringify(t, null, 2));
   } else if (!query) {

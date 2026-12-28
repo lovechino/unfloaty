@@ -36,15 +36,10 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Godot 4**
+More for this term, under `knockback`, if the skill is installed next to this one:
 
-- Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.
-- In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`.
-
-**Roblox**
-
-- Decide the hit on the server, then push with `ApplyImpulse()` on the target's root part. An impulse is divided by mass, so multiply the speed you want by `AssemblyMass`.
-- The default controls keep steering during the push, so set `Humanoid.WalkSpeed` to 0 for the stun. When stuns overlap, restore the original value, not 0.
+- 2D (Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Godot 4, Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

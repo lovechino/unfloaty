@@ -1,4 +1,4 @@
-# Index: Game feel vocabulary (2D platformer / action)
+# Index: Game feel vocabulary
 
 17 terms (glossary v1). Search this table (or run `node scripts/lookup.mjs "<user sentence>"`), then open the term file.
 

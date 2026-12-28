@@ -40,15 +40,30 @@
       ],
       "engines": {
         "phaser": [
-          "`this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.",
-          "Avoid passing pixels as the intensity: `shake(120, 4)` throws the picture completely off screen."
+          {
+            "dim": "2d",
+            "text": "`this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short."
+          },
+          {
+            "dim": "2d",
+            "text": "Avoid passing pixels as the intensity: `shake(120, 4)` throws the picture completely off screen."
+          }
         ],
         "godot": [
-          "Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.",
-          "In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player."
+          {
+            "dim": "2d",
+            "text": "Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`."
+          },
+          {
+            "dim": "3d",
+            "text": "In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player."
+          }
         ],
         "roblox": [
-          "Shake on the client only: change `Humanoid.CameraOffset` slightly in a LocalScript and set it back to zero."
+          {
+            "dim": "3d",
+            "text": "Shake on the client only: change `Humanoid.CameraOffset` slightly in a LocalScript and set it back to zero."
+          }
         ]
       }
     },
@@ -78,14 +93,26 @@
       ],
       "engines": {
         "phaser": [
-          "Create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.",
-          "This needs Phaser 3.60 or later. The older `this.add.particles('dot').createEmitter()` no longer exists."
+          {
+            "dim": "2d",
+            "text": "Create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit."
+          },
+          {
+            "dim": "2d",
+            "text": "This needs Phaser 3.60 or later. The older `this.add.particles('dot').createEmitter()` no longer exists."
+          }
         ],
         "godot": [
-          "Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit."
+          {
+            "dim": "any",
+            "text": "Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit."
+          }
         ],
         "roblox": [
-          "Put a `ParticleEmitter` with `Enabled = false` in an Attachment at the hit point and call `:Emit(8)`."
+          {
+            "dim": "3d",
+            "text": "Put a `ParticleEmitter` with `Enabled = false` in an Attachment at the hit point and call `:Emit(8)`."
+          }
         ]
       }
     },
@@ -113,15 +140,30 @@
       ],
       "engines": {
         "phaser": [
-          "`sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.",
-          "Avoid `setTint(0xffffff)`: a normal tint multiplies colours, so white changes nothing."
+          {
+            "dim": "2d",
+            "text": "`sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms."
+          },
+          {
+            "dim": "2d",
+            "text": "Avoid `setTint(0xffffff)`: a normal tint multiplies colours, so white changes nothing."
+          }
         ],
         "godot": [
-          "`modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on \"Local to Scene\" for its material so that enemies do not all flash together.",
-          "In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white."
+          {
+            "dim": "2d",
+            "text": "`modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on \"Local to Scene\" for its material so that enemies do not all flash together."
+          },
+          {
+            "dim": "3d",
+            "text": "In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white."
+          }
         ],
         "roblox": [
-          "Add a `Highlight` to the character for about 0.1 s."
+          {
+            "dim": "3d",
+            "text": "Add a `Highlight` to the character for about 0.1 s."
+          }
         ]
       }
     },
@@ -150,11 +192,20 @@
       ],
       "engines": {
         "phaser": [
-          "`setScale()` on a physics sprite also resizes its body: the character leaves the floor for a moment, which breaks jumping and coyote time.",
-          "Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing."
+          {
+            "dim": "2d",
+            "text": "`setScale()` on a physics sprite also resizes its body: the character leaves the floor for a moment, which breaks jumping and coyote time."
+          },
+          {
+            "dim": "2d",
+            "text": "Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing."
+          }
         ],
         "godot": [
-          "Scale the `Sprite2D`, never the `CharacterBody2D`. Put the sprite under a `Node2D` at the feet and scale that node."
+          {
+            "dim": "2d",
+            "text": "Scale the `Sprite2D`, never the `CharacterBody2D`. Put the sprite under a `Node2D` at the feet and scale that node."
+          }
         ]
       }
     },
@@ -183,13 +234,22 @@
       ],
       "engines": {
         "phaser": [
-          "Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true."
+          {
+            "dim": "2d",
+            "text": "Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true."
+          }
         ],
         "godot": [
-          "Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player."
+          {
+            "dim": "any",
+            "text": "Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player."
+          }
         ],
         "roblox": [
-          "Listen to `Humanoid.StateChanged` for `Enum.HumanoidStateType.Landed`, and emit from an Attachment at the feet."
+          {
+            "dim": "3d",
+            "text": "Listen to `Humanoid.StateChanged` for `Enum.HumanoidStateType.Landed`, and emit from an Attachment at the feet."
+          }
         ]
       }
     },
@@ -215,10 +275,16 @@
       ],
       "engines": {
         "godot": [
-          "`is_on_floor()` gives the result of the last `move_and_slide()`. Update the timer from it at the start of `_physics_process`, then handle the jump."
+          {
+            "dim": "any",
+            "text": "`is_on_floor()` gives the result of the last `move_and_slide()`. Update the timer from it at the start of `_physics_process`, then handle the jump."
+          }
         ],
         "roblox": [
-          "Grounded means `Humanoid.FloorMaterial ~= Enum.Material.Air`. The Humanoid refuses to jump in mid-air, so start the late jump with `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` from a LocalScript."
+          {
+            "dim": "3d",
+            "text": "Grounded means `Humanoid.FloorMaterial ~= Enum.Material.Air`. The Humanoid refuses to jump in mid-air, so start the late jump with `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` from a LocalScript."
+          }
         ]
       }
     },
@@ -243,10 +309,16 @@
       ],
       "engines": {
         "godot": [
-          "A node that is paused, or whose `_physics_process` is off, misses `is_action_just_pressed()` for good. To catch presses during a freeze, record them in a node with `process_mode = PROCESS_MODE_ALWAYS`."
+          {
+            "dim": "any",
+            "text": "A node that is paused, or whose `_physics_process` is off, misses `is_action_just_pressed()` for good. To catch presses during a freeze, record them in a node with `process_mode = PROCESS_MODE_ALWAYS`."
+          }
         ],
         "roblox": [
-          "Read the key with `UserInputService.InputBegan` in a LocalScript and count the timer down in `RunService.Heartbeat` with its delta."
+          {
+            "dim": "3d",
+            "text": "Read the key with `UserInputService.InputBegan` in a LocalScript and count the timer down in `RunService.Heartbeat` with its delta."
+          }
         ]
       }
     },
@@ -272,15 +344,30 @@
       ],
       "engines": {
         "phaser": [
-          "Read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.",
-          "Avoid `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.",
-          "Clear the \"jumping\" flag only with `onFloor && body.velocity.y >= 0`."
+          {
+            "dim": "2d",
+            "text": "Read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`."
+          },
+          {
+            "dim": "2d",
+            "text": "Avoid `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut."
+          },
+          {
+            "dim": "2d",
+            "text": "Clear the \"jumping\" flag only with `onFloor && body.velocity.y >= 0`."
+          }
         ],
         "godot": [
-          "Up is negative: cut with `if velocity.y < 0: velocity.y *= 0.45` when `Input.is_action_just_released(\"jump\")`."
+          {
+            "dim": "2d",
+            "text": "Up is negative: cut with `if velocity.y < 0: velocity.y *= 0.45` when `Input.is_action_just_released(\"jump\")`."
+          }
         ],
         "roblox": [
-          "Up is positive Y: on release, scale the Y part of the root part's `AssemblyLinearVelocity` in a LocalScript."
+          {
+            "dim": "3d",
+            "text": "Up is positive Y: on release, scale the Y part of the root part's `AssemblyLinearVelocity` in a LocalScript."
+          }
         ]
       }
     },
@@ -305,10 +392,16 @@
       ],
       "engines": {
         "phaser": [
-          "Hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends."
+          {
+            "dim": "2d",
+            "text": "Hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends."
+          }
         ],
         "godot": [
-          "Find the edge with two `RayCast2D` nodes, one at the hands that hits the wall and one above it that hits nothing. While hanging, set `velocity` to zero and skip gravity."
+          {
+            "dim": "2d",
+            "text": "Find the edge with two `RayCast2D` nodes, one at the hands that hits the wall and one above it that hits nothing. While hanging, set `velocity` to zero and skip gravity."
+          }
         ]
       }
     },
@@ -335,10 +428,16 @@
       ],
       "engines": {
         "godot": [
-          "Keep one `queued_attack` flag and test it in `_physics_process`: fire when not committed and the cooldown is 0, then clear it."
+          {
+            "dim": "any",
+            "text": "Keep one `queued_attack` flag and test it in `_physics_process`: fire when not committed and the cooldown is 0, then clear it."
+          }
         ],
         "roblox": [
-          "Keep the queue in the LocalScript and send the request only when the cooldown is over, because the server refuses earlier ones."
+          {
+            "dim": "3d",
+            "text": "Keep the queue in the LocalScript and send the request only when the cooldown is over, because the server refuses earlier ones."
+          }
         ]
       }
     },
@@ -359,14 +458,26 @@
       "related": [],
       "engines": {
         "phaser": [
-          "Use the delta passed to update or rely on the engine's physics, which already accounts for time."
+          {
+            "dim": "2d",
+            "text": "Use the delta passed to update or rely on the engine's physics, which already accounts for time."
+          }
         ],
         "godot": [
-          "`_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself.",
-          "A small difference in jump height between tick rates is normal: one test jump rose 70 px at 30 ticks and 65 px at 120."
+          {
+            "dim": "any",
+            "text": "`_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself."
+          },
+          {
+            "dim": "2d",
+            "text": "A small difference in jump height between tick rates is normal: one test jump rose 70 px at 30 ticks and 65 px at 120."
+          }
         ],
         "roblox": [
-          "Use the delta that `RunService.Heartbeat` passes in, and `task.wait()` instead of `wait()`."
+          {
+            "dim": "3d",
+            "text": "Use the delta that `RunService.Heartbeat` passes in, and `task.wait()` instead of `wait()`."
+          }
         ]
       }
     },
@@ -391,15 +502,30 @@
       ],
       "engines": {
         "phaser": [
-          "Compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.",
-          "Avoid `Phaser.Geom.Rectangle.Intersects` and `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack."
+          {
+            "dim": "2d",
+            "text": "Compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`."
+          },
+          {
+            "dim": "2d",
+            "text": "Avoid `Phaser.Geom.Rectangle.Intersects` and `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack."
+          }
         ],
         "godot": [
-          "For a one-frame check, use `get_world_2d().direct_space_state.intersect_shape()` with the attacker in `exclude`. For a hitbox that stays active for several frames, use an `Area2D`."
+          {
+            "dim": "2d",
+            "text": "For a one-frame check, use `get_world_2d().direct_space_state.intersect_shape()` with the attacker in `exclude`. For a hitbox that stays active for several frames, use an `Area2D`."
+          }
         ],
         "roblox": [
-          "Use a 3D box: `workspace:GetPartBoundsInBox(cframe, size, overlapParams)`, placed in front of the attacker's root part. It returns parts, and one character has many, so collect characters first and hit each once.",
-          "Check hits on the server, and test distance and cooldown there. Never trust a hit reported by a client."
+          {
+            "dim": "3d",
+            "text": "Use a 3D box: `workspace:GetPartBoundsInBox(cframe, size, overlapParams)`, placed in front of the attacker's root part. It returns parts, and one character has many, so collect characters first and hit each once."
+          },
+          {
+            "dim": "3d",
+            "text": "Check hits on the server, and test distance and cooldown there. Never trust a hit reported by a client."
+          }
         ]
       }
     },
@@ -429,15 +555,30 @@
       ],
       "engines": {
         "phaser": [
-          "Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back."
+          {
+            "dim": "2d",
+            "text": "Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back."
+          }
         ],
         "godot": [
-          "For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`.",
-          "For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well."
+          {
+            "dim": "any",
+            "text": "For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`."
+          },
+          {
+            "dim": "any",
+            "text": "For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well."
+          }
         ],
         "roblox": [
-          "Nothing pauses the world for one fight. Freeze the root parts of the attacker and the target with `Anchored = true`. Save `AssemblyLinearVelocity` for both first, and restore it for both.",
-          "Anchoring hands the part to the server, so expect a short delay for the player who controls it."
+          {
+            "dim": "3d",
+            "text": "Nothing pauses the world for one fight. Freeze the root parts of the attacker and the target with `Anchored = true`. Save `AssemblyLinearVelocity` for both first, and restore it for both."
+          },
+          {
+            "dim": "3d",
+            "text": "Anchoring hands the part to the server, so expect a short delay for the player who controls it."
+          }
         ]
       }
     },
@@ -466,12 +607,24 @@
       ],
       "engines": {
         "godot": [
-          "Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.",
-          "In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`."
+          {
+            "dim": "2d",
+            "text": "Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script."
+          },
+          {
+            "dim": "3d",
+            "text": "In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`."
+          }
         ],
         "roblox": [
-          "Decide the hit on the server, then push with `ApplyImpulse()` on the target's root part. An impulse is divided by mass, so multiply the speed you want by `AssemblyMass`.",
-          "The default controls keep steering during the push, so set `Humanoid.WalkSpeed` to 0 for the stun. When stuns overlap, restore the original value, not 0."
+          {
+            "dim": "3d",
+            "text": "Decide the hit on the server, then push with `ApplyImpulse()` on the target's root part. An impulse is divided by mass, so multiply the speed you want by `AssemblyMass`."
+          },
+          {
+            "dim": "3d",
+            "text": "The default controls keep steering during the push, so set `Humanoid.WalkSpeed` to 0 for the stun. When stuns overlap, restore the original value, not 0."
+          }
         ]
       }
     },
@@ -495,10 +648,16 @@
       ],
       "engines": {
         "godot": [
-          "Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor."
+          {
+            "dim": "2d",
+            "text": "Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor."
+          }
         ],
         "roblox": [
-          "Keep the timer and the damage check on the server, and play the blinking on each client."
+          {
+            "dim": "3d",
+            "text": "Keep the timer and the damage check on the server, and play the blinking on each client."
+          }
         ]
       }
     },
@@ -525,14 +684,26 @@
       ],
       "engines": {
         "phaser": [
-          "Use the `time` passed to `update()` or `this.time`, not `Date.now()`."
+          {
+            "dim": "2d",
+            "text": "Use the `time` passed to `update()` or `this.time`, not `Date.now()`."
+          }
         ],
         "godot": [
-          "Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`.",
-          "`get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that."
+          {
+            "dim": "any",
+            "text": "Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`."
+          },
+          {
+            "dim": "any",
+            "text": "`get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that."
+          }
         ],
         "roblox": [
-          "Check the cooldown on the server. A client-side check is only for quick feedback, because a player can change it."
+          {
+            "dim": "3d",
+            "text": "Check the cooldown on the server. A client-side check is only for quick feedback, because a player can change it."
+          }
         ]
       }
     }

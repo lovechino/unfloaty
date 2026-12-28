@@ -36,18 +36,15 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Use the `time` passed to `update()` or `this.time`, not `Date.now()`.
-
 **Godot 4**
 
 - Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`.
 - `get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that.
 
-**Roblox**
+More for this term, under `cooldown`, if the skill is installed next to this one:
 
-- Check the cooldown on the server. A client-side check is only for quick feedback, because a player can change it.
+- 2D (Phaser 3): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 
