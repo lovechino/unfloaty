@@ -1,5 +1,5 @@
 {
-  "_about": "Terms for the uxmotion skill (draft). Chosen by the motion pilot of 28 December 2026: only topics that a model often got wrong. User phrasings are our own wording, not collected from users, and differ from the pilot pages. Definitions are written in our own words.",
+  "_about": "Terms for the uxmotion skill. Chosen by the motion pilot of 28 December 2026: only topics that a model often got wrong. User phrasings are our own wording, not collected from users, and differ from the pilot pages. Definitions are written in our own words.",
   "version": "v0",
   "domain": "web-motion",
   "candidates": [

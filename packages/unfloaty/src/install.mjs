@@ -9,13 +9,13 @@ import { join, dirname, relative, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { DEFAULT_SKILLS_DIR, DEFAULT_PACK_DIR } from './pack.mjs';
-import { TARGETS, DIMS, PARTS, SKILLS, skillsOf, withCore, partOf, isCore, dimSkills, comingSoon } from './parts.mjs';
+import { TARGETS, DIMS, PARTS, SKILLS, targetOf, skillsOf, withCore, partOf, isCore, isAlone, dimSkills, comingSoon } from './parts.mjs';
 import { openPrompts, Cancelled } from './prompt.mjs';
 
 export const MANIFEST = '.unfloaty-install.json';
 export { SKILLS, PARTS };
 const VERSION = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'package.json'), 'utf8')).version;
-const GLOSSARY = { unfloaty: 'glossary-game.md', uxvocab: 'glossary-ui-ux.md' };
+const GLOSSARY = { unfloaty: 'glossary-game.md', uxvocab: 'glossary-ui-ux.md', uxmotion: 'glossary-web-motion.md' };
 const SKILL_ROOT = { claude: '.claude/skills', codex: '.agents/skills', cursor: '.agents/skills', gemini: '.agents/skills', opencode: '.agents/skills', other: 'docs' };
 export const AGENTS = Object.keys(SKILL_ROOT);
 const MCP_JSON = { claude: '.mcp.json', cursor: '.cursor/mcp.json' };
@@ -94,13 +94,14 @@ export function guidanceFiles(root, agents) {
 }
 
 /** Bản cài từ 0.3.1 trở về trước: manifest không có `part`, và skill unfloaty khi đó gồm luôn ghi chú 2D và 3D. */
-const isLegacy = (man, skill) => !!man && !man.part && isCore(skill) && dimSkills(skill).length > 0;
+const isLegacy = (man, skill) => !!man && !man.part && isCore(skill) && !isAlone(skill) && dimSkills(skill).length > 0;
 
-/** Skill nào bị gỡ khỏi một thư mục gốc. have: Map skill → manifest. Lõi đi theo khi không còn phần nào cần nó. */
+/** Skill nào bị gỡ khỏi một thư mục gốc. have: Map skill → manifest. Lõi đi theo khi không còn phần nào cần nó; mảng `alone` thì mỗi skill chỉ đi khi được gọi tên hoặc khi gỡ cả mảng. */
 function toRemove(have, { parts, skills }) {
   if (!parts && !skills) return new Set(have.keys());
   const out = new Set(), old = [...have].filter(([s, m]) => isLegacy(m, s)).map(([s]) => s);
-  for (const [t, { core, dims }] of Object.entries(TARGETS)) {
+  for (const [t, { core, dims, alone }] of Object.entries(TARGETS)) {
+    if (alone && skills) { for (const s of skills) if (targetOf(s) === t && have.has(s)) out.add(s); continue; }
     const mine = DIMS.map(d => dims[d]).filter(Boolean), picked = parts ? DIMS.filter(d => parts.includes(`${t}-${d}`)) : DIMS.filter(d => dims[d] && skills.includes(dims[d]));
     const whole = parts ? picked.length === DIMS.length || (picked.length && !mine.length) : skills.includes(core);
     if (whole) { for (const s of [core, ...mine]) if (have.has(s)) out.add(s); continue; }
@@ -108,7 +109,7 @@ function toRemove(have, { parts, skills }) {
     if (old.includes(core)) throw new Error('was installed by an older version, with 2D and 3D in one skill; run update first, then remove one part');
     const gone = picked.map(d => dims[d]).filter(s => have.has(s));
     for (const s of gone) out.add(s);
-    if (gone.length && have.has(core) && !mine.some(s => have.has(s) && !out.has(s))) out.add(core);
+    if (!alone && gone.length && have.has(core) && !mine.some(s => have.has(s) && !out.has(s))) out.add(core);
   }
   return out;
 }
@@ -321,14 +322,14 @@ async function ask(ui, opts, dir) {
   const targets = await ui.multiselect('What do you build?', [
     ...Object.entries(TARGETS).map(([value, t]) => ({ value, label: t.label, hint: t.hint, checked: true })),
     ...Object.values(TARGETS).flatMap(t => DIMS.filter(d => !t.dims[d]).map(d => ({ label: t.soon[d], disabled: true })))]);
-  const dims = targets.some(t => dimSkills(TARGETS[t].core).length)
+  const dims = targets.some(t => !TARGETS[t].alone)
     ? await ui.multiselect('Is your game 2D or 3D?', [{ value: '2d', label: '2D', hint: 'Phaser and Godot', checked: true }, { value: '3d', label: '3D', hint: 'Godot and Roblox, small so far' }]) : DIMS;
-  opts.parts = targets.flatMap(t => dims.map(d => `${t}-${d}`));
+  opts.parts = targets.flatMap(t => (TARGETS[t].alone ? DIMS : dims).map(d => `${t}-${d}`));
 }
 
 /** Câu thử in ra sau khi cài, hợp với phần vừa cài. */
 const tryLine = skills => skills.includes('unfloaty-3d') && !skills.includes('unfloaty-2d') ? 'The camera does not move when I land a hit.'
-  : skills.includes('unfloaty') ? 'Hits feel weak.' : 'Use the uxvocab skill to check this page for faults.';
+  : skills.includes('unfloaty') ? 'Hits feel weak.' : !skills.includes('uxvocab') ? 'I lose track of the row when the list is sorted.' : 'Use the uxvocab skill to check this page for faults.';
 
 function printList(log, dir, home) {
   log('Parts:');
@@ -376,7 +377,7 @@ export async function runInstall(argv, { log = console.log, error = console.erro
     for (const n of notes) log(`Note: ${n}`);
     if (command !== 'init') return 0;
     const soon = args.picked && opts.parts ? comingSoon(opts.parts) : [];
-    if (soon.length) log(`Note: coming soon: ${soon.join(', ')}. Until then the web part is uxvocab.`);
+    if (soon.length) log(`Note: coming soon: ${soon.join(', ')}. Until then web-3d is uxvocab only.`);
     if (opts.skills?.includes('unfloaty') && !skills.some(s => s.startsWith('unfloaty-'))) log('Note: unfloaty alone has no notes for Phaser, Roblox or most of Godot. Add them with --target game --dim 2d (or 3d).');
     if (ops.length && !args.picked && !asking) log(`${dry ? 'This would install' : 'Installed'} every part. Use --target and --dim to choose.`);
     if (ops.length && !dry) log(`Done. Restart your agent, then try: "${tryLine(skills)}"`);

@@ -8,8 +8,8 @@
     {
       "name": "unfloaty",
       "source": "./",
-      "description": "Every skill: unfloaty with its 2D and 3D parts (game feel) and uxvocab (fixing and checking existing interfaces). English and Vietnamese.",
-      "version": "0.4.0",
+      "description": "Every skill: unfloaty with its 2D and 3D parts (game feel), uxvocab (fixing and checking existing interfaces) and uxmotion (fixing movement on existing web pages). English and Vietnamese.",
+      "version": "0.5.0",
       "homepage": "https://github.com/lovechino/unfloaty",
       "repository": "https://github.com/lovechino/unfloaty",
       "license": "Apache-2.0 AND CC-BY-SA-4.0",
@@ -25,7 +25,7 @@
       "name": "unfloaty-game-2d",
       "source": "./",
       "description": "2D game feel: the unfloaty vocabulary with Phaser 3 and Godot 4 notes and tested code. English and Vietnamese.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "strict": false,
       "skills": [
         "./skills/unfloaty",
@@ -46,7 +46,7 @@
       "name": "unfloaty-game-3d",
       "source": "./",
       "description": "3D game feel: the unfloaty vocabulary with Godot 4 and Roblox notes, and tested Godot code for camera shake, knockback and hit flash. English and Vietnamese.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "strict": false,
       "skills": [
         "./skills/unfloaty",
@@ -66,11 +66,12 @@
     {
       "name": "unfloaty-web",
       "source": "./",
-      "description": "uxvocab only: fixing and checking existing web and app interfaces. English and Vietnamese.",
-      "version": "0.4.0",
+      "description": "Web: uxvocab (fixing and checking existing interfaces) and uxmotion (fixing movement: lists that jump, slideshows that cannot be stopped, pages that take over scrolling). English and Vietnamese.",
+      "version": "0.5.0",
       "strict": false,
       "skills": [
-        "./skills/uxvocab"
+        "./skills/uxvocab",
+        "./skills/uxmotion"
       ],
       "homepage": "https://github.com/lovechino/unfloaty",
       "repository": "https://github.com/lovechino/unfloaty",

@@ -58,6 +58,6 @@ test('mỗi phần cài được là một plugin riêng, plugin unfloaty vẫn 
   assert.equal(by.unfloaty.skills, undefined, 'không liệt kê thì Claude Code nạp cả thư mục skills/');
   assert.deepEqual(by['unfloaty-game-2d'].skills, ['./skills/unfloaty', './skills/unfloaty-2d']);
   assert.deepEqual(by['unfloaty-game-3d'].skills, ['./skills/unfloaty', './skills/unfloaty-3d']);
-  assert.deepEqual(by['unfloaty-web'].skills, ['./skills/uxvocab']);
+  assert.deepEqual(by['unfloaty-web'].skills, ['./skills/uxvocab', './skills/uxmotion']);
   for (const p of m.plugins) { assert.equal(p.version, by.unfloaty.version); for (const s of p.skills ?? []) assert.ok(files[`${s.slice(2)}/SKILL.md`], s); }
 });

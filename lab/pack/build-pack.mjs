@@ -21,7 +21,7 @@ import { assertNodeVersion, isMainModule } from '../core/node-version.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 export const SCHEMA_VERSION = '1';
-export const PACK_VERSION = '0.4.0';
+export const PACK_VERSION = '0.5.0';
 
 /** Cấu hình từng domain. `ready` = có đủ file đầu vào. */
 export const DOMAINS = [
@@ -67,7 +67,6 @@ export const DOMAINS = [
     ui: true,
     motion: true,
     code: 'data/domains/web-motion/code', // → assets/code/, đã chạy trong trình duyệt ở tests/uxmotion-code.test.mjs
-    draft: true, // chưa phát hành: thư mục skills/ trên main là thứ người dùng cài được ngay
     engine_note: 'Web front-end (HTML/CSS/JS), without a framework or animation library.',
   },
 ];
@@ -317,7 +316,7 @@ export function skillMarkdown(cfg, g) {
   return `---
 name: ${cfg.skill}
 description: ${JSON.stringify(cfg.description)}
-license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
+license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/${cfg.code && !cfg.dims ? ' and assets/code/' : ''}. See LICENSE.md
 metadata:
   pack-version: "${PACK_VERSION}"
   glossary-version: "${g.glossary_version}"
@@ -405,7 +404,7 @@ It covers ${g.terms.length} topics: ${g.terms.map(t => `\`${t.id}\``).join(', ')
 
 ## Workflow
 
-1. Look up the user's phrase in [references/INDEX.md](references/INDEX.md), or run \`node scripts/lookup.mjs "<the user's sentence>"\` (\`--json\` for machine output, \`--id=<id>\` for one entry).
+1. Look up the user's phrase in [references/INDEX.md](references/INDEX.md), or run \`node scripts/lookup.mjs "<the user's sentence>"\` (\`--json\` for machine output, \`--id=<id>\` for one entry). The script misses many free wordings: when it finds nothing, choose from the ${g.terms.length} topics yourself.
 2. Open the matching \`references/terms/<id>.md\`. For lists that reorder and for changing views there is also tested code in [assets/code/](assets/code/README.md).
 3. Restate your reading in one line, keeping their words: "I read '<their words>' as <term>: <what you will change, with the default value>."
 4. If the request is too broad or two terms fit, ask: see [references/clarify.md](references/clarify.md).
@@ -491,11 +490,11 @@ export function singleFileMarkdown(cfg, g, extra = []) {
 
 export function snippetMarkdown() {
   return ['<!-- unfloaty:start -->',
-    '## Vocabulary skills (unfloaty, uxvocab)',
+    '## Vocabulary skills (unfloaty, uxvocab, uxmotion)',
     '',
-    'When the user describes how a game or interface should feel without naming the technique (for example "nhảy hụt mép oan", "hits feel weak", "the text jumps while I read"):',
+    'When the user describes how a game or interface should feel without naming the technique (for example "nhảy hụt mép oan", "hits feel weak", "the text jumps while I read", "I lose track of the row when I sort"):',
     '',
-    '1. Look the phrase up in the installed vocabulary skill (`unfloaty`, `uxvocab`) or in `docs/<skill>/glossary.md` (for example `docs/unfloaty/glossary.md`) if skills are not supported.',
+    '1. Look the phrase up in the installed vocabulary skill (`unfloaty`, `uxvocab`, `uxmotion`) or in `docs/<skill>/glossary.md` (for example `docs/unfloaty/glossary.md`) if skills are not supported.',
     '2. Restate: "I read <their words> as <term>: <change, default parameter>". Keep their wording.',
     '3. Ask a short question if the request is broad or two terms fit; do not guess.',
     '4. Skip this when the user already used the correct term.',

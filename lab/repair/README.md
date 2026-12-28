@@ -167,6 +167,8 @@ The rule is about all 32 pages together; the topics are too small to judge alone
 
 **What this does not show:** whether it holds for other models, for real projects instead of small pages, or for motion outside these five topics. The skill was in the prompt from the start, so nothing is known about whether an agent opens it when it should. Its word lookup finds the topic for only 3 of these 32 complaints (and a wrong one for none).
 
+**Changed since, in 0.5.0, and not tested with a model:** the advice on scroll snapping is gone, and SKILL.md says what to do when the lookup finds nothing. The lookup was improved on other sentences and then tried once on these complaints: 8 of 32, and none wrong. Whoever wrote it had read about half of the complaints while checking the failures above.
+
 ## Why the checks can be trusted
 
 `gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In sets 2 and 3 and in both motion sets it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
