@@ -1,0 +1,113 @@
+@import '../_kit/shell.css';
+/* the bar is the bottom edge of the page, as in the other page demo: everything scrolls above it */
+.ot{--bar:calc(68px + env(safe-area-inset-bottom,0px));--view:calc(100svh - var(--bar));--night:#17123f;--night-2:#2f2368;--coral:#f2786b;--mint:#3fa796;padding-bottom:var(--bar);background:var(--ink)}
+html:has(.ot){scroll-padding:100px 0 90px;background:var(--ink)}
+.ot-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ot-space{position:relative;overflow-x:clip;color:var(--cream);background:var(--night)}
+.ot-scene,.ot-rail{position:absolute;inset:0}.ot-scene>div{position:sticky;top:0;height:min(100lvh,100%)}.ot-scene canvas{display:block;width:100%;height:100%}
+.ot-space :focus-visible{outline-color:var(--yellow);box-shadow:none}
+.ot-sec{position:relative;min-height:calc(var(--view)*1.3);padding:100px max(5vw,20px) 60px;display:grid;align-content:center;scroll-margin-top:calc(var(--view)*-.15 - 100px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ot-sec.held{cursor:grabbing}
+.ot-copy{position:relative;display:grid;gap:22px;justify-items:start;width:min(440px,100%);cursor:auto;user-select:text;-webkit-user-select:text}
+.ot-copy p{font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);line-height:1.55}
+
+/* first view: the name at the lower left, planets behind it */
+.ot-hero{min-height:var(--view);scroll-margin-top:-100px;align-content:start;padding-top:calc(var(--view) - 200px - 1.92*clamp(4rem,1.5rem + 8.2vw,9.5rem));cursor:auto}
+.ot-hero .ot-copy{width:max-content;max-width:100%}.ot h1{font-size:clamp(4rem,1.5rem + 8.2vw,9.5rem);line-height:.96;letter-spacing:-.03em;max-width:none;text-shadow:0 6px 0 rgba(23,14,52,.7)}
+.ot-late{display:none;align-items:center;gap:12px;font-weight:600}.ot-late.kept,.ot-late.here{display:flex}
+.ot-late::before{content:'';flex:none;width:12px;height:12px;border-radius:6px;background:currentColor;opacity:.5}.ot-late.here::before{background:var(--mint);opacity:1}
+.ot-when{height:54px;padding:0 20px;border-radius:14px;background:var(--night);max-width:none!important}.ot-when.here::before{background:var(--yellow)}
+
+/* the planets, on a curved line at the edge of the screen */
+.ot-rail{z-index:2;pointer-events:none}.ot-rail nav{position:sticky;top:0;height:var(--view);width:96px;margin-left:auto;display:grid;align-content:center;justify-items:end;padding:60px 14px 0 0}
+.ot-rail svg{position:absolute;right:16px;top:calc(50% + 30px);translate:0 -50%;width:60px;height:308px;overflow:visible}.ot-rail path{fill:none;stroke:var(--cream);stroke-width:2;stroke-dasharray:1 9;stroke-linecap:round;opacity:.8}.ot-rail path:first-child{stroke:var(--night);stroke-width:42;stroke-dasharray:none;opacity:.55}
+.ot-rail a{position:relative;pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;color:var(--cream);text-decoration:none;font-weight:600;border-radius:22px}
+.ot-rail a:nth-of-type(2),.ot-rail a:nth-of-type(6){margin-right:14px}.ot-rail a:nth-of-type(3),.ot-rail a:nth-of-type(5){margin-right:22px}.ot-rail a:nth-of-type(4){margin-right:25px}
+.ot-rail canvas{width:36px;height:36px;transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform:scale(.72)}.ot-rail a:hover canvas{transform:scale(.95)}.ot-rail [aria-current] canvas{transform:scale(1.22)}
+.ot-rail span{position:absolute;right:calc(100% + 4px);padding:4px 12px;border-radius:10px;background:var(--night);white-space:nowrap;font-size:.9375rem;opacity:0;transition:opacity .15s}.ot-rail a:is(:hover,:focus-visible) span{opacity:1}
+
+/* one planet a screen */
+.ot-world h2{font-size:clamp(4rem,1.4rem + 7.2vw,8.5rem);line-height:.95;letter-spacing:-.035em;color:var(--c);text-shadow:0 5px 0 rgba(23,14,52,.6);margin-left:-.04em}
+.ot-world dl{margin:0;display:flex;flex-wrap:wrap;gap:12px 28px}.ot-world dt{font-size:.875rem;color:var(--c);font-weight:600}.ot-world dd{margin:0;font-weight:600}
+.ot-world .btn{background:var(--c);box-shadow:0 6px 0 rgba(18,10,40,.75);margin-top:4px}
+#grumble h2{font-size:clamp(3.4rem,1.2rem + 6vw,7.6rem)}
+#tumble{align-content:start;padding-top:calc(var(--view)*.15 + 118px)}
+#posy .ot-copy,#grumble .ot-copy{margin-left:auto;margin-right:max(7vw,50vw - 640px)}.ot-world .ot-copy{margin-left:max(0px,45vw - 640px)}
+.ot-turn{position:absolute;left:var(--x,68%);top:var(--y,50%);width:min(52vh,40vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none}.ot-turn:focus-visible{outline:4px dashed var(--yellow);outline-offset:6px}
+#tumble .ot-turn{--x:67%;--y:78%}#posy .ot-turn{--x:30%}#shiver .ot-turn{--x:71%}#grumble .ot-turn{--x:30%}#lasso .ot-turn{--x:67%;--y:47%}#crumb .ot-turn{--x:69%;--y:62%;width:min(40vh,32vw)}
+.ot-crumb{padding-bottom:80px}.ot-crumb .btn{background:var(--yellow);min-width:150px}.ot-sum{font-weight:600}.ot-copy .ot-made{font-size:.9375rem;padding:8px 16px;border-radius:12px;background:var(--night)}
+.ot [aria-disabled=true]{opacity:.55;cursor:not-allowed}.ot .btn[aria-disabled=true]:hover{transform:none}
+
+/* the travel desk: a lit planet edge you land on */
+.ot-trips{scroll-margin-top:-100px;position:relative;z-index:3;color:var(--ink);background:#ffcda6;margin:0 -6vw;padding:96px calc(6vw + max(5vw,20px)) 110px;border-radius:50%/70px;overflow:clip;overflow-clip-margin:0}
+.ot-trips h2{font-size:clamp(2.25rem,1.2rem + 3.4vw,4rem)}.ot-trips :focus-visible{outline-color:var(--ink)}
+.ot-desk{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:36px;align-items:start}
+.ot-shop{min-height:var(--view)}
+.ot-find{display:flex;gap:10px;margin-top:22px}.ot-find label{position:relative;flex:1}.ot-find label svg{position:absolute;left:18px;top:16px;width:24px;fill:var(--ink);pointer-events:none}
+.ot-find input{width:100%;height:56px;padding:0 16px 0 54px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:600 1.0625rem/1 var(--body)}.ot-find input::placeholder{color:#775968;font-weight:400;opacity:1}
+.ot-only{display:flex;align-items:center;gap:9px;min-height:56px;padding:0 18px;border-radius:16px;background:var(--ink);color:var(--cream);font-weight:600}.ot-only svg{width:21px;fill:var(--yellow)}.ot-only b{min-width:1ch}.ot-only[aria-pressed=true]{background:var(--yellow);color:var(--ink)}.ot-only[aria-pressed=true] svg{fill:var(--ink)}
+.ot-count{margin:12px 2px 0;height:26px;font-size:.9375rem;font-weight:600}
+.ot-weather{height:56px;margin-top:10px;padding:0 20px;border-radius:16px;background:var(--night);color:var(--cream);max-width:none;font-size:.9375rem;line-height:1.3}
+.ot-grid{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));grid-auto-rows:172px;gap:14px;align-content:start}
+.ot-ticket{position:relative;display:grid;grid-template-columns:116px 1fr;border-radius:20px;background:var(--cream);
+  -webkit-mask:radial-gradient(circle 9px at 116px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at 116px 100%,#0000 98%,#000) 0 100%/100% 50% no-repeat;mask:radial-gradient(circle 9px at 116px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at 116px 100%,#0000 98%,#000) 0 100%/100% 50% no-repeat}
+.ot-ticket canvas{display:block;width:116px;height:172px;border-radius:20px 0 0 20px;background:var(--s)}
+.ot-ticket>div{display:grid;grid-template-rows:auto 1fr auto;padding:13px 13px 13px 18px;border-left:2px dashed #dfbf95}
+.ot-ticket h3{font:600 1.125rem/1.25 var(--body);padding-right:46px;min-height:32px;display:grid;align-items:center}.ot-ticket p{font-size:.9rem;line-height:1.4;margin-top:4px}.ot-ticket .oops{color:#a01f2c;font-weight:600}
+.ot-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.ot-pack{min-height:44px;padding:0 17px;border-radius:12px;background:var(--ink);color:var(--cream);font-weight:600;transition:transform .12s}.ot-pack:hover{background:var(--ink-2)}.ot-pack:active{transform:scale(.95)}.ot-pack.in{background:#d8ead8;color:var(--teal)}
+.ot-star{position:absolute;right:6px;top:7px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px}.ot-star svg{width:27px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,2,.5,1)}.ot-star:hover{background:#f6dfb8}.ot-star:active svg{transform:scale(.8)}.ot-star[aria-pressed=true] svg{fill:var(--yellow);transform:scale(1.12)}
+.ot-ticket.ghost{background:#ffe6c9}.ghost i{display:block;border-radius:8px;background:#f4c79c}.ghost>i{border-radius:20px 0 0 20px;height:172px}.ghost>div{border-color:#f4c79c;align-content:space-between;grid-template-rows:auto auto auto}.ghost div i{height:18px;width:62%;margin-top:7px}.ghost div i+i{height:36px;width:92%;margin:0}.ghost div i+i+i{height:44px;width:78px;border-radius:12px;justify-self:end}
+.ot-none{grid-column:1/-1;font-weight:600;padding:20px 2px}
+@media(prefers-reduced-motion:no-preference){.ghost i{animation:ot-breathe 1s ease-in-out infinite alternate}@keyframes ot-breathe{to{opacity:.5}}}
+
+/* the suitcase */
+.ot-case{position:sticky;top:112px;padding-top:26px}.ot-case::before{content:'';position:absolute;left:50%;top:0;translate:-50% 0;width:118px;height:52px;border:13px solid #7a3326;border-bottom:0;border-radius:24px 24px 0 0}
+.ot-lid{position:relative;padding:24px 22px 22px;border-radius:30px;background:var(--coral);box-shadow:inset 0 0 0 7px #d95c50,0 9px 0 #b8443c}
+.ot-lid::before,.ot-lid::after{content:'';position:absolute;top:0;bottom:0;width:20px;background:#7a3326;left:44px;z-index:0}.ot-lid::after{left:auto;right:44px}.ot-lid>*{position:relative;z-index:1}
+.ot-lid h2{font-size:1.75rem;width:max-content;margin:0 auto 16px;padding:6px 20px 8px;border-radius:12px;background:var(--cream)}
+.ot-lid ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ot-lid li{height:96px;border-radius:16px;overflow:hidden;background:var(--cream)}
+.ot-row{height:100%;display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:7px 8px 8px 16px;align-content:space-between}.ot-row b{font-weight:600;line-height:1.3;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ot-row>span{font-size:.9375rem;align-self:center;font-variant-numeric:tabular-nums}
+.ot-out{min-height:40px;padding:0 10px;font-size:.875rem;font-weight:600;text-decoration:underline;border-radius:8px;justify-self:end}.ot-out:hover{background:#f6dfb8}
+.ot-seats{display:flex;align-items:center;justify-self:end}.ot-seats button{width:40px;height:38px;border-radius:10px;background:var(--ink);color:var(--cream);font-weight:600;line-height:1}.ot-seats span{min-width:62px;text-align:center;font-size:.875rem;font-weight:600}
+.ot-back{height:100%;position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 0 16px;background:var(--ink);color:var(--cream);font-weight:600;font-size:.9375rem;line-height:1.3}.ot-back button{flex:none;min-height:46px;padding:0 18px;border-radius:12px;background:var(--yellow);color:var(--ink);font-weight:600}.ot-back i{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--yellow);transform-origin:0 50%}.ot-lid .ot-back :focus-visible{outline-color:var(--cream);outline-offset:-6px;outline-color:var(--ink)}
+.ot-lid [hidden]{display:none}.ot-empty{padding:26px 18px;border-radius:16px;background:var(--cream);text-align:center;font-weight:600}
+.ot-air{display:grid;gap:6px;margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--cream);font-size:.9375rem;font-weight:600}.ot-air div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.ot-air i{height:14px;border-radius:5px;background:#ecd3ac}.ot-air i.on{background:var(--mint)}.ot-air.over i.on{background:#c4323c}
+.ot-total .btn{padding:0 20px;white-space:nowrap}.ot-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.ot-total p{font:400 1.75rem/1 var(--disp);padding:12px 14px;border-radius:14px;background:var(--cream)}
+.ot-mini{display:none}
+
+.ot .cmd pre{min-height:0}
+.ot-bar{position:fixed;z-index:30;inset:auto 0 0;height:var(--bar);padding:0 max(2.4vw,12px) env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--cream);box-shadow:0 -3px 0 var(--ink-2)}
+.ot-bar .d-feel{background:var(--ink-2);border-radius:15px;padding:4px}.ot-bar .d-feel::before{inset:4px 50% 4px 4px;border-radius:11px}.ot-bar .d-feel button{min-height:44px;padding:0 20px;font-size:1rem}
+.ot-bar .switches{flex-wrap:nowrap;gap:4px}.ot-bar .switch{min-height:46px;padding:0 10px 0 8px;gap:8px;font-size:.875rem;border-radius:12px;white-space:nowrap}.ot-bar .switch:hover{background:var(--ink-2)}.ot-bar .switch i{width:38px;height:24px;flex:none}.ot-bar .switch i::after{width:18px;height:18px}.ot-bar .switch[aria-checked=true] i::after{transform:translateX(14px)}
+.ot-bar :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:none}.ot-bar .d-tool{background:var(--ink-2)}
+.ot-say{position:fixed;z-index:29;top:auto;bottom:calc(var(--bar) + 3px);padding:7px 20px 8px;border-radius:14px 14px 0 0;max-width:min(860px,calc(100vw - 24px));font-size:.9375rem;transform-origin:50% 100%;box-shadow:0 0 0 3px var(--ink)}.ot-say b{display:inline;font-size:1rem;margin-right:10px}.ot-say.off{box-shadow:0 0 0 3px var(--cream)}
+
+@media(max-width:1160px){
+  .ot #open-terms{display:block}.ot-bar #switches{display:none}.ot-bar #switches.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));position:absolute;inset:auto 0 100%;padding:12px;background:var(--ink);box-shadow:0 -3px 0 var(--ink-2)}.ot-bar #switches.open .switch{background:var(--ink-2);min-height:50px;white-space:normal;line-height:1.2;text-align:left}
+  .ot:has(#switches.open) .ot-say{bottom:calc(var(--bar) + 190px)}
+  .ot-desk{grid-template-columns:1fr}.ot-case{position:static;position:relative;top:0;max-width:460px;width:100%;margin-inline:auto}.ot-shop{min-height:0}
+  .ot-mini{display:flex;position:sticky;z-index:2;bottom:calc(var(--bar) + 14px);width:max-content;margin:18px 0 0 auto;min-height:48px}
+}
+@media(max-width:760px){
+  .ot-sec{padding-inline:20px}
+  .ot-hero{padding-top:calc(var(--view) - 172px - 2*clamp(4rem,20vw,6.4rem))}.ot h1{font-size:clamp(4rem,20vw,6.4rem)}.ot-copy{gap:14px}
+  .ot-world,#tumble{align-content:end;padding-block:0 calc(var(--view)*.15 + 22px);background:linear-gradient(0deg,rgba(18,11,46,.86) 38%,rgba(18,11,46,0) 66%)}
+  .ot-world h2{font-size:clamp(3.4rem,17vw,5.4rem)}.ot-world .ot-copy,#posy .ot-copy,#grumble .ot-copy{margin:0;width:100%}.ot-copy p{line-height:1.5}
+  .ot-world dl{gap:8px 20px}.ot-world dd{font-size:1rem}
+  .ot .ot-world .ot-turn{--x:50%;--y:34%;width:62vw}
+  .ot-rail nav{align-content:start;padding:84px 4px 0 0;width:80px}.ot-rail svg{top:84px;translate:none;right:6px;height:252px}.ot-rail a{width:44px;height:36px}.ot-rail canvas{width:32px;height:32px}.ot-rail span{display:none}.ot-rail path:first-child{stroke-width:34;opacity:.4}
+  .ot-trips{padding-block:98px 80px;border-radius:50%/44px}.ot-find{gap:8px;margin-top:16px}.ot-only{padding:0 13px}.ot-only span{display:none}.ot-find input{padding-right:8px}
+  .ot-grid{grid-template-columns:1fr;gap:12px}.ot-weather{padding:0 16px}
+  .ot:has(#mini.near) .ot-say{bottom:calc(var(--bar) + 76px);border-radius:14px}
+  .ot-say.high{top:88px;bottom:auto!important;border-radius:14px;width:calc(100vw - 40px);transform-origin:50% 0}
+  .ot-bar .d-feel button{padding:0 15px;font-size:.9375rem}
+}
+@media(max-height:560px) and (min-width:600px){
+  .ot-sec{padding-block:84px 20px}#tumble{padding-top:calc(var(--view)*.15 + 84px)}.ot h1 br{display:none}.ot-hero{padding-top:calc(var(--view) - 204px)}.ot h1{font-size:3.6rem;white-space:pre}.ot-hero .ot-copy{gap:12px}.ot-when{height:46px}
+  .ot .ot-world h2{font-size:3rem}.ot-copy{gap:8px;width:min(340px,100%)}.ot-copy p{font-size:.9375rem;line-height:1.4}.ot-world dl{gap:4px 18px}.ot-world dt{font-size:.8125rem;line-height:1.4}.ot-world dd{font-size:.9375rem;line-height:1.3}.ot-sec .btn{min-height:44px}
+  #crumb .ot-copy{width:min(405px,100%);gap:5px}.ot #crumb h2{font-size:2.2rem}#crumb .ot-copy p{font-size:.875rem;line-height:1.3}.ot-copy .ot-made{font-size:.875rem;padding:5px 12px}
+  .ot-rail nav{padding:66px 6px 0 0}.ot-rail svg{height:216px;top:calc(50% + 33px);right:8px}.ot-rail a{height:31px;width:40px}.ot-rail canvas{width:28px;height:28px}
+  .ot-say{left:auto;right:12px;translate:none;max-width:460px}
+}
+@media(prefers-reduced-motion:reduce){.ot .d-say.pop{animation:none}.ot :is(.d-feel::before,.switch i::after,.ot-star svg,.ot-pack,.ot-rail canvas){transition:none}}
