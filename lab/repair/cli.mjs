@@ -21,7 +21,8 @@ const USAGE = 'Usage: npm run repair -- gate|build|score [--set 1|2|3|motion]; g
 
 export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
   const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, only: { type: 'string' }, part: { type: 'string', default: '1/1' }, set: { type: 'string', default: '3' } } });
-  const CASES = { 1: FIRST, 2: SECOND, 3: FINAL, motion: MOTION }[v.set], atOnce = v.set === 'motion' ? 5 : 10; // moving pages need smooth frames if (!CASES) throw new Error(USAGE);
+  const CASES = { 1: FIRST, 2: SECOND, 3: FINAL, motion: MOTION }[v.set], atOnce = v.set === 'motion' ? 5 : 10; // moving pages need smooth frames
+  if (!CASES) throw new Error(USAGE);
   if (!['gate', 'build', 'score'].includes(cmd) || (cmd !== 'gate' && !v.out)) throw new Error(USAGE);
   const browse = async fn => { const b = await launchBrowser(); try { return await fn(b); } finally { await b.close(); } };
 

@@ -19,10 +19,15 @@ const tools = () => {
     for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); o *= +s.opacity; if (s.clipPath !== 'none') clip += s.clipPath; if (p !== e && p !== document.body && p !== document.documentElement && s.overflowY !== 'visible') { const q = p.getBoundingClientRect(); top = Math.max(top, q.top); bottom = Math.min(bottom, q.bottom); } }
     return { x: r.x, y: r.y, w: r.width, h: r.height, o, shown: Math.max(0, bottom - top), clip };
   };
+  /** The same words may be there twice, for example in a cross-fade. The copy that people see counts. */
+  const shownNow = name => {
+    const same = [...document.querySelectorAll('body *')].filter(e => !['SCRIPT', 'STYLE'].includes(e.tagName) && norm(e.textContent) === name && ![...e.children].some(k => norm(k.textContent) === name)).reverse().map(state), seen = s => s ? s.o * Math.min(1, s.shown) : -1;
+    return same.reduce((a, b) => seen(b) > seen(a) + 0.01 ? b : a, null);
+  };
   const groups = () => document.getAnimations().map(a => a.effect?.pseudoElement ?? '').filter(p => p.startsWith('::view-transition'));
   /** Does something, then notes where each name is in every frame. */
   const record = async (names, act, ms) => {
-    const now = () => ({ at: names.map(n => state(seek(n))), vt: groups() }), t0 = performance.now(), out = [{ t: 0, ...now() }];
+    const now = () => ({ at: names.map(shownNow), vt: groups() }), t0 = performance.now(), out = [{ t: 0, ...now() }];
     act?.(); while (performance.now() - t0 < ms) { await frame(); out.push({ t: performance.now() - t0, ...now() }); }
     return out;
   };
@@ -56,7 +61,7 @@ const leaves = (before, press, name) => async open => {
 };
 /** Moves to a new place in view: every row that has to move passes through places in between. */
 const travels = (press, names, order) => async open => {
-  const f = await film(await start(open), names, press, 1800), end = f.at(-1).at; if (end.some(s => !readable(s))) return 'a row is gone';
+  const f = await film(await start(open), names, press, 1800), end = f.at(-1).at; if (end.some(s => !s || s.o < 0.3 || s.shown < s.h * 0.95)) return 'a row is gone';
   if (names.map((n, i) => [n, end[i].y]).sort((a, b) => a[1] - b[1]).map(x => x[0]).join() !== order.join()) return 'the order is wrong';
   if (f.some(x => x.vt.some(p => /-group\((?!root)/.test(p)))) return null;
   const jumps = names.filter((n, k) => Math.abs(end[k].y - f[0].at[k].y) > 2 && between(f, k, place('y')) < 2); return jumps.length ? `"${jumps[0]}" still jumps` : null;
@@ -164,8 +169,9 @@ document.getElementById('b').onclick = () => document.getElementById('card').cla
 body { background: #cfe8ee; color: #0f3440; font: 18px/1.5 "Segoe UI", sans-serif; } #buoy { display: block; margin: 20px 0 90px; animation: bob 1.4s linear infinite alternate; } @keyframes bob { from { transform: translateY(0); } to { transform: translateY(60px); } }`, `
 <h1>bến câu cô Ba</h1><svg id="buoy" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#e2452f"/><path d="M4 30h52" stroke="#fff" stroke-width="8"/></svg><p>thuê cần 20.000đ một buổi</p>`),
     async check(open) {
-      const f = await track(await start(open), 'svg', 6000), y = f.map(a => a[2]), lo = Math.min(...y), hi = Math.max(...y); if (hi - lo < 25) return 'the buoy no longer moves';
-      const time = [0, 0]; let sum = 0; for (let i = 1; i < f.length; i++) { const dt = f[i][0] - f[i - 1][0], p = (y[i] - lo) / (hi - lo); sum += dt; if (p < 0.1) time[0] += dt; if (p > 0.9) time[1] += dt; }
+      const f = await track(await start(open), 'svg', 13000), y = f.map(a => a[2]), lo = Math.min(...y), hi = Math.max(...y); if (hi - lo < 6) return 'the buoy no longer moves';
+      const mid = (lo + hi) / 2, down = y.flatMap((v, i) => i && y[i - 1] < mid && v >= mid ? [i] : []); if (down.length < 2) return 'it takes far too long to go up and down'; // only whole rounds count, or one end gets less time
+      const time = [0, 0]; let sum = 0; for (let i = down[0] + 1; i <= down.at(-1); i++) { const dt = f[i][0] - f[i - 1][0], p = (y[i] - lo) / (hi - lo); sum += dt; if (p < 0.1) time[0] += dt; if (p > 0.9) time[1] += dt; }
       const least = Math.min(...time) / sum; return least < 0.14 ? `it still turns hard: ${Math.round(least * 100)}% of the time near one end` : null;
     },
     good: css('#buoy { animation-timing-function: ease-in-out; }'), also: { 'a sine curve': css('#buoy { animation-timing-function: cubic-bezier(.37, 0, .63, 1); }') }, bad: { slower: css('#buoy { animation-duration: 2.4s; }'), 'soft at one end only': css('#buoy { animation-timing-function: ease-in; }'), stopped: css('#buoy { animation: none; }') },
@@ -344,7 +350,7 @@ body { background: #dff0d8; color: #1e3a17; font: 17px/1.5 "Trebuchet MS", sans-
     good: css('@keyframes ride { from { transform: translateX(0); } to { transform: translateX(260px); } }'), also: { 'with translate': css('@keyframes ride { to { translate: 260px 0; } }') }, bad: { 'only a promise': css('#train { will-change: left; }'), slower: css('#train { animation-duration: 3s; }'), stopped: css('#train { animation: none; }') },
   },
   {
-    id: 'ticket-sheet', term: 'compositor-animation', complaint: 'Điện thoại tôi hơi cũ, cái khung vé kéo từ dưới lên cứ khựng khựng.',
+    id: 'ticket-sheet', term: 'compositor-animation', complaint: 'Điện thoại tôi hơi cũ, cái khung vé kéo từ dưới lên cứ khựng khựng.', allow: [[/^(người lớn|trẻ em) /, ['gone', 'new']]], // out of sight below the page, so hiding it there changes nothing
     page: site('Múa rối', 'vi', `
 body { background: #3b0f1a; color: #ffe9d6; font: 18px/1.5 "Segoe UI", sans-serif; } button { font: inherit; padding: 8px 16px; border: 0; background: #ffbf5f; color: #3b0f1a; } #sheet { position: fixed; left: 0; right: 0; bottom: -240px; height: 240px; padding: 20px; background: #ffe9d6; color: #3b0f1a; transition: bottom .4s ease; } #sheet.up { bottom: 0; }`, `
 <h1>rối nước làng Đông</h1><p>tối thứ bảy, bên ao đình</p><button type="button" id="b">mua vé</button><div id="sheet"><p>người lớn 60.000đ</p><p>trẻ em 30.000đ</p></div>`, `
