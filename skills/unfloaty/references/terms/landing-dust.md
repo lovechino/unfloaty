@@ -45,17 +45,14 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true.
-
 **Godot 4**
 
 - Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player.
 
-**Roblox**
+More for this term, under `landing-dust`, if the skill is installed next to this one:
 
-- Listen to `Humanoid.StateChanged` for `Enum.HumanoidStateType.Landed`, and emit from an Attachment at the feet.
+- 2D (Phaser 3): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

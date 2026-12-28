@@ -1,11 +1,11 @@
 # unfloaty
 
-**Say what feels wrong. Get the technique that fixes it.** Two skills for coding agents that turn vague requests into precise techniques with sensible defaults, and ask when your words could mean more than one thing. English and Vietnamese.
+**Say what feels wrong. Get the technique that fixes it.** Skills for coding agents that turn vague requests into precise techniques with sensible defaults, and ask when your words could mean more than one thing. English and Vietnamese.
 
 | Skill | Use it for | Example |
 |---|---|---|
 | `uxvocab` | Fixing and checking web or app interfaces you already have | "the text jumps while I read" → layout shift, "buttons are too small" → touch target size |
-| `unfloaty` | 2D platformer and action game feel | "the jump misses at the edge" → coyote time, "hits feel weak" → hitstop |
+| `unfloaty`, with `unfloaty-2d` or `unfloaty-3d` | Game feel in platformers and action games. The second skill adds engine notes and code: Phaser and Godot for 2D, Godot and Roblox for 3D (small so far) | "the jump misses at the edge" → coyote time, "hits feel weak" → hitstop |
 
 [![ci](https://github.com/lovechino/unfloaty/actions/workflows/ci.yml/badge.svg)](https://github.com/lovechino/unfloaty/actions/workflows/ci.yml)
 ![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)
@@ -34,12 +34,28 @@ The agent then opens the term's file: what the technique is, how to implement it
 
 ## Install
 
-Run these inside your project. Leave out `--skill` (or the skill name) to choose from both.
+With npm and Node 24.2 or newer. In a terminal it asks where to install and which parts you want:
+
+```
+npx unfloaty init
+```
+
+Or say it directly, which is what a coding agent should do:
+
+```
+npx unfloaty init --target game --dim 3d
+npx unfloaty init --target web
+```
+
+Add `-g` to install for all your projects. `update`, `uninstall` and `list` work the same way, and it never overwrites your own files. All options: [packages/unfloaty/README.md](packages/unfloaty/README.md).
+
+The other ways below run inside your project.
 
 With the [skills CLI](https://github.com/vercel-labs/skills), for most coding agents:
 
 ```
 npx skills add lovechino/unfloaty --skill uxvocab
+npx skills add lovechino/unfloaty --skill unfloaty --skill unfloaty-2d
 ```
 
 With the GitHub CLI (`gh skill` is in preview), naming your agent, for example `opencode`, `gemini-cli`, `codex`, `cursor` or `claude-code`:
@@ -48,31 +64,21 @@ With the GitHub CLI (`gh skill` is in preview), naming your agent, for example `
 gh skill install lovechino/unfloaty uxvocab --agent opencode
 ```
 
-As a Claude Code plugin with both skills:
+For a game, install `unfloaty` and then `unfloaty-2d` or `unfloaty-3d` the same way.
+
+As a Claude Code plugin with every skill, or with one part (`unfloaty-game-2d`, `unfloaty-game-3d` or `unfloaty-web`):
 
 ```
 /plugin marketplace add lovechino/unfloaty
 /plugin install unfloaty@unfloaty
 ```
 
-The `/plugin` commands need Claude Code in a terminal. In the Claude desktop app, use the skills CLI above or `npx unfloaty init` in your project folder, then start a new session.
-
-<details>
-<summary>With npm (update, uninstall, MCP server)</summary>
-
-In your project, with Node 24.2 or newer:
-
-```
-npx unfloaty init
-```
-
-`update` and `uninstall` work the same way, and it never overwrites your own files. Options: [packages/unfloaty/README.md](packages/unfloaty/README.md).
-</details>
+The `/plugin` commands need Claude Code in a terminal. In the Claude desktop app, use one of the other ways, then start a new session.
 
 <details>
 <summary>By hand</summary>
 
-Copy `skills/uxvocab/` or `skills/unfloaty/` into your project:
+Copy `skills/uxvocab/`, or `skills/unfloaty/` together with `skills/unfloaty-2d/` or `skills/unfloaty-3d/`, into your project:
 
 - Claude Code: `.claude/skills/`
 - Codex, Cursor, Gemini CLI, OpenCode and several others: `.agents/skills/`
@@ -103,7 +109,7 @@ With `uxvocab`:
 - "Nút nhỏ quá, bấm hay trượt."
 - "Make it look modern." (with nothing else to go on, it should ask what you mean)
 
-With `unfloaty`, in a Phaser or other 2D project:
+With `unfloaty`, in a game project:
 
 - "I pressed jump right as I ran off the ledge and just fell."
 - "Attacks feel weak, like hitting air."
@@ -153,7 +159,9 @@ Full index with Vietnamese phrasing: [skills/uxvocab/references/INDEX.md](skills
 
 ### Tested engine code
 
-unfloaty includes small Godot 4 and Phaser 3 files for the mechanics that most often break each other: queued attacks, input during hitstop, knockback, screen shake, and an example character that uses them. The tests drive that character in the real engines (Godot 4.8, Phaser 3.90). There is no tested Roblox code yet. See [skills/unfloaty/assets/code](skills/unfloaty/assets/code/README.md).
+unfloaty-2d includes small Godot 4 and Phaser 3 files for the mechanics that most often break each other: queued attacks, input during hitstop, knockback, screen shake, and an example character that uses them. The tests drive that character in the real engines (Godot 4.8, Phaser 3.90). See [skills/unfloaty-2d/assets/code](skills/unfloaty-2d/assets/code/README.md).
+
+unfloaty-3d has Godot files for camera shake, knockback and hit flash, tested in small scenes and not in a whole game. There is no tested Roblox code yet. See [skills/unfloaty-3d/assets/code](skills/unfloaty-3d/assets/code/README.md).
 
 ### Check a page
 

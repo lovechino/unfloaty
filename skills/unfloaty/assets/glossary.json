@@ -54,9 +54,6 @@
       "engines": {
         "godot": [
           "`is_on_floor()` gives the result of the last `move_and_slide()`. Update the timer from it at the start of `_physics_process`, then handle the jump."
-        ],
-        "roblox": [
-          "Grounded means `Humanoid.FloorMaterial ~= Enum.Material.Air`. The Humanoid refuses to jump in mid-air, so start the late jump with `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` from a LocalScript."
         ]
       },
       "pitfalls": [
@@ -149,9 +146,6 @@
       "engines": {
         "godot": [
           "A node that is paused, or whose `_physics_process` is off, misses `is_action_just_pressed()` for good. To catch presses during a freeze, record them in a node with `process_mode = PROCESS_MODE_ALWAYS`."
-        ],
-        "roblox": [
-          "Read the key with `UserInputService.InputBegan` in a LocalScript and count the timer down in `RunService.Heartbeat` with its delta."
         ]
       },
       "pitfalls": [
@@ -223,19 +217,6 @@
         "Only react to the release while rising; releasing on the way down should change nothing.",
         "Keep the full-height jump unchanged so existing level design still works."
       ],
-      "engines": {
-        "phaser": [
-          "Read the vertical speed from `body.velocity.y` (negative means rising) and change it with `setVelocityY()`.",
-          "Avoid `body.velocityY`: Arcade bodies have no such property, so the check is silently false and the jump is never cut.",
-          "Clear the \"jumping\" flag only with `onFloor && body.velocity.y >= 0`."
-        ],
-        "godot": [
-          "Up is negative: cut with `if velocity.y < 0: velocity.y *= 0.45` when `Input.is_action_just_released(\"jump\")`."
-        ],
-        "roblox": [
-          "Up is positive Y: on release, scale the Y part of the root part's `AssemblyLinearVelocity` in a LocalScript."
-        ]
-      },
       "pitfalls": [
         "Cutting velocity on every frame the button is up, instead of once on release, makes all jumps short.",
         "Applying the cut while falling causes a sudden stop in mid-air.",
@@ -367,14 +348,6 @@
         "If so, stop movement and snap the character to a hanging position at the edge.",
         "Offer clear inputs to climb up or drop down, and play a short climb before control returns."
       ],
-      "engines": {
-        "phaser": [
-          "Hang with `body.setAllowGravity(false)` and `body.reset(x, y)` (moves the sprite and clears its speed), and turn gravity and collisions back on when the hang or climb ends."
-        ],
-        "godot": [
-          "Find the edge with two `RayCast2D` nodes, one at the hands that hits the wall and one above it that hits nothing. While hanging, set `velocity` to zero and skip gravity."
-        ]
-      },
       "pitfalls": [
         "A detection band that is too large makes the character teleport up ledges.",
         "Grabbing while moving upward feels wrong; usually only grab while falling.",
@@ -444,9 +417,6 @@
       "engines": {
         "godot": [
           "Keep one `queued_attack` flag and test it in `_physics_process`: fire when not committed and the cooldown is 0, then clear it."
-        ],
-        "roblox": [
-          "Keep the queue in the LocalScript and send the request only when the cooldown is over, because the server refuses earlier ones."
         ]
       },
       "pitfalls": [
@@ -514,15 +484,8 @@
         "For physics, prefer a fixed time step (accumulate elapsed time and advance in equal steps) so results are stable."
       ],
       "engines": {
-        "phaser": [
-          "Use the delta passed to update or rely on the engine's physics, which already accounts for time."
-        ],
         "godot": [
-          "`_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself.",
-          "A small difference in jump height between tick rates is normal: one test jump rose 70 px at 30 ticks and 65 px at 120."
-        ],
-        "roblox": [
-          "Use the delta that `RunService.Heartbeat` passes in, and `task.wait()` instead of `wait()`."
+          "`_physics_process(delta)` already runs in fixed steps (60 per second by default). Multiply acceleration by `delta`. Do not multiply `velocity` by it before `move_and_slide()`, which does that itself."
         ]
       },
       "pitfalls": [
@@ -593,19 +556,6 @@
         "Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.",
         "Draw hitboxes in a debug mode so their size and timing can be tuned."
       ],
-      "engines": {
-        "phaser": [
-          "Compare two rectangles with `Phaser.Geom.Intersects.RectangleToRectangle(a, b)` or `Phaser.Geom.Rectangle.Overlaps(a, b)`.",
-          "Avoid `Phaser.Geom.Rectangle.Intersects` and `Phaser.Geom.Intersects.Rectangle`: neither exists in Phaser 3, so the game crashes on the first attack."
-        ],
-        "godot": [
-          "For a one-frame check, use `get_world_2d().direct_space_state.intersect_shape()` with the attacker in `exclude`. For a hitbox that stays active for several frames, use an `Area2D`."
-        ],
-        "roblox": [
-          "Use a 3D box: `workspace:GetPartBoundsInBox(cframe, size, overlapParams)`, placed in front of the attacker's root part. It returns parts, and one character has many, so collect characters first and hit each once.",
-          "Check hits on the server, and test distance and cooldown there. Never trust a hit reported by a client."
-        ]
-      },
       "pitfalls": [
         "Leaving the hitbox active for the whole animation makes attacks hit before or after they visibly connect.",
         "Not tracking which targets were already hit causes one swing to deal damage every frame.",
@@ -687,16 +637,9 @@
         "In multiplayer, freeze only the attacker and the target. Everyone else keeps moving."
       ],
       "engines": {
-        "phaser": [
-          "Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back."
-        ],
         "godot": [
           "For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`.",
           "For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well."
-        ],
-        "roblox": [
-          "Nothing pauses the world for one fight. Freeze the root parts of the attacker and the target with `Anchored = true`. Save `AssemblyLinearVelocity` for both first, and restore it for both.",
-          "Anchoring hands the part to the server, so expect a short delay for the player who controls it."
         ]
       },
       "pitfalls": [
@@ -775,16 +718,6 @@
         "Scale the force with the attack's strength.",
         "While the push lasts, switch off everything else that changes horizontal speed, for the player and for enemies: movement keys, friction, braking and AI movement. Otherwise the push is gone within a few frames."
       ],
-      "engines": {
-        "godot": [
-          "Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.",
-          "In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`."
-        ],
-        "roblox": [
-          "Decide the hit on the server, then push with `ApplyImpulse()` on the target's root part. An impulse is divided by mass, so multiply the speed you want by `AssemblyMass`.",
-          "The default controls keep steering during the push, so set `Humanoid.WalkSpeed` to 0 for the stun. When stuns overlap, restore the original value, not 0."
-        ]
-      },
       "pitfalls": [
         "Direction computed from the wrong position (for example the attack's origin instead of the attacker) pushes the wrong way.",
         "Knockback into a pit can feel unfair; consider level design.",
@@ -858,14 +791,6 @@
         "Show it clearly, usually by blinking the sprite.",
         "Decide whether the character can still hurt enemies or pass through them during this time."
       ],
-      "engines": {
-        "godot": [
-          "Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor."
-        ],
-        "roblox": [
-          "Keep the timer and the damage check on the server, and play the blinking on each client."
-        ]
-      },
       "pitfalls": [
         "Forgetting the timer lets touching an enemy remove all health in a moment.",
         "Too long a window lets players walk through hazards safely.",
@@ -932,15 +857,9 @@
         "Use the same clock as the other gameplay timers: count down with the game's delta time, or use the engine's game clock."
       ],
       "engines": {
-        "phaser": [
-          "Use the `time` passed to `update()` or `this.time`, not `Date.now()`."
-        ],
         "godot": [
           "Count down with `delta` in `_physics_process`. `Time.get_ticks_msec()` is real time and ignores pause and `Engine.time_scale`.",
           "`get_tree().create_timer(t)` keeps running while the game is paused; pass `false` as the second value to stop that."
-        ],
-        "roblox": [
-          "Check the cooldown on the server. A client-side check is only for quick feedback, because a player can change it."
         ]
       },
       "pitfalls": [
@@ -1017,19 +936,6 @@
         "Draw health bars and text on a layer that does not shake.",
         "Add a setting to reduce or turn off the shake, and follow the system's reduced-motion preference when the platform has one."
       ],
-      "engines": {
-        "phaser": [
-          "`this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.",
-          "Avoid passing pixels as the intensity: `shake(120, 4)` throws the picture completely off screen."
-        ],
-        "godot": [
-          "Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.",
-          "In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player."
-        ],
-        "roblox": [
-          "Shake on the client only: change `Humanoid.CameraOffset` slightly in a LocalScript and set it back to zero."
-        ]
-      },
       "pitfalls": [
         "Shaking on every small hit, which tires the player and hides what matters.",
         "Restarting a full shake on every hit of a combo, so the screen never settles.",
@@ -1085,15 +991,6 @@
         "Change only the picture. The collision box keeps its size.",
         "Scale the amount with the landing speed, and start small (10 to 25%)."
       ],
-      "engines": {
-        "phaser": [
-          "`setScale()` on a physics sprite also resizes its body: the character leaves the floor for a moment, which breaks jumping and coyote time.",
-          "Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing."
-        ],
-        "godot": [
-          "Scale the `Sprite2D`, never the `CharacterBody2D`. Put the sprite under a `Node2D` at the feet and scale that node."
-        ]
-      },
       "pitfalls": [
         "Scaling the object that carries the collision shape: the character can leave the floor or get stuck in it.",
         "Starting a new tween while the old one runs, so the character ends up the wrong size: stop the old one and start from the normal scale.",
@@ -1177,15 +1074,8 @@
         "Reuse one emitter or a pool instead of creating objects on every hit."
       ],
       "engines": {
-        "phaser": [
-          "Create the emitter once with `const sparks = this.add.particles(0, 0, 'dot', { speed: { min: 60, max: 180 }, lifespan: 250, scale: { start: 1, end: 0 }, emitting: false })`, then call `sparks.explode(8, x, y)` on each hit.",
-          "This needs Phaser 3.60 or later. The older `this.add.particles('dot').createEmitter()` no longer exists."
-        ],
         "godot": [
           "Use a particle node with `one_shot = true` and `emitting = false`, and call `restart()` on each hit."
-        ],
-        "roblox": [
-          "Put a `ParticleEmitter` with `Enabled = false` in an Attachment at the hit point and call `:Emit(8)`."
         ]
       },
       "pitfalls": [
@@ -1267,14 +1157,8 @@
         "Leave the dust in the world where it was made; it should not follow the character."
       ],
       "engines": {
-        "phaser": [
-          "Use an emitter with `emitting: false` and call `dust.explode(6, player.x, player.body.bottom)` when `body.blocked.down` turns from false to true."
-        ],
         "godot": [
           "Compare `is_on_floor()` before and after `move_and_slide()`, and save `velocity.y` before the call: it is 0 afterwards. Add the dust to the level, not to the player."
-        ],
-        "roblox": [
-          "Listen to `Humanoid.StateChanged` for `Enum.HumanoidStateType.Landed`, and emit from an Attachment at the feet."
         ]
       },
       "pitfalls": [
@@ -1349,19 +1233,6 @@
         "Flash once per hit. Repeated blinking belongs to `mercy-invincibility`.",
         "Pair it with a sound or particles, so it does not rely on colour alone."
       ],
-      "engines": {
-        "phaser": [
-          "`sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.",
-          "Avoid `setTint(0xffffff)`: a normal tint multiplies colours, so white changes nothing."
-        ],
-        "godot": [
-          "`modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on \"Local to Scene\" for its material so that enemies do not all flash together.",
-          "In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white."
-        ],
-        "roblox": [
-          "Add a `Highlight` to the character for about 0.1 s."
-        ]
-      },
       "pitfalls": [
         "Letting an old timer clear the flash after the target died or was reused for a new enemy: cancel it then.",
         "Wiping a tint the sprite already had (for example poisoned) instead of restoring it.",
@@ -2259,5 +2130,9 @@
         ]
       ]
     }
-  }
+  },
+  "companions": [
+    "unfloaty-2d",
+    "unfloaty-3d"
+  ]
 }

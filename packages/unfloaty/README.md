@@ -1,9 +1,9 @@
 # unfloaty
 
-Two vocabulary skills for coding agents. They turn vague requests into precise techniques with sensible defaults, in English and Vietnamese.
+Vocabulary skills for coding agents. They turn vague requests into precise techniques with sensible defaults, in English and Vietnamese.
 
 - **uxvocab**: fix and check web or app interfaces you already have ("the text jumps while I read", "buttons are too small"). It does not design new pages. In a test of 32 small repairs with one small model, 72 of 96 attempts passed with it and 44 without. With only the sentence "Change only what was asked; leave everything else exactly as it is.", 68 passed, so try that first if you want to install nothing.
-- **unfloaty**: 2D platformer and action game feel ("the jump misses at the edge", "hits feel weak").
+- **unfloaty**: game feel in platformers and action games ("the jump misses at the edge", "hits feel weak"). It comes with **unfloaty-2d** (notes and tested code for Phaser 3 and Godot 4) or **unfloaty-3d** (notes for Godot 4 and Roblox, tested Godot code for camera shake, knockback and hit flash; small so far), or both.
 
 This package installs the skills and contains an optional MCP server. Neither calls a model or the network, and no API key is needed. Requires Node 24.2 or newer.
 
@@ -15,24 +15,50 @@ node .claude/skills/uxvocab/scripts/check.mjs http://localhost:3000
 
 Agents other than Claude Code have it in `.agents/skills/uxvocab/scripts/`.
 
-## Install into a project
+## Install
 
 ```
 npx unfloaty init
 ```
 
-This also works in the Claude desktop app, where the `/plugin` commands are not available: run it in your project folder, then start a new session.
+Run it in your project folder, then start a new agent session. In a terminal it asks where to install and which parts you want, and shows what it will write before it does. Without a terminal, in CI or with `-y` it asks nothing and installs every part into the project.
 
-By default this adds both skills to `.agents/skills/` (Codex, Cursor, Gemini CLI, OpenCode and others) and `.claude/skills/` (Claude Code), and a short marked block to `AGENTS.md` or `CLAUDE.md`.
+Coding agents should name what they want:
+
+```
+npx unfloaty init --target game --dim 3d
+```
+
+| Part | Skills |
+|---|---|
+| `game-2d` | `unfloaty`, `unfloaty-2d` |
+| `game-3d` | `unfloaty`, `unfloaty-3d` |
+| `web-2d`, `web-3d` | `uxvocab`. Skills for 2D motion and 3D scenes on the web are coming soon |
+
+The skills go to `.agents/skills/` (Codex, Cursor, Gemini CLI, OpenCode and others) and `.claude/skills/` (Claude Code), and a short marked block to `AGENTS.md` or `CLAUDE.md`.
 
 | Option | Effect |
 |---|---|
-| `--agent claude,codex,...` | only these agents: `claude`, `codex`, `cursor`, `gemini`, `opencode`, `other`. `other` writes one file per skill in `docs/<skill>/` for agents without skill support |
-| `--skill uxvocab` | only this skill |
-| `--with-mcp` | also register the MCP server for Claude Code, Cursor and Codex |
+| `--target game,web` | only these; `all` for both |
+| `--dim 2d` | only this dimension: `2d`, `3d` or `both` |
+| `--parts game-3d,web-2d` | exact parts, instead of `--target` and `--dim` |
+| `--all` | every part, without questions |
+| `-g`, `--scope global` | for all your projects: `~/.claude/skills/` and `~/.agents/skills/`. Changes no other file in your home folder |
+| `-y`, `--yes` | ask nothing |
+| `--agent claude,codex,...` | only these agents: `claude`, `codex`, `cursor`, `gemini`, `opencode`, `other`. `other` writes one file per vocabulary in `docs/<skill>/` for agents without skill support, always with the 2D and 3D notes; it works in a project only |
+| `--skill uxvocab` | only this skill folder. `unfloaty-2d` and `unfloaty-3d` bring `unfloaty` along |
+| `--with-mcp` | also register the MCP server for Claude Code, Cursor and Codex. With `-g` it only prints the command for you to run |
 | `--dry-run` | show what would change |
 
-`npx unfloaty@latest update` refreshes the skills; `npx unfloaty uninstall` removes what `init` added. Your own files are never overwritten: if something is in the way, or you edited an installed file, the command stops and changes nothing.
+Running `init` again adds parts and never removes any.
+
+| Command | Effect |
+|---|---|
+| `npx unfloaty@latest update` | refresh the parts you have. A game skill from 0.3.1 or older is split into its three folders |
+| `npx unfloaty uninstall` | remove what `init` added. `--parts game-3d` removes one part |
+| `npx unfloaty list` | show the parts, what is installed, and files you changed |
+
+All three work on the project; add `-g` to `update` and `uninstall` for the global install. Your own files are never overwritten: if something is in the way, or you edited an installed file, the command stops and changes nothing.
 
 ## MCP server
 

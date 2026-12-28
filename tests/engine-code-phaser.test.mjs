@@ -66,9 +66,15 @@ test('shake: in pixels, a weaker one does not take over, 0 turns it off', { skip
   assert.ok(max > 2 && max <= 6, `${max}`); assert.equal(s.state().scroll, 0, 'over after 200 ms');
 }));
 
-test('the skill ships exactly the tested files, and its README names every one', () => {
-  const src = join(import.meta.dirname, '..', 'data', 'code'), out = join(import.meta.dirname, '..', 'skills', 'unfloaty', 'assets', 'code'), text = f => readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+test('the 2D and 3D skills together ship exactly the tested files, and each README names every file next to it', () => {
+  const src = join(import.meta.dirname, '..', 'data', 'code'), text = f => readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
   const list = d => readdirSync(d, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name).slice(d.length + 1).replaceAll('\\', '/')).sort();
-  assert.deepEqual(list(out), list(src));
-  for (const f of list(src)) { assert.equal(text(join(out, f)), text(join(src, f))); if (f !== 'README.md') assert.ok(text(join(src, 'README.md')).includes(`\`${f.split('/')[1]}\``), f); }
+  const shipped = new Set();
+  for (const dim of ['2d', '3d']) {
+    const out = join(import.meta.dirname, '..', 'skills', `unfloaty-${dim}`, 'assets', 'code'), readme = text(join(out, 'README.md'));
+    const files = list(out).filter(f => f !== 'README.md');
+    for (const f of files) { shipped.add(f); assert.equal(text(join(out, f)), text(join(src, f))); assert.ok(readme.includes(`\`${f.split('/')[1]}\``), f); }
+    for (const [, name] of readme.matchAll(/`([\w-]+\.(?:gd|js))`/g)) assert.ok(files.some(f => f.endsWith(`/${name}`)), `${dim} README names ${name}`);
+  }
+  assert.deepEqual([...shipped].sort(), list(src).filter(f => !f.endsWith('.md')));
 });

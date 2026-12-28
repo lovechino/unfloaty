@@ -39,8 +39,8 @@ export async function skillFiles(kind, prompt, root = ROOT) {
   const named = glossary.terms.map(t => t.id).filter(id => kind === 'game' || text(join(dir, 'SKILL.md')).includes(`\`${id}\``));
   const hits = lookup(glossary, prompt, 5).filter(h => h.file.startsWith('references/terms/')).map(h => h.file);
   files.push(...new Set([...hits, ...named.map(id => `references/terms/${id}.md`)]));
-  const code = join(dir, 'assets', 'code', 'phaser');
-  if (kind === 'game' && existsSync(code)) files.push(...readdirSync(code).sort().map(f => `assets/code/phaser/${f}`));
+  const code = join(dir, '..', 'unfloaty-2d', 'assets', 'code', 'phaser'); // the games in this test are 2D
+  if (kind === 'game') files.push('../unfloaty-2d/SKILL.md', '../unfloaty-2d/references/engine-notes.md', ...readdirSync(code).sort().map(f => `../unfloaty-2d/assets/code/phaser/${f}`));
   return files.map(f => ({ file: f, text: text(join(dir, f)) }));
 }
 

@@ -192,11 +192,11 @@ if (!reduced) {
 
 // ---------- install
 const INST = {
-  'Skills CLI': [k => `npx skills add lovechino/unfloaty --skill ${k}`, 'Works with most coding agents.'],
-  'Claude Code': [k => `/plugin marketplace add lovechino/unfloaty\n/plugin install unfloaty@unfloaty`, 'Type these inside Claude Code. The plugin always includes both skills.'],
-  'GitHub CLI': [k => `gh skill install lovechino/unfloaty ${k} --agent codex`, 'gh skill is in preview. Swap codex for cursor, gemini-cli, opencode or claude-code.'],
-  npm: [k => `npx unfloaty init --skill ${k}`, 'Needs Node 24.2 or newer. Can also update, uninstall and add the MCP server.'],
-  MCP: [k => 'claude mcp add unfloaty -- npx -y unfloaty mcp', 'For Claude Code. Covers both skills. For Cursor or Codex, run npx unfloaty init --with-mcp instead.'],
+  'Skills CLI': [k => `npx skills add lovechino/unfloaty --skill ${k}${k === 'unfloaty' ? ' --skill unfloaty-2d' : ''}`, 'Works with most coding agents. For a 3D game, use unfloaty-3d instead of unfloaty-2d.'],
+  'Claude Code': [k => `/plugin marketplace add lovechino/unfloaty\n/plugin install unfloaty@unfloaty`, 'Type these inside Claude Code. This plugin includes every skill.'],
+  'GitHub CLI': [k => (k === 'unfloaty' ? [k, 'unfloaty-2d'] : [k]).map(s => `gh skill install lovechino/unfloaty ${s} --agent codex`).join('\n'), 'gh skill is in preview. Swap codex for cursor, gemini-cli, opencode or claude-code.'],
+  npm: [k => `npx unfloaty init --target ${k === 'unfloaty' ? 'game --dim 2d' : 'web'}`, 'Needs Node 24.2 or newer. For a 3D game, use --dim 3d. Add -g to install for all your projects. Can also update, uninstall and add the MCP server.'],
+  MCP: [k => 'claude mcp add unfloaty -- npx -y unfloaty mcp', 'For Claude Code. Covers every skill. For Cursor or Codex, run npx unfloaty init --with-mcp instead.'],
 };
 $('#inst-tabs').innerHTML = Object.keys(INST).map((n, i) => `<button role="tab" id="i-${i}" aria-controls="inst-panel" data-inst="${n}">${n}</button>`).join('');
 let method = 'Skills CLI';

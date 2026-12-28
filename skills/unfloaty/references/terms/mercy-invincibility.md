@@ -41,13 +41,10 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Godot 4**
+More for this term, under `mercy-invincibility`, if the skill is installed next to this one:
 
-- Count the timer down with `delta` and blink with `modulate.a`. Do not switch off the collision shape, or the character can fall through the floor.
-
-**Roblox**
-
-- Keep the timer and the damage check on the server, and play the blinking on each client.
+- 2D (Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

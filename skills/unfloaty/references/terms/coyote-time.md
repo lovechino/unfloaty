@@ -49,9 +49,9 @@ Using another engine? Follow the steps above.
 
 - `is_on_floor()` gives the result of the last `move_and_slide()`. Update the timer from it at the start of `_physics_process`, then handle the jump.
 
-**Roblox**
+More for this term, under `coyote-time`, if the skill is installed next to this one:
 
-- Grounded means `Humanoid.FloorMaterial ~= Enum.Material.Air`. The Humanoid refuses to jump in mid-air, so start the late jump with `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` from a LocalScript.
+- 3D (Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

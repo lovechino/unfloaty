@@ -1,0 +1,15 @@
+{
+  "game": {
+    "label": "Game",
+    "hint": "how a game feels to play",
+    "core": "unfloaty",
+    "dims": { "2d": "unfloaty-2d", "3d": "unfloaty-3d" }
+  },
+  "web": {
+    "label": "Web",
+    "hint": "fix and check pages and apps you already have",
+    "core": "uxvocab",
+    "dims": { "2d": null, "3d": null },
+    "soon": { "2d": "Web 2D motion", "3d": "Web 3D scenes" }
+  }
+}

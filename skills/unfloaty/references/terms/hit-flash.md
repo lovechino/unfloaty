@@ -43,19 +43,10 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
+More for this term, under `hit-flash`, if the skill is installed next to this one:
 
-- `sprite.setTintFill(0xffffff)`, then `sprite.clearTint()` after about 80 ms.
-- Avoid `setTint(0xffffff)`: a normal tint multiplies colours, so white changes nothing.
-
-**Godot 4**
-
-- `modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on "Local to Scene" for its material so that enemies do not all flash together.
-- In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white.
-
-**Roblox**
-
-- Add a `Highlight` to the character for about 0.1 s.
+- 2D (Phaser 3, Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Godot 4, Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

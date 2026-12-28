@@ -45,19 +45,15 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
-
-- Either freeze everything with `this.physics.world.pause()` and `this.physics.world.resume()`, or freeze single objects: save `body.velocity`, stop the body, then put the saved velocity back.
-
 **Godot 4**
 
 - For the whole game, use `get_tree().paused = true`, and time it with `create_timer(0.08, true, false, true)`, which runs while paused and ignores `Engine.time_scale`.
 - For two characters only, call `set_physics_process(false)` on both and turn it back on later. `velocity` is kept. Pause their animations as well.
 
-**Roblox**
+More for this term, under `hitstop`, if the skill is installed next to this one:
 
-- Nothing pauses the world for one fight. Freeze the root parts of the attacker and the target with `Anchored = true`. Save `AssemblyLinearVelocity` for both first, and restore it for both.
-- Anchoring hands the part to the server, so expect a short delay for the player who controls it.
+- 2D (Phaser 3): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

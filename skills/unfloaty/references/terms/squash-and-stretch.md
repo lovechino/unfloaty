@@ -37,14 +37,9 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
+More for this term, under `squash-and-stretch`, if the skill is installed next to this one:
 
-- `setScale()` on a physics sprite also resizes its body: the character leaves the floor for a moment, which breaks jumping and coyote time.
-- Keep the physics sprite invisible and unscaled, and let a separate image with `setOrigin(0.5, 1)` follow its feet and do the squashing.
-
-**Godot 4**
-
-- Scale the `Sprite2D`, never the `CharacterBody2D`. Put the sprite under a `Node2D` at the feet and scale that node.
+- 2D (Phaser 3, Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
 
 ## Common pitfalls
 

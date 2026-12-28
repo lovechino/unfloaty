@@ -7,10 +7,12 @@
 // ghép theo id; chỉ được có mục accepted.
 // Đầu vào mỗi domain: <dir>/glossary_<v>.json + <dir>/selection_<v>.json (v = `version` của domain, mặc định v0). Chỉ lấy mục `accepted`; mục `clarify-only` chỉ vào references/clarify.md.
 // Đầu ra (xem docs/skill-pack.md):
-//   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md} (game thêm testing.md, assets/code/), assets/{glossary.json,glossary.schema.json},
+//   skills/<skill>/SKILL.md, references/{INDEX.md,clarify.md,terms/<id>.md} (game thêm testing.md), assets/{glossary.json,glossary.schema.json},
 //   scripts/lookup.mjs, LICENSE.md, ATTRIBUTION.md; riêng uxvocab thêm references/slop-signs.md, assets/signs.json, scripts/check.mjs
 //   pack/glossary-<domain>.md   — một file Markdown cho agent không hỗ trợ skill/MCP
 //   pack/templates/agent-snippet.md — khối chèn vào CLAUDE.md / AGENTS.md / rules (giữa marker unfloaty)
+// Skill game tách ba thư mục từ một nguồn: unfloaty (lõi: thuật ngữ, và ghi chú engine đúng cho cả 2D lẫn 3D), unfloaty-2d, unfloaty-3d
+// (references/engine-notes.md, assets/notes.json, assets/code/). Ghi chú nào thuộc đâu do `dim` trong pack_notes; code do codeDim().
 // Không đưa vào pack: raw/, candidates, seed, dataset/case, lời giải, mutant (xem "Pack" trong docs/CLAUDE.md).
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -27,11 +29,23 @@ export const DOMAINS = [
     dir: 'data/glossary',
     version: 'v1', // glossary/selection v1; pack_notes và lookup_cues = v0 + phần thêm v1
     testing: 'testing_v1.md', // → references/testing.md
-    code: 'data/code', // → assets/code/ (chép nguyên, đã chạy trên engine thật trong tests/engine-code-*.test.mjs)
     skill: 'unfloaty',
-    title: 'Game feel vocabulary (2D platformer / action)',
-    description: 'Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping ("I pressed jump at the edge but fell", "every jump is the same height", "nhảy hụt mép oan"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits ("hits feel weak", "touching an enemy drains all my health", "đánh không có lực"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Visual effects ("explosions feel weak", "landing looks empty"): screen shake, hit particles, hit flash, squash and stretch, landing dust. Use when a user describes how a 2D action game should feel without naming the mechanic, or before implementing such mechanics in Phaser or a similar engine. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing.',
-    engine_note: 'Phaser 3.90, 2D platformer (the scope the glossary was built for). The visual effect terms are newer and have not been evaluated yet.',
+    title: 'Game feel vocabulary',
+    description: 'Fixes games that feel floaty, weak or unresponsive by turning a vague complaint into the precise mechanic behind it, with suggested parameters. Movement and jumping ("I pressed jump at the edge but fell", "every jump is the same height", "nhảy hụt mép oan"): coyote time, jump buffer, variable jump height, wall jump, ledge grab, delta time. Combat and hits ("hits feel weak", "touching an enemy drains all my health", "đánh không có lực"): hitstop, knockback, hitbox, mercy invincibility, cooldown, animation priority. Visual effects ("explosions feel weak", "landing looks empty"): screen shake, hit particles, hit flash, squash and stretch, landing dust. Use when a user describes how an action game or platformer should feel without naming the mechanic, or before implementing such mechanics. Engine notes and code are in unfloaty-2d and unfloaty-3d. Asks back when the complaint is too broad. Covers Vietnamese and English phrasing.',
+    engine_note: '2D platformers and action games, which the glossary was built for. Most terms also apply in 3D. The visual effect terms are newer and have not been evaluated yet.',
+    code: 'data/code', // → assets/code/ của từng chiều (chép nguyên, đã chạy trên engine thật trong tests/engine-code-*.test.mjs)
+    dims: [
+      {
+        dim: '2d', skill: 'unfloaty-2d', title: 'Game feel in 2D: engine notes and code',
+        description: 'Engine notes and tested code for 2D game feel in Phaser 3 and Godot 4: coyote time, jump buffer, variable jump height, hitstop, knockback, screen shake, attack queue, hit flash. Use together with the unfloaty skill when the game is 2D, after unfloaty has named the mechanic, or when the user already named it. Not for 3D games: use unfloaty-3d.',
+        scope: 'Phaser 3.90 is the main target. The Godot 4 notes were partly checked in Godot 4.8. The code was run in both engines; other versions are not tested.',
+      },
+      {
+        dim: '3d', skill: 'unfloaty-3d', title: 'Game feel in 3D: engine notes and code',
+        description: 'Engine notes for 3D game feel in Godot 4 and Roblox, with tested Godot code for camera shake, knockback in any direction along the ground, and hit flash on 3D meshes. Use together with the unfloaty skill when the game is 3D, after unfloaty has named the mechanic, or when the user already named it. Not for 2D games: use unfloaty-2d.',
+        scope: 'This part is small. Godot 3D has notes and code for three terms only: `screen-shake`, `knockback` and `hit-flash`, run in small scenes in Godot 4.8 and not in a whole game. The Roblox notes come from its documentation and have not been run. For any other term, follow the steps in unfloaty, adapt them to 3D, and tell the user that they have no tested 3D version.',
+      },
+    ],
   },
   {
     domain: 'ui-ux',
@@ -97,7 +111,7 @@ export function toPackGlossary(cfg, glossary, selection, packNotes = null, vague
       ...(t.reference_games_note && !cfg.ui ? { reference_games_note: t.reference_games_note } : {}),
       ...(t.notes && !cfg.ui ? { notes: t.notes } : {}), // notes của domain UI là ghi chú nội bộ cho người duyệt
       ...(notes[t.id]?.how_to?.length ? { how_to: notes[t.id].how_to } : {}),
-      ...(notes[t.id]?.engines ? { engines: notes[t.id].engines } : {}),
+      ...(notes[t.id]?.engines ? { engines: engineLines(notes[t.id].engines) } : {}),
       ...(notes[t.id]?.pitfalls?.length ? { pitfalls: notes[t.id].pitfalls } : {}),
       ...(notes[t.id]?.ask_when?.length ? { ask_when: notes[t.id].ask_when } : {}),
       ...(notes[t.id]?.related?.length ? { related: notes[t.id].related } : {}),
@@ -122,6 +136,30 @@ export function toPackGlossary(cfg, glossary, selection, packNotes = null, vague
     ...(cues ? { cues: { concepts: cues.concepts, rules: cues.rules } } : {}), // chỉ scripts/lookup.mjs dùng
   };
 }
+
+/** Ghi chú engine của một thuật ngữ thành chuỗi, chỉ lấy các chiều cần (mặc định: tất cả). Dòng nào cũng phải có `dim`. */
+export function engineLines(engines, dims = ['any', '2d', '3d']) {
+  const out = {};
+  for (const [e, list] of Object.entries(engines)) {
+    for (const l of list) if (!['any', '2d', '3d'].includes(l.dim) || !l.text) throw new Error(`pack_notes: ghi chú ${e} thiếu dim hoặc text: ${JSON.stringify(l).slice(0, 80)}`);
+    const keep = list.filter(l => dims.includes(l.dim)).map(l => l.text);
+    if (keep.length) out[e] = keep;
+  }
+  return out;
+}
+
+/** File code thuộc chiều nào. `any` không dính tới 2D hay 3D nên có trong cả hai phần. */
+export const codeDim = f => /_3d\.\w+$/.test(f) ? '3d' : /(^|\/)(press_memory|attack_clock)\.gd$/.test(f) ? 'any' : '2d';
+
+/** Glossary chỉ còn ghi chú engine của các chiều đã cho; thuật ngữ không còn ghi chú nào thì bỏ khoá engines. */
+function withEngines(g, notes, dims) {
+  return { ...g, terms: g.terms.map(({ engines, ...t }) => {
+    const e = engines && engineLines(notes.notes[t.id].engines, dims);
+    if (!e || !Object.keys(e).length) return t;
+    return Object.fromEntries(Object.entries({ ...t, engines: e }).sort(([a], [b]) => TERM_KEYS.indexOf(a) - TERM_KEYS.indexOf(b)));
+  }) };
+}
+const TERM_KEYS = ['id', 'term', 'aliases', 'category', 'status', 'definition', 'ask', 'triggers', 'params', 'reference_games', 'reference_games_note', 'notes', 'how_to', 'engines', 'pitfalls', 'example', 'ask_when', 'related', 'sources'];
 
 export const MAX_SNIPPET_LINES = 15;
 
@@ -167,6 +205,7 @@ export const GLOSSARY_SCHEMA = {
     license: { type: 'string' },
     terms: { type: 'array', items: { $ref: '#/$defs/term' } },
     clarify_only: { type: 'array', items: { $ref: '#/$defs/term' } },
+    companions: { type: 'array', items: { type: 'string' }, description: 'Skills installed next to this one that add engine notes (assets/notes.json) to its terms' },
     cues: { type: 'object', required: ['concepts', 'rules'], properties: { concepts: { type: 'object' }, rules: { type: 'object' } } },
   },
   $defs: {
@@ -202,7 +241,7 @@ export const GLOSSARY_SCHEMA = {
 const bullets = a => a.map(x => `- ${x}`).join('\n');
 
 /** Một file Markdown cho một thuật ngữ. */
-export function termMarkdown(t) {
+export function termMarkdown(t, companions = []) {
   const parts = [`# ${t.term}`, '', `id: \`${t.id}\` · category: ${t.category}${t.aliases.length ? ` · aliases: ${t.aliases.join(', ')}` : ''}`, ''];
   if (t.definition.en) parts.push('## Definition', '', t.definition.en, '');
   parts.push('## Definition (vi)', '', t.definition.vi, '');
@@ -214,9 +253,10 @@ export function termMarkdown(t) {
     parts.push(bullets(Object.entries(t.params).map(([k, v]) => `\`${k}\`: ${v.range}`)), '');
   }
   if (t.how_to) parts.push('## How to implement', '', 'General guidance, not a reference implementation.', '', t.how_to.map((x, i) => `${i + 1}. ${x}`).join('\n'), '');
-  if (t.engines) {
+  if (t.engines || companions.length) {
     parts.push('## In your engine', '', 'Using another engine? Follow the steps above.', '');
-    for (const [k, name] of Object.entries(ENGINES)) if (t.engines[k]) parts.push(`**${name}**`, '', bullets(t.engines[k]), '');
+    for (const [k, name] of Object.entries(ENGINES)) if (t.engines?.[k]) parts.push(`**${name}**`, '', bullets(t.engines[k]), '');
+    if (companions.length) parts.push(`More for this term, under \`${t.id}\`, if the skill is installed next to this one:`, '', bullets(companions.map(c => `${c.dim.toUpperCase()} (${c.engines.map(k => ENGINES[k]).join(', ')}): \`../../../${c.skill}/references/engine-notes.md\``)), '');
   }
   if (t.example) {
     const code = s => ['```' + t.example.lang, s, '```'].join('\n');
@@ -263,7 +303,7 @@ export function skillMarkdown(cfg, g) {
   return `---
 name: ${cfg.skill}
 description: ${JSON.stringify(cfg.description)}
-license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/${cfg.code ? ' and assets/code/' : ''}. See LICENSE.md
+license: CC-BY-SA-4.0 for the vocabulary data, Apache-2.0 for scripts/. See LICENSE.md
 metadata:
   pack-version: "${PACK_VERSION}"
   glossary-version: "${g.glossary_version}"
@@ -282,14 +322,14 @@ Users often describe what they want by feel ("${g.terms[0]?.triggers.en[0] ?? ''
 2. Open the matching \`references/terms/<id>.md\`: definition, typical phrasing, suggested parameters, how to implement, common pitfalls and when to ask.
 3. Before changing code, restate your reading in one line, keeping the user's words: "I read '<their words>' as <term>: <what you will change, with the default parameter>."
 4. If the request is too broad (for example only "make it feel better") or two terms fit, ask instead of guessing: see [references/clarify.md](references/clarify.md).
-5. Implement following "How to implement" and the notes for your engine, and avoid the listed pitfalls. For Godot and Phaser, start from the tested code in [assets/code/](assets/code/README.md) when it covers the mechanic, and adapt it to the project. Suggested parameters are unsourced starting points: say so, and make them easy to tune.
+5. Implement following "How to implement" and avoid the listed pitfalls. Then open the engine notes for this game, in a skill installed next to this one: \`../unfloaty-2d/references/engine-notes.md\` for a 2D game, \`../unfloaty-3d/references/engine-notes.md\` for a 3D one. Start from the tested code listed there when it covers the mechanic, and adapt it to the project. If that skill is missing, carry on with the steps and tell the user it can be added with \`npx unfloaty init --target game --dim 2d\` (or \`3d\`). Suggested parameters are unsourced starting points: say so, and make them easy to tune.
 6. Test it by playing or with scripted input: see [references/testing.md](references/testing.md). Reading the code is not enough, and several mechanics together can break each other.
 7. If the user already used the correct term, skip step 3 and just implement.
 
 ## Notes
 
 - Each term has an English definition and the original Vietnamese one; user phrasing is listed in both languages for matching.
-- Engine notes: Phaser 3.90 is the main target. The Godot 4 notes were partly checked in Godot 4.8. The code in \`assets/code/\` was run in both. A few Godot notes cover 3D (camera shake, knockback, hit flash), but the skill is still mainly for 2D games. The Roblox notes come from its documentation and have not been run.
+- Notes under "In your engine" in this skill hold in 2D and in 3D. Everything else about engines is in \`unfloaty-2d\` (Phaser, Godot) and \`unfloaty-3d\` (Godot, Roblox). The 3D part is small, because the vocabulary was built for 2D games.
 - Do not invent terms that are not in the index; if nothing fits, ask the user.
 - These terms cover feel and effects, not artwork. A game drawn with plain placeholder shapes still looks like a prototype: say so, and ask whether to add art.
 - Machine-readable data: [assets/glossary.json](assets/glossary.json) (schema: [assets/glossary.schema.json](assets/glossary.schema.json)). The same file is meant for an MCP server and for agents without skill support.
@@ -374,10 +414,10 @@ export function attributionMarkdown(cfg, g) {
   return ['# Attribution', '', `Vocabulary data in this skill was written by the unfloaty project (https://github.com/lovechino/unfloaty) and adapts material from the sources below. The definitions are Vietnamese paraphrases; sources marked CC BY-SA require attribution and share-alike. Sources that are not CC were used only as evidence (URL), and none of their content is included.`, '', ...rows, ''].join('\n');
 }
 
-export function licenseMarkdown(cfg = {}) {
+export function licenseMarkdown({ code = false } = {}) {
   return ['# Licence', '',
-    `- Vocabulary data (\`SKILL.md\`, \`references/\`, \`assets/\`${cfg.code ? ' except `assets/code/`' : ''}, \`ATTRIBUTION.md\`): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ . Attribution: see ATTRIBUTION.md.`,
-    `- Code (\`scripts/\`${cfg.code ? ', `assets/code/`' : ''}): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , same as the unfloaty repository.`, ''].join('\n');
+    `- Vocabulary data (\`SKILL.md\`, \`references/\`, \`assets/\`${code ? ' except `assets/code/`' : ''}, \`ATTRIBUTION.md\`): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ . Attribution: see ATTRIBUTION.md.`,
+    `- Code (\`${code ? 'assets/code' : 'scripts'}/\`): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , same as the unfloaty repository.`, ''].join('\n');
 }
 
 export function singleFileMarkdown(cfg, g, extra = []) {
@@ -414,6 +454,69 @@ export function snippetMarkdown() {
     '<!-- unfloaty:end -->', ''].join('\n');
 }
 
+/** SKILL.md của một chiều (2D hoặc 3D). Không lặp lại định nghĩa: trỏ về skill lõi. */
+export function dimSkillMarkdown(cfg, d, g, ids) {
+  return `---
+name: ${d.skill}
+description: ${JSON.stringify(d.description)}
+license: CC-BY-SA-4.0 for the notes, Apache-2.0 for assets/code/. See LICENSE.md
+metadata:
+  pack-version: "${PACK_VERSION}"
+  glossary-version: "${g.glossary_version}"
+  domain: "${cfg.domain}"
+  source: "https://github.com/lovechino/unfloaty"
+---
+
+# ${d.title}
+
+This skill adds to \`${cfg.skill}\`, which explains each mechanic: what it is, how to build it, values to start from, mistakes to avoid and when to ask the user. It is needed too, and is installed next to this one as \`../${cfg.skill}/\`. If it is missing, tell the user and suggest \`npx unfloaty init --target game --dim ${d.dim}\`.
+
+Scope: ${d.scope}
+
+## Workflow
+
+1. If the user described a feeling and did not name the mechanic, start with \`../${cfg.skill}/SKILL.md\` to find the term.
+2. Open that term in [references/engine-notes.md](references/engine-notes.md) and follow the notes for the project's engine.
+3. When [assets/code/](assets/code/README.md) covers the mechanic, start from that code and adapt names and values to the project.
+4. Test it in the running game, with the checks in \`../${cfg.skill}/references/testing.md\`.
+
+Terms with notes here: ${ids.map(x => `\`${x}\``).join(', ')}.
+
+Attribution: [ATTRIBUTION.md](ATTRIBUTION.md).
+`;
+}
+
+export function engineNotesMarkdown(d, g) {
+  return [`# ${d.title}`, '', `Notes by term id. What each term means and how to build it is in the unfloaty skill. Scope: ${d.scope}`, '',
+    ...g.terms.flatMap(t => [`## ${t.id}`, '', ...Object.entries(ENGINES).filter(([k]) => t.engines[k]).flatMap(([k, name]) => [`**${name}**`, '', bullets(t.engines[k]), ''])])].join('\n');
+}
+
+/** Các file của một chiều: SKILL.md, ghi chú engine (bản đọc và bản máy đọc), code đã thử. */
+function dimFiles(root, cfg, d, g) {
+  const base = `skills/${d.skill}`, files = {}, only = { ...g, terms: g.terms.filter(t => t.engines), clarify_only: [] };
+  files[`${base}/SKILL.md`] = dimSkillMarkdown(cfg, d, g, only.terms.map(t => t.id));
+  files[`${base}/references/engine-notes.md`] = engineNotesMarkdown(d, only);
+  files[`${base}/assets/notes.json`] = JSON.stringify({ schema_version: SCHEMA_VERSION, pack_version: PACK_VERSION, for: cfg.skill, dim: d.dim, license: g.license, engines: Object.fromEntries(only.terms.map(t => [t.id, t.engines])) }, null, 2) + '\n';
+  const src = join(root, cfg.code), text = f => readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  files[`${base}/assets/code/README.md`] = text(join(src, `README.${d.dim}.md`));
+  for (const f of listFiles(src).map(f => relative(src, f).replaceAll('\\', '/')).filter(f => !f.endsWith('.md'))) if (['any', d.dim].includes(codeDim(f))) files[`${base}/assets/code/${f}`] = text(join(src, f));
+  files[`${base}/LICENSE.md`] = licenseMarkdown({ code: true });
+  files[`${base}/ATTRIBUTION.md`] = attributionMarkdown(cfg, only);
+  return files;
+}
+
+/** Tên lớp, hàm chỉ có ở một chiều: phần 2D không được nhắc thứ của 3D và ngược lại (chỉ soi ghi chú và code, SKILL.md được phép trỏ sang phần kia). */
+const ONLY_3D = /\b3D\b|\w+3D\b|_3d\b|h_offset|v_offset|material_overlay|Roblox|Humanoid|velocity\.z/, ONLY_2D = /\b2D\b|\w+2D\b|Phaser|CanvasLayer|setTint|Arcade/;
+export function dimLeaks(files) {
+  const out = [];
+  for (const [p, s] of Object.entries(files)) {
+    const dim = p.match(/^skills\/[\w-]+-(2d|3d)\/(references|assets)\//)?.[1];
+    if (!dim) continue;
+    s.split('\n').forEach((l, i) => { const bad = l.replace(/^.*Notes by term id\..*$/, '').match(dim === '2d' ? ONLY_3D : ONLY_2D); if (bad) out.push(`${p}:${i + 1}: "${bad[0]}" không thuộc phần ${dim}`); });
+  }
+  return out;
+}
+
 /** Toàn bộ file của pack dưới dạng {đường dẫn tương đối: nội dung}. */
 export function buildPackFiles(root = ROOT) {
   const files = {};
@@ -433,6 +536,11 @@ export function buildPackFiles(root = ROOT) {
     const xf = join(root, cfg.dir, 'snippets_v0.md');
     if (existsSync(xf)) addExamples(g, parseSnippets(readFileSync(xf, 'utf8')));
     const base = `skills/${cfg.skill}`;
+    // Skill lõi chỉ giữ ghi chú đúng cho mọi chiều; bản một file (pack/) vẫn có đủ.
+    const dims = (cfg.dims ?? []).map(d => ({ ...d, g: withEngines(g, notes, [d.dim]) }));
+    const core = dims.length ? { ...withEngines(g, notes, ['any']), companions: dims.map(d => d.skill) } : g;
+    const companions = id => dims.map(d => ({ ...d, engines: Object.keys(ENGINES).filter(k => d.g.terms.find(t => t.id === id)?.engines?.[k]) })).filter(d => d.engines.length);
+    for (const d of dims) Object.assign(files, dimFiles(root, cfg, d, d.g));
     files[`${base}/SKILL.md`] = skillMarkdown(cfg, g);
     files[`${base}/references/INDEX.md`] = indexMarkdown(cfg, g);
     files[`${base}/references/clarify.md`] = clarifyMarkdown(cfg, g);
@@ -443,15 +551,14 @@ export function buildPackFiles(root = ROOT) {
       files[`${base}/assets/signs.json`] = signsJson(g, signs, notes, faults);
       files[`${base}/scripts/check.mjs`] = readFileSync(join(root, 'lab', 'pack', 'check.mjs'), 'utf8');
     }
-    for (const t of g.terms) files[`${base}/references/terms/${t.id}.md`] = termMarkdown(t);
-    files[`${base}/assets/glossary.json`] = JSON.stringify(g, null, 2) + '\n';
+    for (const t of core.terms) files[`${base}/references/terms/${t.id}.md`] = termMarkdown(t, companions(t.id));
+    files[`${base}/assets/glossary.json`] = JSON.stringify(core, null, 2) + '\n';
     files[`${base}/assets/glossary.schema.json`] = JSON.stringify(GLOSSARY_SCHEMA, null, 2) + '\n';
     files[`${base}/scripts/lookup.mjs`] = lookupSrc;
-    files[`${base}/LICENSE.md`] = licenseMarkdown(cfg);
-    if (cfg.code) for (const f of listFiles(join(root, cfg.code))) files[`${base}/assets/code/${relative(join(root, cfg.code), f).replaceAll('\\', '/')}`] = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+    files[`${base}/LICENSE.md`] = licenseMarkdown();
     files[`${base}/ATTRIBUTION.md`] = attributionMarkdown(cfg, g);
     files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], files[`${base}/references/slop-signs.md`]] : cfg.testing ? [files[`${base}/references/testing.md`]] : []);
-    built.push(`${cfg.domain} → ${cfg.skill} (${g.terms.length} mục)`);
+    built.push(`${cfg.domain} → ${[cfg.skill, ...dims.map(d => d.skill)].join(' + ')} (${g.terms.length} mục)`);
   }
   files['pack/templates/agent-snippet.md'] = snippetMarkdown();
   return { files, built, skipped };
@@ -486,7 +593,7 @@ if (isMainModule(import.meta)) {
   assertNodeVersion();
   const check = process.argv.includes('--check');
   const { files, built, skipped } = buildPackFiles();
-  const problems = [];
+  const problems = dimLeaks(files);
   for (const [p, content] of Object.entries(files)) {
     if (p.endsWith('/SKILL.md')) problems.push(...checkSkillFrontmatter(p.split('/').at(-2), content).map(e => `${p}: ${e}`));
   }

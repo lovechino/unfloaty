@@ -1,0 +1,43 @@
+# Attribution
+
+Vocabulary data in this skill was written by the unfloaty project (https://github.com/lovechino/unfloaty) and adapts material from the sources below. The definitions are Vietnamese paraphrases; sources marked CC BY-SA require attribution and share-alike. Sources that are not CC were used only as evidence (URL), and none of their content is included.
+
+- Hitstop/Hitfreeze/Hitlag/Hitpause/Hitshit — https://critpoints.net/2017/05/17/hitstophitfreezehitlaghitpausehitshit/ — not CC: URL used as evidence only, no content included — used for: hitstop
+- Invincibility (Digital Game Mechanic Index) — https://dgmiwiki.wpi.edu/mechanic/invincibility — not CC: URL used as evidence only, no content included — used for: mercy-invincibility
+- Knockback (Digital Game Mechanic Index) — https://dgmiwiki.wpi.edu/mechanic/knockback — not CC: URL used as evidence only, no content included — used for: knockback
+- Glossary of video game terms — https://en.wikipedia.org/w/index.php?title=Glossary_of_video_game_terms&oldid=1390474835 — CC BY-SA 4.0 — used for: coyote-time, animation-priority, hitbox, knockback, mercy-invincibility, cooldown
+- Bangai-O — https://en.wikipedia.org/wiki/Bangai-O — CC BY-SA 4.0 — used for: mercy-invincibility
+- Celeste (video game) — https://en.wikipedia.org/wiki/Celeste_(video_game) — CC BY-SA 4.0 — used for: coyote-time, jump-buffer
+- Dark Souls II — https://en.wikipedia.org/wiki/Dark_Souls_II — CC BY-SA 4.0 — used for: delta-time
+- Delta timing — https://en.wikipedia.org/wiki/Delta_timing — CC BY-SA 4.0 — used for: delta-time
+- Fork Particle — https://en.wikipedia.org/wiki/Fork_Particle — CC BY-SA 4.0 — used for: landing-dust
+- Game feel — https://en.wikipedia.org/wiki/Game_feel — CC BY-SA 4.0 — used for: screen-shake
+- Glitch (Minnesota company) — https://en.wikipedia.org/wiki/Glitch_(Minnesota_company) — CC BY-SA 4.0 — used for: screen-shake
+- Mega Man (1990 video game) — https://en.wikipedia.org/wiki/Mega_Man_(1990_video_game) — CC BY-SA 4.0 — used for: mercy-invincibility
+- Monster Hunter — https://en.wikipedia.org/wiki/Monster_Hunter — CC BY-SA 4.0 — used for: animation-priority
+- Particle system — https://en.wikipedia.org/wiki/Particle_system — CC BY-SA 4.0 — used for: hit-particles
+- Soulslike — https://en.wikipedia.org/wiki/Soulslike — CC BY-SA 4.0 — used for: animation-priority
+- Super Smash Bros. — https://en.wikipedia.org/wiki/Super_Smash_Bros. — CC BY-SA 4.0 — used for: knockback
+- Super Smash Flash — https://en.wikipedia.org/wiki/Super_Smash_Flash — CC BY-SA 4.0 — used for: hitstop
+- World 1-1 — https://en.wikipedia.org/wiki/World_1-1 — CC BY-SA 4.0 — used for: variable-jump-height
+- buffer — https://en.wiktionary.org/w/index.php?title=buffer&oldid=94548856 — CC BY-SA 4.0 — used for: jump-buffer
+- cooldown — https://en.wiktionary.org/w/index.php?title=cooldown&oldid=92517940 — CC BY-SA 4.0 — used for: cooldown
+- coyote time — https://en.wiktionary.org/w/index.php?title=coyote_time&oldid=88203458 — CC BY-SA 4.0 — used for: coyote-time
+- delta time — https://en.wiktionary.org/w/index.php?title=delta_time&oldid=89973967 — CC BY-SA 4.0 — used for: delta-time
+- hitbox — https://en.wiktionary.org/w/index.php?title=hitbox&oldid=96333692 — CC BY-SA 4.0 — used for: hitbox
+- hitstop — https://en.wiktionary.org/w/index.php?title=hitstop&oldid=92376945 — CC BY-SA 4.0 — used for: hitstop
+- short hop — https://en.wiktionary.org/w/index.php?title=short_hop&oldid=95864045 — CC BY-SA 4.0 — used for: variable-jump-height
+- Fix Your Timestep! — https://gafferongames.com/post/fix_your_timestep/ — not CC: URL used as evidence only, no content included — used for: delta-time
+- Flynn: Advanced Jump Mechanics — https://gamemaker.io/en/blog/flynn-advanced-jump-mechanics — not CC: URL used as evidence only, no content included — used for: coyote-time, jump-buffer
+- Hit Flash Effect Shader — https://godotshaders.com/shader/hit-flash-effect-shader/ — not CC: URL used as evidence only, no content included — used for: hit-flash
+- Celeste & Forgiveness — https://maddymakesgames.com/articles/celeste_and_forgiveness/ — not CC: URL used as evidence only, no content included — used for: coyote-time, jump-buffer
+- Sakurai talks about the term hitstop used in fighting games — https://mynintendonews.com/2015/11/12/sakurai-talks-about-the-term-hitstop-used-in-fighting-games/ — not CC: URL used as evidence only, no content included — used for: hitstop
+- Game Feel in Pygame: Juice, Screenshake, and Micro-Animations — https://slicker.me/python/game_feel_pygame.htm — not CC: URL used as evidence only, no content included — used for: hit-particles, landing-dust, hit-flash
+- Thoughts on Hitstop (Sakurai's Famitsu column vol. 490) — https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/ — not CC: URL used as evidence only, no content included — used for: hitstop
+- Variable-height platformer jumps — https://spindlebink.github.io/post/02-02-23/variable-height-jumps — not CC: URL used as evidence only, no content included — used for: variable-jump-height
+- Cookie Run: Kingdom — https://vi.wikipedia.org/wiki/Cookie_Run%3A_Kingdom — CC BY-SA 4.0 — used for: cooldown
+- Touhou Project — https://vi.wikipedia.org/wiki/Touhou_Project — CC BY-SA 4.0 — used for: hitbox
+- Squeezing more juice out of your game design! — https://www.gamedeveloper.com/design/squeezing-more-juice-out-of-your-game-design- — not CC: URL used as evidence only, no content included — used for: hit-particles, landing-dust
+- Q138680700 — https://www.wikidata.org/w/index.php?title=Q138680700&oldid=2476225644 — CC0 1.0 — used for: coyote-time
+- Q384997 — https://www.wikidata.org/w/index.php?title=Q384997&oldid=2581443510 — CC0 1.0 — used for: hitbox
+- Q5254802 — https://www.wikidata.org/w/index.php?title=Q5254802&oldid=2583467894 — CC0 1.0 — used for: delta-time

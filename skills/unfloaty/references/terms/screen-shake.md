@@ -44,19 +44,10 @@ General guidance, not a reference implementation.
 
 Using another engine? Follow the steps above.
 
-**Phaser 3**
+More for this term, under `screen-shake`, if the skill is installed next to this one:
 
-- `this.cameras.main.shake(120, 0.005)`. The second number is a fraction of the camera size, not pixels: 0.01 on a 960 px wide game moves up to about 10 px. It stops abruptly instead of fading, so keep it short.
-- Avoid passing pixels as the intensity: `shake(120, 4)` throws the picture completely off screen.
-
-**Godot 4**
-
-- Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.
-- In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player.
-
-**Roblox**
-
-- Shake on the client only: change `Humanoid.CameraOffset` slightly in a LocalScript and set it back to zero.
+- 2D (Phaser 3, Godot 4): `../../../unfloaty-2d/references/engine-notes.md`
+- 3D (Godot 4, Roblox): `../../../unfloaty-3d/references/engine-notes.md`
 
 ## Common pitfalls
 

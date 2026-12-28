@@ -8,7 +8,7 @@
     {
       "name": "unfloaty",
       "source": "./",
-      "description": "Two skills: unfloaty (2D game feel) and uxvocab (fixing and checking existing interfaces). English and Vietnamese.",
+      "description": "Every skill: unfloaty with its 2D and 3D parts (game feel) and uxvocab (fixing and checking existing interfaces). English and Vietnamese.",
       "version": "0.3.1",
       "homepage": "https://github.com/lovechino/unfloaty",
       "repository": "https://github.com/lovechino/unfloaty",
@@ -18,6 +18,67 @@
         "ux",
         "design",
         "game-feel",
+        "vocabulary"
+      ]
+    },
+    {
+      "name": "unfloaty-game-2d",
+      "source": "./",
+      "description": "2D game feel: the unfloaty vocabulary with Phaser 3 and Godot 4 notes and tested code. English and Vietnamese.",
+      "version": "0.3.1",
+      "strict": false,
+      "skills": [
+        "./skills/unfloaty",
+        "./skills/unfloaty-2d"
+      ],
+      "homepage": "https://github.com/lovechino/unfloaty",
+      "repository": "https://github.com/lovechino/unfloaty",
+      "license": "Apache-2.0 AND CC-BY-SA-4.0",
+      "keywords": [
+        "game-feel",
+        "vocabulary",
+        "2d",
+        "phaser",
+        "godot"
+      ]
+    },
+    {
+      "name": "unfloaty-game-3d",
+      "source": "./",
+      "description": "3D game feel: the unfloaty vocabulary with Godot 4 and Roblox notes, and tested Godot code for camera shake, knockback and hit flash. English and Vietnamese.",
+      "version": "0.3.1",
+      "strict": false,
+      "skills": [
+        "./skills/unfloaty",
+        "./skills/unfloaty-3d"
+      ],
+      "homepage": "https://github.com/lovechino/unfloaty",
+      "repository": "https://github.com/lovechino/unfloaty",
+      "license": "Apache-2.0 AND CC-BY-SA-4.0",
+      "keywords": [
+        "game-feel",
+        "vocabulary",
+        "3d",
+        "godot",
+        "roblox"
+      ]
+    },
+    {
+      "name": "unfloaty-web",
+      "source": "./",
+      "description": "uxvocab only: fixing and checking existing web and app interfaces. English and Vietnamese.",
+      "version": "0.3.1",
+      "strict": false,
+      "skills": [
+        "./skills/uxvocab"
+      ],
+      "homepage": "https://github.com/lovechino/unfloaty",
+      "repository": "https://github.com/lovechino/unfloaty",
+      "license": "Apache-2.0 AND CC-BY-SA-4.0",
+      "keywords": [
+        "ui",
+        "ux",
+        "design",
         "vocabulary"
       ]
     }

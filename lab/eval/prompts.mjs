@@ -51,7 +51,9 @@ export async function loadPack({ packDir = join(ROOT, 'pack'), skillsDir = join(
     hashes: { 'glossary-game.md': sha12(md), 'glossary.json': sha12(JSON.stringify(glossary)), 'lookup.mjs': sha12(readFileSync(lookupFile, 'utf8')) },
     retrieve(text, top = 3) {
       const hits = lookup(glossary, text, top);
-      return hits.map(h => ({ id: h.id, score: h.score, clarify: h.clarify, md: readFileSync(join(skillDir, h.file), 'utf8') }));
+      // Game trong eval là 2D: kèm ghi chú 2D của đúng thuật ngữ đó, như agent đã cài phần game-2d sẽ đọc.
+      const notesFile = join(skillsDir, `${skill}-2d`, 'references', 'engine-notes.md'), notes = existsSync(notesFile) ? readFileSync(notesFile, 'utf8').split(/^## /m) : [];
+      return hits.map(h => ({ id: h.id, score: h.score, clarify: h.clarify, md: [readFileSync(join(skillDir, h.file), 'utf8').trim(), ...notes.filter(n => n.startsWith(`${h.id}\n`)).map(n => `## 2D engine notes: ${n.trim()}`)].join('\n\n') + '\n' }));
     },
   };
 }
