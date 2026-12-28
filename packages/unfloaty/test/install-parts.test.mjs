@@ -13,7 +13,7 @@ import { project, run, runAt, snapshot, USER } from './helpers.mjs';
 const at = (dir, root = '.agents/skills') => existsSync(join(dir, root)) ? readdirSync(join(dir, root)).sort() : [];
 const both = dir => { assert.deepEqual(at(dir, '.claude/skills'), at(dir)); return at(dir); };
 const manifest = (dir, skill, root = '.agents/skills') => JSON.parse(readFileSync(join(dir, root, skill, MANIFEST), 'utf8'));
-const ALL = ['unfloaty', 'unfloaty-2d', 'unfloaty-3d', 'uxvocab'];
+const ALL = ['unfloaty', 'unfloaty-2d', 'unfloaty-3d', 'uxmotion', 'uxvocab'];
 
 test('không TTY, không cờ: cài mọi phần vào dự án, không hỏi, không đụng home', t => {
   const dir = project(t), home = project(t), r = runAt(home, dir, 'init');
@@ -30,8 +30,12 @@ for (const [args, want] of [
   ['--target=game --dim=both', ['unfloaty', 'unfloaty-2d', 'unfloaty-3d']],
   ['--target game', ['unfloaty', 'unfloaty-2d', 'unfloaty-3d']],
   ['--dim 3d', ['unfloaty', 'unfloaty-3d', 'uxvocab']],
-  ['--target web --dim 2d', ['uxvocab']],
-  ['--parts game-3d,web-2d', ['unfloaty', 'unfloaty-3d', 'uxvocab']],
+  ['--target web --dim 2d', ['uxmotion', 'uxvocab']],
+  ['--target web --dim 3d', ['uxvocab']],
+  ['--target web', ['uxmotion', 'uxvocab']],
+  ['--skill uxmotion', ['uxmotion']],
+  ['--skill uxvocab', ['uxvocab']],
+  ['--parts game-3d,web-2d', ['unfloaty', 'unfloaty-3d', 'uxmotion', 'uxvocab']],
   ['--skill unfloaty-3d', ['unfloaty', 'unfloaty-3d']],
   ['--skill unfloaty', ['unfloaty']],
   ['--all', ALL], ['-y', ALL], ['--target all --dim all', ALL], ['--parts all', ALL],
@@ -39,7 +43,7 @@ for (const [args, want] of [
   const dir = project(t), r = run(dir, 'init', ...args.split(' '));
   assert.equal(r.code, 0, r.out);
   assert.deepEqual(both(dir), want);
-  assert.equal(/coming soon: /.test(r.out), /web|^--dim|--(target|parts) all/.test(args), r.out); // chỉ nhắc khi người dùng chọn đích danh phần web chưa có
+  assert.equal(/coming soon: /.test(r.out), /web$|web.*3d|^--dim|--(target|parts) all/.test(args), r.out); // chỉ nhắc khi người dùng chọn đích danh phần web chưa có
   assert.equal(/unfloaty alone/.test(r.out), args === '--skill unfloaty');
 });
 
@@ -99,16 +103,28 @@ test('init lần hai: giống thì không đổi gì; thêm phần thì chỉ th
 test('uninstall một phần: lõi ở lại khi còn phần cần nó, đi theo phần cuối; khối hướng dẫn và MCP đi sau cùng', t => {
   const dir = project(t); run(dir, 'init', '--with-mcp');
   run(dir, 'uninstall', '--parts', 'game-3d');
-  assert.deepEqual(both(dir), ['unfloaty', 'unfloaty-2d', 'uxvocab']);
+  assert.deepEqual(both(dir), ['unfloaty', 'unfloaty-2d', 'uxmotion', 'uxvocab']);
   assert.match(run(dir, 'uninstall', '--parts', 'game-3d').out, /not installed here/);
-  assert.deepEqual(both(dir), ['unfloaty', 'unfloaty-2d', 'uxvocab']);
+  assert.deepEqual(both(dir), ['unfloaty', 'unfloaty-2d', 'uxmotion', 'uxvocab']);
   run(dir, 'uninstall', '--target', 'game', '--dim', '2d');
-  assert.deepEqual(both(dir), ['uxvocab']);
+  assert.deepEqual(both(dir), ['uxmotion', 'uxvocab']);
   assert.ok(existsSync(join(dir, 'AGENTS.md')) && existsSync(join(dir, '.mcp.json')));
   run(dir, 'uninstall', '--target', 'web');
   assert.deepEqual(snapshot(dir), {});
 });
 
+test('web: hai skill không cần nhau; gỡ cái này không kéo theo cái kia; khối hướng dẫn đi sau cùng', t => {
+  for (const [args, left] of [[['--skill', 'uxmotion'], ['uxvocab']], [['--parts', 'web-2d'], ['uxvocab']], [['--skill', 'uxvocab'], ['uxmotion']]]) {
+    const dir = project(t); run(dir, 'init', '--target', 'web');
+    run(dir, 'uninstall', ...args); assert.deepEqual(both(dir), left, args.join(' ')); assert.ok(existsSync(join(dir, 'AGENTS.md')));
+    const before = snapshot(dir); assert.match(run(dir, 'uninstall', ...args).out, /not installed here/); assert.deepEqual(snapshot(dir), before);
+    run(dir, 'uninstall', '--target', 'web'); assert.deepEqual(snapshot(dir), {});
+  }
+  const dir = project(t); run(dir, 'init', '--skill', 'uxvocab'); assert.match(run(dir, 'update').out, /Nothing to change/); assert.deepEqual(both(dir), ['uxvocab'], 'update không tự thêm skill');
+  const other = project(t); run(other, 'init', '--agent', 'other', '--skill', 'uxmotion'); assert.match(readFileSync(join(other, 'docs/uxmotion/glossary.md'), 'utf8'), /^# Web motion vocabulary/);
+});
+
+const GAME_AND_UX = ALL.filter(s => s !== 'uxmotion');
 /** Dựng lại bản cài của 0.3.1: một skill unfloaty có cả code, manifest không có part. */
 function old031(t) {
   const dir = project(t); run(dir, 'init', '--skill', 'unfloaty,uxvocab');
@@ -124,15 +140,16 @@ test('nâng từ 0.3.1: update tách skill game làm ba và nói rõ; uxvocab gi
   const dir = old031(t), r = run(dir, 'update');
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /now split into unfloaty, unfloaty-2d, unfloaty-3d/);
-  assert.deepEqual(both(dir), ALL);
+  assert.doesNotMatch(r.out, /uxvocab: the older version/);
+  assert.deepEqual(both(dir), GAME_AND_UX, 'uxmotion không tự chui vào');
   assert.ok(!existsSync(join(dir, '.agents/skills/unfloaty/assets/code')), 'code cũ trong lõi được dọn');
-  assert.deepEqual(ALL.map(s => manifest(dir, s).part), ['game', 'game-2d', 'game-3d', 'web']);
+  assert.deepEqual(GAME_AND_UX.map(s => manifest(dir, s).part), ['game', 'game-2d', 'game-3d', 'web']);
   assert.match(run(dir, 'update').out, /Nothing to change/);
 });
 
 test('nâng từ 0.3.1: init một phần không làm mất phần kia; gỡ một phần thì yêu cầu update trước; file đã sửa thì dừng', t => {
   const a = old031(t); run(a, 'init', '--target', 'game', '--dim', '3d');
-  assert.deepEqual(both(a), ALL);
+  assert.deepEqual(both(a), GAME_AND_UX);
   const b = old031(t), before = snapshot(b), r = run(b, 'uninstall', '--parts', 'game-3d');
   assert.equal(r.code, 1); assert.match(r.out, /run update first/); assert.deepEqual(snapshot(b), before);
   const c = old031(t); writeFileSync(join(c, '.agents/skills/unfloaty/SKILL.md'), 'edited'); const edited = snapshot(c);
@@ -177,9 +194,9 @@ const DOWN = '\x1b[B';
 test('TTY: Enter liên tục → dự án này, game và web, 2D; phần web chưa có hiện "coming soon"', async t => {
   const r = await answer(t, '\r\r\r\r\r');
   assert.equal(r.code, 0, r.out);
-  assert.deepEqual(both(r.dir), ['unfloaty', 'unfloaty-2d', 'uxvocab']);
+  assert.deepEqual(both(r.dir), ['unfloaty', 'unfloaty-2d', 'uxmotion', 'uxvocab']);
   assert.deepEqual(snapshot(r.home), {});
-  assert.match(r.screen, /Web 2D motion \(coming soon\)/); assert.match(r.screen, /Web 3D scenes \(coming soon\)/);
+  assert.doesNotMatch(r.screen, /Web 2D motion/); assert.match(r.screen, /Web 3D scenes \(coming soon\)/);
 });
 
 test('TTY: chọn global, chỉ game, chỉ 3D', async t => {
@@ -193,9 +210,9 @@ test('TTY: "Everything" bỏ qua hai câu sau; chỉ web thì không hỏi 2D ha
   const all = await answer(t, `\r${DOWN}\r\r`);
   assert.deepEqual(both(all.dir), ALL); assert.doesNotMatch(all.screen, /What do you build/);
   const web = await answer(t, '\r\r \r\r');
-  assert.deepEqual(both(web.dir), ['uxvocab']); assert.doesNotMatch(web.screen, /2D or 3D/);
+  assert.deepEqual(both(web.dir), ['uxmotion', 'uxvocab']); assert.doesNotMatch(web.screen, /2D or 3D/);
   const none = await answer(t, `\r\r ${DOWN} \r \r\r`);
-  assert.match(none.screen, /Select at least one/); assert.deepEqual(both(none.dir), ['uxvocab']);
+  assert.match(none.screen, /Select at least one/); assert.deepEqual(both(none.dir), ['uxmotion', 'uxvocab']);
 });
 
 test('TTY: trả lời n, Ctrl+C, Esc hoặc hết đầu vào → không ghi gì, mã 1', async t => {
@@ -210,7 +227,7 @@ test('không hỏi khi: CI, không TTY, -y, có cờ chọn phần; chỉ --scop
     const r = await answer(t, '', o); assert.equal(r.code, 0); assert.equal(r.asked, false); assert.ok(both(r.dir).length);
   }
   const g = await answer(t, '\r\r\r\r', { args: ['init', '-g'] });
-  assert.ok(g.asked); assert.doesNotMatch(g.screen, /Where should/); assert.deepEqual(at(g.home), ['unfloaty', 'unfloaty-2d', 'uxvocab']);
+  assert.ok(g.asked); assert.doesNotMatch(g.screen, /Where should/); assert.deepEqual(at(g.home), ['unfloaty', 'unfloaty-2d', 'uxmotion', 'uxvocab']);
   const dry = await answer(t, '\r\r\r\r', { args: ['init', '--dry-run'] });
   assert.equal(dry.code, 0); assert.deepEqual(snapshot(dry.dir), {});
 });

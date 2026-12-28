@@ -1,0 +1,34 @@
+{
+  "version": "v0",
+  "note": "Cues by meaning for long, messy sentences; same format as data/glossary/lookup_cues_v0.json. Written from general knowledge and tried on the complaints of the motion pilot, not on those of the final test. Vietnamese words that turn into a common word without their accents (gỡ → go, thẻ → the, chờ → cho) are only listed as part of a longer phrase.",
+  "concepts": {
+    "reorder": ["sắp xếp", "xếp lại", "xếp theo", "đổi chỗ", "đổi thứ tự", "đảo chỗ", "đảo thứ tự", "lọc", "lên đầu", "sort*", "reorder*", "rearrang*", "filter*", "shuffl*", "swap*", "change places", "changes places", "switch places", "order changes"],
+    "remove": ["xoá", "xóa", "gỡ một", "gỡ bỏ", "bỏ bớt", "delet*", "remov*"],
+    "insert": ["chèn", "thêm một", "thêm món", "thêm dòng", "insert*", "add one", "add a new", "added"],
+    "items": ["danh sách", "dòng", "mấy hàng", "các hàng", "mấy thẻ", "các thẻ", "thẻ nào", "một món", "món nào", "mấy món", "mấy ô", "list", "row", "rows", "card", "cards", "item", "items", "grid", "tile*", "entries"],
+    "jolt": ["nhảy", "giật", "vèo", "đột ngột", "chớp mắt", "nháy mắt", "loạn", "jump*", "teleport*", "snap*", "in a blink", "instantly", "suddenly", "abrupt*"],
+    "lost": ["không biết", "chẳng biết", "không kịp", "mất dấu", "đi đâu", "ở đâu", "nằm đâu", "lose", "losing", "lost", "lose track", "can t follow", "cannot follow", "can t tell", "where did", "what went where"],
+    "autoplay": ["tự chạy", "tự chuyển", "tự đổi", "tự nhảy", "tự động chuyển", "chạy hoài", "chạy mãi", "chạy ngang", "by itself", "by themselves", "on its own", "on their own", "auto*", "keeps moving", "keeps changing", "keep changing", "never stops", "rotat*", "carousel*", "slideshow*", "ticker*", "marquee*"],
+    "slide": ["băng ảnh", "slide", "slides", "tấm", "tấm ảnh", "mấy ảnh", "bức ảnh", "dòng chữ", "banner*", "photo*", "picture*", "quote*"],
+    "unfinished": ["chưa kịp", "chưa đọc", "chưa xem", "đọc không kịp", "không kịp đọc", "before i", "finish reading", "finished reading", "done reading", "time to read", "too fast to read"],
+    "hold": ["giữ lại", "giữ yên", "đứng yên", "đứng lại", "tạm dừng", "dừng được", "dừng nó", "bắt nó dừng", "pause*", "hold", "hold it", "stand* still", "stop it", "stop them", "keep it still"],
+    "one-by-one": ["lần lượt", "từng cái", "từng món", "từng dòng", "từng mục", "từng ô", "từng thẻ", "từng người", "từng đứa", "nhỏ giọt", "one by one", "one at a time", "one after another", "one after the other", "trickl*", "drip*"],
+    "wait": ["đợi", "phải chờ", "chờ mãi", "chờ dài", "chờ hoài", "ngồi chờ", "mãi mới", "lâu", "lề mề", "chậm", "wait*", "forever", "ages", "slow*", "too long", "so long"],
+    "appear": ["hiện", "ló ra", "xuất hiện", "appear*", "show up", "shows up", "turn up", "turns up", "come in", "comes in", "pop in"],
+    "complete": ["đủ", "hết", "cuối cùng", "last one", "the last", "whole list", "all of them", "everything"],
+    "switch": ["đổi tab", "chuyển tab", "qua tab", "sang tab", "chuyển trang", "bấm sang", "qua trang", "trang khác", "bước sau", "bước tiếp", "switch*", "another page", "another tab", "another room", "next page", "next step", "next one", "between pages", "between views", "change tab*", "go back", "navigat*"],
+    "blank": ["chớp", "nháy", "trống trơn", "trống không", "trống rỗng", "bị trống", "khung trống", "màn hình trống", "trắng trơn", "trắng xoá", "trắng xóa", "biến mất", "blank*", "empty", "flash*", "blink*", "flicker*", "disappear*", "vanish*"],
+    "gap": ["một lúc sau", "một lúc rồi", "lát sau", "rồi mới", "mới hiện", "before the new", "before the next", "until the new", "until the next"],
+    "old": ["cái cũ", "nội dung cũ", "trang cũ", "old one", "old content", "old page", "old view"],
+    "scroll": ["cuộn", "lăn chuột", "con lăn", "bánh xe", "vuốt", "scroll*", "wheel", "swip*"],
+    "too-far": ["cả màn hình", "cả trang", "cả đoạn", "một đoạn dài", "quá đà", "trôi", "văng", "nhảy cả", "nhảy sang", "nhảy tới", "nhảy qua", "whole screen", "whole section", "whole page", "full screen", "too far", "flies", "flings", "thrown", "skips", "next section", "next part", "glid*", "drift*", "keeps going"],
+    "no-control": ["không nghe lời", "chẳng nghe lời", "không dừng", "tự cuộn", "giành", "không theo ý", "fight*", "own speed", "own pace", "in control", "hijack*", "takes over", "took over", "can t stop", "cannot stop", "won t let me", "stop halfway", "stop where", "gets stuck", "is stuck"]
+  },
+  "rules": {
+    "layout-animation": [["reorder", "jolt"], ["reorder", "lost"], ["remove", "items", "jolt"], ["remove", "items", "lost"], ["insert", "items", "jolt"], ["insert", "items", "lost"]],
+    "pause-control": [["autoplay", "unfinished"], ["autoplay", "hold"], ["slide", "unfinished"], ["slide", "hold"]],
+    "stagger": [["one-by-one", "wait"], ["one-by-one", "appear"], ["wait", "appear", "complete"]],
+    "view-transition": [["switch", "blank"], ["old", "blank"], ["old", "gap"], ["blank", "gap"]],
+    "scroll-hijacking": [["scroll", "too-far"], ["scroll", "no-control"]]
+  }
+}

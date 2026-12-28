@@ -9,7 +9,8 @@
     "label": "Web",
     "hint": "fix and check pages and apps you already have",
     "core": "uxvocab",
-    "dims": { "2d": null, "3d": null },
-    "soon": { "2d": "Web 2D motion", "3d": "Web 3D scenes" }
+    "alone": true,
+    "dims": { "2d": "uxmotion", "3d": null },
+    "soon": { "3d": "Web 3D scenes" }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "_about": "English definitions, steps, pitfalls and questions for uxmotion, joined by id in lab/pack/build-pack.mjs. Our own wording. Suggested values are unsourced. Nothing here has been measured yet.",
+  "_about": "English definitions, steps, pitfalls and questions for uxmotion, joined by id in lab/pack/build-pack.mjs. Our own wording. Suggested values are unsourced. Measured on 28 December 2026 (lab/repair, set motion-final); after that run only the advice on scroll snapping changed.",
   "version": "v0",
   "license": "CC BY-SA 4.0",
   "notes": {
@@ -87,13 +87,12 @@
       "how_to": [
         "Find what intercepts it: a wheel or touchmove listener that calls preventDefault, a loop that calls scrollTo, or a smooth-scroll library.",
         "Remove that code and let the browser scroll. One turn of the wheel should move the page as far as on any other page.",
-        "Keep what else that code did, such as highlighting the current section, and drive it from the scroll position without changing it.",
-        "If the sections should still come to rest neatly, use CSS scroll-snap-type with proximity, and never with sections taller than the screen."
+        "Keep what else that code did, such as highlighting the current section, and drive it from the scroll position without changing it."
       ],
       "pitfalls": [
         "Removing the glide but keeping a multiplied distance: one turn still jumps too far.",
         "Making the jump slower or softer. The user still does not control it.",
-        "scroll-snap-type: mandatory on tall sections, which makes the middle impossible to read.",
+        "Adding CSS scroll snapping instead, proximity included: the browser then pulls the page back after a turn of the wheel, which is the same complaint again.",
         "Adding section buttons, dots or hints as a replacement. Nobody asked for them."
       ],
       "ask_when": [

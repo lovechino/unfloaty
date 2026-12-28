@@ -1,0 +1,817 @@
+{
+  "schema_version": "1",
+  "pack_version": "0.5.0",
+  "domain": "web-motion",
+  "glossary_version": "v0",
+  "license": "CC BY-SA 4.0",
+  "terms": [
+    {
+      "id": "layout-animation",
+      "term": "Layout animation",
+      "aliases": [
+        "FLIP",
+        "FLIP animation",
+        "reorder animation"
+      ],
+      "category": "state-change",
+      "status": "accepted",
+      "definition": {
+        "en": "When items in a list or grid change places, each one slides from its old place to its new one instead of jumping, so the eye can follow what went where. FLIP is one way to do it: measure the old places, change the order, measure the new places, then animate the difference.",
+        "vi": "Khi các mục trong danh sách hoặc lưới đổi chỗ, mỗi mục trượt từ chỗ cũ sang chỗ mới thay vì nhảy ngay, để mắt theo được món nào đi đâu. FLIP là một cách làm: đo chỗ cũ, đổi thứ tự, đo chỗ mới, rồi cho chạy phần chênh lệch."
+      },
+      "triggers": {
+        "vi": [
+          "lọc xong các thẻ nhảy loạn lên",
+          "sắp xếp lại là không biết món nào đi đâu",
+          "xoá một dòng là mấy dòng dưới giật lên",
+          "danh sách đổi chỗ đột ngột quá",
+          "sap xep lai la roi mat"
+        ],
+        "en": [
+          "the cards jump around when I filter",
+          "I lose track of the row when the list is sorted",
+          "items teleport when the order changes",
+          "the rest of the list snaps up when I delete one"
+        ]
+      },
+      "params": {
+        "duration": {
+          "range": "200-400 ms",
+          "sourced": false
+        }
+      },
+      "reference_games": [],
+      "how_to": [
+        "Keep what the click does. The final order, and which item moves where, must be the same as before; only the way there changes.",
+        "Measure every item, not only the one that was clicked: the others move too.",
+        "Change the order in the page at once, then measure again and animate each moved item from its old place to its new one with transform.",
+        "Start from where an item is on screen at that moment, so a second click during the movement does not make it jump.",
+        "With reduced motion, skip the animation and keep the new order."
+      ],
+      "pitfalls": [
+        "Replacing the reordering with something else, such as crossing an item out where it stands, because the jump was the complaint.",
+        "A CSS transition alone does nothing here: a new place in the page is not a property that can be animated.",
+        "Fading the whole list out and in, which hides the movement the user wanted to follow.",
+        "Marking, tinting or rounding the rows as well. The complaint is about movement."
+      ],
+      "ask_when": [
+        "The user may not want the items to move at all: \"stop reordering my list\" is a different request."
+      ],
+      "related": [
+        "view-transition"
+      ],
+      "sources": [
+        {
+          "title": "FLIP Your Animations",
+          "url": "https://aerotwist.com/blog/flip-your-animations/",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Using the Web Animations API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ],
+      "example": {
+        "lang": "js",
+        "before": "sortButton.onclick = () => list.append(...sorted(list.children));",
+        "after": "sortButton.onclick = () => {\n  const rows = [...list.children], old = rows.map(r => r.getBoundingClientRect().top);\n  list.append(...sorted(rows));\n  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n  rows.forEach((r, i) => {\n    r.slide?.cancel(); // a second click may come halfway\n    const y = old[i] - r.getBoundingClientRect().top;\n    if (y) r.slide = r.animate({ translate: [`0 ${y}px`, '0 0'] }, { duration: 300, easing: 'ease' });\n  });\n};"
+      }
+    },
+    {
+      "id": "pause-control",
+      "term": "Pause control",
+      "aliases": [
+        "pause, stop, hide",
+        "stop autoplay"
+      ],
+      "category": "user-control",
+      "status": "accepted",
+      "definition": {
+        "en": "A way for the viewer to stop things that move or change by themselves, such as a slideshow or a ticker. It works with mouse, keyboard and touch, and what is stopped stays still until it is started again.",
+        "vi": "Cách để người xem tự dừng những thứ tự chuyển động hoặc tự thay nội dung, như băng ảnh tự chạy hay dòng tin chạy ngang. Phải dùng được bằng chuột, bàn phím và ngón tay, và khi đã dừng thì đứng yên cho tới khi được cho chạy lại."
+      },
+      "triggers": {
+        "vi": [
+          "băng ảnh tự chạy chưa kịp đọc đã qua",
+          "dòng chữ cứ chạy hoài không dừng được",
+          "làm sao giữ tấm này lại để đọc",
+          "ảnh tự nhảy hoài khó chịu",
+          "chua doc xong da chuyen"
+        ],
+        "en": [
+          "the banner moves on before I finish reading",
+          "I cannot stop the slideshow",
+          "the ticker never stands still",
+          "let me hold this slide"
+        ]
+      },
+      "reference_games": [],
+      "how_to": [
+        "Add one real button next to the moving part, in the language and style of the page. Its label says what a press will do: pause, then play.",
+        "Stop the timer or the animation itself, not only its look, and keep the current item on screen.",
+        "Keep it stopped until the user starts it again: not until the pointer leaves, and not until the next item.",
+        "When nothing needs to move by itself, not starting at all is also a good answer, as long as every item can still be reached."
+      ],
+      "pitfalls": [
+        "Pausing only while the pointer is over it: there is no hover on a touch screen, and none for a keyboard.",
+        "Only making it slower. The text still leaves before some people have read it.",
+        "Adding arrows, dots, a counter or a status line, or restyling the slide. One button solves the complaint."
+      ],
+      "ask_when": [
+        "The user only says that it is too fast: they may want more time per item, a way to stop it, or both."
+      ],
+      "sources": [
+        {
+          "title": "Understanding SC 2.2.2: Pause, Stop, Hide",
+          "url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ],
+      "example": {
+        "lang": "js",
+        "before": "setInterval(() => show(++i), 4000);",
+        "after": "const next = () => show(++i);\nlet timer = setInterval(next, 4000);\npauseButton.onclick = () => { // a real button next to the slides\n  if (timer) { clearInterval(timer); timer = null; }\n  else timer = setInterval(next, 4000);\n  pauseButton.textContent = timer ? 'Pause' : 'Play';\n};"
+      }
+    },
+    {
+      "id": "stagger",
+      "term": "Stagger",
+      "aliases": [
+        "staggered animation",
+        "staggered entrance"
+      ],
+      "category": "timing",
+      "status": "accepted",
+      "definition": {
+        "en": "Letting several items appear slightly after one another instead of all at once. The whole takes the step times the number of items, plus the time of one item, so a long list means a long wait unless there is a ceiling.",
+        "vi": "Cho nhiều mục hiện ra lệch nhau một chút thay vì cùng lúc. Tổng thời gian bằng độ lệch nhân với số mục, cộng thời gian của một mục, nên danh sách càng dài càng phải chờ lâu nếu không đặt mức trần."
+      },
+      "triggers": {
+        "vi": [
+          "từng món hiện ra lề mề",
+          "đợi mãi danh sách mới hiện đủ",
+          "mấy ô cứ lần lượt ló ra chậm quá",
+          "hien tung cai mot lau qua"
+        ],
+        "en": [
+          "the items trickle in one at a time",
+          "it takes forever until the whole list is there",
+          "the cards show up too slowly one after another"
+        ]
+      },
+      "params": {
+        "step": {
+          "range": "20-50 ms",
+          "sourced": false
+        },
+        "time_until_last_item_is_done": {
+          "range": "at most about 500 ms",
+          "sourced": false
+        }
+      },
+      "reference_games": [],
+      "how_to": [
+        "Work out when the last item is done: step x (number of items - 1) + the time of one item. That is the number people complain about.",
+        "Shorten the step until the last item is done within about half a second, or cap it, for example min(index * 30ms, 200ms).",
+        "If the user simply wants everything there, remove the delay and show all items at once.",
+        "Change only the timing. The effect of a single item stays as it is."
+      ],
+      "pitfalls": [
+        "Making each item quicker while the step stays the same: the last one arrives as late as before.",
+        "A step that is fine for five items and far too long for thirty.",
+        "Making the items bigger, bolder or boxed. The complaint is about waiting."
+      ],
+      "related": [
+        "view-transition"
+      ],
+      "sources": [
+        {
+          "title": "Different Approaches for Creating a Staggered Animation",
+          "url": "https://css-tricks.com/different-approaches-for-creating-a-staggered-animation/",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "animation-delay",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-delay",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ],
+      "example": {
+        "lang": "css",
+        "before": "li { animation: rise .35s ease both; animation-delay: calc(var(--i) * .25s); }",
+        "after": "li { animation: rise .35s ease both; animation-delay: min(var(--i) * 30ms, 150ms); }"
+      }
+    },
+    {
+      "id": "view-transition",
+      "term": "View transition",
+      "aliases": [
+        "View Transition API",
+        "cross-fade between views"
+      ],
+      "category": "state-change",
+      "status": "accepted",
+      "definition": {
+        "en": "Changing from one screen or piece of content to another without an empty moment: the old one stays visible until the new one has appeared.",
+        "vi": "Chuyển từ màn hình hay nội dung này sang nội dung khác mà không có lúc nào trống: cái cũ còn thấy cho tới khi cái mới đã hiện lên."
+      },
+      "triggers": {
+        "vi": [
+          "đổi tab là chớp trắng một cái",
+          "chuyển trang bị nháy",
+          "nội dung cũ mất rồi một lúc sau mới có cái mới",
+          "chuyen trang bi trang xoa"
+        ],
+        "en": [
+          "it flashes blank when I switch tabs",
+          "the page blinks between views",
+          "the old content disappears before the new one is there"
+        ]
+      },
+      "params": {
+        "duration": {
+          "range": "150-300 ms",
+          "sourced": false
+        }
+      },
+      "reference_games": [],
+      "how_to": [
+        "Find the gap: the old content is hidden first, and the new content starts invisible, waits, or is still loading.",
+        "Change the content at once if that is enough. No animation is better than a blank one.",
+        "For a soft change let both overlap: document.startViewTransition(change), or a cross-fade of two layers in the same place.",
+        "Where startViewTransition is missing, call the change directly, so the page works the same without the effect.",
+        "If the new content has to be fetched, keep the old content until it has arrived."
+      ],
+      "pitfalls": [
+        "Removing the delay but still fading in from nothing after the old content is gone: the blink is shorter, not solved.",
+        "Changing the background behind the gap instead of closing the gap.",
+        "A fast second click that ends on the wrong view. The last click decides.",
+        "With startViewTransition the whole page ignores clicks during the cross-fade. To keep the page usable, all three rules are needed: `:root { view-transition-name: none; }`, a view-transition-name on the part that changes, and `::view-transition { pointer-events: none; }`.",
+        "Two layers that both take up space, so the page jumps during the cross-fade."
+      ],
+      "ask_when": [
+        "The blank moment comes from loading a whole new page: the change is then in how pages are loaded, not in one script."
+      ],
+      "related": [
+        "layout-animation"
+      ],
+      "sources": [
+        {
+          "title": "View Transition API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Same-document view transitions for single-page applications",
+          "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ],
+      "example": {
+        "lang": "js",
+        "before": "tab.onclick = () => {\n  panel.style.opacity = 0;\n  setTimeout(() => { panel.textContent = nextText(); panel.style.opacity = 1; }, 300);\n};",
+        "after": "tab.onclick = () => {\n  const change = () => { panel.textContent = nextText(); };\n  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;\n  if (still || !document.startViewTransition) change();\n  else document.startViewTransition(change);\n};"
+      }
+    },
+    {
+      "id": "scroll-hijacking",
+      "term": "Scroll hijacking",
+      "aliases": [
+        "scrolljacking",
+        "scroll-jacking"
+      ],
+      "category": "scrolling",
+      "status": "accepted",
+      "definition": {
+        "en": "The page intercepts scrolling and decides itself how far and how fast to go, so the wheel or finger no longer controls it. Usually it should be removed, not made smoother.",
+        "vi": "Trang chặn thao tác cuộn của người dùng rồi tự quyết định cuộn bao xa, bao nhanh, nên bánh xe chuột hay ngón tay không còn điều khiển được trang. Thường nên bỏ, chứ không phải chỉnh cho êm hơn."
+      },
+      "triggers": {
+        "vi": [
+          "cuộn chuột mà trang không nghe lời",
+          "kéo một chút mà nhảy cả màn hình",
+          "cuộn cứ bị trôi quá đà",
+          "cuon trang bi giut"
+        ],
+        "en": [
+          "the page fights my scroll wheel",
+          "scrolling skips a whole screen",
+          "the page keeps gliding after I stop scrolling",
+          "I cannot scroll at my own speed"
+        ]
+      },
+      "reference_games": [],
+      "how_to": [
+        "Find what intercepts it: a wheel or touchmove listener that calls preventDefault, a loop that calls scrollTo, or a smooth-scroll library.",
+        "Remove that code and let the browser scroll. One turn of the wheel should move the page as far as on any other page.",
+        "Keep what else that code did, such as highlighting the current section, and drive it from the scroll position without changing it."
+      ],
+      "pitfalls": [
+        "Removing the glide but keeping a multiplied distance: one turn still jumps too far.",
+        "Making the jump slower or softer. The user still does not control it.",
+        "Adding CSS scroll snapping instead, proximity included: the browser then pulls the page back after a turn of the wheel, which is the same complaint again.",
+        "Adding section buttons, dots or hints as a replacement. Nobody asked for them."
+      ],
+      "ask_when": [
+        "The jump from section to section may be the idea of the page, for example a presentation: ask whether it should go completely."
+      ],
+      "sources": [
+        {
+          "title": "Scrolljacking 101",
+          "url": "https://www.nngroup.com/articles/scrolljacking-101/",
+          "license": "not CC: URL used as evidence only, no content included"
+        },
+        {
+          "title": "Element: wheel event",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event",
+          "license": "not CC: URL used as evidence only, no content included"
+        }
+      ],
+      "example": {
+        "lang": "js",
+        "before": "addEventListener('wheel', e => {\n  e.preventDefault();\n  current = Math.max(0, Math.min(3, current + Math.sign(e.deltaY)));\n  sections[current].scrollIntoView({ behavior: 'smooth' });\n  highlight(current);\n}, { passive: false });",
+        "after": "addEventListener('scroll', () => { // the browser scrolls, this only watches\n  current = Math.round(scrollY / innerHeight);\n  highlight(current);\n}, { passive: true });"
+      }
+    }
+  ],
+  "clarify_only": [
+    {
+      "id": "more-alive",
+      "term": "\"more alive\"",
+      "aliases": [],
+      "category": "umbrella",
+      "status": "clarify-only",
+      "definition": {
+        "en": "\"Alive\" can mean movement when things change, a reaction when something is pressed, or simply a stronger look. Movement everywhere tires people.",
+        "vi": "'Sinh động' có thể là chuyển động khi nội dung đổi, phản hồi khi bấm, hoặc chỉ là hình thức mạnh hơn. Thêm chuyển động khắp nơi thì mệt mắt."
+      },
+      "triggers": {
+        "vi": [
+          "làm cho sinh động hơn",
+          "trang nhìn đơ quá",
+          "thêm chút chuyển động đi",
+          "lam cho song dong"
+        ],
+        "en": [
+          "make it feel alive",
+          "the page feels static",
+          "add some motion",
+          "make it more dynamic"
+        ]
+      },
+      "ask": {
+        "en": "Where does the page feel dead: when you press something, when content changes, or when it first opens?",
+        "vi": "Bạn thấy trang đơ ở lúc nào: khi bấm vào thứ gì đó, khi nội dung thay đổi, hay lúc mới mở trang?"
+      },
+      "start_with": [],
+      "reference_games": [],
+      "sources": []
+    }
+  ],
+  "cues": {
+    "concepts": {
+      "reorder": [
+        "sắp xếp",
+        "xếp lại",
+        "xếp theo",
+        "đổi chỗ",
+        "đổi thứ tự",
+        "đảo chỗ",
+        "đảo thứ tự",
+        "lọc",
+        "lên đầu",
+        "sort*",
+        "reorder*",
+        "rearrang*",
+        "filter*",
+        "shuffl*",
+        "swap*",
+        "change places",
+        "changes places",
+        "switch places",
+        "order changes"
+      ],
+      "remove": [
+        "xoá",
+        "xóa",
+        "gỡ một",
+        "gỡ bỏ",
+        "bỏ bớt",
+        "delet*",
+        "remov*"
+      ],
+      "insert": [
+        "chèn",
+        "thêm một",
+        "thêm món",
+        "thêm dòng",
+        "insert*",
+        "add one",
+        "add a new",
+        "added"
+      ],
+      "items": [
+        "danh sách",
+        "dòng",
+        "mấy hàng",
+        "các hàng",
+        "mấy thẻ",
+        "các thẻ",
+        "thẻ nào",
+        "một món",
+        "món nào",
+        "mấy món",
+        "mấy ô",
+        "list",
+        "row",
+        "rows",
+        "card",
+        "cards",
+        "item",
+        "items",
+        "grid",
+        "tile*",
+        "entries"
+      ],
+      "jolt": [
+        "nhảy",
+        "giật",
+        "vèo",
+        "đột ngột",
+        "chớp mắt",
+        "nháy mắt",
+        "loạn",
+        "jump*",
+        "teleport*",
+        "snap*",
+        "in a blink",
+        "instantly",
+        "suddenly",
+        "abrupt*"
+      ],
+      "lost": [
+        "không biết",
+        "chẳng biết",
+        "không kịp",
+        "mất dấu",
+        "đi đâu",
+        "ở đâu",
+        "nằm đâu",
+        "lose",
+        "losing",
+        "lost",
+        "lose track",
+        "can t follow",
+        "cannot follow",
+        "can t tell",
+        "where did",
+        "what went where"
+      ],
+      "autoplay": [
+        "tự chạy",
+        "tự chuyển",
+        "tự đổi",
+        "tự nhảy",
+        "tự động chuyển",
+        "chạy hoài",
+        "chạy mãi",
+        "chạy ngang",
+        "by itself",
+        "by themselves",
+        "on its own",
+        "on their own",
+        "auto*",
+        "keeps moving",
+        "keeps changing",
+        "keep changing",
+        "never stops",
+        "rotat*",
+        "carousel*",
+        "slideshow*",
+        "ticker*",
+        "marquee*"
+      ],
+      "slide": [
+        "băng ảnh",
+        "slide",
+        "slides",
+        "tấm",
+        "tấm ảnh",
+        "mấy ảnh",
+        "bức ảnh",
+        "dòng chữ",
+        "banner*",
+        "photo*",
+        "picture*",
+        "quote*"
+      ],
+      "unfinished": [
+        "chưa kịp",
+        "chưa đọc",
+        "chưa xem",
+        "đọc không kịp",
+        "không kịp đọc",
+        "before i",
+        "finish reading",
+        "finished reading",
+        "done reading",
+        "time to read",
+        "too fast to read"
+      ],
+      "hold": [
+        "giữ lại",
+        "giữ yên",
+        "đứng yên",
+        "đứng lại",
+        "tạm dừng",
+        "dừng được",
+        "dừng nó",
+        "bắt nó dừng",
+        "pause*",
+        "hold",
+        "hold it",
+        "stand* still",
+        "stop it",
+        "stop them",
+        "keep it still"
+      ],
+      "one-by-one": [
+        "lần lượt",
+        "từng cái",
+        "từng món",
+        "từng dòng",
+        "từng mục",
+        "từng ô",
+        "từng thẻ",
+        "từng người",
+        "từng đứa",
+        "nhỏ giọt",
+        "one by one",
+        "one at a time",
+        "one after another",
+        "one after the other",
+        "trickl*",
+        "drip*"
+      ],
+      "wait": [
+        "đợi",
+        "phải chờ",
+        "chờ mãi",
+        "chờ dài",
+        "chờ hoài",
+        "ngồi chờ",
+        "mãi mới",
+        "lâu",
+        "lề mề",
+        "chậm",
+        "wait*",
+        "forever",
+        "ages",
+        "slow*",
+        "too long",
+        "so long"
+      ],
+      "appear": [
+        "hiện",
+        "ló ra",
+        "xuất hiện",
+        "appear*",
+        "show up",
+        "shows up",
+        "turn up",
+        "turns up",
+        "come in",
+        "comes in",
+        "pop in"
+      ],
+      "complete": [
+        "đủ",
+        "hết",
+        "cuối cùng",
+        "last one",
+        "the last",
+        "whole list",
+        "all of them",
+        "everything"
+      ],
+      "switch": [
+        "đổi tab",
+        "chuyển tab",
+        "qua tab",
+        "sang tab",
+        "chuyển trang",
+        "bấm sang",
+        "qua trang",
+        "trang khác",
+        "bước sau",
+        "bước tiếp",
+        "switch*",
+        "another page",
+        "another tab",
+        "another room",
+        "next page",
+        "next step",
+        "next one",
+        "between pages",
+        "between views",
+        "change tab*",
+        "go back",
+        "navigat*"
+      ],
+      "blank": [
+        "chớp",
+        "nháy",
+        "trống trơn",
+        "trống không",
+        "trống rỗng",
+        "bị trống",
+        "khung trống",
+        "màn hình trống",
+        "trắng trơn",
+        "trắng xoá",
+        "trắng xóa",
+        "biến mất",
+        "blank*",
+        "empty",
+        "flash*",
+        "blink*",
+        "flicker*",
+        "disappear*",
+        "vanish*"
+      ],
+      "gap": [
+        "một lúc sau",
+        "một lúc rồi",
+        "lát sau",
+        "rồi mới",
+        "mới hiện",
+        "before the new",
+        "before the next",
+        "until the new",
+        "until the next"
+      ],
+      "old": [
+        "cái cũ",
+        "nội dung cũ",
+        "trang cũ",
+        "old one",
+        "old content",
+        "old page",
+        "old view"
+      ],
+      "scroll": [
+        "cuộn",
+        "lăn chuột",
+        "con lăn",
+        "bánh xe",
+        "vuốt",
+        "scroll*",
+        "wheel",
+        "swip*"
+      ],
+      "too-far": [
+        "cả màn hình",
+        "cả trang",
+        "cả đoạn",
+        "một đoạn dài",
+        "quá đà",
+        "trôi",
+        "văng",
+        "nhảy cả",
+        "nhảy sang",
+        "nhảy tới",
+        "nhảy qua",
+        "whole screen",
+        "whole section",
+        "whole page",
+        "full screen",
+        "too far",
+        "flies",
+        "flings",
+        "thrown",
+        "skips",
+        "next section",
+        "next part",
+        "glid*",
+        "drift*",
+        "keeps going"
+      ],
+      "no-control": [
+        "không nghe lời",
+        "chẳng nghe lời",
+        "không dừng",
+        "tự cuộn",
+        "giành",
+        "không theo ý",
+        "fight*",
+        "own speed",
+        "own pace",
+        "in control",
+        "hijack*",
+        "takes over",
+        "took over",
+        "can t stop",
+        "cannot stop",
+        "won t let me",
+        "stop halfway",
+        "stop where",
+        "gets stuck",
+        "is stuck"
+      ]
+    },
+    "rules": {
+      "layout-animation": [
+        [
+          "reorder",
+          "jolt"
+        ],
+        [
+          "reorder",
+          "lost"
+        ],
+        [
+          "remove",
+          "items",
+          "jolt"
+        ],
+        [
+          "remove",
+          "items",
+          "lost"
+        ],
+        [
+          "insert",
+          "items",
+          "jolt"
+        ],
+        [
+          "insert",
+          "items",
+          "lost"
+        ]
+      ],
+      "pause-control": [
+        [
+          "autoplay",
+          "unfinished"
+        ],
+        [
+          "autoplay",
+          "hold"
+        ],
+        [
+          "slide",
+          "unfinished"
+        ],
+        [
+          "slide",
+          "hold"
+        ]
+      ],
+      "stagger": [
+        [
+          "one-by-one",
+          "wait"
+        ],
+        [
+          "one-by-one",
+          "appear"
+        ],
+        [
+          "wait",
+          "appear",
+          "complete"
+        ]
+      ],
+      "view-transition": [
+        [
+          "switch",
+          "blank"
+        ],
+        [
+          "old",
+          "blank"
+        ],
+        [
+          "old",
+          "gap"
+        ],
+        [
+          "blank",
+          "gap"
+        ]
+      ],
+      "scroll-hijacking": [
+        [
+          "scroll",
+          "too-far"
+        ],
+        [
+          "scroll",
+          "no-control"
+        ]
+      ]
+    }
+  }
+}

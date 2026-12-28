@@ -97,7 +97,7 @@ The checks watch the page frame by frame in Chrome or Edge, so any technique may
 
 ## The final motion test
 
-Not run yet. `--set motion-final` decides whether the draft skill `uxmotion` is released. It has 32 new pages, half English and half Vietnamese, on the five topics that the pilot chose: layout-animation (7), view-transition (7), pause-control, stagger and scroll-hijacking (6 each). The pages, complaints and checks were written by a session that had not read the skill, its examples, its code or its tests.
+Run once, on 28 December 2026: see the result below. `--set motion-final` decides whether the draft skill `uxmotion` is released. It has 32 new pages, half English and half Vietnamese, on the five topics that the pilot chose: layout-animation (7), view-transition (7), pause-control, stagger and scroll-hijacking (6 each). The pages, complaints and checks were written by a session that had not read the skill, its examples, its code or its tests.
 
 ```console
 npm run repair -- gate --set motion-final             # --part 1/4 for a quarter
@@ -132,6 +132,42 @@ Each needs a sign test over the 32 pages under 5%. If the answer to the first is
 What counts as holding a show, on a tablet: something visible can be pressed and it then stands still, or nothing moves by itself and everything can still be reached. A tap on the slide itself counts too, even without a hint. Stopping under the mouse does not count, nor does holding a finger down. New buttons are allowed, a counter such as "1 / 3" is not.
 
 What the checks do not see: whether a movement looks good or is smooth, padding and position of the rest of the page, words that appear only after a press, reduced motion, and other browsers than Chrome and Edge.
+
+### Result, 28 December 2026
+
+MiniMax M3.1 Flash, 288 answers, $0.245. **Both questions: yes.** The skill makes repairs better, and more so than the one sentence.
+
+| | Without | One sentence | With skill |
+|---|---|---|---|
+| Repaired, and the rest unchanged | 36 of 96 (38%) | 62 of 96 (65%) | 90 of 96 (94%) |
+| Problem gone | 71 of 96 (74%) | 74 of 96 (77%) | 91 of 96 (95%) |
+| Rest unchanged | 38 of 96 (40%) | 73 of 96 (76%) | 95 of 96 (99%) |
+
+| Compared, page by page | Better | Worse | Same | Chance of luck |
+|---|---|---|---|---|
+| 1. Skill against nothing | 26 | 2 | 4 | under 0.1% |
+| 2. Skill against one sentence | 15 | 2 | 15 | 0.2% |
+
+| Topic | Without | One sentence | With skill | Of |
+|---|---|---|---|---|
+| layout-animation | 3 | 6 | 20 | 21 |
+| pause-control | 3 | 10 | 17 | 18 |
+| stagger | 9 | 14 | 18 | 18 |
+| scroll-hijacking | 8 | 12 | 15 | 18 |
+| view-transition | 13 | 20 | 20 | 21 |
+
+The rule is about all 32 pages together; the topics are too small to judge alone. For view-transition the one sentence did as well as the skill.
+
+**How sure is it?** All answers were scored twice, with the same verdict on each of the 288. No page or check was changed. We read the failures that could be mistakes of a check and found none that favours the skill. As a stress test after the run, we let the debatable failures of the other two sides pass (an item crossed out instead of removed, an empty moment of 132 ms, an answer that was cut off, a wheel that moves nothing) and forgave them all added words, but not the skill. Its lead over the one sentence stayed under 5% (3.5%).
+
+**What went wrong with the skill, 6 of 96:**
+
+- Two answers added scroll snapping, which pulls the page back after a turn of the wheel. The skill itself suggests it as an option in `scroll-hijacking`: that advice is bad.
+- One kept part of the old wheel code, one added a sentence of its own, one changed a letter in a Vietnamese word, and in one a row still jumped.
+
+**What this does not show:** whether it holds for other models, for real projects instead of small pages, or for motion outside these five topics. The skill was in the prompt from the start, so nothing is known about whether an agent opens it when it should. Its word lookup finds the topic for only 3 of these 32 complaints (and a wrong one for none).
+
+**Changed since, in 0.5.0, and not tested with a model:** the advice on scroll snapping is gone, and SKILL.md says what to do when the lookup finds nothing. The lookup was improved on other sentences and then tried once on these complaints: 8 of 32, and none wrong. Whoever wrote it had read about half of the complaints while checking the failures above.
 
 ## Why the checks can be trusted
 

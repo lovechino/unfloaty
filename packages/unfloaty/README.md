@@ -3,6 +3,7 @@
 Vocabulary skills for coding agents. They turn vague requests into precise techniques with sensible defaults, in English and Vietnamese.
 
 - **uxvocab**: fix and check web or app interfaces you already have ("the text jumps while I read", "buttons are too small"). It does not design new pages. In a test of 32 small repairs with one small model, 72 of 96 attempts passed with it and 44 without. With only the sentence "Change only what was asked; leave everything else exactly as it is.", 68 passed, so try that first if you want to install nothing.
+- **uxmotion**: fix movement on web pages you already have, for five complaints that are easy to repair wrongly: items that jump when a list is sorted, slideshows that cannot be stopped, items that trickle in, a blank flash between views, and pages that take over scrolling. In a test of 32 small repairs with the same model, 90 of 96 attempts passed with it, 62 with only the sentence above and 36 without help. Version 0.5.0 differs slightly from the tested one.
 - **unfloaty**: game feel in platformers and action games ("the jump misses at the edge", "hits feel weak"). It comes with **unfloaty-2d** (notes and tested code for Phaser 3 and Godot 4) or **unfloaty-3d** (notes for Godot 4 and Roblox, tested Godot code for camera shake, knockback and hit flash; small so far), or both.
 
 This package installs the skills and contains an optional MCP server. Neither calls a model or the network, and no API key is needed. Requires Node 24.2 or newer.
@@ -33,7 +34,8 @@ npx unfloaty init --target game --dim 3d
 |---|---|
 | `game-2d` | `unfloaty`, `unfloaty-2d` |
 | `game-3d` | `unfloaty`, `unfloaty-3d` |
-| `web-2d`, `web-3d` | `uxvocab`. Skills for 2D motion and 3D scenes on the web are coming soon |
+| `web-2d` | `uxvocab`, `uxmotion` |
+| `web-3d` | `uxvocab`. A skill for 3D scenes on the web is coming soon |
 
 The skills go to `.agents/skills/` (Codex, Cursor, Gemini CLI, OpenCode and others) and `.claude/skills/` (Claude Code), and a short marked block to `AGENTS.md` or `CLAUDE.md`.
 
@@ -46,7 +48,7 @@ The skills go to `.agents/skills/` (Codex, Cursor, Gemini CLI, OpenCode and othe
 | `-g`, `--scope global` | for all your projects: `~/.claude/skills/` and `~/.agents/skills/`. Changes no other file in your home folder |
 | `-y`, `--yes` | ask nothing |
 | `--agent claude,codex,...` | only these agents: `claude`, `codex`, `cursor`, `gemini`, `opencode`, `other`. `other` writes one file per vocabulary in `docs/<skill>/` for agents without skill support, always with the 2D and 3D notes; it works in a project only |
-| `--skill uxvocab` | only this skill folder. `unfloaty-2d` and `unfloaty-3d` bring `unfloaty` along |
+| `--skill uxvocab` | only this skill folder. `unfloaty-2d` and `unfloaty-3d` bring `unfloaty` along; `uxvocab` and `uxmotion` do not need each other |
 | `--with-mcp` | also register the MCP server for Claude Code, Cursor and Codex. With `-g` it only prints the command for you to run |
 | `--dry-run` | show what would change |
 
@@ -54,7 +56,7 @@ Running `init` again adds parts and never removes any.
 
 | Command | Effect |
 |---|---|
-| `npx unfloaty@latest update` | refresh the parts you have. A game skill from 0.3.1 or older is split into its three folders |
+| `npx unfloaty@latest update` | refresh the parts you have. It adds none: to get `uxmotion`, run `npx unfloaty@latest init --skill uxmotion`. A game skill from 0.3.1 or older is split into its three folders |
 | `npx unfloaty uninstall` | remove what `init` added. `--parts game-3d` removes one part |
 | `npx unfloaty list` | show the parts, what is installed, and files you changed |
 

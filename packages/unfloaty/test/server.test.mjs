@@ -86,6 +86,8 @@ for (const era of ['legacy', 'modern']) {
       const count = domain => all.filter(t => t.domain === domain && !t.clarify_only).length;
       assert.equal(count('game'), 17);
       assert.equal(count('ui-ux'), 32);
+      assert.equal(count('web-motion'), 5);
+      assert.equal((await call(c.client, 'suggest_terms', { text: 'I lose track of the row when the list is sorted' })).structuredContent.candidates[0].id, 'layout-animation');
       const ui = (await call(c.client, 'suggest_terms', { text: 'the text jumps while I read', domain: 'ui-ux' })).structuredContent;
       assert.equal(ui.candidates[0].id, 'layout-shift');
       assert.ok(all.some(t => t.id === 'game-feel' && t.clarify_only));
@@ -94,7 +96,7 @@ for (const era of ['legacy', 'modern']) {
       const about = (await call(c.client, 'about')).structuredContent;
       assert.equal(about.server, 'unfloaty');
       assert.ok(about.protocol_versions.includes('2026-07-28') && about.protocol_versions.includes('2025-11-25'));
-      assert.deepEqual(about.domains.map(d => d.skill), ['unfloaty', 'uxvocab']);
+      assert.deepEqual(about.domains.map(d => d.skill), ['unfloaty', 'uxmotion', 'uxvocab']);
       const actions = (await call(c.client, 'list_available_actions')).structuredContent.actions;
       assert.deepEqual(actions.map(a => a.name), EXPECTED_TOOLS);
     });
