@@ -72,6 +72,7 @@
         "Removing the delay but still fading in from nothing after the old content is gone: the blink is shorter, not solved.",
         "Changing the background behind the gap instead of closing the gap.",
         "A fast second click that ends on the wrong view. The last click decides.",
+        "With startViewTransition the whole page ignores clicks during the cross-fade. To keep the page usable, all three rules are needed: `:root { view-transition-name: none; }`, a view-transition-name on the part that changes, and `::view-transition { pointer-events: none; }`.",
         "Two layers that both take up space, so the page jumps during the cross-fade."
       ],
       "ask_when": [
