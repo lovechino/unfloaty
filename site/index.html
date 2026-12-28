@@ -186,19 +186,20 @@
 <section class="words" aria-label="Vocabulary">
   <div class="words-head"><div><h2 data-land>Stomp the vague words</h2></div><p class="score-box"><b id="hits">0</b> <span id="hits-l">stomped</span></p></div>
   <canvas id="stomp" role="img" aria-label="Beetles carry vague complaints. A coyote stomps them and the matching term pops out. The same list follows as text."></canvas>
-  <p class="words-tip">Tap a beetle and the coyote jumps on it. These are 18 of the 49 terms.</p>
+  <p class="words-tip">Tap a beetle and the coyote jumps on it. These are 18 of the 54 terms.</p>
   <div id="rows"></div>
 </section>
 
 <section class="band sky" id="results">
   <div class="wrap results">
+    <h2 data-land>Does it help? Fixing movement yes, new pages no</h2>
     <div class="res-copy">
-      <h2 data-land>Does it help? Games maybe, new pages no</h2>
-      <p>In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer.</p>
-      <p>In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks the ones you have. In a test of 32 small repairs, 72 of 96 attempts passed with it and 44 without. But 68 passed with just one sentence: “Change only what was asked; leave everything else exactly as it is.” We could not show that the skill does more than that.</p>
+      <p>For movement on a page you already have, such as lists that jump or slideshows you cannot stop, yes. One small model repaired 32 small pages, 3 times each. With uxmotion 90 of 96 attempts passed, and 36 without help. With just one sentence, “Change only what was asked; leave everything else exactly as it is.”, 62 passed. We have not tested other models or real projects, and we changed a little of the skill’s advice after the test.</p>
+      <p>For games, maybe. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed our preset win rule, because three terms each dropped by one answer.</p>
+      <p>For new pages, no. In two blind tests, one person compared 16 pairs. Pages made with uxvocab won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks the ones you have. In a test of 32 other small repairs, 72 of 96 attempts passed with it, 44 without and 68 with that one sentence. We could not show that uxvocab does more than the sentence.</p>
       <a href="https://github.com/lovechino/unfloaty#does-it-actually-help">Read how the test works</a>
     </div>
-    <div class="cliffs" role="img" aria-label="Bar chart. Without the glossary 65 percent passed, with the glossary 82 percent passed.">
+    <div class="cliffs" role="img" aria-label="Bar chart of the game test. Without the glossary 65 percent passed, with the glossary 82 percent passed.">
       <canvas id="cliff-cv"></canvas>
       <div class="cliff" style="--v:65%"><b>65%</b><span>without</span></div>
       <div class="cliff" style="--v:82%"><b>82%</b><span>with the glossary</span></div>
@@ -211,6 +212,7 @@
     <div><h2 data-land>Add it to your agent</h2>
       <fieldset class="pick"><legend>Which skill?</legend>
         <label><input type="radio" name="skill" value="uxvocab" checked><span>uxvocab, to fix interfaces</span></label>
+        <label><input type="radio" name="skill" value="uxmotion"><span>uxmotion, to fix movement on a page</span></label>
         <label><input type="radio" name="skill" value="unfloaty"><span>unfloaty, for games</span></label>
       </fieldset></div>
     <div class="term-box">
