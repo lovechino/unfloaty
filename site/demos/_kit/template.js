@@ -45,3 +45,14 @@ ${nav(root, 'demos')}
 ${foot(root)}
 <script type="module" src="./game.js"></script></body></html>`;
 }
+
+const list = d => d.terms.map(t => t.name).join(', ');
+/** The row of demos on the home page: tall panels side by side, the one you point at opens up. */
+export const pickHtml = all => all.map(d => `<a href="./demos/${d.slug}/"><img src="./demos/${d.slug}.webp" alt="" loading="lazy" width="1280" height="720"><b>${esc(d.title)}</b></a>`).join('');
+export const galleryPage = all => `<!doctype html><html lang="en"><head>${head({ title: 'Playable demos: feel each technique on and off | unfloaty', description: `Play ${all.map(d => d.title).join(', ')} in your browser. One switch turns the game feel off and on, and the page names each technique as it acts.`, path: 'demos/' })}
+</head><body class="plain-page">
+${nav('../', 'demos')}
+<main id="main" class="g-main"><h1>Flip the switch and feel it</h1>
+${all.map(d => `<a class="g-demo" href="./${d.slug}/"><img src="./${d.slug}.webp" alt="" width="1280" height="720"${d === all[0] ? '' : ' loading="lazy"'}><span class="g-copy"><b>${esc(d.title)}</b><span>${esc(list(d))}</span></span><span class="btn small" aria-hidden="true">${d.ownPage ? 'Visit' : 'Play'}</span></a>`).join('')}
+</main>${foot('../')}
+<script type="module" src="./gallery.js"></script></body></html>`;

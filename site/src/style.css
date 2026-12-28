@@ -175,3 +175,15 @@ details{border-bottom:2px solid var(--ink)}summary{cursor:pointer;padding:20px 0
 .hand-box{background:var(--cream);color:var(--ink);border-radius:20px;padding:26px 28px;display:grid;gap:20px;justify-items:start}.hand-box p{overflow-wrap:anywhere;max-width:none}
 @media(max-width:900px){.handoff{grid-template-columns:1fr;gap:var(--s3)}}
 .foot-row nav{flex-wrap:wrap;gap:4px 24px}.foot-row nav a{white-space:nowrap}
+
+/* playable demos: panels side by side, the one you point at opens up */
+.pick-demo{background:var(--sky-low);padding:var(--s6) 0 0;overflow:hidden}
+.pick-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s3);flex-wrap:wrap;width:min(1240px,100% - 2*max(5vw,20px));margin:0 auto var(--s4)}
+.pick-row{display:flex;height:min(70svh,640px)}
+.pick-row a{position:relative;flex:1 1 0;overflow:hidden;background:var(--rock);transition:flex-grow .55s cubic-bezier(.25,1,.35,1)}
+.pick-row img{position:absolute;left:50%;top:0;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;translate:-50% 0}
+.pick-row b{position:absolute;left:16px;bottom:18px;padding:10px 16px;border-radius:14px;background:var(--cream);color:var(--ink);font:400 clamp(1rem,1.5vw,1.375rem)/1.2 var(--disp);white-space:nowrap}
+@media(hover:hover) and (min-width:761px){.pick-row:not(:hover):not(:focus-within) a:first-child,.pick-row a:hover,.pick-row a:focus-visible{flex-grow:3.2}.pick-row a:hover b,.pick-row a:focus-visible b{background:var(--yellow)}}
+.pick-row a:focus-visible{outline-offset:-8px;outline-color:var(--yellow)}
+@media(max-width:760px){.pick-row{flex-direction:column;height:auto}.pick-row a{flex:none;aspect-ratio:16/10}.pick-row img{width:100%}.pick-row b{font-size:1.25rem}}
+@media(max-width:860px){body:not(.plain-page):not(.demo-page) .nav nav{display:flex}body:not(.plain-page):not(.demo-page) .nav nav a:not(:first-child){display:none}}

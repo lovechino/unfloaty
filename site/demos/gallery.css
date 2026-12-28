@@ -1,0 +1,8 @@
+.plain-page .nav{inset-block-start:16px}
+.g-main{padding:clamp(120px,15vh,170px) 0 0}.g-main h1{padding:0 max(5vw,20px);max-width:none;margin-bottom:clamp(32px,5vw,64px)}
+.g-demo{position:relative;display:flex;align-items:end;justify-content:space-between;gap:24px;height:min(78svh,760px);padding:clamp(20px,4vw,48px) max(5vw,20px);overflow:hidden;text-decoration:none;color:var(--ink)}
+.g-demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.g-demo:hover img{transform:scale(1.035)}
+.g-copy{position:relative;background:var(--cream);border-radius:24px;padding:20px 26px;display:grid;gap:6px;max-width:min(560px,100%)}.g-copy b{font:400 var(--t4)/1.08 var(--disp)}
+.g-demo .btn{position:relative;flex:none;min-height:60px;padding:0 30px;font-size:var(--t3)}.g-demo:hover .btn{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}.g-demo:active .btn{transform:translateY(4px);box-shadow:none}
+.g-demo:focus-visible{outline-offset:-8px}.plain-page .foot{margin:0}
+@media(max-width:620px){.g-demo{height:min(70svh,540px)}.g-demo .btn{display:none}.g-copy{padding:16px 20px}}
