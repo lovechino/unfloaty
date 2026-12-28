@@ -747,6 +747,7 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - Set `velocity`, start a stun timer, and skip every `move_toward(velocity.x, ...)` line while it runs, in each character's own script.
+- In 3D, push along the ground: take the direction from the attacker to the target, set its `y` to 0, normalize it, multiply by the speed, then add the upward part. While the push lasts, skip the friction on both `velocity.x` and `velocity.z`.
 
 **Roblox**
 
@@ -994,6 +995,7 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.
+- In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player.
 
 **Roblox**
 
@@ -1323,6 +1325,7 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - `modulate` multiplies colours, so white does nothing. Use a small shader that mixes the sprite with white, and turn on "Local to Scene" for its material so that enemies do not all flash together.
+- In 3D there is no `modulate`. Set `material_overlay` on every `MeshInstance3D` of the character to an unshaded white `StandardMaterial3D`, then restore what was there. If a second hit lands during the flash, do not save the white overlay as the normal look, or the character stays white.
 
 **Roblox**
 

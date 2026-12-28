@@ -35,5 +35,11 @@ test('Godot code: nothing is lost, frozen for good or cancelled', { skip: !exe &
     assert.deepEqual([r.ledge_3, r.ledge_15], [true, false], 'coyote time');
     assert.ok(r.overlap_ticks >= 7 && r.overlap_ticks <= 9 && r.overlap_awake, 'a second freeze extends the first');
     assert.ok(r.shake.reach > 1 && r.shake.reach <= 6 && r.shake.back && r.shake.off, 'shake stays small, ends exactly where it began, and can be off');
+    assert.ok(r.shake_3d.reach > 0.02 && r.shake_3d.reach <= 0.15 && r.shake_3d.back && r.shake_3d.still && r.shake_3d.off, '3D shake: the same, and the position of the camera is left alone');
+    const [right, front, high, same] = r.push_3d; // away from the attacker, in any direction along the ground
+    assert.ok(right.x > 0.9 && Math.abs(right.z) < 0.01 && front.z > 0.9 && Math.abs(front.x) < 0.01, JSON.stringify(r.push_3d));
+    assert.ok(high.x < -0.6 && high.z < -0.6 && Math.abs(high.flat - 6) < 0.01 && Math.abs(high.up - 2.5) < 0.01, 'an attacker standing higher pushes just as far, and not down');
+    assert.ok(Math.abs(same.flat - 6) < 0.01, 'someone in exactly the same place is pushed too');
+    assert.deepEqual(r.flash_3d, { white: true, longer: true, back: true, other: true }, 'every mesh of the character flashes, a second hit does not leave it white, and its own overlay comes back');
   } finally { rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
 });

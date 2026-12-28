@@ -52,6 +52,7 @@ Using another engine? Follow the steps above.
 **Godot 4**
 
 - Change `offset` on the `Camera2D`, not its position, and set it back to zero at the end. Put the HUD on a `CanvasLayer`.
+- In 3D, change `h_offset` and `v_offset` on the `Camera3D` and put both back at the end. They count in metres, so start around 0.05 to 0.2. Moving the camera's position instead fights with any script that makes it follow the player.
 
 **Roblox**
 

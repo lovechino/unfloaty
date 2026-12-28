@@ -289,7 +289,7 @@ Users often describe what they want by feel ("${g.terms[0]?.triggers.en[0] ?? ''
 ## Notes
 
 - Each term has an English definition and the original Vietnamese one; user phrasing is listed in both languages for matching.
-- Engine notes: Phaser 3.90 is the main target. The Godot 4 notes were partly checked in Godot 4.8. The code in \`assets/code/\` was run in both. The Roblox notes come from its documentation and have not been run.
+- Engine notes: Phaser 3.90 is the main target. The Godot 4 notes were partly checked in Godot 4.8. The code in \`assets/code/\` was run in both. A few Godot notes cover 3D (camera shake, knockback, hit flash), but the skill is still mainly for 2D games. The Roblox notes come from its documentation and have not been run.
 - Do not invent terms that are not in the index; if nothing fits, ask the user.
 - These terms cover feel and effects, not artwork. A game drawn with plain placeholder shapes still looks like a prototype: say so, and ask whether to add art.
 - Machine-readable data: [assets/glossary.json](assets/glossary.json) (schema: [assets/glossary.schema.json](assets/glossary.schema.json)). The same file is meant for an MCP server and for agents without skill support.
