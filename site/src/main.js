@@ -191,18 +191,20 @@ if (!reduced) {
 }
 
 // ---------- install
+// Per tab: the command, a note for both skills, and a tip shown only for the game skill.
 const INST = {
-  'Skills CLI': [k => `npx skills add lovechino/unfloaty --skill ${k}${k === 'unfloaty' ? ' --skill unfloaty-2d' : ''}`, 'Works with most coding agents. For a 3D game, use unfloaty-3d instead of unfloaty-2d.'],
+  'Skills CLI': [k => `npx skills add lovechino/unfloaty --skill ${k}${k === 'unfloaty' ? ' --skill unfloaty-2d' : ''}`, 'Works with most coding agents.', 'For a 3D game, use unfloaty-3d instead of unfloaty-2d.'],
   'Claude Code': [k => `/plugin marketplace add lovechino/unfloaty\n/plugin install unfloaty@unfloaty`, 'Type these inside Claude Code. This plugin includes every skill.'],
-  'GitHub CLI': [k => (k === 'unfloaty' ? [k, 'unfloaty-2d'] : [k]).map(s => `gh skill install lovechino/unfloaty ${s} --agent codex`).join('\n'), 'gh skill is in preview. Swap codex for cursor, gemini-cli, opencode or claude-code.'],
-  npm: [k => `npx unfloaty init --target ${k === 'unfloaty' ? 'game --dim 2d' : 'web'}`, 'Needs Node 24.2 or newer. For a 3D game, use --dim 3d. Add -g to install for all your projects. Can also update, uninstall and add the MCP server.'],
+  'GitHub CLI': [k => (k === 'unfloaty' ? [k, 'unfloaty-2d'] : [k]).map(s => `gh skill install lovechino/unfloaty ${s} --agent codex`).join('\n'), 'gh skill is in preview. Swap codex for cursor, gemini-cli, opencode or claude-code.', 'For a 3D game, use unfloaty-3d instead of unfloaty-2d.'],
+  npm: [k => `npx unfloaty init --target ${k === 'unfloaty' ? 'game --dim 2d' : 'web'}`, 'Needs Node 24.2 or newer. Add -g to install for all your projects. Can also update, uninstall and add the MCP server.', 'For a 3D game, use --dim 3d.'],
   MCP: [k => 'claude mcp add unfloaty -- npx -y unfloaty mcp', 'For Claude Code. Covers every skill. For Cursor or Codex, run npx unfloaty init --with-mcp instead.'],
 };
 $('#inst-tabs').innerHTML = Object.keys(INST).map((n, i) => `<button role="tab" id="i-${i}" aria-controls="inst-panel" data-inst="${n}">${n}</button>`).join('');
 let method = 'Skills CLI';
-const cmd = () => INST[method][0]($('[name=skill]:checked').value);
+const skill = () => $('[name=skill]:checked').value;
+const cmd = () => INST[method][0](skill());
 function showInst() {
-  $('#cmd').textContent = cmd(); $('#inst-note').textContent = INST[method][1]; $('#copy').textContent = 'Copy';
+  $('#cmd').textContent = cmd(); $('#inst-note').textContent = [INST[method][1], skill() === 'unfloaty' && INST[method][2]].filter(Boolean).join(' '); $('#copy').textContent = 'Copy';
   $$('[data-inst]').forEach(b => { const on = b.dataset.inst === method; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) $('#inst-panel').setAttribute('aria-labelledby', b.id); });
 }
 tabs($$('[data-inst]'), b => { method = b.dataset.inst; showInst(); });
