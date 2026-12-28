@@ -62,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: ['1', '2', '3', motion --part 1/3, motion --part 2/3, motion --part 3/3]
+        set: ['1', '2', '3', motion --part 1/3, motion --part 2/3, motion --part 3/3, motion-final --part 1/4, motion-final --part 2/4, motion-final --part 3/4, motion-final --part 4/4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

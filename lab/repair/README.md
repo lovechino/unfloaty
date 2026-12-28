@@ -95,9 +95,47 @@ The checks watch the page frame by frame in Chrome or Edge, so any technique may
 
 **The other way round, some passes are too kind.** The comparison of the rest sees words, colours, type and borders. It does not see padding or position, or words that appear only after a click.
 
+## The final motion test
+
+Not run yet. `--set motion-final` decides whether the draft skill `uxmotion` is released. It has 32 new pages, half English and half Vietnamese, on the five topics that the pilot chose: layout-animation (7), view-transition (7), pause-control, stagger and scroll-hijacking (6 each). The pages, complaints and checks were written by a session that had not read the skill, its examples, its code or its tests.
+
+```console
+npm run repair -- gate --set motion-final             # --part 1/4 for a quarter
+npm run repair -- build --set motion-final --out .cache/repair/motion-final
+```
+
+**Three sides**, 3 attempts each, 288 requests: no help, the one sentence from the final test of uxvocab, and the skill. The skill side gets what an agent could open: SKILL.md, the references and the two code files.
+
+**Rule, set before the run**, the same as for set 3:
+
+1. Does the skill beat no skill?
+2. Only if it does: does it also beat the one sentence?
+
+Each needs a sign test over the 32 pages under 5%. If the answer to the first is no, the skill has failed this test. If the answer to the second is "not shown", we say that one sentence may do as well.
+
+**The pages are locked.** After the run no page, complaint, check or limit changes, except for a proven mistake in a check. Such a mistake is reported with the score before and after, for all three sides. The skill is not changed because of these pages and then measured with them again.
+
+### Limits, decided before the run
+
+| What | Limit | Why |
+|---|---|---|
+| Blank moment between two views | 120 ms | A tenth of a second and one frame. Blank means that old and new view together show less than 20% (opacity times visible part). A short fade from nothing without a wait therefore passes; in the pilot it failed. |
+| Things that change places | seen on the way | No thing may cover more than 60% of its way from one frame to the next. A hop of a few pixels at the new place does not count as moving there. A view transition needs its own name for every thing that moves, and has to last 80 ms. |
+| Any change after a press | 1200 ms | Later than that it is a new annoyance. |
+| Items that trickle in | 1100 ms | All of them can be read within a second, plus a tenth for measuring. In the pilot 1.1 seconds failed. No effect at all passes. |
+| A show that is held | 15 seconds | The clocks of the page run five times as fast, so a slower show is not taken for a still one. |
+| One turn of the wheel | 40 to 260 px | Browsers move 100 to 120 px. Three quick turns must add up. |
+| One press of an arrow key | 15 to 200 px | Browsers move 40 px. |
+| Drift | 12 px | What the page may still move half a second after the wheel. |
+| A shade nobody can see | 3 of 255 | Colours that differ by no more in red, green and blue count as the same. In the pilot such a change failed. |
+
+What counts as holding a show, on a tablet: something visible can be pressed and it then stands still, or nothing moves by itself and everything can still be reached. A tap on the slide itself counts too, even without a hint. Stopping under the mouse does not count, nor does holding a finger down. New buttons are allowed, a counter such as "1 / 3" is not.
+
+What the checks do not see: whether a movement looks good or is smooth, padding and position of the rest of the page, words that appear only after a press, reduced motion, and other browsers than Chrome and Edge.
+
 ## Why the checks can be trusted
 
-`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In sets 2 and 3 and in the motion pilot it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
+`gate` runs each check on the page as given (must fail), on good repairs (must pass) and on plausible but wrong repairs (must fail), such as an undo button that vanishes after a second. In sets 2 and 3 and in both motion sets it also tries overdone repairs, which solve the problem but also change something else: they must fail on the second point only. CI runs it too.
 
 ## Result of set 1, 27 December 2026
 

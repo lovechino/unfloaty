@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Repair test: does uxvocab help to fix an existing page? See README.md here.
+// Repair test: does a skill help to fix an existing page? See README.md here.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -14,14 +14,15 @@ import { CASES as FIRST } from './cases.mjs';
 import { CASES as SECOND } from './cases-2.mjs';
 import { CASES as FINAL } from './cases-3.mjs';
 import { CASES as MOTION } from './cases-motion.mjs';
+import { CASES as MOTION_FINAL } from './cases-motion-final.mjs';
 import { gate, gradePage, pool } from './grade.mjs';
 import { FINAL_SIDES, PILOT_SIDES, formatFinal, formatPilot, formatRepairs, repairRequests, scoreFinal, scorePilot, scoreRepairs } from './run.mjs';
 
-const USAGE = 'Usage: npm run repair -- gate|build|score [--set 1|2|3|motion]; gate [--only id,id] [--part 1/3]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
+const USAGE = 'Usage: npm run repair -- gate|build|score [--set 1|2|3|motion|motion-final]; gate [--only id,id] [--part 1/3]; build --out <run folder> [--run --max-usd <limit>]; score --out <run folder>';
 
 export async function main(argv = process.argv.slice(2), env = process.env, print = console.log) {
   const { values: v, positionals: [cmd] } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string' }, run: { type: 'boolean' }, 'max-usd': { type: 'string' }, only: { type: 'string' }, part: { type: 'string', default: '1/1' }, set: { type: 'string', default: '3' } } });
-  const CASES = { 1: FIRST, 2: SECOND, 3: FINAL, motion: MOTION }[v.set], atOnce = v.set === 'motion' ? 5 : 10; // moving pages need smooth frames
+  const CASES = { 1: FIRST, 2: SECOND, 3: FINAL, motion: MOTION, 'motion-final': MOTION_FINAL }[v.set], atOnce = v.set.startsWith('motion') ? 5 : 10; // moving pages need smooth frames
   if (!CASES) throw new Error(USAGE);
   if (!['gate', 'build', 'score'].includes(cmd) || (cmd !== 'gate' && !v.out)) throw new Error(USAGE);
   const browse = async fn => { const b = await launchBrowser(); try { return await fn(b); } finally { await b.close(); } };
@@ -35,7 +36,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
     return;
   }
   const dir = resolve(v.out); mkdirSync(dir, { recursive: true });
-  const { model, baseUrl, dataCollection } = getConfig(env).openrouter, final = v.set === '3', pilot = v.set === 'motion', requests = await repairRequests(CASES, { model, ...final && { sides: FINAL_SIDES }, ...pilot && { sides: PILOT_SIDES } });
+  const { model, baseUrl, dataCollection } = getConfig(env).openrouter, final = ['3', 'motion-final'].includes(v.set), pilot = v.set === 'motion', requests = await repairRequests(CASES, { model, ...final && { sides: FINAL_SIDES }, ...pilot && { sides: PILOT_SIDES }, ...v.set === 'motion-final' && { skill: 'uxmotion' } });
   if (cmd === 'build') {
     if (!v.run) {
       writeFileSync(join(dir, 'build-requests.jsonl'), requests.map(r => JSON.stringify(r)).join('\n') + '\n');
