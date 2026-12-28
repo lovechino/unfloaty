@@ -3,14 +3,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const URL = 'https://lovechino.github.io/unfloaty/', REPO = 'https://github.com/lovechino/unfloaty';
-export const PROMPT = `Read ${URL}index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (fixes and checks existing web and app interfaces), unfloaty (game feel, for a 2D or a 3D game) or both. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.`;
+export const PROMPT = `Read ${URL}index.md, then add the unfloaty skills to this project. Ask me first whether I want uxvocab (fixes and checks existing web and app interfaces), uxmotion (fixes movement on existing web pages), unfloaty (game feel, for a 2D or a 3D game) or several of them. Use the install command for the agent you are, show me the command before you run it, and tell me which files changed.`;
 const ASK = `Read ${URL}index.md and use its glossary to help me name what feels wrong in my game or interface. Ask me to describe it in my own words.`;
 export const LINKS = { claude: `https://claude.ai/new?q=${encodeURIComponent(ASK)}`, chatgpt: `https://chatgpt.com/?q=${encodeURIComponent(ASK)}`, cursor: `cursor://anysphere.cursor-deeplink/mcp/install?name=unfloaty&config=${encodeURIComponent(Buffer.from('{"command":"npx","args":["-y","unfloaty","mcp"]}').toString('base64'))}` };
-const SKILLS = { uxvocab: 'fixing and checking existing web and app interfaces', unfloaty: 'game feel in platformers and action games, 2D first and some 3D' };
+const SKILLS = { uxvocab: 'fixing and checking existing web and app interfaces', uxmotion: 'fixing movement on existing web pages: lists that jump, slideshows that cannot be stopped, items that trickle in, blank flashes between views, and pages that take over scrolling', unfloaty: 'game feel in platformers and action games, 2D first and some 3D' };
 
 // The site is in English. The skills also carry Vietnamese text; it is left out here, and the build stops if any slips through.
 const VI = /[\u00c0-\u00c3\u00c8-\u00ca\u00d2-\u00d5\u00e0-\u00e3\u00e8-\u00ea\u00ec\u00ed\u00f2-\u00f5\u00f9\u00fa\u00fd\u0102\u0103\u0110\u0111\u0128\u0129\u0168\u0169\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]/;
-const VI_UNACCENTED = new Set(['choi k phe', 'hien dai len', 'nhin roi mat', 'cao cap hon', 'chuyen nghiep hon', 'dep hon di', 'nhin vao roi mat', 'giau nut huy di']);
+const VI_UNACCENTED = new Set(['choi k phe', 'hien dai len', 'nhin roi mat', 'cao cap hon', 'chuyen nghiep hon', 'dep hon di', 'nhin vao roi mat', 'giau nut huy di', 'sap xep lai la roi mat', 'chua doc xong da chuyen', 'cuon trang bi giut', 'hien tung cai mot lau qua', 'chuyen trang bi trang xoa', 'lam cho song dong']);
 const GAME_FEEL = 'How responsive and weighty control feels: quick reactions, movement with mass, and effects such as screen shake, particles and sound that make actions satisfying. There is no single agreed definition.';
 function english(md) {
   return md.replaceAll('\r\n', '\n').replace(/## Definition \(vi\)\n[\s\S]*?(?=\n## )/, '').replace(/Tiếng Việt:\n\n(?:- .*\n)+\n?/, '').replace(/(## Game feel \(umbrella term\)\n\n).*/, (_, h) => h + GAME_FEEL)
@@ -43,6 +43,7 @@ export function agentFiles(root = process.env.UNFLOATY_REPO ?? '..') {
 > Free, open-source vocabulary skills for coding agents. The user says what feels wrong in plain words; the skill names the technique and gives steps, starting values and common mistakes. It asks back when a request is too broad.
 
 - **uxvocab**: ${SKILLS.uxvocab}. ${of('uxvocab').length} terms. "the text jumps while I'm reading" is layout shift.
+- **uxmotion**: ${SKILLS.uxmotion}. ${of('uxmotion').length} terms. "I lose track of the row when I sort" is layout animation.
 - **unfloaty**: ${SKILLS.unfloaty}. ${of('unfloaty').length} terms. "the jump misses at the edge" is coyote time.
 
 No API key, no model calls, and the skills send nothing over the network. The page checker opens your page in a browser, which loads whatever that page links to. The installed skills also understand requests written in Vietnamese.
@@ -59,10 +60,10 @@ Run inside the user's project. For a game, \`unfloaty\` needs \`unfloaty-2d\` or
 
 | Agent | Command |
 |---|---|
-| npm, Node 24.2 or newer. Preview the changes first with \`--dry-run\` | \`npx unfloaty init --target web\`, or \`npx unfloaty init --target game --dim 2d\` (or \`3d\`) |
-| Most coding agents | \`npx skills add lovechino/unfloaty --skill uxvocab\`, or \`npx skills add lovechino/unfloaty --skill unfloaty --skill unfloaty-2d\` |
+| npm, Node 24.2 or newer. Preview the changes first with \`--dry-run\` | \`npx unfloaty init --target web\` (uxvocab and uxmotion), or \`npx unfloaty init --target game --dim 2d\` (or \`3d\`) |
+| Most coding agents | \`npx skills add lovechino/unfloaty --skill uxvocab --skill uxmotion\`, or \`npx skills add lovechino/unfloaty --skill unfloaty --skill unfloaty-2d\` |
 | Claude Code plugin, every skill (the user types these) | \`/plugin marketplace add lovechino/unfloaty\` then \`/plugin install unfloaty@unfloaty\` |
-| GitHub CLI (preview). Agent names: codex, cursor, gemini-cli, opencode, claude-code | \`gh skill install lovechino/unfloaty uxvocab --agent codex\` |
+| GitHub CLI (preview). Agent names: codex, cursor, gemini-cli, opencode, claude-code | \`gh skill install lovechino/unfloaty uxvocab --agent codex\`, and the same with \`uxmotion\` |
 
 An npm install goes into the project; add \`-g\` for all the user's projects. Remove it with \`npx unfloaty uninstall\`.
 
@@ -78,7 +79,9 @@ Tools: \`suggest_terms\` (user's words to terms, or a question to ask), \`lookup
 
 ## Does it help?
 
-Games maybe, new pages no. In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with the interface skill won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones. In the final test of 32 small repairs, 72 of 96 attempts passed with it, 44 without, and 68 with only this sentence: "Change only what was asked; leave everything else exactly as it is." The skill beat no help, but was not shown to beat the sentence.
+Fixing movement yes, games maybe, new pages no. In a test of 32 small movement repairs with one small model, 90 of 96 attempts passed with uxmotion, 36 without help, and 62 with only this sentence: "Change only what was asked; leave everything else exactly as it is." Other models and real projects have not been tested, and a little of the skill's advice changed after the test.
+
+In a 20-case test with one model, the game glossary raised the pass rate from 65% to 82%. It missed the preset win rule, because three terms each dropped by one answer. In two blind tests, one person compared 16 pairs of new pages. Pages made with uxvocab won 0, lost 11 and tied 5, so it no longer designs new pages. It fixes and checks existing ones. In its final test of 32 other small repairs, 72 of 96 attempts passed with it, 44 without, and 68 with only that sentence. uxvocab beat no help, but was not shown to beat the sentence.
 
 ## Links
 
@@ -86,8 +89,8 @@ Games maybe, new pages no. In a 20-case test with one model, the game glossary r
 - npm: https://www.npmjs.com/package/unfloaty
 - Code: Apache-2.0. Vocabulary: CC BY-SA 4.0, with sources in every term file.
 `;
-  files['index.md'] = `${about}\n## Terms for interfaces (uxvocab)\n\n${list('uxvocab')}\n\n## Terms for games (unfloaty)\n\n${list('unfloaty')}\n`;
-  const extra = [['asking-back-interfaces.md', 'uxvocab', 'clarify.md', 'When to ask back about an interface request'], ['asking-back-games.md', 'unfloaty', 'clarify.md', 'When to ask back about a game request'], ['signs-of-ai-made-design.md', 'uxvocab', 'slop-signs.md', 'Signs of AI-made design, and what to do instead']];
+  files['index.md'] = `${about}\n## Terms for interfaces (uxvocab)\n\n${list('uxvocab')}\n\n## Terms for movement on web pages (uxmotion)\n\n${list('uxmotion')}\n\n## Terms for games (unfloaty)\n\n${list('unfloaty')}\n`;
+  const extra = [['asking-back-interfaces.md', 'uxvocab', 'clarify.md', 'When to ask back about an interface request'], ['asking-back-movement.md', 'uxmotion', 'clarify.md', 'When to ask back about movement on a page'], ['asking-back-games.md', 'unfloaty', 'clarify.md', 'When to ask back about a game request'], ['signs-of-ai-made-design.md', 'uxvocab', 'slop-signs.md', 'Signs of AI-made design, and what to do instead']];
   for (const [out, skill, f] of extra) files[out] = web(readFileSync(join(root, 'skills', skill, 'references', f), 'utf8')).trim() + '\n';
   files['llms.txt'] = `${about.split('\n## Use it now')[0]}
 ## Start here
@@ -99,6 +102,10 @@ Games maybe, new pages no. In a 20-case test with one model, the game glossary r
 ## Terms for interfaces
 
 ${list('uxvocab')}
+
+## Terms for movement on web pages
+
+${list('uxmotion')}
 
 ## Terms for games
 
