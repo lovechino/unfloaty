@@ -1,6 +1,7 @@
 // Sinh skills/ và pack/ (phần ship cho người dùng) từ glossary đã duyệt. Không sửa tay file trong hai thư mục này: chạy lại script.
 //
 //   npm run build:pack                  # các domain có đủ dữ liệu
+//   npm run build:pack -- --drafts      # thêm: ghi skill nháp (domain có `draft: true`) vào .cache/draft/, không bao giờ vào skills/
 //   npm run build:pack -- --check       # không ghi, báo lỗi nếu pack/ lệch với glossary (dùng được trong CI)
 //
 // Tuỳ chọn: <dir>/pack_notes_v0.json (định nghĩa tiếng Anh, cách cài, lỗi hay gặp, khi nào hỏi lại, liên quan),
@@ -54,7 +55,19 @@ export const DOMAINS = [
     title: 'UI/UX design vocabulary',
     description: 'Fixes and checks web and app interfaces that already exist. Use when a user says how a UI should look or behave without naming the technique, or asks to check a page for text that is cut off, covered or hard to read: "make it look modern", "it looks AI-generated", "font sizes are all over the place", "the text jumps while I read", "the like button takes a second to change", "nút nhỏ quá bấm hay trượt", "nhìn rối mắt", "làm cho sang hơn". Maps the wording to precise terms with defaults, how-to steps and pitfalls: type scale, grid, colour scheme, contrast, line length, whitespace, design tokens, layout shift, skeleton screen, optimistic UI, debounce, toast, modal, focus indicator, touch target, reduced motion. Asks back when the request is too broad. Not for designing a new page from nothing. Covers Vietnamese and English phrasing.',
     ui: true,
+    signs: true, // danh mục dấu hiệu, lỗi và scripts/check.mjs
     engine_note: 'Web front-end (HTML/CSS/JS), framework-agnostic.',
+  },
+  {
+    domain: 'web-motion',
+    dir: 'data/domains/web-motion',
+    skill: 'uxmotion',
+    title: 'Web motion vocabulary',
+    description: 'Fixes movement on web pages that already exist, for five complaints that are easy to repair wrongly: items that jump when a list is sorted, filtered or shortened ("I lose track of the row"), slideshows and tickers that cannot be stopped ("I cannot finish reading"), items that trickle in one by one ("mãi mới hiện đủ"), a blank flash between two views ("đổi tab là chớp trắng"), and pages that take over scrolling ("the page fights my scroll wheel", "cuộn bị trôi"). Maps the wording to layout animation, pause control, stagger, view transition or scroll hijacking, with steps, starting values and pitfalls. Asks back when the request is too broad. Not for designing new animations, for game feel (unfloaty), or for layout, colour and text (uxvocab). Covers Vietnamese and English phrasing.',
+    ui: true,
+    motion: true,
+    draft: true, // chưa phát hành: thư mục skills/ trên main là thứ người dùng cài được ngay
+    engine_note: 'Web front-end (HTML/CSS/JS), without a framework or animation library.',
   },
 ];
 
@@ -299,7 +312,7 @@ export function clarifyMarkdown(cfg, g) {
 }
 
 export function skillMarkdown(cfg, g) {
-  if (cfg.ui) return uiSkillMarkdown(cfg, g);
+  if (cfg.ui) return cfg.motion ? motionSkillMarkdown(cfg, g) : uiSkillMarkdown(cfg, g);
   return `---
 name: ${cfg.skill}
 description: ${JSON.stringify(cfg.description)}
@@ -378,6 +391,39 @@ If the user already used the correct term, skip the restating and implement it.
 `;
 }
 
+/** SKILL.md của uxmotion. Trong phép thử nhỏ, gần nửa số lần hỏng là vì đổi thêm thứ khác, nên quy tắc "chỉ sửa thứ được nhờ" đứng đầu. */
+export function motionSkillMarkdown(cfg, g) {
+  return `${frontmatter(cfg, g)}
+# ${cfg.title}
+
+Users describe movement by feel ("I lose track of the row when the list is sorted", "đổi tab là chớp trắng"). This skill turns the wording into a precise change to a page that already exists. Scope: ${cfg.engine_note}
+
+It covers ${g.terms.length} topics: ${g.terms.map(t => `\`${t.id}\``).join(', ')}. In a small test these were the ones that one small model often repaired wrongly. For other motion requests, such as speed or easing, use your own judgement and keep the first rule below.
+
+**Change only what was asked.** Almost half of the failed repairs in that test had solved the problem and then changed something else: bigger names, a photo counter, extra buttons. This rule comes before every value and tip in this skill.
+
+## Workflow
+
+1. Look up the user's phrase in [references/INDEX.md](references/INDEX.md), or run \`node scripts/lookup.mjs "<the user's sentence>"\` (\`--json\` for machine output, \`--id=<id>\` for one entry).
+2. Open the matching \`references/terms/<id>.md\`.
+3. Restate your reading in one line, keeping their words: "I read '<their words>' as <term>: <what you will change, with the default value>."
+4. If the request is too broad or two terms fit, ask: see [references/clarify.md](references/clarify.md).
+5. Say to yourself what the control did before: which item goes where, what is shown at the end. The repair must end in the same state. Only the way there changes.
+6. Make the smallest change that solves it. Edit the few lines involved; do not rewrite or tidy the page.
+7. Compare with the original, line by line. For each difference ask: does the complaint need this? If not, put the original back. That includes wording, sizes, colours, borders, spacing, and any label, counter, hint or button you added.
+8. Try it as a visitor would: press twice quickly, press again halfway, use a phone width, and turn on reduced motion. With reduced motion the page must still end in the right state.
+
+If you noticed something else worth improving, leave it as it is and mention it in your reply.
+
+## Notes
+
+- Suggested values are starting points, not sourced rules; keep them easy to tune.
+- "The animations make me dizzy" and text that jumps while a page loads belong to the \`uxvocab\` skill (reduced motion, layout shift).
+- Do not invent terms that are not in the index.
+- Machine-readable data: [assets/glossary.json](assets/glossary.json). Attribution: [ATTRIBUTION.md](ATTRIBUTION.md).
+`;
+}
+
 /** Danh mục dấu hiệu "AI slop" kèm cách sửa, bản tiếng Anh ở pack_notes.signs_en. */
 export function slopSignsMarkdown(g, signs, packNotes, faults) {
   const known = new Set([...g.terms, ...g.clarify_only].map(t => t.id));
@@ -423,7 +469,7 @@ export function licenseMarkdown({ code = false } = {}) {
 export function singleFileMarkdown(cfg, g, extra = []) {
   if (cfg.ui) {
     const demote = s => s.replace(/^(#+) /gm, '#$1 ');
-    const workflow = uiSkillMarkdown(cfg, g).replace(/^---\n[\s\S]*?\n---\n/, '').split('## Notes')[0]
+    const workflow = skillMarkdown(cfg, g).replace(/^---\n[\s\S]*?\n---\n/, '').split('## Notes')[0]
       .replace(/^# .*\n/m, '').replace(/\[references\/clarify\.md\]\([^)]*\)/g, '"When to ask instead of guessing" below')
       .replace(/^1\. Run `node scripts\/check\.mjs.*$/m, '1. Look at the page at desktop, tablet and phone width for the faults under "Broken in any style" below, pale text and very long lines.')
       .replace('fix what it lists as broken or hard to read, then run it again.', 'fix what is broken or hard to read, then look again.').replace('3. It also lists signs', '3. There is also a list of signs')
@@ -517,13 +563,21 @@ export function dimLeaks(files) {
   return out;
 }
 
-/** Toàn bộ file của pack dưới dạng {đường dẫn tương đối: nội dung}. */
+/** Hai skill web không được có chung id: MCP server trả mục khớp đầu tiên, nên mục thứ hai sẽ bị che. Trả danh sách id trùng. */
+export function duplicateIds(glossaries) {
+  const seen = new Map(), out = [];
+  for (const { skill, g } of glossaries) for (const t of [...g.terms, ...g.clarify_only]) seen.has(t.id) ? out.push(`"${t.id}" có ở cả ${seen.get(t.id)} và ${skill}`) : seen.set(t.id, skill);
+  return out;
+}
+
+/** Toàn bộ file của pack dưới dạng {đường dẫn tương đối: nội dung}. Skill nháp nằm riêng trong `drafts`, luôn được dựng để kiểm. */
 export function buildPackFiles(root = ROOT) {
-  const files = {};
+  const shipped = {}, drafts = {}, web = [];
   const built = [];
   const skipped = [];
   const lookupSrc = readFileSync(join(root, 'lab', 'pack', 'lookup.mjs'), 'utf8');
   for (const cfg of DOMAINS) {
+    const files = cfg.draft ? drafts : shipped;
     const v = cfg.version ?? 'v0';
     const readOpt = f => existsSync(join(root, cfg.dir, f)) ? read(join(root, cfg.dir, f)) : null;
     const withAdditions = (name, keys) => mergeAdditions(readOpt(`${name}_v0.json`), v === 'v0' ? null : readOpt(`${name}_${v}.json`), keys);
@@ -533,6 +587,7 @@ export function buildPackFiles(root = ROOT) {
     const notes = withAdditions('pack_notes', ['notes']);
     const g = toPackGlossary(cfg, read(gf), read(sf), notes, cfg.ui ? read(join(root, cfg.dir, 'vague_asks_v0.json')) : null, withAdditions('lookup_cues', ['concepts', 'rules']));
     if (!g.terms.length) { skipped.push(`${cfg.domain}: chưa có mục accepted`); continue; }
+    if (cfg.ui) web.push({ skill: cfg.skill, g });
     const xf = join(root, cfg.dir, 'snippets_v0.md');
     if (existsSync(xf)) addExamples(g, parseSnippets(readFileSync(xf, 'utf8')));
     const base = `skills/${cfg.skill}`;
@@ -545,7 +600,7 @@ export function buildPackFiles(root = ROOT) {
     files[`${base}/references/INDEX.md`] = indexMarkdown(cfg, g);
     files[`${base}/references/clarify.md`] = clarifyMarkdown(cfg, g);
     if (cfg.testing) files[`${base}/references/testing.md`] = readFileSync(join(root, cfg.dir, cfg.testing), 'utf8').replace(/\r\n/g, '\n');
-    if (cfg.ui) {
+    if (cfg.signs) {
       const signs = read(join(root, cfg.dir, 'slop_signs_v1.json')), { faults } = read(join(root, cfg.dir, 'faults_v0.json'));
       files[`${base}/references/slop-signs.md`] = slopSignsMarkdown(g, signs, notes, faults);
       files[`${base}/assets/signs.json`] = signsJson(g, signs, notes, faults);
@@ -557,11 +612,13 @@ export function buildPackFiles(root = ROOT) {
     files[`${base}/scripts/lookup.mjs`] = lookupSrc;
     files[`${base}/LICENSE.md`] = licenseMarkdown();
     files[`${base}/ATTRIBUTION.md`] = attributionMarkdown(cfg, g);
-    files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], files[`${base}/references/slop-signs.md`]] : cfg.testing ? [files[`${base}/references/testing.md`]] : []);
-    built.push(`${cfg.domain} → ${[cfg.skill, ...dims.map(d => d.skill)].join(' + ')} (${g.terms.length} mục)`);
+    files[`pack/glossary-${cfg.domain}.md`] = singleFileMarkdown(cfg, g, cfg.ui ? [files[`${base}/references/clarify.md`], ...cfg.signs ? [files[`${base}/references/slop-signs.md`]] : []] : cfg.testing ? [files[`${base}/references/testing.md`]] : []);
+    built.push(`${cfg.domain} → ${[cfg.skill, ...dims.map(d => d.skill)].join(' + ')} (${g.terms.length} mục)${cfg.draft ? ' [nháp]' : ''}`);
   }
-  files['pack/templates/agent-snippet.md'] = snippetMarkdown();
-  return { files, built, skipped };
+  const twice = duplicateIds(web);
+  if (twice.length) throw new Error(`id trùng giữa các skill web: ${twice.join('; ')}`);
+  shipped['pack/templates/agent-snippet.md'] = snippetMarkdown();
+  return { files: shipped, drafts, built, skipped };
 }
 
 /** Kiểm các ràng buộc của đặc tả Agent Skills (agentskills.io) cho frontmatter. */
@@ -592,9 +649,9 @@ function listFiles(dir) {
 if (isMainModule(import.meta)) {
   assertNodeVersion();
   const check = process.argv.includes('--check');
-  const { files, built, skipped } = buildPackFiles();
+  const { files, drafts, built, skipped } = buildPackFiles();
   const problems = dimLeaks(files);
-  for (const [p, content] of Object.entries(files)) {
+  for (const [p, content] of Object.entries({ ...files, ...drafts })) {
     if (p.endsWith('/SKILL.md')) problems.push(...checkSkillFrontmatter(p.split('/').at(-2), content).map(e => `${p}: ${e}`));
   }
   const expected = new Set(Object.keys(files).map(p => join(ROOT, p)));
@@ -612,6 +669,12 @@ if (isMainModule(import.meta)) {
       mkdirSync(dirname(join(ROOT, p)), { recursive: true });
       writeFileSync(join(ROOT, p), content);
     }
+  }
+  if (process.argv.includes('--drafts')) {
+    const out = join(ROOT, '.cache', 'draft');
+    rmSync(out, { recursive: true, force: true });
+    for (const [p, content] of Object.entries(drafts)) { mkdirSync(dirname(join(out, p)), { recursive: true }); writeFileSync(join(out, p), content); }
+    console.log(`Skill nháp: ${out}`);
   }
   if (skipped.length) console.log(`Bỏ qua: ${skipped.join('; ')}`);
   if (problems.length) { console.error(`Lỗi (${problems.length}):\n- ${problems.join('\n- ')}`); process.exit(1); }

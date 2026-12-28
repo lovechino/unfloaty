@@ -1,0 +1,26 @@
+{
+  "_about": "Requests about motion that are too broad to map to one term: ask back.",
+  "version": "v0",
+  "asks": [
+    {
+      "id": "more-alive",
+      "phrases": {
+        "vi": [
+          "làm cho sinh động hơn",
+          "trang nhìn đơ quá",
+          "thêm chút chuyển động đi",
+          "lam cho song dong"
+        ],
+        "en": [
+          "make it feel alive",
+          "the page feels static",
+          "add some motion",
+          "make it more dynamic"
+        ]
+      },
+      "why_ambiguous": "'Sinh động' có thể là chuyển động khi nội dung đổi, phản hồi khi bấm, hoặc chỉ là hình thức mạnh hơn. Thêm chuyển động khắp nơi thì mệt mắt.",
+      "ask": "Bạn thấy trang đơ ở lúc nào: khi bấm vào thứ gì đó, khi nội dung thay đổi, hay lúc mới mở trang?",
+      "safe_defaults": []
+    }
+  ]
+}

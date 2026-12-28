@@ -1,0 +1,121 @@
+{
+  "_about": "English definitions, steps, pitfalls and questions for uxmotion, joined by id in lab/pack/build-pack.mjs. Our own wording. Suggested values are unsourced. Nothing here has been measured yet.",
+  "version": "v0",
+  "license": "CC BY-SA 4.0",
+  "notes": {
+    "layout-animation": {
+      "definition_en": "When items in a list or grid change places, each one slides from its old place to its new one instead of jumping, so the eye can follow what went where. FLIP is one way to do it: measure the old places, change the order, measure the new places, then animate the difference.",
+      "how_to": [
+        "Keep what the click does. The final order, and which item moves where, must be the same as before; only the way there changes.",
+        "Measure every item, not only the one that was clicked: the others move too.",
+        "Change the order in the page at once, then measure again and animate each moved item from its old place to its new one with transform.",
+        "Start from where an item is on screen at that moment, so a second click during the movement does not make it jump.",
+        "With reduced motion, skip the animation and keep the new order."
+      ],
+      "pitfalls": [
+        "Replacing the reordering with something else, such as crossing an item out where it stands, because the jump was the complaint.",
+        "A CSS transition alone does nothing here: a new place in the page is not a property that can be animated.",
+        "Fading the whole list out and in, which hides the movement the user wanted to follow.",
+        "Marking, tinting or rounding the rows as well. The complaint is about movement."
+      ],
+      "ask_when": [
+        "The user may not want the items to move at all: \"stop reordering my list\" is a different request."
+      ],
+      "related": [
+        "view-transition"
+      ]
+    },
+    "pause-control": {
+      "definition_en": "A way for the viewer to stop things that move or change by themselves, such as a slideshow or a ticker. It works with mouse, keyboard and touch, and what is stopped stays still until it is started again.",
+      "how_to": [
+        "Add one real button next to the moving part, in the language and style of the page. Its label says what a press will do: pause, then play.",
+        "Stop the timer or the animation itself, not only its look, and keep the current item on screen.",
+        "Keep it stopped until the user starts it again: not until the pointer leaves, and not until the next item.",
+        "When nothing needs to move by itself, not starting at all is also a good answer, as long as every item can still be reached."
+      ],
+      "pitfalls": [
+        "Pausing only while the pointer is over it: there is no hover on a touch screen, and none for a keyboard.",
+        "Only making it slower. The text still leaves before some people have read it.",
+        "Adding arrows, dots, a counter or a status line, or restyling the slide. One button solves the complaint."
+      ],
+      "ask_when": [
+        "The user only says that it is too fast: they may want more time per item, a way to stop it, or both."
+      ]
+    },
+    "stagger": {
+      "definition_en": "Letting several items appear slightly after one another instead of all at once. The whole takes the step times the number of items, plus the time of one item, so a long list means a long wait unless there is a ceiling.",
+      "how_to": [
+        "Work out when the last item is done: step x (number of items - 1) + the time of one item. That is the number people complain about.",
+        "Shorten the step until the last item is done within about half a second, or cap it, for example min(index * 30ms, 200ms).",
+        "If the user simply wants everything there, remove the delay and show all items at once.",
+        "Change only the timing. The effect of a single item stays as it is."
+      ],
+      "pitfalls": [
+        "Making each item quicker while the step stays the same: the last one arrives as late as before.",
+        "A step that is fine for five items and far too long for thirty.",
+        "Making the items bigger, bolder or boxed. The complaint is about waiting."
+      ],
+      "related": [
+        "view-transition"
+      ]
+    },
+    "view-transition": {
+      "definition_en": "Changing from one screen or piece of content to another without an empty moment: the old one stays visible until the new one has appeared.",
+      "how_to": [
+        "Find the gap: the old content is hidden first, and the new content starts invisible, waits, or is still loading.",
+        "Change the content at once if that is enough. No animation is better than a blank one.",
+        "For a soft change let both overlap: document.startViewTransition(change), or a cross-fade of two layers in the same place.",
+        "Where startViewTransition is missing, call the change directly, so the page works the same without the effect.",
+        "If the new content has to be fetched, keep the old content until it has arrived."
+      ],
+      "pitfalls": [
+        "Removing the delay but still fading in from nothing after the old content is gone: the blink is shorter, not solved.",
+        "Changing the background behind the gap instead of closing the gap.",
+        "A fast second click that ends on the wrong view. The last click decides.",
+        "Two layers that both take up space, so the page jumps during the cross-fade."
+      ],
+      "ask_when": [
+        "The blank moment comes from loading a whole new page: the change is then in how pages are loaded, not in one script."
+      ],
+      "related": [
+        "layout-animation"
+      ]
+    },
+    "scroll-hijacking": {
+      "definition_en": "The page intercepts scrolling and decides itself how far and how fast to go, so the wheel or finger no longer controls it. Usually it should be removed, not made smoother.",
+      "how_to": [
+        "Find what intercepts it: a wheel or touchmove listener that calls preventDefault, a loop that calls scrollTo, or a smooth-scroll library.",
+        "Remove that code and let the browser scroll. One turn of the wheel should move the page as far as on any other page.",
+        "Keep what else that code did, such as highlighting the current section, and drive it from the scroll position without changing it.",
+        "If the sections should still come to rest neatly, use CSS scroll-snap-type with proximity, and never with sections taller than the screen."
+      ],
+      "pitfalls": [
+        "Removing the glide but keeping a multiplied distance: one turn still jumps too far.",
+        "Making the jump slower or softer. The user still does not control it.",
+        "scroll-snap-type: mandatory on tall sections, which makes the middle impossible to read.",
+        "Adding section buttons, dots or hints as a replacement. Nobody asked for them."
+      ],
+      "ask_when": [
+        "The jump from section to section may be the idea of the page, for example a presentation: ask whether it should go completely."
+      ]
+    }
+  },
+  "params_en": {
+    "layout-animation": {
+      "duration": "200-400 ms"
+    },
+    "stagger": {
+      "step": "20-50 ms",
+      "time_until_last_item_is_done": "at most about 500 ms"
+    },
+    "view-transition": {
+      "duration": "150-300 ms"
+    }
+  },
+  "asks_en": {
+    "more-alive": {
+      "why": "\"Alive\" can mean movement when things change, a reaction when something is pressed, or simply a stronger look. Movement everywhere tires people.",
+      "ask": "Where does the page feel dead: when you press something, when content changes, or when it first opens?"
+    }
+  }
+}
