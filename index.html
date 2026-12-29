@@ -24,11 +24,12 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('wait','first');setTimeout(()=>d.classList.remove('wait'),2500)}</script>
-  <script type="module" crossorigin src="./assets/index-4N653zGx.js"></script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('first')}</script>
+  <script type="module" crossorigin src="./assets/index-LvgrN9t5.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="modulepreload" crossorigin href="./assets/draw-RUYOdL6U.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DojVVyd1.css">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
+  <link rel="modulepreload" crossorigin href="./assets/draw-ILaBowQJ.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DSi8rk5B.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lovechino.github.io/unfloaty/#site","url":"https://lovechino.github.io/unfloaty/","name":"unfloaty","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://lovechino.github.io/unfloaty/#app","name":"unfloaty","url":"https://lovechino.github.io/unfloaty/","description":"Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free and open source.","image":"https://lovechino.github.io/unfloaty/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.5.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"lovechino","url":"https://github.com/lovechino"},"downloadUrl":"https://www.npmjs.com/package/unfloaty","license":"https://github.com/lovechino/unfloaty/blob/main/LICENSE","sameAs":["https://github.com/lovechino/unfloaty","https://www.npmjs.com/package/unfloaty"]},{"@type":"FAQPage","@id":"https://lovechino.github.io/unfloaty/#faq","mainEntity":[{"@type":"Question","name":"Can’t the model just figure out what I mean?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Measuring how often is the point of the test above."}},{"@type":"Question","name":"Does it only work with Phaser?","acceptedAnswer":{"@type":"Answer","text":"No. The terms work in any engine. Our tests use Phaser because they need a real game to play."}},{"@type":"Question","name":"Does it send anything over the network?","acceptedAnswer":{"@type":"Answer","text":"The skills send nothing and need no API key. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to."}},{"@type":"Question","name":"Where do the definitions come from?","acceptedAnswer":{"@type":"Answer","text":"Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0."}}]}]}</script>
   <link rel="preload" as="font" type="font/woff2" href="./assets/be-vietnam-pro-latin-400-normal-CUeZSnpy.woff2" crossorigin="">
   <link rel="preload" as="font" type="font/woff2" href="./assets/dela-gothic-one-latin-400-normal-DnLczPp0.woff2" crossorigin="">
@@ -47,31 +48,21 @@
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="stage" id="stage" tabindex="-1" role="application" aria-label="Mini platformer. Arrow keys to run, space to jump, Escape to stop.">
-    <canvas id="game"></canvas>
-  </div>
-  <div class="hero-copy">
-    <h1 id="headline">Tell your coding agent what feels wrong. Get the fix.</h1>
-  </div>
-  <p class="bubble" id="bubble" hidden></p>
-  <div class="dock">
-    <div class="dock-play">
-      <button class="btn" id="play">Play this level</button>
-      <p id="play-hint">Or watch the coyote, and switch something off.</p>
-    </div>
-    <div class="switches" role="group" aria-label="Game feel techniques">
-      <button class="switch" role="switch" aria-checked="true" data-opt="coyote"><i></i><span>Coyote time</span></button>
-      <button class="switch" role="switch" aria-checked="true" data-opt="buffer"><i></i><span>Jump buffer</span></button>
-      <button class="switch" role="switch" aria-checked="true" data-opt="variable"><i></i><span>Variable jump</span></button>
-      <button class="switch" role="switch" aria-checked="true" data-opt="hitstop"><i></i><span>Hitstop</span></button>
-    </div>
-  </div>
-  <div class="pad" id="pad" hidden>
-    <button data-key="left" aria-label="Run left"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7z"/></svg></button>
-    <button data-key="right" aria-label="Run right"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z"/></svg></button>
-    <button data-key="jump">Jump</button>
-  </div>
+<section class="d-game home-hero" id="game" data-slug="moonhop" data-files="./demos/moonhop/" style="--veil:#050506">
+  <div class="d-stage" id="stage" tabindex="-1" role="application" aria-label="Moonhop. Arrows / WASD: Move. Space: Thrust, jump, jetpack. E: Scan, drive. Escape to pause."><picture><source media="(max-aspect-ratio: 4/5)" srcset="./moon-phone.webp"><img src="./moon.webp" alt="" fetchpriority="high"></picture><canvas id="cv"></canvas></div>
+  <div class="d-hud" id="hud" aria-live="off"></div>
+  <p class="d-say" id="game-say" aria-live="polite" hidden></p>
+  <div class="d-title" id="title"><h1>Tell your coding agent what feels wrong. Get the fix.</h1></div>
+  <div class="d-dock"><div class="d-row">
+    <button class="btn" id="play">Play</button><div class="d-feel" role="radiogroup" aria-label="Game feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
+    <div class="d-tools"><button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button><button class="d-tool" id="again">Restart</button><button class="d-tool" id="mute" aria-pressed="false">Sound on</button></div></div>
+    <div class="switches" id="switches" role="group" aria-label="Techniques"><button class="switch" role="switch" aria-checked="true" data-term="coyote-time"><i></i><span>Coyote time</span></button><button class="switch" role="switch" aria-checked="true" data-term="jump-buffer"><i></i><span>Jump buffer</span></button><button class="switch" role="switch" aria-checked="true" data-term="variable-jump-height"><i></i><span>Variable jump</span></button><button class="switch" role="switch" aria-checked="true" data-term="ledge-grab"><i></i><span>Ledge grab</span></button><button class="switch" role="switch" aria-checked="true" data-term="landing-dust"><i></i><span>Landing dust</span></button><button class="switch" role="switch" aria-checked="true" data-term="squash-and-stretch"><i></i><span>Squash and stretch</span></button><button class="switch" role="switch" aria-checked="true" data-term="easing"><i></i><span>Easing</span></button><button class="switch" role="switch" aria-checked="true" data-term="screen-shake"><i></i><span>Screen shake</span></button><button class="switch" role="switch" aria-checked="true" data-term="hitstop"><i></i><span>Hitstop</span></button><button class="switch" role="switch" aria-checked="true" data-term="hitbox"><i></i><span>Hitbox</span></button></div></div>
+  <div class="d-pad" id="pad" hidden><div class="d-stick" id="stick" data-axis="xy"><i></i></div><div class="d-btns"><button data-key="act">Scan</button><button data-key="jump">Jump</button></div></div>
+</section>
+
+<section class="pick-demo" id="demos" aria-label="Playable demos">
+  <div class="pick-head"><h2 data-land>Play the difference</h2><a class="btn" href="./demos/">See all demos</a></div>
+  <div class="pick-row"><a href="./demos/mesa-run/"><img src="./demos/mesa-run.webp" alt="" loading="lazy" width="1280" height="720"><b>Mesa Run</b></a><a href="./demos/star-run/"><img src="./demos/star-run.webp" alt="" loading="lazy" width="1280" height="720"><b>Star Run</b></a><a href="./demos/canyon-brawl/"><img src="./demos/canyon-brawl.webp" alt="" loading="lazy" width="1280" height="720"><b>Canyon Brawl</b></a><a href="./demos/chimney-climb/"><img src="./demos/chimney-climb.webp" alt="" loading="lazy" width="1280" height="720"><b>Chimney Climb</b></a><a href="./demos/beetle-duel/"><img src="./demos/beetle-duel.webp" alt="" loading="lazy" width="1280" height="720"><b>Beetle Duel</b></a><a href="./demos/night-camp/"><img src="./demos/night-camp.webp" alt="" loading="lazy" width="1280" height="720"><b>Night Camp</b></a><a href="./demos/orbit-tours/"><img src="./demos/orbit-tours.webp" alt="" loading="lazy" width="1280" height="720"><b>Orbit Tours</b></a></div>
 </section>
 
 <section class="leap" id="leap" aria-label="Three frames decide it">
@@ -110,10 +101,6 @@
   </div>
 </section>
 
-<section class="pick-demo" id="demos" aria-label="Playable demos">
-  <div class="pick-head"><h2 data-land>Play the difference</h2><a class="btn" href="./demos/">See all demos</a></div>
-  <div class="pick-row"><a href="./demos/moonhop/"><img src="./demos/moonhop.webp" alt="" loading="lazy" width="1280" height="720"><b>Moonhop</b></a><a href="./demos/mesa-run/"><img src="./demos/mesa-run.webp" alt="" loading="lazy" width="1280" height="720"><b>Mesa Run</b></a><a href="./demos/star-run/"><img src="./demos/star-run.webp" alt="" loading="lazy" width="1280" height="720"><b>Star Run</b></a><a href="./demos/canyon-brawl/"><img src="./demos/canyon-brawl.webp" alt="" loading="lazy" width="1280" height="720"><b>Canyon Brawl</b></a><a href="./demos/chimney-climb/"><img src="./demos/chimney-climb.webp" alt="" loading="lazy" width="1280" height="720"><b>Chimney Climb</b></a><a href="./demos/beetle-duel/"><img src="./demos/beetle-duel.webp" alt="" loading="lazy" width="1280" height="720"><b>Beetle Duel</b></a><a href="./demos/night-camp/"><img src="./demos/night-camp.webp" alt="" loading="lazy" width="1280" height="720"><b>Night Camp</b></a><a href="./demos/orbit-tours/"><img src="./demos/orbit-tours.webp" alt="" loading="lazy" width="1280" height="720"><b>Orbit Tours</b></a></div>
-</section>
 
 <section class="lookup" id="lookup">
   <div class="look-pin">

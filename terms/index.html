@@ -8,10 +8,10 @@
 <meta property="og:url" content="https://lovechino.github.io/unfloaty/terms/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="../assets/index-BqqxAbmM.js"></script>
+  <script type="module" crossorigin src="../assets/index-vYJlnJIt.js"></script>
   <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="modulepreload" crossorigin href="../assets/draw-RUYOdL6U.js">
-  <link rel="stylesheet" crossorigin href="../assets/index-b_OWmsgD.css">
+  <link rel="modulepreload" crossorigin href="../assets/draw-ILaBowQJ.js">
+  <link rel="stylesheet" crossorigin href="../assets/index-rV4si4eI.css">
 </head><body class="plain-page terms-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><a class="logo" href="../">unfloaty</a>
@@ -84,7 +84,7 @@
 <div class="t-main"><p class="t-def">The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.</p>
 <ul class="t-says" aria-label="What people say"><li>“my hit didn't connect”</li><li>“attack range feels wrong”</li></ul>
 
-<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./hitbox.md">Full page<span class="sr"> for Hitbox</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./hitbox.md">Full page<span class="sr"> for Hitbox</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Hitbox</span></span></summary><div class="wrap t-dig"><div><ol><li>Create a separate area for each attack, active only during the frames when the attack should hit.</li><li>Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.</li><li>Draw hitboxes in a debug mode so their size and timing can be tuned.</li></ol><p>Also called attack box.</p></div></div></details></article>
 <article class="term-row is-game" id="knockback" data-aliases="knock-back"><div class="wrap t-grid">
 <h3><a href="#knockback">Knockback</a></h3>
@@ -119,7 +119,7 @@
 <div class="t-main"><p class="t-def">When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.</p>
 <ul class="t-says" aria-label="What people say"><li>“hits feel weak”</li><li>“attacks have no impact”</li><li>“combat feels floaty”</li></ul>
 <dl class="t-values"><div><dt>duration</dt><dd>30–120 ms</dd></div></dl>
-<p class="t-links"><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./hitstop.md">Full page<span class="sr"> for Hitstop</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./hitstop.md">Full page<span class="sr"> for Hitstop</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Hitstop</span></span></summary><div class="wrap t-dig"><div><ol><li>On a successful hit, pause the affected objects' movement and animation for a short duration.</li><li>Scale the duration with the strength of the hit.</li><li>Resume exactly where they stopped; do not drop the knockback or damage that the hit applies.</li><li>Keep reading input during the freeze, and apply it when the freeze ends.</li><li>In multiplayer, freeze only the attacker and the target. Everyone else keeps moving.</li></ol><p>Also called hitlag, hit pause, freeze frame.</p></div></div></details></article>
 <article class="term-row is-game" id="landing-dust" data-aliases="dust puff|dust cloud|landing puff"><div class="wrap t-grid">
 <h3><a href="#landing-dust">Landing dust</a></h3>
@@ -133,7 +133,7 @@
 <div class="t-main"><p class="t-def">A brief shake of the camera on a heavy impact, explosion or strong attack, to stress its force. Offer a way to turn it off.</p>
 <ul class="t-says" aria-label="What people say"><li>“explosions feel weak”</li><li>“add some shake”</li></ul>
 <dl class="t-values"><div><dt>duration</dt><dd>80–250 ms</dd></div><div><dt>intensity</dt><dd>2–8 px</dd></div></dl>
-<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a href="./screen-shake.md">Full page<span class="sr"> for Screen shake</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a href="./screen-shake.md">Full page<span class="sr"> for Screen shake</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Screen shake</span></span></summary><div class="wrap t-dig"><div><ol><li>Trigger it only on big moments (heavy hit, explosion, hard landing), so it keeps its meaning.</li><li>Offset the camera by a small random amount each frame, start at full strength and fade to zero. Never move the characters or the physics world.</li><li>Scale strength and length with the size of the event.</li><li>Draw health bars and text on a layer that does not shake.</li><li>Add a setting to reduce or turn off the shake, and follow the system's reduced-motion preference when the platform has one.</li></ol><p>Also called camera shake, screenshake.</p></div></div></details></article>
 <article class="term-row is-game" id="delta-time" data-aliases="frame-rate independence|delta timing"><div class="wrap t-grid">
 <h3><a href="#delta-time">Delta time</a></h3>
