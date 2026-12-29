@@ -22,7 +22,7 @@ export function foot(g) {
   }
 
   function enter({ x, s, y, yaw = 0, vs = 0, vx = 0, air = false }) {
-    p = { x, s, y: y ?? moon().solid(x, s), vx, vs, vy: 0, on: !air, air: air ? 99 : 0, jumped: air, cut: true, hold: 0, let: 0, buf: 99, missed: false, yaw, sq: 0, sqV: 0, phase: 0, foot: 0, crouch: 0, stun: 0, hang: null, noGrab: false, bonk: 0, turn: 0, dark: 0, lamp: 0, peak: 0, high: 0, cheer: 0, fuel: 1, burn: false, jet: 0, under: -9 };
+    p = { x, s, y: y ?? moon().solid(x, s), vx, vs, vy: 0, on: !air, air: air ? 99 : 0, jumped: air, cut: true, hold: 0, let: 0, buf: 99, missed: false, yaw, sq: 0, sqV: 0, phase: 0, foot: 0, crouch: 0, stun: 0, hang: null, noGrab: false, bonk: 0, turn: 0, dark: 0, lamp: 0, peak: 0, high: 0, cheer: 0, fuel: 1, burn: false, jet: 0, deep: 0, under: -9 };
     at = { x, s, y: p.y }; sink = 0; turn = 0; cam = { x, y: p.y, s, yaw, up: 0, ground: air ? moon().solid(x, s) : p.y, low: 0, hop: 0, away: 0, look: 0 }; bot.late = 0;
   }
   function jump() { p.vy = V0; p.on = false; p.jumped = true; p.cut = false; p.hold = 0; p.let = 0; p.buf = 99; p.air = COYOTE + 1; p.high = p.y; p.peak = p.y; if (opt['squash-and-stretch']) { p.sq = 0.08; p.sqV = 0; } dust(4, 0.011, 0.008, 0.05); sfx.play('jump'); g.H.done('jump'); }
@@ -82,9 +82,10 @@ export function foot(g) {
     // walk or fly, stopped by anything steep
     const ox = p.x, os = p.s, v = Math.hypot(p.vx, p.vs) || 1e-9, ux = p.vx / v, us = p.vs / v, lim = p.on ? 0.52 : 0.3, wall = (x, s) => floor(x, s, p.y) - p.y, blocked = v > 1e-5 && (wall(p.x + ux * 0.32, p.s + us * 0.32) > lim || wall(p.x + p.vx, p.s + p.vs) > (p.on ? 0.24 : 0.3));
     if (!blocked) { p.x += p.vx; p.s += p.vs; } else { const kx = Math.sign(p.vx) * 0.32, ks = Math.sign(p.vs) * 0.32; if (Math.abs(p.vx) > 1e-5 && wall(p.x + kx, p.s) < lim && wall(p.x + p.vx, p.s) < 0.24) { p.x += p.vx; p.vs *= 0.5; } else if (Math.abs(p.vs) > 1e-5 && wall(p.x, p.s + ks) < lim && wall(p.x, p.s + p.vs) < 0.24) { p.s += p.vs; p.vx *= 0.5; } else { p.vx *= 0.6; p.vs *= 0.6; } }
-    if (!p.on && roofed(p.x, p.s) && p.y < moon().roofY && p.y + TALL > moon().roofY) { const late = p.let; p.y = moon().roofY - TALL; if (p.vy > 0.004) { p.bonk = 24; p.vx *= 0.3; p.vs *= 0.3; p.burn = false; sfx.play('hurt'); if (!opt['variable-jump-height']) speak('variable-jump-height', late && late < 40 ? `Let go after ${frames(late)}, still rose into the slab.` : 'A full jump rises into the slab.', false); } p.vy = Math.min(p.vy, -0.008); }
-    const h = floor(p.x, p.s, p.y);
-    if (p.on) { if (h < p.y - 0.17) { p.on = false; p.vy = 0; p.air = 0; p.high = p.peak = p.y; p.jet = 0; } else p.y = h; } else if (p.y < h && h - p.y > 0.12 + Math.max(0, -p.vy)) { p.x = ox; p.s = os; p.vx *= 0.5; p.vs *= 0.5; } else if (p.y <= h && p.vy <= 0) { // on a face too steep to stand on, slide off instead of landing
+    const slab = !p.on && roofed(p.x, p.s) && p.y < moon().roofY && p.y + TALL > moon().roofY; if (slab && floor(p.x, p.s, moon().roofY - TALL) > moon().roofY - TALL + 0.1) { p.x = ox; p.s = os; p.vx = p.vs = 0; } // beside the gap there is rock under the slab, so nothing fits in between
+    else if (slab) { const late = p.let; p.y = moon().roofY - TALL; if (p.vy > 0.004) { p.bonk = 24; p.vx *= 0.3; p.vs *= 0.3; p.burn = false; sfx.play('hurt'); if (!opt['variable-jump-height']) speak('variable-jump-height', late && late < 40 ? `Let go after ${frames(late)}, still rose into the slab.` : 'A full jump rises into the slab.', false); } p.vy = Math.min(p.vy, -0.008); }
+    const h = floor(p.x, p.s, p.y); if (p.on || p.y >= h) p.deep = 0; // deep: frames inside rock; after six it is lifted out
+    if (p.on) { if (h < p.y - 0.17) { p.on = false; p.vy = 0; p.air = 0; p.high = p.peak = p.y; p.jet = 0; } else p.y = h; } else if (p.y < h && h - p.y > 0.12 + Math.max(0, -p.vy)) { p.x = ox; p.s = os; p.vx *= 0.5; p.vs *= 0.5; if (++p.deep > 6) { p.deep = 0; p.y = h; p.vy = 0; } } else if (p.y <= h && p.vy <= 0) { // on a face too steep to stand on, slide off instead of landing
       const e = floor(p.x + 0.2, p.s, p.y) - floor(p.x - 0.2, p.s, p.y), f = floor(p.x, p.s + 0.2, p.y) - floor(p.x, p.s - 0.2, p.y), k = Math.hypot(e, f); if (k > 0.95 && pit(p.x, p.s) < 1) { p.x -= e / k * 0.06; p.s -= f / k * 0.06; p.vx = p.vs = 0; } else { const s = -p.vy; p.y = h; land(s); } } else if (p.y < h) p.y = h;
     if (!p.on && !p.noGrab && p.vy <= 0 && push > 0.3) reach(wx / push, ws / push);
   }
