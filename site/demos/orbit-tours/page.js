@@ -79,7 +79,7 @@ function load() {
   const spots = () => [...grid.children].map(c => { const r = c.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.height)}`; }).join(' ');
   reset(); search(q, { first: true, dead: () => id !== loads, before: () => spots(), after: was => { const took = performance.now() - t0; grid.style.minHeight = ''; grid.removeAttribute('aria-busy'); measure(); if (!inView(grid)) return; if (on) say('skeleton-screen', `Shapes after ${(shapes / 1000).toFixed(2)} seconds, trips after ${(took / 1000).toFixed(1)}.${was === spots() ? ' They landed on the same spots.' : ''}`, true); else say('skeleton-screen', `You looked at an empty space for ${secs(took)}.`, false); } });
 }
-new IntersectionObserver(([e]) => { if (e.isIntersecting && stale) { load(); late('weather'); } }, { rootMargin: `0px 0px -${90}px 0px` }).observe(grid);
+new IntersectionObserver((es) => { if (es.at(-1).isIntersecting && stale) { load(); late('weather'); } }, { rootMargin: `0px 0px -${90}px 0px` }).observe(grid);
 
 // debounce: when a search starts, and which answer counts
 let seq = 0, waiting = 0, typing = 0, burst; const reset = () => { burst = { keys: 0, searches: 0, changes: 0, wait: 0 }; }; reset(); let lastKey = 0;
