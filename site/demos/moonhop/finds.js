@@ -25,7 +25,7 @@ export function finds(g) {
     const lamp = U.uGlow.value; lamp.w = 0; g.W.finds.forEach((f, i) => { const o = f.root.position, d = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), k = g.mode === 'title' || g.got[i] || !g.found[i] ? 0 : 0.55 + glow[i]; f.root.visible = d < 190; f.root.position.y = f.y - d * d / 17374; f.glow.visible = k > 0; f.glow.scale.setScalar((1.5 + Math.sin(g.t * 0.05 + i) * 0.2) * Math.max(1, d / 17) * (0.6 + k * 0.7)); if (i === 0) { const w = clamp(0.9 + Math.sin(g.t * 0.045) * 0.12, 0, 1.1) * smooth(62, 48, d); if (w > 0) lamp.set(o.x, o.y + 0.5, o.z, w); } });
     return u.w > 0 || lamp.w > 0;
   }
-  return { scan, step, draw, pinging: () => !!ring, reset() { ring = null; held = near = 0; shots = []; glow = [0, 0, 0]; },
+  return { scan, step, draw, pinging: () => !!ring, ring: () => ring ? radius(ring.n) : 0, reset() { ring = null; held = near = 0; shots = []; glow = [0, 0, 0]; },
     /** Which picture the director still has to take, or -1. */
     take: () => shots.shift() ?? -1,
     /** The camera in the coyote's paw: from its side of the find, a step or two away. */

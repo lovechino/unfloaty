@@ -8,7 +8,7 @@ export const EASE = { engine: 0.16, tilt: 0.1, steer: 0.12 };
 export const PHOTO = { far: 5.5, wide: 60, exactFar: 2.6, exactWide: 16 };
 /** How far off centre a clean dock may be, in metres, and how fast. */
 export const DOCK = { wide: 0.85, exact: 0.4, fast: 1.1 };
-export const TOUCH = { soft: 1.6, hard: 2.8, slide: 1.8, tip: 0.24 };
+export const TOUCH = { soft: 1, hard: 2.8, slide: 1.8, tip: 0.24 };
 export const frames = n => `${n} frame${n === 1 ? '' : 's'}`, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = k => k * k * (3 - 2 * k), mix = (a, b, k) => a + (b - a) * k;
 export const clock = f => `${Math.floor(f / 3600)}:${String(Math.floor(f / 60) % 60).padStart(2, '0')}`;
 export const FINDS = [

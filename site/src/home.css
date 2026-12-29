@@ -12,7 +12,6 @@ html body{background:var(--ink)}
 .d-game.home-hero.is-off .d-feel{display:none}
 .d-game.home-hero.is-playing .m-close{display:grid;left:max(5vw,20px);top:112px}.d-game.home-hero .d-hud{top:112px}
 #game.d-game.home-hero .d-say:not(.off){color:var(--ink)}
-@media(min-width:900px){#game.d-game.home-hero .d-say{top:176px}}
 .d-game.home-hero .m-sorry{top:auto;bottom:112px}
 @media(max-width:760px),(max-height:480px){
   .game-on,.game-on body{overflow:hidden}.game-on .d-game.home-hero{height:100dvh}.d-game.home-hero.is-playing .m-close{left:14px;top:14px}.d-game.home-hero .m-skip{left:14px;top:72px}.d-game.home-hero .d-hud{top:14px}

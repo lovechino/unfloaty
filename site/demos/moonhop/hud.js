@@ -5,6 +5,7 @@ const el = (tag, cls, html = '') => { const e = document.createElement(tag); if 
 const NS = 'http://www.w3.org/2000/svg';
 
 export function makeHud({ box, stage, hud, again }) {
+  let boxes = [], looked = 0;
   box.dataset.moon = ''; box.querySelector('.m-over')?.remove(); const over = el('div', 'm-over'); stage.after(over);
   const coarse = matchMedia('(pointer: coarse)').matches, v = new THREE.Vector3(), size = { w: 1, h: 1 }, btn = k => box.querySelector(`.d-btns [data-key=${k}]`);
   const mark = [0, 1, 2, 3].map(() => { const m = el('div', 'm-mark', '<i></i><span></span>'); m.hidden = true; over.append(m); return m; });
@@ -31,8 +32,9 @@ export function makeHud({ box, stage, hud, again }) {
     done(id) { used.add(id); if (now === id) api.quiet(); }, quiet(id = now) { if (id !== now) return; now = null; tip.hidden = true; for (const k of ['jump', 'act']) btn(k)?.classList.remove('want'); }, get hinting() { return now; }, seen: id => used.has(id),
     /** Pointers to places: [{ x, y, z, text, tint }]. Those out of view stick to the side of the picture with an arrow. */
     marks(list, camera) {
+      if (looked++ % 12 === 0) { const o = stage.getBoundingClientRect(); boxes = [hud, box.querySelector('.d-say'), card].filter(e => e && !e.hidden && e.offsetWidth && e.offsetHeight).map(e => { const r = e.getBoundingClientRect(); return [r.left - o.left, r.right - o.left, r.bottom - o.top, r.top - o.top]; }).sort((a, b) => a[2] - b[2]); }
       mark.forEach((m, i) => { const q = list[i]; if (!q) { m.hidden = true; return; } v.set(q.x, q.y, q.z).project(camera); const behind = v.z > 1; let x = v.x * (behind ? -1 : 1), y = v.y * (behind ? -1 : 1); const { w, h } = size, side = Math.min(64, w * 0.14), top = h < 480 ? 96 : 150, low = coarse && h > w ? 330 : 140; let px = (x * 0.5 + 0.5) * w, py = (0.5 - y * 0.5) * h; const off = behind || px < side * 0.6 || px > w - side * 0.6 || py < top * 0.6 || py > h - low * 0.6;
-        if (off) { if (behind) px = x < 0 ? -1e4 : 1e4; px = Math.max(side, Math.min(w - side, px)); py = Math.max(top, Math.min(h - low, behind ? h * 0.46 : py)); m.style.setProperty('--turn', `${px <= side + 1 ? -90 : px >= w - side - 1 ? 90 : py <= top + 1 ? 0 : 180}deg`); } else py -= 34;
+        if (off) { if (behind) px = x < 0 ? -1e4 : 1e4; px = Math.max(side, Math.min(w - side, px)); py = Math.max(top, Math.min(h - low, behind ? h * 0.46 : py)); m.style.setProperty('--turn', `${px <= side + 1 ? -90 : px >= w - side - 1 ? 90 : py <= top + 1 ? 0 : 180}deg`); } else py -= 34; for (const b of boxes) if (px > b[0] - 48 && px < b[1] + 48 && py > b[3] - 36 && py < b[2] + 36) py = b[2] + 36; // under the messages, never behind them
         m.hidden = false; m.classList.toggle('off', off); m.style.setProperty('--tint', q.tint ?? 'var(--yellow)'); m.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-50%)`; const s = m.lastElementChild; if (s.textContent !== q.text) s.textContent = q.text; });
     },
     fuel(k, x, y, z, camera) { if (k == null) { fuel.hidden = true; return; } v.set(x, y, z).project(camera); fuel.hidden = v.z > 1; fuel.style.transform = `translate(${((v.x * 0.5 + 0.5) * size.w + 54).toFixed(1)}px,${((0.5 - v.y * 0.5) * size.h).toFixed(1)}px)`; arc.style.strokeDashoffset = (100 - k * 100).toFixed(1); fuel.classList.toggle('low', k < 0.3); },
