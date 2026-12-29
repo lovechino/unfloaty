@@ -23,7 +23,7 @@ export function foot(g) {
 
   function enter({ x, s, y, yaw = 0, vs = 0, vx = 0, air = false }) {
     p = { x, s, y: y ?? moon().solid(x, s), vx, vs, vy: 0, on: !air, air: air ? 99 : 0, jumped: air, cut: true, hold: 0, let: 0, buf: 99, missed: false, yaw, sq: 0, sqV: 0, phase: 0, foot: 0, crouch: 0, stun: 0, hang: null, noGrab: false, bonk: 0, turn: 0, dark: 0, lamp: 0, peak: 0, high: 0, cheer: 0, fuel: 1, burn: false, jet: 0, under: -9 };
-    at = { x, s, y: p.y }; sink = 0; turn = 0; cam = { x, y: p.y, s, yaw, up: 0, ground: air ? moon().solid(x, s) : p.y, low: 0, away: 0, look: 0 }; bot.late = 0;
+    at = { x, s, y: p.y }; sink = 0; turn = 0; cam = { x, y: p.y, s, yaw, up: 0, ground: air ? moon().solid(x, s) : p.y, low: 0, hop: 0, away: 0, look: 0 }; bot.late = 0;
   }
   function jump() { p.vy = V0; p.on = false; p.jumped = true; p.cut = false; p.hold = 0; p.let = 0; p.buf = 99; p.air = COYOTE + 1; p.high = p.y; p.peak = p.y; if (opt['squash-and-stretch']) { p.sq = 0.08; p.sqV = 0; } dust(4, 0.011, 0.008, 0.05); sfx.play('jump'); g.H.done('jump'); }
   function land(speed) {
@@ -123,7 +123,8 @@ export function foot(g) {
     const { eye, look } = g.view, tall = g.tall, m = (a, b) => a + (b - a) * tall, yaw = cam.yaw + turn, sy = Math.sin(yaw), cy = Math.cos(yaw), low = cam.low, H = moon(); let dist = m(6.4, 8.4) - low * 1.7, high = m(2.2, 3.5) - low * m(1.15, 2.1), fov = m(50, 64), ahead = m(5, 4.2), sx = 0, dy = m(-38, 62);
     eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * ahead, cam.y + m(1.35, 1.1) - low * 0.1, -(cam.s + cy * ahead));
     if (title()) { // low on the sunny side, mountain left, Earth right, the coyote in the black sky between them
-      dist = m(6.2, 9.2); eye.set(cam.x + m(1.7, -1.2), cam.ground + m(1.15, 1.6), -(cam.s - dist)); look.set(cam.x + m(-1.8, 0.15), cam.ground + m(1.95, 1.6), -(cam.s + 6)); fov = m(44, 60); dy = g.banner ? m(-190, -120) : 0;
+      const up = g.banner ? (cam.hop += (Math.max(0, p.y - cam.ground) * 0.36 - cam.hop) * 0.22) : 0; // on the home page the camera rises with the jump, so the ears stay under the headline
+      dist = m(g.banner ? 6.6 : 6.2, 9.2); eye.set(cam.x + m(1.7, -1.2), cam.ground + up + m(1.15, 1.6), -(cam.s - dist)); look.set(cam.x + m(-1.8, 0.15), cam.ground + up + m(1.95, 1.6), -(cam.s + 6)); fov = m(44, 60); dy = g.banner ? m(-190, -120) : 0;
     } else { const aside = 1 - low, step = m(0, -0.95) * aside; eye.x += cy * step; eye.z += sy * step; look.x += cy * step; look.z += sy * step; sx = m(0, 235) * aside; }
     // never inside the ground, and always with a clear line to the coyote
     let need = H.solid(eye.x, -eye.z) + 0.55; for (let k = 1; k < 8; k++) { const q = k / 9, x = eye.x + (p.x - eye.x) * q, s = -eye.z + (p.s + eye.z) * q; need = Math.max(need, (H.solid(x, s) + 0.35 - (p.y + 0.6) * q) / (1 - q)); }

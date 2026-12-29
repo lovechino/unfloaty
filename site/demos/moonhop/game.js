@@ -152,6 +152,11 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   }
   /** For tests: straight to one part of the flight. */
   function go(name, o = {}) { if (!parts) return; reset(); g.landed = true; g.land.settle(PAD.x, PAD.s); if (name === 'lift' || name === 'dock') { g.got = [true, true, true]; g.found = [true, true, true]; } if (o.got) { g.got = o.got.map(Boolean); g.found = [true, true, true]; } if (name === 'land') { g.landed = false; g.to('land', { quick: true }); } else if (name === 'dock') { g.to('lift'); g.to('dock', { quick: true, view: 1 }); } else g.to(name, name === 'foot' ? { x: PAD.x + 0.9, s: PAD.s - 2.4, view: 1, ...o } : { view: 1 }); if (o.at) Object.assign(g.rover.r, o.at); step({ x: 0, y: 0, held: {}, pressed: {}, playing: true }); blend = null; }
+  /** For the tests: where things are on the page, in pixels: [left, top, right, bottom] of everything drawn of each. */
+  door.seen = () => {
+    if (!parts) return {}; const c = renderer.domElement.getBoundingClientRect(), out = {}, W = g.W, p = g.phase, box = o => { const r = [1e9, 1e9, -1e9, -1e9]; o.updateWorldMatrix(true, true); o.traverseVisible(m => { const a = m.geometry?.attributes.position; if (!a || !m.isMesh || m.material.transparent) return; for (let i = 0; i < a.count; i += 3) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld).project(camera); if (v.z > 1) continue; const x = c.left + (v.x + 1) / 2 * c.width, y = c.top + (1 - v.y) / 2 * c.height; r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); } }); return r; };
+    if (W.hero.root.visible) out.coyote = box(W.hero.root); if (p === 'drive') out.rover = box(W.rover.root); if (p === 'land') out.lander = box(W.ship.root); if (p === 'lift' || p === 'dock') out.cabin = box(W.ship.cabin); if (p === 'dock') out.orbiter = box(W.orb.root); return out;
+  };
   door.go = go; return { step, draw, reset, bot, state, resize(a, b) { size.w = H.size.w = a; size.h = H.size.h = b; g.tall = clamp((1.25 - a / b) / 0.75, 0, 1); fit(); } };
 });
-if (window.__demo) window.__demo.go = (name, o) => door.go?.(name, o);
+if (window.__demo) { window.__demo.go = (name, o) => door.go?.(name, o); window.__demo.seen = () => door.seen?.() ?? {}; }
