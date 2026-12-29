@@ -8,10 +8,10 @@
 <meta property="og:url" content="https://lovechino.github.io/unfloaty/terms/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="../assets/index-Cf7S4fob.js"></script>
+  <script type="module" crossorigin src="../assets/index-BqqxAbmM.js"></script>
   <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="../assets/draw-RUYOdL6U.js">
-  <link rel="stylesheet" crossorigin href="../assets/index-BmPfIR8b.css">
+  <link rel="stylesheet" crossorigin href="../assets/index-b_OWmsgD.css">
 </head><body class="plain-page terms-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><a class="logo" href="../">unfloaty</a>
@@ -25,7 +25,7 @@
 <div class="chain" id="chain">
 <div class="c-you"><div><h2>You say it</h2><p id="said">“<mark>jump</mark> doesn't work at the <mark>edge</mark>”</p></div><i id="post"></i></div>
 <div class="c-word"><h2>The skill finds the word</h2><p class="c-name" id="name"><a href="#coyote-time">Coyote time</a></p><p id="def">A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.</p><div class="c-or" id="or" hidden><span>Or was it</span> </div></div>
-<div class="c-agent"><h2>Your agent fixes it</h2><div id="fix"><dl class="t-values"><div><dt>window</dt><dd>60–150 ms, or 4–9 frames at 60 fps</dd></div></dl><ol><li>Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.</li></ol><p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./coyote-time.md">Full page<span class="sr"> for Coyote time</span></a></p></div></div>
+<div class="c-agent"><h2>Your agent fixes it</h2><div id="fix"><dl class="t-values"><div><dt>window</dt><dd>60–150 ms, or 4–9 frames at 60 fps</dd></div></dl><ol><li>Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.</li></ol><p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./coyote-time.md">Full page<span class="sr"> for Coyote time</span></a></p></div></div>
 </div><p class="sr" id="now" role="status"></p>
 </div></section>
 <div class="lists">
@@ -35,28 +35,28 @@
 <div class="t-main"><p class="t-def">A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.</p>
 <ul class="t-says" aria-label="What people say"><li>“jump doesn't work at the edge”</li><li>“I pressed jump but fell off”</li><li>“edge jumps feel unfair”</li></ul>
 <dl class="t-values"><div><dt>window</dt><dd>60–150 ms, or 4–9 frames at 60 fps</dd></div></dl>
-<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./coyote-time.md">Full page<span class="sr"> for Coyote time</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./coyote-time.md">Full page<span class="sr"> for Coyote time</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Coyote time</span></span></summary><div class="wrap t-dig"><div><ol><li>Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.</li><li>Allow a grounded jump while the timer is still running, then clear it immediately so the grace jump cannot be reused.</li><li>Do not start the grace period when the character left the ground by jumping.</li></ol><p>Also called coyote jump, grace jump.</p></div></div></details></article>
 <article class="term-row is-game" id="jump-buffer" data-aliases="input buffer (jump)|jump buffering"><div class="wrap t-grid">
 <h3><a href="#jump-buffer">Jump buffer</a></h3>
 <div class="t-main"><p class="t-def">Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.</p>
 <ul class="t-says" aria-label="What people say"><li>“jump feels unresponsive”</li><li>“jump input gets eaten when landing”</li><li>“controls feel sluggish”</li></ul>
 <dl class="t-values"><div><dt>window</dt><dd>80–150 ms</dd></div></dl>
-<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./jump-buffer.md">Full page<span class="sr"> for Jump buffer</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./jump-buffer.md">Full page<span class="sr"> for Jump buffer</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Jump buffer</span></span></summary><div class="wrap t-dig"><div><ol><li>When jump is pressed, store a short countdown instead of discarding the press if the character cannot jump yet.</li><li>Each step, if the countdown is still running and the character is now grounded, perform the jump and clear the countdown.</li><li>Let the countdown expire on its own so old presses are not replayed.</li></ol><p>Also called input buffer (jump), jump buffering.</p></div></div></details></article>
 <article class="term-row is-game" id="ledge-grab" data-aliases="ledge hang"><div class="wrap t-grid">
 <h3><a href="#ledge-grab">Ledge grab</a></h3>
 <div class="t-main"><p class="t-def">When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.</p>
 <ul class="t-says" aria-label="What people say"><li>“I barely missed the ledge and fell”</li><li>“grab the edge”</li></ul>
 
-<p class="t-links"><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./ledge-grab.md">Full page<span class="sr"> for Ledge grab</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./ledge-grab.md">Full page<span class="sr"> for Ledge grab</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Ledge grab</span></span></summary><div class="wrap t-dig"><div><ol><li>While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.</li><li>If so, stop movement and snap the character to a hanging position at the edge.</li><li>Offer clear inputs to climb up or drop down, and play a short climb before control returns.</li></ol><p>Also called ledge hang.</p></div></div></details></article>
 <article class="term-row is-game" id="variable-jump-height" data-aliases="short hop|variable-height jump"><div class="wrap t-grid">
 <h3><a href="#variable-jump-height">Variable jump height</a></h3>
 <div class="t-main"><p class="t-def">Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.</p>
 <ul class="t-says" aria-label="What people say"><li>“every jump is the same height”</li><li>“can't do small hops”</li><li>“jump feels stiff”</li></ul>
 
-<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./variable-jump-height.md">Full page<span class="sr"> for Variable jump height</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./variable-jump-height.md">Full page<span class="sr"> for Variable jump height</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Variable jump height</span></span></summary><div class="wrap t-dig"><div><ol><li>When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.</li><li>Only react to the release while rising; releasing on the way down should change nothing.</li><li>Keep the full-height jump unchanged so existing level design still works.</li></ol><p>Also called short hop, variable-height jump.</p></div></div></details></article>
 <article class="term-row is-game" id="wall-jump" data-aliases="wall kick"><div class="wrap t-grid">
 <h3><a href="#wall-jump">Wall jump</a></h3>
@@ -126,7 +126,7 @@
 <div class="t-main"><p class="t-def">A small puff of dust at the character's feet when they land, take off or turn sharply, which makes them look heavy and truly on the ground.</p>
 <ul class="t-says" aria-label="What people say"><li>“kick up some dust when I land”</li><li>“feet don't seem to touch the ground”</li><li>“landing looks empty”</li></ul>
 <dl class="t-values"><div><dt>count</dt><dd>4–10</dd></div><div><dt>lifespan</dt><dd>200–400 ms</dd></div></dl>
-<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./landing-dust.md">Full page<span class="sr"> for Landing dust</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./landing-dust.md">Full page<span class="sr"> for Landing dust</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Landing dust</span></span></summary><div class="wrap t-dig"><div><ol><li>Detect the landing: on the ground this frame, in the air the frame before.</li><li>Emit one small burst at the feet, spreading left and right and slightly up, in a colour close to the ground.</li><li>Scale the amount with the fall speed, and skip it for tiny drops.</li><li>Optionally add a smaller puff on takeoff and on sharp turns.</li><li>Leave the dust in the world where it was made; it should not follow the character.</li></ol><p>Also called dust puff, dust cloud, landing puff.</p></div></div></details></article>
 <article class="term-row is-game" id="screen-shake" data-aliases="camera shake|screenshake"><div class="wrap t-grid">
 <h3><a href="#screen-shake">Screen shake</a></h3>
@@ -147,7 +147,7 @@
 <div class="t-main"><p class="t-def">An animation principle: a shape flattens on impact and lengthens when it moves fast, which gives a feeling of weight and elasticity.</p>
 <ul class="t-says" aria-label="What people say"><li>“character looks stiff”</li><li>“landing has no weight”</li></ul>
 
-<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./squash-and-stretch.md">Full page<span class="sr"> for Squash and stretch</span></a></p></div>
+<p class="t-links"><a class="t-feel" href="../demos/moonhop/">Feel it in Moonhop</a><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./squash-and-stretch.md">Full page<span class="sr"> for Squash and stretch</span></a></p></div>
 </div><details><summary><span>How to do it<span class="sr">: Squash and stretch</span></span></summary><div class="wrap t-dig"><div><ol><li>Stretch the picture (taller and thinner) on takeoff, and squash it (shorter and wider) on landing, then ease back to normal within 100 to 200 ms.</li><li>Keep the area roughly the same: when height goes down, width goes up.</li><li>Pivot at the feet so the character stays on the ground.</li><li>Change only the picture. The collision box keeps its size.</li><li>Scale the amount with the landing speed, and start small (10 to 25%).</li></ol></div></div></details></article>
 </section>
 <section class="group g-pages" id="group-pages" aria-labelledby="h-pages"><div class="wrap g-head"><h2 id="h-pages">32 words for pages and apps</h2><p><a href="#group-games">Games</a> <a href="#group-movement">Page movement</a></p></div>
