@@ -18,6 +18,24 @@ export const nav = (root, here = '') => `<a class="skip" href="#main">Skip to co
 <a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a><a class="btn small" href="${root}#install">Install</a></header>`;
 export const foot = root => `<footer class="foot d-foot"><div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="${root}">Home</a><a href="${root}demos/">Demos</a><a href="${root}terms/">Terms</a><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a></nav></div></footer>`;
 
+/** The game itself with its switches. home puts it at the top of the home page: its own heading, a still picture first, Play beside the feel switch. */
+export function gameSection(d, home) {
+  const play = '<button class="btn" id="play">Play</button>';
+  return `<section class="d-game${home ? ' home-hero' : ''}" id="game"${home ? ` data-slug="${d.slug}" data-files="./demos/${d.slug}/"` : ''} style="--veil:${d.veil ?? '#6cc9dc'}">
+  <div class="d-stage" id="stage" tabindex="-1" role="application" aria-label="${esc(d.title)}. ${esc(d.controls.map(c => c.join(': ')).join('. '))}. Escape to pause.">${home?.picture ?? ''}<canvas id="cv"></canvas></div>
+  <div class="d-hud" id="hud" aria-live="off"></div>
+  <p class="d-say" id="${home ? 'game-say' : 'say'}" aria-live="polite" hidden></p>
+  <div class="d-title" id="title">${home ? `<h1>${home.title}</h1>` : `<h1>${esc(d.title)}</h1>
+    ${play}
+    <dl class="d-keys">${d.controls.map(([k, v]) => `<div><dt>${k.split(' / ').map(x => `<kbd>${esc(x)}</kbd>`).join(' ')}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`}</div>
+  <div class="d-dock"><div class="d-row">
+    ${home ? play : ''}<div class="d-feel" role="radiogroup" aria-label="Game feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
+    <div class="d-tools"><button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button><button class="d-tool" id="again">Restart</button><button class="d-tool" id="mute" aria-pressed="false">Sound on</button></div></div>
+    <div class="switches" id="switches" role="group" aria-label="Techniques">${d.terms.map(t => `<button class="switch" role="switch" aria-checked="true" data-term="${t.id}"><i></i><span>${esc(t.name)}</span></button>`).join('')}</div></div>
+  <div class="d-pad" id="pad" hidden><div class="d-stick" id="stick" data-axis="${d.stick ?? 'xy'}"><i></i></div><div class="d-btns">${d.buttons.map(b => `<button data-key="${b.key}">${esc(b.label)}</button>`).join('')}</div></div>
+</section>`;
+}
+
 export function gamePage(d, all) {
   const root = '../../', next = all[(all.indexOf(d) + 1) % all.length];
   const path = `demos/${d.slug}/`;
@@ -25,20 +43,8 @@ export function gamePage(d, all) {
 </head><body class="demo-page" data-slug="${d.slug}">
 ${nav(root, 'demos')}
 <main id="main">
-<section class="d-game" id="game" style="--veil:${d.veil ?? '#6cc9dc'}">
-  <div class="d-stage" id="stage" tabindex="-1" role="application" aria-label="${esc(d.title)}. ${esc(d.controls.map(c => c.join(': ')).join('. '))}. Escape to pause."><canvas id="cv"></canvas></div>
-  <div class="d-hud" id="hud" aria-live="off"></div>
-  <p class="d-say" id="say" aria-live="polite" hidden></p>
-  <div class="d-title" id="title"><h1>${esc(d.title)}</h1>
-    <button class="btn" id="play">Play</button>
-    <dl class="d-keys">${d.controls.map(([k, v]) => `<div><dt>${k.split(' / ').map(x => `<kbd>${esc(x)}</kbd>`).join(' ')}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
-  <div class="d-dock"><div class="d-row">
-    <div class="d-feel" role="radiogroup" aria-label="Game feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
-    <div class="d-tools"><button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button><button class="d-tool" id="again">Restart</button><button class="d-tool" id="mute" aria-pressed="false">Sound on</button></div></div>
-    <div class="switches" id="switches" role="group" aria-label="Techniques">${d.terms.map(t => `<button class="switch" role="switch" aria-checked="true" data-term="${t.id}"><i></i><span>${esc(t.name)}</span></button>`).join('')}</div></div>
-  <div class="d-pad" id="pad" hidden><div class="d-stick" id="stick" data-axis="${d.stick ?? 'xy'}"><i></i></div><div class="d-btns">${d.buttons.map(b => `<button data-key="${b.key}">${esc(b.label)}</button>`).join('')}</div></div>
-</section>
-<section class="band dark d-terms"><div class="wrap"><h2>What the switches do</h2><ol>${d.terms.map(t => `<li><p class="d-quote">“${esc(t.complaint)}”</p><div><h3><a href="${root}terms/#${t.id}">${esc(t.name)}</a></h3><p>${esc(t.what)}</p></div></li>`).join('')}</ol>${d.credit ? `<p class="d-credit">${esc(d.credit)}</p>` : ''}</div></section>
+${gameSection(d)}
+<section class="band dark d-terms"><div class="wrap"><h2>What the switches do</h2><ol>${d.terms.map(t => `<li><p class="d-quote">“${esc(t.complaint)}”</p><div><h3>${t.glossary === false ? esc(t.name) : `<a href="${root}terms/#${t.id}">${esc(t.name)}</a>`}</h3><p>${esc(t.what)}</p></div></li>`).join('')}</ol>${d.credit ? `<p class="d-credit">${esc(d.credit)}</p>` : ''}</div></section>
 <section class="band yellow"><div class="wrap d-take"><h2>Put this in your own game</h2><div><div class="cmd"><pre id="cmd" tabindex="0">npx unfloaty init --target game --dim ${d.kind === '3D' ? '3d' : '2d'}</pre><button class="btn" id="copy">Copy</button></div><p>Then tell your coding agent what feels wrong, in your own words.</p></div></div></section>
 <section class="d-next"><a href="${root}demos/${next.slug}/"><img src="${root}demos/${next.slug}.webp" alt="" loading="lazy" width="1280" height="720"><span>Next: ${esc(next.title)}</span></a></section>
 </main>

@@ -4,7 +4,7 @@ import { EARTH, EARTH_UP, SUN, rand } from './moon.js';
 const FAR = 900, SIZE = Math.tan(3.9 * Math.PI / 180) * FAR, LOOK = -34 * Math.PI / 180; // the real Earth is 0.95 degrees in radius from here; LOOK is the longitude that faces us
 const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 
-export function sky(scene) {
+export function sky(scene, at = "./") {
   const root = new THREE.Group(), dir = new THREE.Vector3(...EARTH), sun = new THREE.Vector3(...SUN), black = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); black.needsUpdate = true; scene.add(root);
   // north on the Earth is where the Moon's north is: 63.5 degrees up in the sky behind our left shoulder
   const lat = 63.5 * Math.PI / 180, pole = new THREE.Vector3(-0.91 * Math.cos(lat), Math.sin(lat), 0.4147 * Math.cos(lat)).normalize(), f = dir.clone().negate().addScaledVector(pole, dir.dot(pole)).normalize(), m = new THREE.Matrix4().makeBasis(f, pole, new THREE.Vector3().crossVectors(f, pole));
@@ -23,7 +23,7 @@ export function sky(scene) {
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(p, 3)); sg.setAttribute('color', new THREE.BufferAttribute(c, 3)); const stars = new THREE.Points(sg, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, ...add })); stars.renderOrder = -2; root.add(stars);
   const glare = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), new THREE.ShaderMaterial({ ...add, vertexShader: 'varying vec2 vU; void main(){ vU = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `varying vec2 vU; void main(){ float r = length(vU), e = smoothstep(1.0, 0.5, r); vec3 c = vec3(1.0, 0.96, 0.88) * (smoothstep(0.028, 0.02, r) * 30.0 + 0.012 / (r * r + 0.002) * e + 0.05 * e * e / (0.04 + 60.0 * vU.y * vU.y) * (1.0 - abs(vU.x))); gl_FragColor = vec4(c, 1.0); ${END} }` })); glare.position.copy(sun).multiplyScalar(FAR); glare.lookAt(0, 0, 0); root.add(glare);
   const cache = []; const L = new THREE.TextureLoader(); let want = 0;
-  for (const [k, file] of [['uDay', 'earth.webp'], ['uCloud', 'earth-clouds.webp'], ['uNight', 'earth-night.webp']]) L.load(`./${file}`, t => { if (k !== 'uCloud') t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; u[k].value = t; cache.push(t); if (cache.length === 3) want = 1; }, undefined, () => { if (k === 'uDay') want = 0; });
+  for (const [k, file] of [['uDay', 'earth.webp'], ['uCloud', 'earth-clouds.webp'], ['uNight', 'earth-night.webp']]) L.load(`${at}${file}`, t => { if (k !== 'uCloud') t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; u[k].value = t; cache.push(t); if (cache.length === 3) want = 1; }, undefined, () => { if (k === 'uDay') want = 0; });
   return { root, get late() { return u.uIn.value < 1; }, step() { if (u.uIn.value < want) u.uIn.value = Math.min(1, u.uIn.value + 0.02); }, at(camera) { root.position.copy(camera.position); } };
 }
 

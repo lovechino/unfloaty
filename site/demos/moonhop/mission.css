@@ -1,0 +1,48 @@
+/* What Moonhop draws over the picture: where to go, which key does it, fuel, the docking sight, the logbook. */
+.m-over{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--cream)}
+.m-over [hidden]{display:none}
+/* ten switches would cover the ground, so they wait behind their button here */
+[data-slug=moonhop] #open-terms{display:block}[data-slug=moonhop] #switches:not(.open){display:none}
+@media(max-width:760px),(max-height:620px){[data-slug=moonhop] #switches.open{max-height:46svh;overflow-y:auto}}
+.m-mark{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:4px;will-change:transform;font:600 .9375rem/1 var(--body);font-variant-numeric:tabular-nums;text-shadow:0 0 4px #000,0 0 10px #000}
+.m-mark i{width:14px;height:14px;border:3px solid var(--tint,var(--yellow));rotate:45deg;background:#0008}
+.m-mark.off i{width:0;height:0;border:9px solid transparent;border-bottom:16px solid var(--tint,var(--yellow));border-top:0;background:none;rotate:var(--turn,0deg)}
+.m-mark span{translate:0 0;white-space:nowrap}
+.m-tip{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:16px;background:var(--ink);font-weight:600;white-space:nowrap}
+.m-tip kbd{background:var(--yellow);color:var(--ink);padding:8px 10px}
+.m-tip.in{animation:m-in .35s cubic-bezier(.3,1.5,.5,1)}@keyframes m-in{from{opacity:0;transform:translateY(16px)}}
+.m-fuel{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;will-change:transform}
+.m-fuel circle,.m-sight *{fill:none;stroke-width:5}.m-fuel circle{stroke:#0009;stroke-width:8}.m-fuel circle+circle{stroke:var(--yellow);stroke-width:5;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:50% 50%}.m-fuel.low circle+circle{stroke:#ff7a4a}
+.m-sight{position:absolute;inset:0;width:100%;height:100%}.m-sight *{stroke:var(--yellow);stroke-width:2.5}.m-sight .own{stroke:var(--cream)}.m-sight.ok *{stroke:#7fe8b0}
+.m-shots{order:1;display:flex;gap:6px}.m-shots[hidden]{display:none}
+.m-shots canvas,.m-shots i{width:52px;height:34px;border-radius:7px;background:#0007;box-shadow:inset 0 0 0 2px #fff3dc55;display:block}.m-shots canvas{box-shadow:0 0 0 2px var(--cream)}
+.m-card{position:absolute;right:max(5vw,20px);top:236px;width:288px;padding:10px 10px 16px;border-radius:14px;background:var(--cream);color:var(--ink);rotate:1.6deg}
+.m-card canvas{width:100%;aspect-ratio:8/5;border-radius:7px;display:block;background:#000}.m-card b{display:block;margin:12px 6px 4px;font:400 1.1875rem/1.2 var(--disp)}.m-card p{margin:0 6px;font-size:.9375rem;line-height:1.45}
+.m-card.in{animation:m-card .5s cubic-bezier(.3,1.35,.5,1)}@keyframes m-card{from{opacity:0;transform:translate(40px,30px) rotate(9deg) scale(.8)}}
+@media(min-width:1180px) and (min-height:621px){.m-tip{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:761px) and (min-height:621px){.m-over .m-skip{top:auto;bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
+.m-flash{position:absolute;inset:0;background:#fff;opacity:0}
+.m-skip{position:absolute;left:max(5vw,20px);top:104px;min-height:48px;padding:0 18px;border-radius:14px;background:var(--ink);font-weight:600;pointer-events:auto}.m-skip:hover{background:var(--ink-2)}
+.m-end{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(580px,calc(100vw - 40px));display:grid;justify-items:center;gap:18px;pointer-events:auto}
+.m-end ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}.m-end li{padding:8px 8px 12px;border-radius:12px;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.2 var(--disp);text-align:center}.m-end li:nth-child(1){rotate:-2.4deg}.m-end li:nth-child(2){rotate:.8deg;translate:0 -10px}.m-end li:nth-child(3){rotate:2.6deg}
+.m-end li canvas{width:100%;aspect-ratio:8/5;border-radius:6px;display:block;margin-bottom:10px;background:#000}
+.m-end p{font:400 clamp(1.5rem,1rem + 2vw,2.5rem)/1.15 var(--disp);text-align:center;text-shadow:0 0 18px #000,0 0 6px #000}
+.m-end.in{animation:m-in .6s cubic-bezier(.3,1.3,.5,1)}
+.d-btns button.want{animation:m-want 1s ease-in-out infinite}@keyframes m-want{50%{background:var(--yellow);transform:scale(1.08)}}
+.d-btns button.idle{visibility:hidden}.d-btns button{font-size:.9375rem}
+.m-close{display:none;position:absolute;left:14px;top:14px;width:48px;height:48px;border-radius:14px;background:var(--ink);place-items:center;pointer-events:auto}.m-close svg{width:20px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#game:has(.m-end:not([hidden])) :is(.d-pad,.d-say){display:none}
+.m-sorry{position:absolute;left:50%;top:112px;translate:-50% 0;width:min(420px,80vw);padding:20px 24px;border-radius:16px;background:var(--cream);color:var(--ink);text-align:center;line-height:1.5}
+@media(min-width:900px){#game[data-moon] .d-say{left:max(24px,5vw);right:auto;translate:0 0;margin-inline:0;top:102px;max-width:min(300px,24vw);text-align:left}}
+/* small screens: the page's bar steps aside while playing, and a close button takes its place */
+@media(max-width:760px),(max-height:480px){
+  body:has(#game[data-moon].is-playing) .nav{visibility:hidden}.is-playing .m-close{display:grid}
+  .is-playing .d-hud{top:14px;right:14px}.is-playing .d-say{top:130px;padding:8px 14px;font-size:.9375rem;max-width:calc(100vw - 28px)}.is-playing .d-say b{font-size:1rem}
+}
+@media(max-width:760px),(max-height:620px){
+  .m-shots canvas,.m-shots i{width:40px;height:27px}.m-tip{bottom:calc(100px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:.9375rem}
+  .m-card{top:216px;right:14px;width:min(330px,calc(100vw - 28px));display:grid;grid-template-columns:120px 1fr;column-gap:10px;padding:9px;rotate:.6deg}.m-card canvas{grid-row:1/3}.m-card b{margin:2px 0;font-size:1rem}.m-card p{margin:0;font-size:.875rem;line-height:1.35}.m-skip{left:14px;top:72px}
+}
+@media(max-width:760px){.m-tip{bottom:calc(246px + env(safe-area-inset-bottom,0px))}.m-end ul{gap:8px}.m-end li{font-size:.8125rem;padding:5px 5px 9px}}
+@media(max-height:480px){#game:has(.m-card:not([hidden])) .d-say{display:none}#game.is-playing .d-say{top:14px;left:74px;right:auto;translate:0 0;margin:0;max-width:min(216px,26vw);padding:8px 12px;font-size:.8125rem;text-align:left}.is-playing .d-say b{font-size:.9375rem}.m-card{top:112px;width:300px}.m-tip{left:14px;top:110px;bottom:auto;translate:0 0;max-width:240px;white-space:normal}.m-end ul{width:min(360px,60vw)}.m-end li{font-size:.75rem;padding:4px 4px 7px}.m-end{gap:8px;bottom:20px}.m-end p{font-size:1.375rem}.m-skip{top:72px}}
+@media(prefers-reduced-motion:reduce){.d-btns button.want{animation:none;background:var(--yellow)}}

@@ -33,7 +33,8 @@ export function termData(demos = []) {
     if (existsSync(dir)) for (const f of readdirSync(dir).filter(f => f.endsWith('.md') && !known.has(f.replace('.md', ''))).sort()) terms.push(direct(skill, f));
   }
   for (const t of terms) { t.game = t.skill.startsWith('unfloaty'); t.aliases = t.aliases.filter(Boolean); t.demos = demos.filter(d => d.terms?.some(x => x.id === t.id)).map(d => ({ slug: d.slug, title: d.title })); }
-  for (const d of demos) for (const x of d.terms ?? []) if (!terms.some(t => t.id === x.id)) throw Error(`The demo ${d.slug} uses the term ${x.id}, which no skill has`);
+  for (const d of demos) for (const x of d.terms ?? []) if (x.glossary !== false && !terms.some(t => t.id === x.id)) // glossary: false marks a technique that no skill lists yet, so the page shows it without a link
+    throw Error(`The demo ${d.slug} uses the term ${x.id}, which no skill has`);
   // Requests the skills answer with a question instead of a guess, and the choices they offer.
   const ask = Object.entries(files).filter(([f]) => /^asking-back-/.test(f)).map(([, md]) => ({
     phrases: [...md.matchAll(/^- "(.*)"$/gm)].map(m => m[1]),
