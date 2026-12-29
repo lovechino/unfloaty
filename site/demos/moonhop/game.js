@@ -2,8 +2,8 @@
 import meta from './meta.js';
 import { runDemo } from '../_kit/shell.js';
 import * as THREE from 'three';
-import { BENCH, BOWL, CRACKS, LANDER, NEAR, SUN, WALL, build, clamp, cut, load, pathX, smooth } from './moon.js';
-import { U, grains, pebbles, prints, rocks, terrain } from './ground.js';
+import { BENCH, BOWL, CRACKS, LANDER, SUN, WALL, build, clamp, cut, load, pathX, smooth, swing } from './moon.js';
+import { U, grains, localLight, pebbles, prints, rocks, terrain } from './ground.js';
 import { mirror, sky } from './sky.js';
 import { coyoteSuit } from './suit.js';
 import { crystal, halo, lander, roof } from './props.js';
@@ -14,19 +14,19 @@ const RUN = 5.2 / 60, GO = 0.0052, STOP = 0.0062, AIR = 0.00115, TALL = 1.5, HAN
 const SAMPLES = [{ x: 0.8, s: 67.5 }, { x: BOWL.x, s: BOWL.s + 0.5 }, { x: -17.5, s: 159.5 }], END = 470;
 const frames = n => `${n} frame${n === 1 ? '' : 's'}`, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = k => k * k * (3 - 2 * k), clock = f => `${Math.floor(f / 3600)}:${String(Math.floor(f / 60) % 60).padStart(2, '0')}`;
 
-function plain(text) { const p = document.createElement('p'); p.textContent = text; p.style.cssText = 'position:absolute;inset:0;margin:auto;height:max-content;max-width:min(420px,80vw);padding:20px 24px;border-radius:16px;background:var(--cream);color:var(--ink);text-align:center;line-height:1.5'; document.getElementById('stage').append(p); }
+function plain(text) { const p = document.createElement('p'); p.textContent = text; p.style.cssText = 'position:absolute;left:50%;top:112px;translate:-50% 0;width:min(420px,80vw);padding:20px 24px;border-radius:16px;background:var(--cream);color:var(--ink);text-align:center;line-height:1.5'; document.getElementById('stage').append(p); }
 
 const box = document.getElementById('game'); box.style.minHeight = 'min(560px, 100svh)';
 runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch { plain('This browser could not start 3D graphics, so the Moon cannot be drawn here. Try another browser, or turn on hardware acceleration.'); return { step() {}, draw() {}, reset() {}, state: () => ({ ready: 0, failed: 1 }) }; }
   const coarse = matchMedia('(pointer: coarse)').matches; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = true;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.12, 2600); scene.background = new THREE.Color(0);
-  const L = new THREE.Vector3(...SUN), sun = new THREE.DirectionalLight('#fff4e6', 4.6), fill = new THREE.HemisphereLight('#1a2740', '#9a938a', 0.55), rim = new THREE.DirectionalLight('#7fa8ff', 0.16); rim.position.set(0, 2, -9); scene.add(sun, sun.target, fill, rim);
-  sun.castShadow = true; sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 512 : 1024); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 8, bottom: -8, near: 1, far: 170 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 0.6;
+  const L = new THREE.Vector3(...SUN), sun = new THREE.DirectionalLight('#fff4e6', 4.6), fill = new THREE.HemisphereLight('#1a2740', '#9a938a', 0.55), rim = new THREE.DirectionalLight('#7fa8ff', 0.16), back = new THREE.DirectionalLight('#c3cde0', 0); rim.position.set(0, 2, -9); back.position.set(2, 3, 8); scene.add(sun, sun.target, fill, rim, back);
+  sun.castShadow = true; sun.shadow.mapSize.set(coarse ? 1024 : 1536, coarse ? 512 : 768); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 8, bottom: -8, near: 1, far: 170 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 0.6;
   const right = new THREE.Vector3(0, 1, 0).cross(L).normalize(), above = new THREE.Vector3().crossVectors(L, right), v = new THREE.Vector3(), look = new THREE.Vector3(), eye = new THREE.Vector3();
   let moon = null, W = null, p = null, cam, t = 0, time, falls, got, won, intro = 0, mode = 'title', at, spots, lastSay, told, was = '', fade = 0, lastTech = '', aspect = 1.78, turn = 0;
   const heavens = sky(scene), size = { w: 1, h: 1, cap: coarse ? 1.5 : 1.75, slow: 0, last: 0 };
-  const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, size.cap)); renderer.setSize(size.w, size.h, false); camera.aspect = aspect; };
+  const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, size.cap, Math.max(0.8, Math.sqrt(1.0e6 / (size.w * size.h))))); renderer.setSize(size.w, size.h, false); camera.aspect = aspect; };
   const tint = new THREE.TextureLoader().load('./ground.webp'); tint.colorSpace = THREE.SRGBColorSpace; tint.anisotropy = 4; U.uMap.value = tint;
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!document.querySelector('.m-lost')) { plain('The browser stopped the 3D graphics. Reload the page to carry on.'); document.querySelector('#stage p:last-child').className = 'm-lost'; } });
 
@@ -35,6 +35,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     const shipY = moon.height(LANDER.x, LANDER.s) - 0.05; ship.position.set(LANDER.x, shipY, -LANDER.s); ship.rotation.y = 0.5;
     const ices = SAMPLES.map((q, i) => { const c = crystal(i + 1); c.y = moon.height(q.x, q.s); scene.add(c.root); return c; }), slab = roof(moon, 75.2, 82.8, WALL.thick); scene.add(slab);
     const beam = halo('#fff0d0', 0.5); scene.add(beam);
+    for (const on of [true, false]) { localLight(on); renderer.compile(scene, camera); } // both versions ready now, so nothing stalls later
     W = { hero, ship, shipY, ices, beam, stones: rocks(scene, moon), bits: pebbles(scene, moon), steps: prints(scene, moon), dust: grains(scene, moon) };
     reset(); if (mode === 'play') intro = 1; draw();
   }).catch(e => { console.warn(e); plain('The map of the crater did not load. Reload the page to try again.'); });
@@ -61,7 +62,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     if (hard > 0.55 && jumped && t - lastSay > 190) for (const id of ['landing-dust', 'squash-and-stretch']) if (!(t - told[id] < 1300)) { told[id] = t; const on = opt[id]; speak(id, id === 'landing-dust' ? (on ? `${n} clumps of grains, each on a clean arc.` : 'A hard landing and the ground did not move.') : on ? `The suit gave ${Math.round(4 + 6 * hard)}% on that landing.` : 'A hard landing in the same stiff shape.', on); break; }
     if (p.buf <= BUFFER) { if (opt['jump-buffer']) { const k = p.buf; jump(); speak('jump-buffer', `Pressed ${frames(k)} before landing, jumped on contact.`); } else if (!p.missed) { speak('jump-buffer', `Pressed ${frames(p.buf)} before landing, so no jump.`, false); p.buf = 99; } }
   }
-  function back() { // into a crack: put back on the last safe rim, or on the far one after three falls at the same place
+  function putBack() { // into a crack: put back on the last safe rim, or on the far one after three falls at the same place
     const c = CRACKS.find(k => Math.abs(p.s - k.s) < k.w + 2.5) ?? { i: 9 }, n = spots[c.i] = (spots[c.i] ?? 0) + 1; falls++; sfx.play('fall'); let q = at; if (n % 3 === 0 && c.i < 9) q = { x: clamp(at.x, -2, 2), s: c.s + c.w + (c.half < 10 ? 0.9 : 1.9) };
     Object.assign(p, { x: q.x, s: q.s, y: moon.solid(q.x, q.s) + 0.5, vx: 0, vs: 0, vy: 0, on: false, jumped: true, cut: true, air: 99, buf: 99, stun: 8, sink: 0, yaw: cam.yaw, hang: null }); at = { ...q }; bot.late = 0;
   }
@@ -80,7 +81,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     if (p.hang) hang(wx, ws, i); else move(wx, ws, push, i);
     if (p.on && !p.hang) { const v = Math.hypot(p.vx, p.vs); let ok = true; for (let a = 0; a < 8 && ok; a++) ok = cut(p.x + Math.cos(a * 0.785) * 1.05, p.s + Math.sin(a * 0.785) * 1.05) < 0.5; if (ok && cut(p.x, p.s) < 0.05 && !roofed(p.x, p.s)) { at.x = p.x; at.s = p.s; }
       if (v > 0.01) { const a = v * 2.15; p.phase += a; p.foot += v; if (p.foot > 1.42) { p.foot = 0; p.side = !p.side; const k = p.side ? 0.12 : -0.12; W.steps.add(p.x + Math.cos(p.yaw) * k, p.s - Math.sin(p.yaw) * k, p.yaw); sfx.play('step'); if (v > 0.07 && opt['landing-dust'] && p.side) W.dust.burst(p.x, p.y, p.s, 1, 0.01, 0.007, 0.05, p.vx * 0.5, p.vs * 0.5); } } }
-    if (!p.hang && cut(p.x, p.s) > 1.4 && p.y < moon.level(p.s) - 2.5) { if (++p.sink > 14) back(); } else p.sink = 0;
+    if (!p.hang && cut(p.x, p.s) > 1.4 && p.y < moon.level(p.s) - 2.5) { if (++p.sink > 14) putBack(); } else p.sink = 0;
     // facing, lamp
     if (push > 0.1 && !p.hang) { const to = Math.atan2(p.vx * 6 + wx * 0.1, p.vs * 6 + ws * 0.1), d = wrap(to - p.yaw); p.yaw += d * (p.on ? 0.2 : 0.09); p.turn += (clamp(d, -1, 1) - p.turn) * 0.1; } else p.turn *= 0.9;
     const under = moon.shadow(p.x, p.s) - p.y; p.under = under; p.dark = under > 0.9 ? Math.min(30, p.dark + 1) : Math.max(0, p.dark - 1); p.lamp += ((p.dark > 9 ? 1 : 0) - p.lamp) * (p.dark > 9 ? 0.16 : 0.08); if (p.dark === 10 && under > 0.9 && p.lamp < 0.1) sfx.play('ui');
@@ -95,17 +96,18 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     if (p.jumped && p.vy > 0 && !p.cut) { if (i.held.jump && !p.let) p.hold++; else if (!p.let) p.let = Math.max(1, p.hold); if (p.let && opt['variable-jump-height'] && V0 - p.vy >= G * MIN_HOLD - 1e-9) { p.cut = true; p.vy *= CUT; if (p.s > 72 && p.s < 84 && Math.abs(p.x) < 5 && p.let < 30) speak('variable-jump-height', `Let go after ${frames(p.let)}, so a small hop under the slab.`); } }
     if (!p.on) { p.vy -= p.vy > 0 || !opt['variable-jump-height'] ? G : G * FAST_FALL; p.y += p.vy; p.peak = Math.max(p.peak, p.y); }
     // walk or fly, stopped by anything steep
-    const v = Math.hypot(p.vx, p.vs) || 1e-9, ux = p.vx / v, us = p.vs / v, lim = p.on ? 0.52 : 0.3, wall = (x, s) => floor(x, s, p.y) - p.y, blocked = v > 1e-5 && (wall(p.x + ux * 0.32, p.s + us * 0.32) > lim || wall(p.x + p.vx, p.s + p.vs) > (p.on ? 0.24 : 0.3)); let hit = false;
+    const ox = p.x, os = p.s, v = Math.hypot(p.vx, p.vs) || 1e-9, ux = p.vx / v, us = p.vs / v, lim = p.on ? 0.52 : 0.3, wall = (x, s) => floor(x, s, p.y) - p.y, blocked = v > 1e-5 && (wall(p.x + ux * 0.32, p.s + us * 0.32) > lim || wall(p.x + p.vx, p.s + p.vs) > (p.on ? 0.24 : 0.3)); let hit = false;
     if (!blocked) { p.x += p.vx; p.s += p.vs; } else { hit = true; const kx = Math.sign(p.vx) * 0.32, ks = Math.sign(p.vs) * 0.32; if (Math.abs(p.vx) > 1e-5 && wall(p.x + kx, p.s) < lim && wall(p.x + p.vx, p.s) < 0.24) { p.x += p.vx; p.vs *= 0.5; } else if (Math.abs(p.vs) > 1e-5 && wall(p.x, p.s + ks) < lim && wall(p.x, p.s + p.vs) < 0.24) { p.s += p.vs; p.vx *= 0.5; } else { p.vx *= 0.6; p.vs *= 0.6; } }
     if (!p.on && roofed(p.x, p.s) && p.y < moon.roofY && p.y + TALL > moon.roofY) { const late = p.let; p.y = moon.roofY - TALL; if (p.vy > 0.004) { p.bonk = 24; p.vx *= 0.3; p.vs *= 0.3; sfx.play('hurt'); if (!opt['variable-jump-height']) speak('variable-jump-height', late && late < 40 ? `Let go after ${frames(late)}, still rose into the slab.` : 'A full jump rises into the slab.', false); } p.vy = Math.min(p.vy, -0.008); }
     const h = floor(p.x, p.s, p.y);
-    if (p.on) { if (h < p.y - 0.17) { p.on = false; p.vy = 0; p.air = 0; p.high = p.peak = p.y; } else p.y = h; } else if (p.y <= h && p.vy <= 0) { const s = -p.vy; p.y = h; land(s); } else if (p.y < h && h - p.y < 0.3) p.y = h;
+    if (p.on) { if (h < p.y - 0.17) { p.on = false; p.vy = 0; p.air = 0; p.high = p.peak = p.y; } else p.y = h; } else if (p.y < h && h - p.y > 0.12 + Math.max(0, -p.vy)) { p.x = ox; p.s = os; p.vx *= 0.5; p.vs *= 0.5; } else if (p.y <= h && p.vy <= 0) { // on a face too steep to stand on, slide off instead of landing
+      const e = floor(p.x + 0.2, p.s, p.y) - floor(p.x - 0.2, p.s, p.y), f = floor(p.x, p.s + 0.2, p.y) - floor(p.x, p.s - 0.2, p.y), k = Math.hypot(e, f); if (k > 0.95 && cut(p.x, p.s) < 1) { p.x -= e / k * 0.06; p.s -= f / k * 0.06; p.vx = p.vs = 0; } else { const s = -p.vy; p.y = h; land(s); } } else if (p.y < h) p.y = h;
     // ledge: only while falling, only when pushing at a wall whose top is just out of reach
     if (!p.on && !p.noGrab && p.vy <= 0 && push > 0.3 && (hit || p.sink || true)) { const gx = wx / push, gs = ws / push, front = floor(p.x + gx * 0.5, p.s + gs * 0.5, p.y) - p.y; if (front > 0.3) { let top = -99, k = 0; for (const d of [0.65, 0.85, 1.05, 1.25]) { const q = floor(p.x + gx * d, p.s + gs * d, p.y); if (q > top + 0.05) { top = q; k = d; } } const up = top - p.y, level = Math.abs(floor(p.x + gx * (k + 0.35), p.s + gs * (k + 0.35), p.y) - top) < 0.4;
-      if (up > GRAB[0] && up < GRAB[1] && level) { if (opt['ledge-grab']) { p.hang = { x: p.x, s: p.s, y: top - HANG, from: p.y, top, gx, gs, k: k + 0.15, n: 0, climb: 0 }; p.vx = p.vs = p.vy = 0; p.yaw = Math.atan2(gx, gs); sfx.play('grab'); speak('ledge-grab', `Caught the edge ${up.toFixed(1)} m above the boots.`); } else { p.noGrab = true; speak('ledge-grab', `The edge was ${(up - HANG < 0.05 ? 0.1 : up - HANG + 0.1).toFixed(1)} m out of reach.`, false); } } } }
+      if (up > GRAB[0] && up < GRAB[1] && level) { if (opt['ledge-grab']) { p.hang = { x: p.x, s: p.s, y: top - HANG, from: p.y, top, gx, gs, k: k + 0.5, n: 0, climb: 0 }; p.vx = p.vs = p.vy = 0; p.yaw = Math.atan2(gx, gs); sfx.play('grab'); speak('ledge-grab', `Caught the edge ${up.toFixed(1)} m above the boots.`); } else { p.noGrab = true; speak('ledge-grab', `The edge was ${(up - HANG < 0.05 ? 0.1 : up - HANG + 0.1).toFixed(1)} m out of reach.`, false); } } } }
   }
   function hang(wx, ws, i) {
-    const q = p.hang; q.n++; p.buf = 99; if (!q.climb) { p.y += (q.y - p.y) * 0.25; if (wx * q.gx + ws * q.gs < -0.4) { p.hang = null; p.jumped = true; p.cut = true; p.noGrab = true; p.air = 99; return; } if (q.n > 12 && (wx * q.gx + ws * q.gs > 0.3 || i.pressed.jump)) { q.climb = 1; q.y = p.y; sfx.play('step'); } return; }
+    const q = p.hang; q.n++; p.buf = 99; if (!q.climb) { p.y += (q.y - p.y) * 0.25; if (q.n < 8) { q.x -= q.gx * 0.045; q.s -= q.gs * 0.045; p.x = q.x; p.s = q.s; } if (wx * q.gx + ws * q.gs < -0.4) { p.hang = null; p.jumped = true; p.cut = true; p.noGrab = true; p.air = 99; return; } if (q.n > 12 && (wx * q.gx + ws * q.gs > 0.3 || i.pressed.jump)) { q.climb = 1; q.y = p.y; sfx.play('step'); } return; }
     const k = ++q.climb / 34, a = ease(clamp(k * 1.35, 0, 1)), b = ease(clamp(k * 1.7 - 0.7, 0, 1)); p.y = q.y + (q.top - q.y) * a; p.x = q.x + q.gx * q.k * b; p.s = q.s + q.gs * q.k * b;
     if (k >= 1) { p.hang = null; p.on = true; p.jumped = false; p.air = 0; p.y = floor(p.x, p.s, p.y + 0.3); p.crouch = 0.6; p.vx = q.gx * 0.03; p.vs = q.gs * 0.03; }
   }
@@ -124,34 +126,35 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     const inGap = smooth(70.5, 74, p.s) * smooth(90, 86, p.s) * smooth(7, 5, Math.abs(p.x)); cam.low += (inGap - cam.low) * 0.06;
     if (p.on || p.hang) cam.ground += ((p.hang ? p.hang.top - 0.9 : p.y) - cam.ground) * 0.07; else if (p.y < cam.ground - 0.6 && cut(p.x, p.s) < 0.5) cam.ground += (p.y - cam.ground) * 0.06;
     const f = Math.abs(p.s - cam.s) > 5 ? 0.16 : 0.11; cam.x += (p.x + p.vx * 6 - cam.x) * f; cam.s += (p.s + p.vs * 9 - cam.s) * f; const rise = cut(p.x, p.s) > 1 && p.y < cam.ground - 1 ? cam.ground - 0.6 : p.y; cam.y += (cam.ground + (rise - cam.ground) * 0.55 - cam.y) * 0.1;
-    cam.tall = tall;
+    cam.tall = tall; aimCamera();
   }
   const drag = { id: 0, x: 0 }, stage = document.getElementById('stage'); // dragging on the free part of the picture looks around; it eases back by itself
   stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { drag.id = e.pointerId; drag.x = e.clientX; } }); stage.addEventListener('pointermove', e => { if (drag.id && e.pointerId === drag.id) { turn = clamp(turn + (e.clientX - drag.x) * 0.006, -2.4, 2.4); drag.x = e.clientX; } }); for (const k of ['pointerup', 'pointercancel']) stage.addEventListener(k, () => { drag.id = 0; });
 
   function aimCamera() {
-    const tall = cam.tall ?? 0, m = (a, b) => a + (b - a) * tall, yaw = cam.yaw + turn, sy = Math.sin(yaw), cy = Math.cos(yaw), low = cam.low; let dist = m(6.4, 8.4) - low * 1.7, high = m(2.35, 3.5) - low * m(1.15, 2.1), fov = m(50, 64), ahead = m(5, 4.2);
-    eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * ahead, cam.y + m(1.35, 0.9) - low * 0.1, -(cam.s + cy * ahead)); let sx = 0, dy = m(0, 60);
-    if (cam.title) { // low beside the rim, mountain left, Earth right of the middle, the coyote in the black sky between them
-      dist = m(7.2, 9.2); eye.set(cam.x - 2.3 + tall * 1.1, cam.ground + m(1.45, 1.6), -(cam.s - dist)); look.set(cam.x + m(-0.6, 0.15), cam.ground + m(1.45, 1.6), -(cam.s + 6)); fov = m(43, 60); sx = m(-60, 0); dy = m(8, 0); }
+    const tall = cam.tall ?? 0, m = (a, b) => a + (b - a) * tall, yaw = cam.yaw + turn, sy = Math.sin(yaw), cy = Math.cos(yaw), low = cam.low; let dist = m(6.4, 8.4) - low * 1.7, high = m(2.2, 3.5) - low * m(1.15, 2.1), fov = m(50, 64), ahead = m(5, 4.2);
+    eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * ahead, cam.y + m(1.35, 1.1) - low * 0.1, -(cam.s + cy * ahead)); let sx = 0, dy = m(-38, -12);
+    if (cam.title) { // low on the sunny side, mountain left, Earth right, the coyote in the black sky between them
+      dist = m(6.2, 9.2); eye.set(cam.x + m(1.7, -1.2), cam.ground + m(1.15, 1.6), -(cam.s - dist)); look.set(cam.x + m(-1.8, 0.15), cam.ground + m(1.95, 1.6), -(cam.s + 6)); fov = m(44, 60); sx = dy = 0; }
     // never inside the ground, and always with a clear line to the coyote
-    const clear = (x, s) => { const h = moon.solid(x, s); return roofed(x, s) && eye.y > moon.roofY - 0.2 && eye.y < moon.roofY + 3 ? h : h; }; let need = clear(eye.x, -eye.z) + 0.55; for (let k = 1; k < 8; k++) { const q = k / 9, x = eye.x + (p.x - eye.x) * q, s = -eye.z + (p.s + eye.z) * q, h = clear(x, s) + 0.3 - (p.y + 1.1) * q; need = Math.max(need, h / (1 - q)); } cam.up += (Math.max(0, Math.min(6, need - eye.y)) - cam.up) * (cam.fresh ? 0.12 : 1); cam.fresh = true; eye.y += cam.up; if (eye.y < moon.solid(eye.x, -eye.z) + 0.4) eye.y = moon.solid(eye.x, -eye.z) + 0.4; if (low > 0.5 && roofed(eye.x, -eye.z)) eye.y = Math.min(eye.y, moon.roofY - 0.45);
+    const clear = (x, s) => { const h = moon.solid(x, s); return roofed(x, s) && eye.y > moon.roofY - 0.2 && eye.y < moon.roofY + 3 ? h : h; }; let need = clear(eye.x, -eye.z) + 0.55; for (let k = 1; k < 8; k++) { const q = k / 9, x = eye.x + (p.x - eye.x) * q, s = -eye.z + (p.s + eye.z) * q, h = clear(x, s) + 0.35 - (p.y + 0.6) * q; need = Math.max(need, h / (1 - q)); } cam.up += (Math.max(0, Math.min(6, need - eye.y)) - cam.up) * (cam.fresh ? 0.17 : 1); cam.fresh = true; eye.y += cam.up; if (!cam.title) look.y -= cam.up * 0.4; if (eye.y < moon.solid(eye.x, -eye.z) + 0.4) eye.y = moon.solid(eye.x, -eye.z) + 0.4; if (low > 0.5 && roofed(eye.x, -eye.z)) eye.y = Math.min(eye.y, moon.roofY - 0.45);
     if (intro) { // from 600 m up, the whole ring in view, down to the lander. The distance shrinks by the same factor each frame.
       const k = ease(clamp((intro - 1) / 140, 0, 1)), far = m(760, 1250), d0 = eye.distanceTo(look), d = far * Math.pow(d0 / far, k), up = 1.32 + (Math.asin(clamp((eye.y - look.y) / d0, -1, 1)) - 1.32) * ease(clamp(k * 1.25 - 0.25, 0, 1)), q = Math.pow(1 - k, 2.2), lx = look.x + (-69 - look.x) * q, lz = look.z + (-87 - look.z) * q, a = yaw - 0.5 * (1 - k); look.set(lx, look.y, lz); eye.set(lx - Math.sin(a) * Math.cos(up) * d, look.y + Math.sin(up) * d, lz + Math.cos(a) * Math.cos(up) * d); const g = moon.height(eye.x, -eye.z) + 0.6; if (eye.y < g) eye.y = g; }
-    if (won && won < END + 70) { const k = reduced() ? (won < END ? 1 : 0) : ease(clamp((won - 36) / 95, 0, 1)) * (1 - ease(clamp((won - END) / 70, 0, 1))), r = reduced() ? 1 : ease(clamp((won - 135) / 240, 0, 1)), lip = moon.top(3); v.set(-20.4, lip - 1.75 + r * m(2.25, 2.4), -(148.4 - r * 1.2)); eye.lerp(v, k); v.set(-18.9, lip - 0.2 + r * m(1.9, 1.55), -166); look.lerp(v, k); fov += (m(33, 44) - fov) * k; dy *= 1 - k; if (won >= END) won++; }
-    const w = window.__moonView; if (w) { eye.set(...w.eye); look.set(...w.look); fov = w.fov ?? 40; sx = dy = 0; } // for close looks while testing
-    camera.position.copy(eye); camera.fov = fov; camera.lookAt(look); camera.setViewOffset(1000 * aspect, 1000, sx * aspect * 1.78, dy, 1000 * aspect, 1000);
+    if (won && won < END + 70) { const k = reduced() ? (won < END ? 1 : 0) : ease(clamp((won - 30) / 75, 0, 1)) * (1 - ease(clamp((won - END) / 70, 0, 1))), r = reduced() ? 1 : Math.sin(clamp((won - 88) / 300, 0, 1) * Math.PI / 2), lip = moon.top(3); v.set(-18.75, lip - 0.62 + r * m(0.97, 1.02), -148.9 - swing(2, -18.7)); eye.lerp(v, k); v.set(-18.6, lip + 3 - r * m(1.35, 1.2), -166); look.lerp(v, k); fov += (m(32, 42) - fov) * k; dy *= 1 - k; if (won >= END) won++; }
+    Object.assign(cam, { fov, sx, dy });
   }
+  function lens() { const w = window.__moonView; if (w) { eye.set(...w.eye); look.set(...w.look); Object.assign(cam, { fov: w.fov, sx: 0, dy: 0 }); } // for close looks while testing
+    camera.position.copy(eye); camera.fov = cam.fov; camera.lookAt(look); camera.setViewOffset(1000 * aspect, 1000, cam.sx * aspect * 1.78, cam.dy, 1000 * aspect, 1000); }
 
   function draw() {
     if (!moon || !p || !cam) { renderer.render(scene, camera); return; } const h = W.hero; h.root.position.set(p.x, p.y, -p.s); h.root.rotation.y = Math.PI - p.yaw; const hx = p.x, hz = -p.s;
-    h.edge.value.set(p.under + p.y, hx, hz, 0); const bright = clamp(1 - p.under / 1.2, 0, 1); h.dim(bright); h.lamp(p.lamp); for (let k = 0; k < 3; k++) h.ice(k, k < got); fill.intensity = 0.28 + 0.62 * bright + 0.22 * p.lamp; rim.intensity = 0.16 + 0.5 * (1 - bright);
-    aimCamera(); U.uEye.value.copy(camera.position); U.uFine.value = 1; heavens.at(camera);
+    h.edge.value.set(p.under + p.y, hx, hz, 0); const bright = clamp(1 - p.under / 1.2, 0, 1); h.dim(bright); h.lamp(p.lamp); for (let k = 0; k < 3; k++) h.ice(k, k < got); fill.intensity = 0.28 + 0.62 * bright + 0.5 * p.lamp; rim.intensity = 0.16 + 0.5 * (1 - bright); back.intensity = 0.75 * (1 - bright); // in the dark the suit still has to read
+    lens(); U.uEye.value.copy(camera.position); U.uFine.value = 1; heavens.at(camera);
     const sy = Math.sin(p.yaw), cy = Math.cos(p.yaw); U.uC.value.set(intro > 0 && intro < 90 ? p.x : p.x + Math.sin(cam.yaw) * 4, intro > 0 && intro < 90 ? -p.s : -p.s - Math.cos(cam.yaw) * 4); U.uLamp.value.set(p.x + sy * 0.25, p.y + 1.22, -p.s - cy * 0.25, p.lamp); U.uLampD.value.set(sy * 0.95, -0.27, -cy * 0.95).normalize(); W.beam.visible = p.lamp > 0.05; W.beam.position.set(p.x + sy * 0.32 + cy * 0.2, p.y + 1.2 - p.crouch * 0.2, -p.s - cy * 0.32 + sy * 0.2); W.beam.scale.setScalar(0.5 * p.lamp);
-    SAMPLES.forEach((q, k) => { const c = W.ices[k], g = U.uGlow.value[k], d = Math.hypot(q.x - camera.position.x, q.s + camera.position.z), a = q.got ? clamp(1 - q.got / 26, 0, 1) : 1; c.root.visible = a > 0; if (q.got) { const e = ease(1 - a); c.root.position.set(q.x + (p.x - q.x) * e, c.y + (p.y + 1 - c.y) * e + Math.sin(e * 3.14) * 0.6, -(q.s + (p.s - q.s) * e)); } else c.root.position.set(q.x, c.y - d * d / 17374, -q.s); c.root.scale.setScalar(q.got ? Math.max(0.05, a * 0.8) : 1); c.glow.scale.setScalar((2.0 + Math.sin(t * 0.045 + k) * 0.25) * Math.max(1, d / 17)); g.set(c.root.position.x, c.root.position.y + 0.5, c.root.position.z, a * (0.85 + Math.sin(t * 0.045 + k) * 0.12)); });
+    SAMPLES.forEach((q, k) => { const c = W.ices[k], g = U.uGlow.value[k], d = Math.hypot(q.x - camera.position.x, q.s + camera.position.z), a = q.got ? clamp(1 - q.got / 26, 0, 1) : 1; c.root.visible = a > 0; if (q.got) { const e = ease(1 - a); c.root.position.set(q.x + (p.x - q.x) * e, c.y + (p.y + 1 - c.y) * e + Math.sin(e * 3.14) * 0.6, -(q.s + (p.s - q.s) * e)); } else c.root.position.set(q.x, c.y - d * d / 17374, -q.s); c.root.scale.setScalar(q.got ? Math.max(0.05, a * 0.8) : 1); c.glow.scale.setScalar((2.0 + Math.sin(t * 0.045 + k) * 0.25) * Math.max(1, d / 17)); g.set(c.root.position.x, c.root.position.y + 0.5, c.root.position.z, a * (0.85 + Math.sin(t * 0.045 + k) * 0.12) * smooth(62, 48, d)); }); localLight(p.lamp > 0.01 || U.uGlow.value.some(g => g.w > 0));
     const fl = floor(p.x, p.s, p.y); U.uFoot.value.set(p.x, cut(p.x, p.s) > 1 ? -99 : fl, -p.s, 0.42 + clamp((p.y - fl) * 0.06, 0, 0.2)); U.uPool.value = 1; const ds = Math.hypot(LANDER.x - camera.position.x, LANDER.s + camera.position.z); W.ship.position.y = W.shipY - ds * ds / 17374;
     W.stones.update(p.x, p.s); W.bits.update(p.x, p.s); W.dust.draw(); shade(); renderer.toneMappingExposure = 1 - fade; renderer.render(scene, camera); if (sun.shadow.map) { U.uShadow.value = sun.shadow.map.depthTexture; }
-    if (size.first) { const n = performance.now(), dt = n - size.last; size.last = n; if (dt < 200) { size.sum = (size.sum ?? 0) + dt; if (++size.n >= 45) { if (size.sum / size.n > 24 && size.cap > 0.75) { size.cap = Math.max(0.7, Math.min(size.cap, devicePixelRatio || 1) * 0.82); fit(); } size.n = size.sum = 0; } } else size.n = size.sum = 0; } else { size.first = 1; size.n = 0; size.last = performance.now(); }
+    if (size.first) { const n = performance.now(), dt = n - size.last; size.last = n; if (dt < 200) { size.sum = (size.sum ?? 0) + dt; if (++size.n >= 45) { if (size.sum / size.n > 24 && size.cap > 0.75) { size.cap = Math.max(0.7, renderer.getPixelRatio() * 0.85); fit(); } size.n = size.sum = 0; } } else size.n = size.sum = 0; } else { size.first = 1; size.n = 0; size.last = performance.now(); }
   }
   function shade() { // the sun's camera moves in whole texels, so shadow edges do not crawl
     const cx = p.x, cs = p.s + (cam.title ? 4 : 5), y = cam.ground + 1.5, sh = sun.shadow, a = 34 / sh.mapSize.x, b = 16 / sh.mapSize.y; v.set(cx, y, -cs); const r = v.dot(right), q = v.dot(above); v.addScaledVector(right, Math.round(r / a) * a - r).addScaledVector(above, Math.round(q / b) * b - q); sun.target.position.copy(v); sun.position.copy(v).addScaledVector(L, 85); U.uShadowM.value = sh.matrix; }
@@ -159,7 +162,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   // ---- plays by itself ----
   // Uses the same two controls as a player. bot.late makes it press a few frames past a rim, now and then.
   function bot(i) {
-    if (!moon || !p || !cam || intro || (won && won < END)) return; if (won) { return; } const goal = next(), press = () => { i.pressed.jump = i.held.jump = true; }; let tx = clamp(pathX(p.s + 5), -40, 40), ts = p.s + 5; const grabs = opt['ledge-grab'], face = BENCH.faces.find(f => f > p.s - 0.1), gapAhead = CRACKS.find(c => c.s + c.w > p.s);
+    if (!moon || !p || !cam || intro || (won && won < END)) return; if (won) { return; } const goal = next(), press = () => { i.pressed.jump = i.held.jump = true; }; let tx = clamp(pathX(p.s + 5), -40, 40), ts = p.s + 5; const grabs = opt['ledge-grab'], face = BENCH.faces.map((f, k) => f + swing(k, p.x)).find(f => f > p.s - 0.1), gapAhead = CRACKS.find(c => c.s + c.w > p.s);
     if (goal && Math.abs(goal.s - p.s) < 9 && p.on) { tx = goal.x; ts = goal.s; } if (goal && p.on && p.s > goal.s + 1) { tx = goal.x; ts = goal.s; } if (p.s > 66 && p.s < 88) tx = goal && goal.s < 70 && p.s < 69 ? goal.x : 0;
     if (!grabs && face && p.s > 122) { const mid = (BENCH.step[0] + BENCH.step[1]) / 2; if (p.s > face - 5.2 && Math.abs(p.x - mid) > 0.7 && p.on) { ts = face - 4.4; } else ts = p.s + 4; tx = mid; if (Math.abs(p.x - mid) > 1.2) ts = Math.min(ts, face - 4.2); }
     let dx = tx - p.x, ds = ts - p.s, l = Math.hypot(dx, ds) || 1, go = 1; if (goal && Math.abs(goal.s - p.s) < 9 && l < 1) go = 0.6; if (l < 0.25) go = 0;
