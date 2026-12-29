@@ -123,8 +123,8 @@ export function foot(g) {
     const { eye, look } = g.view, tall = g.tall, m = (a, b) => a + (b - a) * tall, yaw = cam.yaw + turn, sy = Math.sin(yaw), cy = Math.cos(yaw), low = cam.low, H = moon(); let dist = m(6.4, 8.4) - low * 1.7, high = m(2.2, 3.5) - low * m(1.15, 2.1), fov = m(50, 64), ahead = m(5, 4.2), sx = 0, dy = m(-38, 62);
     eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * ahead, cam.y + m(1.35, 1.1) - low * 0.1, -(cam.s + cy * ahead));
     if (title()) { // low on the sunny side, mountain left, Earth right, the coyote in the black sky between them
-      const up = g.banner ? (cam.hop += (Math.max(0, p.y - cam.ground) * 0.36 - cam.hop) * 0.22) : 0; // on the home page the camera rises with the jump, so the ears stay under the headline
-      dist = m(g.banner ? 6.6 : 6.2, 9.2); eye.set(cam.x + m(1.7, -1.2), cam.ground + up + m(1.15, 1.6), -(cam.s - dist)); look.set(cam.x + m(-1.8, 0.15), cam.ground + up + m(1.95, 1.6), -(cam.s + 6)); fov = m(44, 60); dy = g.banner ? m(-190, -120) : 0;
+      const short = g.H.size.h < 480, up = g.banner ? (cam.hop += (Math.max(0, p.y - cam.ground) * (short ? 0.55 : 0.36) - cam.hop) * 0.22) : 0; // on the home page the camera rises with the jump, so the ears stay under the headline
+      dist = m(g.banner ? short ? 7.2 : 6.6 : 6.2, 9.2); eye.set(cam.x + m(1.7, -1.2), cam.ground + up + m(1.15, 1.6), -(cam.s - dist)); look.set(cam.x + m(-1.8, 0.15), cam.ground + up + m(1.95, 1.6), -(cam.s + 6)); fov = m(44, 60); dy = g.banner ? m(-190, -120) : 0;
     } else { const aside = 1 - low, step = m(0, -0.95) * aside; eye.x += cy * step; eye.z += sy * step; look.x += cy * step; look.z += sy * step; sx = m(0, 235) * aside; }
     // never inside the ground, and always with a clear line to the coyote
     let need = H.solid(eye.x, -eye.z) + 0.55; for (let k = 1; k < 8; k++) { const q = k / 9, x = eye.x + (p.x - eye.x) * q, s = -eye.z + (p.s + eye.z) * q; need = Math.max(need, (H.solid(x, s) + 0.35 - (p.y + 0.6) * q) / (1 - q)); }
