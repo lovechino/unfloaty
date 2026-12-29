@@ -26,7 +26,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   const right = new THREE.Vector3(0, 1, 0).cross(L).normalize(), above = new THREE.Vector3().crossVectors(L, right), v = new THREE.Vector3(), look = new THREE.Vector3(), eye = new THREE.Vector3();
   let moon = null, W = null, p = null, cam, t = 0, time, falls, got, won, intro = 0, mode = 'title', at, spots, lastSay, told, was = '', fade = 0, lastTech = '', aspect = 1.78, turn = 0;
   const heavens = sky(scene), size = { w: 1, h: 1, cap: coarse ? 1.5 : 1.75, slow: 0, last: 0 };
-  const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, size.cap, Math.max(0.8, Math.sqrt(1.0e6 / (size.w * size.h))))); renderer.setSize(size.w, size.h, false); camera.aspect = aspect; };
+  const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, size.cap, Math.max(0.8, Math.sqrt(0.88e6 / (size.w * size.h))))); renderer.setSize(size.w, size.h, false); camera.aspect = aspect; };
   const tint = new THREE.TextureLoader().load('./ground.webp'); tint.colorSpace = THREE.SRGBColorSpace; tint.anisotropy = 4; U.uMap.value = tint;
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!document.querySelector('.m-lost')) { plain('The browser stopped the 3D graphics. Reload the page to carry on.'); document.querySelector('#stage p:last-child').className = 'm-lost'; } });
 
