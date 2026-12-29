@@ -20,6 +20,7 @@
 .m-card canvas{width:100%;aspect-ratio:8/5;border-radius:7px;display:block;background:#000}.m-card b{display:block;margin:12px 6px 4px;font:400 1.1875rem/1.2 var(--disp)}.m-card p{margin:0 6px;font-size:.9375rem;line-height:1.45}
 .m-card.in{animation:m-card .5s cubic-bezier(.3,1.35,.5,1)}@keyframes m-card{from{opacity:0;transform:translate(40px,30px) rotate(9deg) scale(.8)}}
 @media(min-width:1180px) and (min-height:621px){.m-tip{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:761px) and (min-height:621px){.m-over .m-skip{top:auto;bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
 .m-flash{position:absolute;inset:0;background:#fff;opacity:0}
 .m-skip{position:absolute;left:max(5vw,20px);top:104px;min-height:48px;padding:0 18px;border-radius:14px;background:var(--ink);font-weight:600;pointer-events:auto}.m-skip:hover{background:var(--ink-2)}
 .m-end{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(580px,calc(100vw - 40px));display:grid;justify-items:center;gap:18px;pointer-events:auto}

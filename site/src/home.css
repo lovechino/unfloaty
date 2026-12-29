@@ -10,7 +10,7 @@ html body{background:var(--ink)}
 .d-game.home-hero .d-row{justify-content:flex-start}.d-game.home-hero .d-tools{margin-left:auto;transition:opacity .3s}.d-game.home-hero:not(.is-live) .d-tools{opacity:0;visibility:hidden}
 .d-game.home-hero .btn{min-width:150px;min-height:60px;font-size:var(--t3);box-shadow:0 6px 0 #b98a00}.d-game.home-hero .btn:active{box-shadow:none}.d-game.home-hero.is-playing #play{display:none}
 .d-game.home-hero.is-off .d-feel{display:none}
-.d-game.home-hero.is-playing .m-close{display:grid;left:max(5vw,20px);top:112px}.d-game.home-hero .m-skip{left:calc(max(5vw,20px) + 60px);top:112px}.d-game.home-hero .d-hud{top:112px}
+.d-game.home-hero.is-playing .m-close{display:grid;left:max(5vw,20px);top:112px}.d-game.home-hero .d-hud{top:112px}
 #game.d-game.home-hero .d-say:not(.off){color:var(--ink)}
 @media(min-width:900px){#game.d-game.home-hero .d-say{top:176px}}
 .d-game.home-hero .m-sorry{top:auto;bottom:112px}
