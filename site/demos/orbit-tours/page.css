@@ -92,7 +92,7 @@ html:has(.ot){scroll-padding:100px 0 90px;background:var(--ink)}
 @media(max-width:760px){
   .ot-sec{padding-inline:20px}
   .ot-hero{padding-top:calc(var(--view) - 172px - 2*clamp(4rem,20vw,6.4rem))}.ot h1{font-size:clamp(4rem,20vw,6.4rem)}.ot-copy{gap:14px}
-  .ot-world,#tumble{align-content:end;padding-block:0 calc(var(--view)*.15 + 22px);background:linear-gradient(0deg,rgba(18,11,46,.86) 38%,rgba(18,11,46,0) 66%)}
+  .ot-world,#tumble{align-content:end;padding-block:0 calc(var(--view)*.15 + 22px);background:linear-gradient(0deg,rgba(18,11,46,0),rgba(18,11,46,.86) 14%,rgba(18,11,46,.86) 38%,rgba(18,11,46,0) 66%)}
   .ot-world h2{font-size:clamp(3.4rem,17vw,5.4rem)}.ot-world .ot-copy,#posy .ot-copy,#grumble .ot-copy{margin:0;width:100%}.ot-copy p{line-height:1.5}
   .ot-world dl{gap:8px 20px}.ot-world dd{font-size:1rem}
   .ot .ot-world .ot-turn{--x:50%;--y:34%;width:62vw}
