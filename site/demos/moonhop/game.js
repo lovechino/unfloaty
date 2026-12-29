@@ -30,7 +30,7 @@ const door = {}; // the way in for tests
 
 runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   const coarse = matchMedia('(pointer: coarse)').matches; let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: coarse, powerPreference: 'high-performance' }); } catch { plain('This browser could not start 3D graphics, so the Moon cannot be drawn here. Try another browser, or turn on hardware acceleration.'); return { step() {}, draw() {}, reset() {}, state: () => ({ ready: 0, failed: 1 }) }; }
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.debug.checkShaderErrors = !!import.meta.env.DEV; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.12, 2600); scene.background = new THREE.Color(0);
   const L = new THREE.Vector3(...SUN), sun = new THREE.DirectionalLight('#fff4e6', 4.6), fill = new THREE.HemisphereLight('#1a2740', '#9a938a', 0.55), rim = new THREE.DirectionalLight('#7fa8ff', 0.16), back = new THREE.DirectionalLight('#c3cde0', 0); rim.position.set(0, 2, -9); back.position.set(2, 3, 8); scene.add(sun, sun.target, fill, rim, back);
   sun.castShadow = true; sun.shadow.autoUpdate = false; sun.shadow.mapSize.set(coarse ? 1024 : 1536, coarse ? 512 : 768); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 8, bottom: -8, near: 1, far: 170 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 0.6;
@@ -41,7 +41,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
 
   /** Shared by every part. */
   const g = {
-    opt, sfx, reduced, scene, H, t: 0, mode: 'title', phase: 'foot', moon: null, W: null, tall: 0, padY: 0, base: { x: PAD.x, s: PAD.s }, landed: true, landedOnce: false, got: [], found: [], falls: 0, retries: 0, time: 0, won: 0,
+    opt, sfx, reduced, scene, H, t: 0, mode: 'title', phase: 'foot', banner: box.classList.contains('home-hero'), moon: null, W: null, tall: 0, padY: 0, base: { x: PAD.x, s: PAD.s }, landed: true, landedOnce: false, got: [], found: [], falls: 0, retries: 0, time: 0, won: 0,
     view: { eye: new THREE.Vector3(), look: new THREE.Vector3(), fov: 50, sx: 0, dy: 0 },
     /** Camera and sticks: an even share of what is left, or a fixed step that stops dead. */
     follow: (a, to, k, most) => opt.easing || g.mode === 'title' ? a + (to - a) * k : a + clamp(to - a, -most, most),
@@ -63,13 +63,14 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     const walls = cliffs(scene, moon), things = [{ ...crystal(1) }, paleRock(), orangeGlass(moon, FINDS[2].x, FINDS[2].s)]; things.forEach((o, i) => { o.y = moon.height(FINDS[i].x, FINDS[i].s); o.root.position.set(FINDS[i].x, o.y, -FINDS[i].s); scene.add(o.root); }); const beam = halo('#fff0d0', 0.5); scene.add(beam); await rest();
     g.W = { walls, hero, ship, rover: car, orb, pad, fire: jet, fire2: jet2, packs, finds: things, beam, stones: rocks(scene, moon), bits: pebbles(scene, moon), steps: prints(scene, moon), tracks: tracks(scene, moon), dust: grains(scene, moon),
       sheet: { set(k, x, y, s) { dusty.mesh.visible = k > 0.01; dusty.u.power.value = k; dusty.u.time.value = g.t; if (x !== undefined) dusty.mesh.position.set(x, y, -s); } } }; await rest();
-    Object.assign(g, { foot: foot(g), land: land(g), rover: rover(g), orbit: orbit(g) }); parts = { finds: finds(g) }; Object.defineProperty(car, 'at', { get: () => g.rover.r });
-    reset(); warm(); if (g.mode === 'play' && g.phase === 'land') reset(); draw(); box.dispatchEvent(new CustomEvent('moon', { detail: 'ready' }));
+    Object.assign(g, { foot: foot(g), land: land(g), rover: rover(g), orbit: orbit(g) }); Object.defineProperty(car, 'at', { get: () => g.rover.r }); const seek = finds(g); await warm(rest);
+    parts = { finds: seek }; reset(); draw(); box.dispatchEvent(new CustomEvent('moon', { detail: 'ready' }));
   }).catch(e => { console.warn(e); plain('The map of the crater did not load. Reload the page to try again.'); });
   /** Draws everything once, very small, in both kinds of light, so nothing stalls when a part first shows up. */
-  function warm() {
-    const seen = [], w = size.w, h = size.h; scene.traverse(o => { seen.push([o, o.visible, o.frustumCulled]); o.visible = true; if (o.isMesh || o.isSprite) o.frustumCulled = false; }); renderer.setPixelRatio(1); renderer.setSize(48, 27, false); lens();
-    for (const on of [true, false]) { localLight(on); renderer.compile(scene, camera); sun.shadow.needsUpdate = true; if (post) post.draw(scene, camera); else renderer.render(scene, camera); if (sun.shadow.map) U.uShadow.value = sun.shadow.map.depthTexture; }
+  async function warm(rest) {
+    const seen = [], w = size.w, h = size.h; scene.traverse(o => { seen.push([o, o.visible, o.frustumCulled]); o.visible = true; if (o.isMesh || o.isSprite) o.frustumCulled = false; }); lens();
+    for (const on of [true, false]) { localLight(on); if (post) renderer.setRenderTarget(post.target); const built = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); await built; } renderer.setPixelRatio(1); renderer.setSize(48, 27, false); // the driver builds the shaders off to the side, so the page stays smooth
+    for (const on of [true, false]) { localLight(on); sun.shadow.needsUpdate = true; if (post) post.draw(scene, camera); else renderer.render(scene, camera); if (sun.shadow.map) U.uShadow.value = sun.shadow.map.depthTexture; await rest(); }
     for (const [o, a, b] of seen) { o.visible = a; o.frustumCulled = b; } fit(); g.W.stones.update(1e6, 1e6);
   }
 
@@ -82,6 +83,8 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
       const blank = () => ({ x: 0, y: 0, held: {}, pressed: {}, playing: false }); for (let i = 0; i < 88; i++) { const q = blank(); g.foot.bot(q); g.foot.step(q); } g.foot.cam.fresh = false; step(blank()); fade = 0;
     } else { g.landed = false; g.to('land'); fade = 0; }
   }
+  /** Escape or scrolling away ends the flight: back to the title scene. */
+  function stopped() { if (g.mode === 'play' && !box.classList.contains('is-playing')) reset(); }
   H.onSkip = () => { if (g.phase === 'land' && !g.land.l.gone) { g.land.settle(PAD.x, PAD.s); g.to('foot', { x: PAD.x + 0.9, s: PAD.s - 2.4, yaw: 0.2 }); } };
   const near = o => { const p = g.foot.p; return Math.hypot(p.x - o.x, p.s - o.s) < (o === g.base ? 5.2 : 3.1) && Math.abs(p.y - (o.y !== undefined ? o.y - 0.4 : g.padY)) < 2; };
   /** What the action button does right now, on foot. */
@@ -102,7 +105,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   }
 
   function step(i) {
-    if (!g.moon || !parts || !g.foot.p) return; g.t++; heavens.step(); if (fade) fade = Math.max(0, fade - 0.04); if (notice && !--notice) tell();
+    if (!g.moon || !parts || !g.foot.p) return; stopped(); g.t++; heavens.step(); if (fade) fade = Math.max(0, fade - 0.04); if (notice && !--notice) tell();
     if (frozen) { frozen--; Object.assign(kept, i.pressed); shake *= 0.86; return; } for (const k in kept) i.pressed[k] = true; kept = {}; const p = g.phase; if (g.mode === 'play' && !g.won && !(p === 'land' && g.land.intro)) g.time++;
     if (p === 'foot') { if (i.pressed.act && g.mode === 'play') { const a = act(); if (a === 'Drive') { H.done('drive'); sfx.play('step'); g.to('drive'); } else if (a === 'Lift off') { sfx.play('step'); g.to('lift'); } else if (a) parts.finds.scan(g.foot.p.x, g.foot.p.s); i.pressed.act = false; } if (g.phase === 'foot') g.foot.step(i); }
     else if (p === 'land') g.land.step(i); else if (p === 'drive') g.rover.step(i); else if (p === 'lift') g.orbit.climb(i); else if (g.won) { if (i.pressed.jump && ++late > 1) return reset(); g.orbit.step({ x: 0, y: 0, held: {}, pressed: {} }); } else g.orbit.step(i);
@@ -127,7 +130,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     const p = g.phase, c = focus; c.lead = 4; if (p === 'foot') { const q = g.foot.p; c.x = q.x; c.s = q.s; c.y = g.foot.cam.ground; } else if (p === 'drive') { const q = g.rover.r; c.x = q.x; c.s = q.s; c.y = g.rover.cam.y - 0.4; c.lead = 8; } else if (p === 'land') { const q = g.land.l; c.x = q.x; c.s = q.s; c.y = q.y; } else { const q = g.orbit.at; c.x = q.x; c.s = -q.z; c.y = q.y - 1.5; } return c;
   }
   function draw() {
-    if (!g.moon || !parts || !g.foot.p) { renderer.render(scene, camera); return; } const W = g.W, c = centre(), dark = dress(), i = parts.finds.take(); lens(); if (i >= 0) { parts.finds.frame(i, camera); W.hero.root.visible = W.rover.root.visible = false; }
+    if (!g.moon || !parts || !g.foot.p) return; stopped(); const W = g.W, c = centre(), dark = dress(), i = parts.finds.take(); lens(); if (i >= 0) { parts.finds.frame(i, camera); W.hero.root.visible = W.rover.root.visible = false; }
     const place = () => { U.uEye.value.copy(camera.position); heavens.at(camera); const glow = parts.finds.draw(camera), ring = g.land.draw(); localLight(dark > 0.01 || glow || ring); }; place(); const high = c.y > 60, dx = camera.position.x, far = Math.hypot(g.base.x - dx, g.base.s + camera.position.z);
     const yaw = Math.atan2(g.view.look.x - g.view.eye.x, -(g.view.look.z - g.view.eye.z)); U.uC.value.set(c.x + Math.sin(yaw) * c.lead, -c.s - Math.cos(yaw) * c.lead); const q = g.foot.p, fl = g.phase === 'foot' ? g.foot.floor(q.x, q.s, q.y) : 0; U.uFoot.value.set(c.x, g.phase === 'foot' && fl > c.y - 4 ? fl : -99, -c.s, 0.42 + clamp((q.y - fl) * 0.06, 0, 0.2)); U.uPool.value = g.phase === 'foot' ? 1 : 0;
     if (g.landed) W.ship.root.position.y = g.padY - far * far / 17374; W.pad.root.visible = !high && far < 260; if (W.pad.root.visible) W.pad.blink(g.t, camera.position); W.walls.update(c.s); W.stones.update(c.x, c.s); W.bits.update(c.x, c.s); W.dust.draw(); shade(c);

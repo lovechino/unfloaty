@@ -1,7 +1,7 @@
 // Runs one game inside the shared page: 60 fixed steps a second, keyboard, touch, the Floaty switch, messages and sound.
 import './shell.css';
 import * as sfx from './sfx.js';
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const $ = (s, el = document) => el.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const MOVE = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, 1], KeyW: [0, 1], ArrowDown: [0, -1], KeyS: [0, -1] };
 
@@ -12,10 +12,10 @@ const MOVE = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 
  * step() is one 1/60 s frame. Before Play, bot(input) may fill the input so the scene plays itself.
  */
 export function runDemo(meta, create) {
-  const game = $('#game'), stage = $('#stage'), canvas = $('#cv'), sayEl = $('#say'), hudEl = $('#hud'), pad = $('#pad'), stick = $('#stick');
+  const game = $('#game'), stage = $('#stage'), canvas = $('#cv'), sayEl = $('.d-say', game), hudEl = $('#hud'), pad = $('#pad'), stick = $('#stick');
   const opt = Object.fromEntries(meta.terms.map(t => [t.id, true])), names = Object.fromEntries(meta.terms.map(t => [t.id, t.name]));
   const keys = Object.fromEntries(meta.buttons.flatMap(b => b.codes.map(c => [c, b.key]))), downs = new Set(), touch = { x: 0, y: 0, held: {} }, queue = new Set();
-  let playing = false, raf = 0, last = 0, acc = 0, visible = true, sayTimer = 0, quiet = {}, manual = false;
+  let playing = false, raf = 0, last = 0, acc = 0, visible = true, sayTimer = 0, quiet = {}, manual = false, still = false;
 
   /** Name a technique the moment it acts (on = true) or the moment its absence hurt (on = false). */
   function say(id, text, on = opt[id]) {
@@ -39,7 +39,7 @@ export function runDemo(meta, create) {
   }
   function size() { const w = game.clientWidth, h = game.clientHeight; g.resize?.(w, h); g.draw(); }
   function loop(now) { raf = requestAnimationFrame(loop); acc += Math.min(now - last, 100); last = now; let n = 0; while (acc >= 1000 / 60 - 0.01 && n++ < 6) { g.step(read()); acc -= 1000 / 60; } if (n) g.draw(); }
-  function sync() { cancelAnimationFrame(raf); raf = 0; if (!manual && visible && !document.hidden && (playing || !reduced.matches)) { last = performance.now(); acc = 0; raf = requestAnimationFrame(loop); } else g.draw(); }
+  function sync() { cancelAnimationFrame(raf); raf = 0; if (!manual && visible && !document.hidden && (playing || !reduced.matches && !still)) { last = performance.now(); acc = 0; raf = requestAnimationFrame(loop); } else g.draw(); }
   const clear = () => { downs.clear(); queue.clear(); touch.x = touch.y = 0; touch.held = {}; stick.firstElementChild.style.transform = ''; $$('.d-btns .down').forEach(b => b.classList.remove('down')); };
   function setPlaying(v) { if (v === playing) return; playing = v; clear(); quiet = {}; game.classList.toggle('is-playing', v); pad.hidden = !v || !matchMedia('(pointer: coarse)').matches; if (v) { sfx.wake(); g.reset(); stage.focus({ preventScroll: true }); } else { sayEl.hidden = true; $('#play').textContent = 'Play'; } sync(); }
 
@@ -54,7 +54,7 @@ export function runDemo(meta, create) {
   $('#again').addEventListener('click', () => { if (playing) { clear(); quiet = {}; g.reset(); back(); } else setPlaying(true); });
   $('#mute').addEventListener('click', e => { const m = e.currentTarget.getAttribute('aria-pressed') !== 'true'; sfx.mute(m); e.currentTarget.setAttribute('aria-pressed', m); e.currentTarget.textContent = m ? 'Sound off' : 'Sound on'; back(); });
   $('#play').addEventListener('click', () => setPlaying(true));
-  $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#cmd').textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; getSelection().selectAllChildren($('#cmd')); } setTimeout(() => { b.textContent = 'Copy'; }, 1800); });
+  if (document.body.classList.contains('demo-page')) $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#cmd').textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; getSelection().selectAllChildren($('#cmd')); } setTimeout(() => { b.textContent = 'Copy'; }, 1800); });
 
   // keyboard: only while the stage has focus, so the page still scrolls normally
   stage.addEventListener('keydown', e => { if (e.code === 'Escape') { setPlaying(false); $('#play').focus({ preventScroll: true }); return; } if (e.ctrlKey || e.metaKey || e.altKey || !playing || !(keys[e.code] || MOVE[e.code])) return; e.preventDefault(); if (!e.repeat && keys[e.code]) queue.add(keys[e.code]); downs.add(e.code); });
@@ -69,6 +69,7 @@ export function runDemo(meta, create) {
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) setPlaying(false); sync(); }, { threshold: 0.15 }).observe(game);
   document.addEventListener('visibilitychange', () => { clear(); if (document.hidden) sfx.sleep(); else if (playing) sfx.wake(); sync(); }); reduced.addEventListener('change', sync);
+  game.addEventListener('still', e => { still = e.detail; sync(); }); // the home page's button that stops all motion
   new ResizeObserver(size).observe(game);
   show(); g.reset(); size(); sync();
 

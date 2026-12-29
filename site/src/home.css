@@ -1,0 +1,22 @@
+/* The home page: the shared styles, the game's own, and how the game sits at the top. */
+@import '../demos/_kit/shell.css';
+@import '../demos/moonhop/mission.css';
+html body{background:var(--ink)}
+.d-game.home-hero{height:100svh;min-height:min(560px,100svh);color:var(--cream)}
+.d-game.home-hero picture,.d-game.home-hero img{position:absolute;inset:0;width:100%;height:100%;display:block}.d-game.home-hero img{object-fit:cover}
+.d-game.home-hero canvas#cv{opacity:0;transition:opacity .7s}.d-game.home-hero.is-live canvas#cv{opacity:1}
+.d-game.home-hero .d-title{left:max(5vw,20px);right:max(5vw,20px);top:clamp(116px,17svh,170px);bottom:auto;max-width:1240px;margin-inline:auto;pointer-events:none}
+.d-game.home-hero .d-title h1{color:var(--cream);max-width:21ch;font-size:clamp(2.25rem,1.1rem + 4vw,4.5rem);line-height:1.04;-webkit-text-stroke:0;text-shadow:0 0 24px #000,0 2px 10px #000a}
+.d-game.home-hero .d-row{justify-content:flex-start}.d-game.home-hero .d-tools{margin-left:auto;transition:opacity .3s}.d-game.home-hero:not(.is-live) .d-tools{opacity:0;visibility:hidden}
+.d-game.home-hero .btn{min-width:150px;min-height:60px;font-size:var(--t3);box-shadow:0 6px 0 #b98a00}.d-game.home-hero .btn:active{box-shadow:none}.d-game.home-hero.is-playing #play{display:none}
+.d-game.home-hero.is-off .d-feel{display:none}
+.d-game.home-hero.is-playing .m-close{display:grid;left:max(5vw,20px);top:112px}.d-game.home-hero .m-skip{left:calc(max(5vw,20px) + 60px);top:112px}.d-game.home-hero .d-hud{top:112px}
+#game.d-game.home-hero .d-say:not(.off){color:var(--ink)}
+@media(min-width:900px){#game.d-game.home-hero .d-say{top:176px}}
+.d-game.home-hero .m-sorry{top:auto;bottom:112px}
+@media(max-width:760px),(max-height:480px){
+  .game-on,.game-on body{overflow:hidden}.game-on .d-game.home-hero{height:100dvh}.d-game.home-hero.is-playing .m-close{left:14px;top:14px}.d-game.home-hero .m-skip{left:14px;top:72px}.d-game.home-hero .d-hud{top:14px}
+  .d-game.home-hero .btn{min-width:0;min-height:56px}.d-game.home-hero:not(.is-playing) .d-tools{display:none}
+}
+@media(max-height:480px){.d-game.home-hero .d-title{top:104px}.d-game.home-hero .d-title h1{font-size:2.25rem;max-width:none}}
+.d-game.home-hero .d-dock{max-width:1240px;margin-inline:auto}

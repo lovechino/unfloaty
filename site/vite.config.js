@@ -2,15 +2,19 @@ import { defineConfig } from 'vite';
 import { rowsHtml } from './src/words.js';
 import { existsSync } from 'node:fs';
 import { DEMOS } from './demos/registry.js';
-import { galleryPage, gamePage, pickHtml } from './demos/_kit/template.js';
+import { galleryPage, gamePage, gameSection, pickHtml } from './demos/_kit/template.js';
 import { termsPage } from './terms/build.js';
 import { agentFiles, LINKS, PROMPT, REPO, URL } from './agent-files.js';
 
 const text = s => s.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim();
 
+// The game at the top of the home page. The picture is its first frame, shown until the game has loaded.
+const hero = DEMOS.find(d => d.slug === 'moonhop');
+const HOME = { title: 'Tell your coding agent what feels wrong. Get the fix.', picture: '<picture><source media="(max-aspect-ratio: 4/5)" srcset="./moon-phone.webp"><img src="./moon.webp" alt="" fetchpriority="high"></picture>' };
+
 // Structured data is read from the page itself, so it always matches what visitors see.
 function demoPages() {
-  return { name: 'demo-pages', transformIndexHtml: { order: 'pre', handler(html, ctx) { const d = DEMOS.find(d => ctx.path === `/demos/${d.slug}/index.html`); if (ctx.path === '/demos/index.html') return galleryPage(DEMOS); if (ctx.path === '/terms/index.html') return termsPage(DEMOS); if (ctx.path === '/index.html') return html.replace('<!--demos-->', () => pickHtml(DEMOS)); return d && !d.ownPage ? gamePage(d, DEMOS) : html; } } };
+  return { name: 'demo-pages', transformIndexHtml: { order: 'pre', handler(html, ctx) { const d = DEMOS.find(d => ctx.path === `/demos/${d.slug}/index.html`); if (ctx.path === '/demos/index.html') return galleryPage(DEMOS); if (ctx.path === '/terms/index.html') return termsPage(DEMOS); if (ctx.path === '/index.html') return html.replace('<!--hero-->', () => gameSection(hero, HOME)).replace('<!--demos-->', () => pickHtml(DEMOS.filter(d => d !== hero))); return d && !d.ownPage ? gamePage(d, DEMOS) : html; } } };
 }
 // Pages other than the home page. UNFLOATY_PAGE builds just one of them, for quick checks.
 const pages = ['', 'demos/', 'terms/', ...DEMOS.map(d => `demos/${d.slug}/`)].filter(p => existsSync(new globalThis.URL(`./${p}index.html`, import.meta.url)));

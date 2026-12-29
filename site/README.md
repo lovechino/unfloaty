@@ -9,7 +9,7 @@ Source of https://lovechino.github.io/unfloaty/. Vite, GSAP (ScrollTrigger, Spli
 |---|---|
 | `src/engine.js` | the platformer physics; `TUNE` has every number |
 | `src/draw.js` | the coyote, beetle, rocks and scenery, all drawn in code |
-| `src/hero.js` | the playable level and its demo player |
+| `src/moon.js`, `src/home.css` | the game at the top: a still picture first, then Moonhop from `demos/moonhop/` over it. On phones, with data saver or reduced motion it loads only when Play is pressed |
 | `src/compare.js` | the recorded side-by-side replays |
 | `src/leap.js` | the big moment: scrolling moves game time through one late jump |
 | `src/agent.js` | three looping windows: find the word, ask back, test by playing |
@@ -26,5 +26,6 @@ https://lovechino.github.io/unfloaty/ is served by GitHub Pages from the `gh-pag
 
 - `vite.config.js` adds the structured data, font preloads, word list and sitemap at build time.
 - `agent-files.js` writes `index.md`, `llms.txt`, `llms-full.txt`, `terms.json` and `terms/*.md` from the skills in this repository (`../skills`). Rebuild after the glossary changes.
+- `public/moon.webp` and `public/moon-phone.webp` are the first frame of the game at the top. Capture them again if that view changes: 1920 x 820, and 400 x 800 at 1.75 pixel ratio.
 - `og.html` draws the share image; capture it at 1200 x 630 into `public/og.png`.
 - Update `softwareVersion` in `vite.config.js` when a new npm version ships.

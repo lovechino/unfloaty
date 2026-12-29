@@ -4,7 +4,7 @@ import { SplitText } from 'gsap/SplitText';
 import { Flip } from 'gsap/Flip';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
-import { startHero } from './hero.js';
+import { moonHero } from './moon.js';
 import { SCENES, drawScene } from './compare.js';
 import { coyote, backdrop, fit } from './draw.js';
 import { live, onSize, motion, setStill } from './motion.js';
@@ -28,58 +28,8 @@ if (!reduced) {
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
 }
 
-// ---------- hero
-const opt = { coyote: true, buffer: true, variable: true, hitstop: true };
-const bubble = $('#bubble'); let bubbleT;
-const s = n => `${n} frame${n === 1 ? '' : 's'}`;
-function say(text, bad) {
-  clearTimeout(bubbleT); bubble.textContent = text; bubble.classList.toggle('bad', !!bad); bubble.hidden = false;
-  if (!reduced) gsap.fromTo(bubble, { scale: 0.6, y: 24 }, { scale: 1, y: 0, duration: 0.5, ease: 'back.out(2.4)', overwrite: true });
-  bubbleT = setTimeout(() => { bubble.hidden = true; }, 2600);
-}
-const nudge = id => { if (!reduced) gsap.fromTo(`[data-opt=${id}]`, { rotation: -5 }, { rotation: 0, duration: 0.9, ease: 'elastic.out(1.4,.3)', overwrite: true }); };
-let hero; hero = startHero({
-  canvas: $('#game'), stage: $('#stage'), opt, reduced,
-  onEvent(e, playing) {
-    const who = playing ? 'You' : 'The coyote';
-    if (e.type === 'missed-coyote') { say(`${who} pressed jump ${s(e.frames)} after the edge. Coyote time would have saved that.`, true); nudge('coyote'); }
-    else if (e.type === 'missed-buffer') { say(`${who} pressed jump ${s(e.frames)} before landing. Without a buffer it was ignored.`, true); nudge('buffer'); }
-    else if (e.type === 'coyote') say(`Coyote time saved that jump, ${s(e.frames)} late.`);
-    else if (e.type === 'buffer') say(`Jump buffer kept that press for ${s(e.frames)}.`);
-    else if (e.type === 'stomp') say(opt.hitstop ? 'Hitstop: the game froze for 7 frames.' : 'Hitstop is off. Did you feel the hit?', !opt.hitstop);
-  },
-  onFrame(x, y, w) { // the bubble follows the coyote, but stays clear of the copy and the edges
-    if (bubble.hidden) return;
-    const half = bubble.offsetWidth / 2 + 12, copy = $('.hero-copy'), floor = hero?.state.playing ? 90 : copy.offsetTop + copy.offsetHeight + 10;
-    const top = y - bubble.offsetHeight - 16, beside = top < floor, room = x + 40 + half * 2 < w; // no space above: sit beside the coyote
-    const cx = beside && w > 700 ? (room ? x + 40 + half : x - 40 - half) : Math.max(half, Math.min(w - half, x));
-    bubble.style.left = `${cx}px`; bubble.style.top = `${beside ? (w > 700 ? Math.max(floor, y - bubble.offsetHeight / 2 + 10) : floor) : top}px`;
-    bubble.classList.toggle('beside', beside);
-    bubble.style.setProperty('--tip', `${Math.max(-half + 34, Math.min(half - 34, x - cx))}px`);
-  },
-  onMode(on) {
-    $('.hero').classList.toggle('playing', on);
-    $('#play').textContent = on ? 'Stop playing' : 'Play this level';
-    const touch = matchMedia('(pointer: coarse)').matches;
-    $('#play-hint').textContent = on ? (touch ? 'Run and jump with the buttons.' : 'Arrow keys to run, space to jump, Esc to stop.') : 'Or watch the coyote, and switch something off.';
-    $('#pad').hidden = !(on && touch);
-  },
-});
-$('#play').addEventListener('click', () => {
-  if (hero.state.playing) return hero.stop();
-  lenis ? lenis.scrollTo(0, { duration: 0.5 }) : scrollTo(0, 0);
-  hero.play();
-});
-$$('.switch').forEach(b => b.addEventListener('click', () => {
-  const on = b.getAttribute('aria-checked') !== 'true';
-  b.setAttribute('aria-checked', on); opt[b.dataset.opt] = on;
-  if (hero.state.playing) $('#stage').focus({ preventScroll: true });
-}));
-$$('#pad button').forEach(b => {
-  const set = v => e => { e.preventDefault(); hero.press(b.dataset.key, v); };
-  b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); set(true)(e); });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, set(false)));
-});
+// ---------- hero: Moonhop, loaded once the page is up
+const hero = moonHero({ lenis, reduced });
 
 // ---------- replays
 let scene = 'coyote', pausedByUser = reduced;
@@ -159,7 +109,7 @@ night($('#night'));
 // one button stops everything that moves by itself
 const stillBtn = $('#still');
 const showStill = () => { stillBtn.classList.toggle('paused', motion.still); stillBtn.setAttribute('aria-label', motion.still ? 'Play motion' : 'Pause all motion'); };
-stillBtn.addEventListener('click', () => { setStill(!motion.still); showStill(); hero.sync(); motion.still ? replay.pause() : inView && !pausedByUser && replay.play(); }); showStill();
+stillBtn.addEventListener('click', () => { setStill(!motion.still); showStill(); hero.still(motion.still); motion.still ? replay.pause() : inView && !pausedByUser && replay.play(); }); showStill();
 if (lenis) lenis.on('scroll', ({ velocity }) => { if (rolling) { const v = 1 + Math.min(Math.abs(velocity) * 0.18, 7); loops.forEach(l => gsap.to(l, { timeScale: v, duration: 0.2, overwrite: true, onComplete: () => gsap.to(l, { timeScale: 1, duration: 1.2 }) })); } });
 
 // ---------- results: the coyote jumps from one bar to the other
@@ -224,16 +174,7 @@ $('#copy').addEventListener('click', async () => {
 
 // ---------- lettering and scroll scenes, once the fonts are in
 document.fonts.ready.then(() => {
-  const early = document.documentElement.classList.contains('wait'); // false when a slow load already showed the text
-  document.documentElement.classList.remove('wait');
   if (reduced) { $('#leap').classList.add('rest'); bigLeap({ section: $('#leap'), canvas: $('#leap-cv'), still: true }); return; }
-  // the level builds itself, then the words drop onto it
-  if (early) {
-  const h1 = SplitText.create('#headline', { type: 'words,chars' });
-  gsap.from(h1.chars, { y: -260, scaleY: 1.7, scaleX: 0.7, opacity: 0, transformOrigin: '50% 100%', duration: 0.95, ease: 'land', stagger: 0.026, delay: 0.25 });
-  gsap.from('.nav', { y: -130, duration: 0.9, ease: 'back.out(1.5)', delay: 0.5 });
-  gsap.from('.dock-play, .switch', { y: 150, duration: 0.8, ease: 'back.out(1.7)', stagger: 0.07, delay: 1 });
-  }
   // Everything below the first screen is set up in small steps while the browser is idle, or at once if the visitor moves first.
   const steps = [], later = fn => steps.push(fn);
   later(() => bigLeap({ section: $('#leap'), canvas: $('#leap-cv'), still: false }));
@@ -293,4 +234,4 @@ document.fonts.ready.then(() => {
   if (scrollY > 0 || location.hash) all();
   else { for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll']) addEventListener(e, all, { once: true, passive: true, capture: true }); setTimeout(next, 2200); }
 });
-if (import.meta.env.DEV) window.__site = { hero, opt, SCENES, replay: () => replay };
+if (import.meta.env.DEV) window.__site = { hero, SCENES, replay: () => replay };

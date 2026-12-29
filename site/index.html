@@ -24,8 +24,8 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="/src/style.css">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('wait','first');setTimeout(()=>d.classList.remove('wait'),2500)}</script>
+<link rel="stylesheet" href="/src/home.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('first')}</script>
 </head>
 <body>
 <a class="skip" href="#difference">Skip the game</a>
@@ -41,31 +41,11 @@
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="stage" id="stage" tabindex="-1" role="application" aria-label="Mini platformer. Arrow keys to run, space to jump, Escape to stop.">
-    <canvas id="game"></canvas>
-  </div>
-  <div class="hero-copy">
-    <h1 id="headline">Tell your coding agent what feels wrong. Get the fix.</h1>
-  </div>
-  <p class="bubble" id="bubble" hidden></p>
-  <div class="dock">
-    <div class="dock-play">
-      <button class="btn" id="play">Play this level</button>
-      <p id="play-hint">Or watch the coyote, and switch something off.</p>
-    </div>
-    <div class="switches" role="group" aria-label="Game feel techniques">
-      <button class="switch" role="switch" aria-checked="true" data-opt="coyote"><i></i><span>Coyote time</span></button>
-      <button class="switch" role="switch" aria-checked="true" data-opt="buffer"><i></i><span>Jump buffer</span></button>
-      <button class="switch" role="switch" aria-checked="true" data-opt="variable"><i></i><span>Variable jump</span></button>
-      <button class="switch" role="switch" aria-checked="true" data-opt="hitstop"><i></i><span>Hitstop</span></button>
-    </div>
-  </div>
-  <div class="pad" id="pad" hidden>
-    <button data-key="left" aria-label="Run left"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7z"/></svg></button>
-    <button data-key="right" aria-label="Run right"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z"/></svg></button>
-    <button data-key="jump">Jump</button>
-  </div>
+<!--hero-->
+
+<section class="pick-demo" id="demos" aria-label="Playable demos">
+  <div class="pick-head"><h2 data-land>Play the difference</h2><a class="btn" href="./demos/">See all demos</a></div>
+  <div class="pick-row"><!--demos--></div>
 </section>
 
 <section class="leap" id="leap" aria-label="Three frames decide it">
@@ -104,10 +84,6 @@
   </div>
 </section>
 
-<section class="pick-demo" id="demos" aria-label="Playable demos">
-  <div class="pick-head"><h2 data-land>Play the difference</h2><a class="btn" href="./demos/">See all demos</a></div>
-  <div class="pick-row"><!--demos--></div>
-</section>
 
 <section class="lookup" id="lookup">
   <div class="look-pin">
