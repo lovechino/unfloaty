@@ -82,7 +82,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     if (p.hang) hang(wx, ws, i); else move(wx, ws, push, i);
     if (p.on && !p.hang) { const v = Math.hypot(p.vx, p.vs); let ok = true; for (let a = 0; a < 8 && ok; a++) ok = cut(p.x + Math.cos(a * 0.785) * 1.05, p.s + Math.sin(a * 0.785) * 1.05) < 0.5; if (ok && cut(p.x, p.s) < 0.05 && !roofed(p.x, p.s)) { at.x = p.x; at.s = p.s; }
       if (v > 0.01) { const a = v * 2.15; p.phase += a; p.foot += v; if (p.foot > 1.42) { p.foot = 0; p.side = !p.side; const k = p.side ? 0.12 : -0.12; W.steps.add(p.x + Math.cos(p.yaw) * k, p.s - Math.sin(p.yaw) * k, p.yaw); sfx.play('step'); if (v > 0.07 && opt['landing-dust'] && p.side) W.dust.burst(p.x, p.y, p.s, 1, 0.01, 0.007, 0.05, p.vx * 0.5, p.vs * 0.5); } } }
-    if (!p.hang && cut(p.x, p.s) > 1.4 && p.y < moon.level(p.s) - 2.5) { if (++p.sink > 14) putBack(); } else p.sink = 0;
+    if (!p.hang && (cut(p.x, p.s) > 1.4 && p.y < moon.level(p.s) - 2.5 || p.on && cut(p.x, p.s) > 0.6)) { if (++p.sink > 14) putBack(); } else p.sink = 0; // deep down, or standing on a shoulder inside
     // facing, lamp
     if (push > 0.1 && !p.hang) { const to = Math.atan2(p.vx * 6 + wx * 0.1, p.vs * 6 + ws * 0.1), d = wrap(to - p.yaw); p.yaw += d * (p.on ? 0.2 : 0.09); p.turn += (clamp(d, -1, 1) - p.turn) * 0.1; } else p.turn *= 0.9;
     const under = moon.shadow(p.x, p.s) - p.y; p.under = under; p.dark = under > 0.9 ? Math.min(30, p.dark + 1) : Math.max(0, p.dark - 1); p.lamp += ((p.dark > 9 ? 1 : 0) - p.lamp) * (p.dark > 9 ? 0.16 : 0.08); if (p.dark === 10 && under > 0.9 && p.lamp < 0.1) sfx.play('ui');
