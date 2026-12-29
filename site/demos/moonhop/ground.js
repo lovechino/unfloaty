@@ -11,12 +11,12 @@ const v2 = (a, b) => new THREE.Vector2(a, b), v3 = a => new THREE.Vector3(...a);
 /** Uniforms shared by all of it. */
 export const U = {
   uSun: { value: v3(SUN) }, uEarth: { value: v3(EARTH) }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uTile: { value: null }, uRock: { value: null }, uMap: { value: null }, uNearH: { value: null }, uFarH: { value: null }, uNearN: { value: null }, uFarN: { value: null },
-  uC: { value: v2(0, 0) }, uEye: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector4() }, uLampD: { value: new THREE.Vector3(0, 0, -1) }, uGlow: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFoot: { value: new THREE.Vector4() }, uPool: { value: 0 }, uFine: { value: 1 },
+  uC: { value: v2(0, 0) }, uEye: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector4() }, uLampD: { value: new THREE.Vector3(0, 0, -1) }, uGlow: { value: new THREE.Vector4() }, uFoot: { value: new THREE.Vector4() }, uPool: { value: 0 }, uFine: { value: 1 },
 };
 const BEND = `vec3 bend(vec3 p){ vec2 d = p.xz - uEye.xz; p.y -= dot(d, d) * ${(0.5 / BIG_R).toExponential(4)}; return p; }`;
 const LIGHT = /* glsl */`
-uniform vec3 uSun, uEarth, uEye, uLampD; uniform vec4 uLamp, uFoot, uGlow[3]; uniform float uPool; uniform highp sampler2DShadow uShadow; uniform mat4 uShadowM; uniform sampler2D uTile, uRock;
-float sunMap(vec3 p, vec3 n){ vec4 c = uShadowM * vec4(p + n * 0.015, 1.0); c.xyz /= c.w; if (min(c.x, c.y) < 0.002 || max(c.x, c.y) > 0.998 || c.z > 1.0) return 1.0; c.z -= 0.0004; return texture(uShadow, c.xyz); }
+uniform vec3 uSun, uEarth, uEye, uLampD; uniform vec4 uLamp, uFoot, uGlow; uniform float uPool; uniform highp sampler2DShadow uShadow; uniform mat4 uShadowM; uniform sampler2D uTile, uRock;
+float sunMap(vec3 p, vec3 n){  vec3 c = (uShadowM * vec4(p + n * 0.015, 1.0)).xyz; if (min(c.x, c.y) < 0.002 || max(c.x, c.y) > 0.998 || c.z > 1.0) return 1.0; c.z -= 0.0004; return texture(uShadow, c); }
 // a = albedo, lit = how much of the sun gets here (0..1)
 vec3 moonlight(vec3 p, vec3 n, float a, float lit, vec3 tint){
   vec3 v = normalize(uEye - p); float mu0 = dot(n, uSun), mu = max(dot(n, v), 0.03), g = dot(uSun, v);
@@ -27,7 +27,7 @@ vec3 moonlight(vec3 p, vec3 n, float a, float lit, vec3 tint){
   c += tint * vec3(1.0, 0.95, 0.87) * (0.034 * clamp(0.8 - n.y * 0.75, 0.0, 1.0) * (0.5 + 0.5 * n.x + 0.45 * n.z)); // and by sunlit dust onto upright rock
 #ifdef LAMPS
   if (uLamp.w > 0.0) { vec3 d = uLamp.xyz - p; float l = length(d); d /= l; float k = smoothstep(0.72, 0.97, dot(-d, uLampD)); c += tint * vec3(1.0, 0.93, 0.78) * (uLamp.w * k * max(dot(n, d) + 0.12, 0.0) * 4.6 / (1.0 + l * l * 0.07)); }
-  for (int i = 0; i < 3; i++) if (uGlow[i].w > 0.0) { vec3 d = uGlow[i].xyz - p; float l2 = dot(d, d); if (l2 < 90.0) c += tint * vec3(0.16, 0.78, 1.0) * (uGlow[i].w * max(dot(n, d) / sqrt(l2) * 0.8 + 0.2, 0.0) * 2.6 / (0.35 + l2) * (1.0 - l2 / 90.0)); }
+  if (uGlow.w > 0.0) { vec3 d = uGlow.xyz - p; float l2 = dot(d, d); if (l2 < 90.0) c += tint * vec3(0.16, 0.78, 1.0) * (uGlow.w * max(dot(n, d) / sqrt(l2) * 0.8 + 0.2, 0.0) * 2.6 / (0.35 + l2) * (1.0 - l2 / 90.0)); }
 #endif
   return c * a * 5.5; }`;
 const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
@@ -59,7 +59,7 @@ const leans = (d, G) => { const t = new THREE.DataTexture(d, G.w, G.h, THREE.RGB
 /** Seven grids inside each other, 0.25 m to 16 m between points, joined without gaps and drawn in one call. */
 export function terrain(moon) {
   U.uNearH.value = floats(moon.near, NEAR); U.uFarH.value = floats(moon.far, FAR); U.uNearN.value = leans(moon.nearN, NEAR); U.uFarN.value = leans(moon.farN, FAR); U.uTile.value ??= dustTile(); U.uRock.value ??= rockTile();
-  const pos = [], idx = [], E = 36; for (let l = 0; l < 7; l++) { const id = new Map(), cell = 0.25 * 2 ** l, hole = l ? E / 2 : 0, at = (x, z) => { const k = x * 1000 + z; if (!id.has(k)) { id.set(k, pos.length / 3); pos.push(x, z, l && Math.max(Math.abs(x), Math.abs(z)) === hole ? -cell : cell); } return id.get(k); }; for (let z = -E; z < E; z++) for (let x = -E; x < E; x++) { if (l && x >= -hole && x < hole && z >= -hole && z < hole) continue; const a = at(x, z), b = at(x + 1, z), c = at(x, z + 1), d = at(x + 1, z + 1); if ((x + z) & 1) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); } }
+  const pos = [], idx = [], E = 32; for (let l = 0; l < 7; l++) { const id = new Map(), cell = 0.25 * 2 ** l, hole = l ? E / 2 : 0, at = (x, z) => { const k = x * 1000 + z; if (!id.has(k)) { id.set(k, pos.length / 3); pos.push(x, z, l && Math.max(Math.abs(x), Math.abs(z)) === hole ? -cell : cell); } return id.get(k); }; for (let z = -E; z < E; z++) for (let x = -E; x < E; x++) { if (l && x >= -hole && x < hole && z >= -hole && z < hole) continue; const a = at(x, z), b = at(x + 1, z), c = at(x, z + 1), d = at(x + 1, z + 1); if ((x + z) & 1) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); } }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
   const m = lamps(new THREE.ShaderMaterial({ uniforms: U, vertexShader: /* glsl */`
     precision highp float; precision highp sampler2D; uniform sampler2D uNearH, uFarH; uniform vec2 uC; uniform vec3 uEye; uniform sampler2D uMap; varying vec3 vP, vTone; ${BEND}
@@ -70,22 +70,22 @@ export function terrain(moon) {
       else { float a = smoothstep(0.72, 0.95, max(abs(p.x - uC.x), abs(p.y - uC.y)) / (c * ${E}.0)); p -= mod(g, 2.0) * c * a; }
       vP = vec3(p.x, height(p), p.y); vec2 r = vec2(p.x, -p.y), mp = vec2(${FRAME.C0} + (r.y * ${FRAME.FX.toFixed(6)} - r.x * ${FRAME.FR.toFixed(6)}) / ${FRAME.CELL.toFixed(6)}, ${FRAME.R0} + (r.y * ${FRAME.FR.toFixed(6)} + r.x * ${FRAME.FX.toFixed(6)}) / ${FRAME.CELL.toFixed(6)}) / ${FRAME.MAP}.0; vTone = mix(vec3(1.0), pow(textureLod(uMap, vec2(mp.x, 1.0 - mp.y), max(0.0, log2(c))).rgb / vec3(0.66, 0.63, 0.59), vec3(1.7)), 0.8); vTone = min(vTone, vec3(1.04)) * mix(1.0, 0.8, smoothstep(1.5, 7.0, vP.y)); gl_Position = projectionMatrix * viewMatrix * vec4(bend(vP), 1.0); }`, fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP, vTone; uniform sampler2D uNearN, uFarN; uniform float uFine; ${LIGHT}
-    void main(){
+    void main(){ 
       vec2 q = (vP.xz - vec2(${NEAR.x}.0, ${NEAR.z}.0) + 0.125) / vec2(${NEAR.w / 4}.0, ${NEAR.h / 4}.0), e = min(q, 1.0 - q) * vec2(${NEAR.w / 4}.0, ${NEAR.h / 4}.0); float inn = clamp(min(e.x, e.y) * 0.25, 0.0, 1.0), dist = distance(vP, uEye);
       vec4 m = inn > 0.999 ? texture2D(uNearN, q) : mix(texture2D(uFarN, (vP.xz - vec2(${FAR.x}.0, ${FAR.z}.0) + 0.5) / ${FAR.w}.0), texture2D(uNearN, q), inn);
       vec2 l = m.xy * 2.0 - 1.0; float steep = smoothstep(0.25, 0.6, length(l)) * inn; if (steep > 0.0) { vec2 wl = textureLod(uNearN, q, 3.0).xy * 2.0 - 1.0; l = mix(l, wl * min(length(l) / max(length(wl), 0.05), 2.5), steep * 0.85 * step(length(wl), 0.96)); } // tall faces: calmer lean, or every column of the grid shows
       float up = sqrt(max(1.0 - dot(l, l), 0.02)); vec3 n = vec3(l.x, up, l.y);
       float edge = mix(0.17, 0.03, inn), lit = smoothstep(edge, -edge, m.a * 2.0 - 1.0);
       vec2 u = up > 0.5 ? vP.xz : abs(l.x) > abs(l.y) ? vP.zy : vP.xy; // steep rock is read from the side
-      vec4 a = dist < 60.0 ? texture2D(uTile, u * 0.55) : vec4(0.498, 0.498, 0.5, 1.0), b = texture2D(uTile, u * 0.093 + 0.37), c = dist > 22.0 ? texture2D(uTile, u * 0.0137 + 0.71) : vec4(0.498);
-      float k = up > 0.5 ? 1.0 : 1.7, f = smoothstep(60.0, 8.0, dist) * uFine; vec2 d = (a.xy - 0.498) * 0.75 * k * f + (b.xy - 0.498) * 0.5 * k + (c.xy - 0.498) * 0.42 * smoothstep(22.0, 45.0, dist);
+      vec4 a = dist < 38.0 ? texture2D(uTile, u * 0.55) : vec4(0.498, 0.498, 0.5, 1.0), b = texture2D(uTile, u * 0.093 + 0.37), c = dist > 26.0 ? texture2D(uTile, u * 0.0137 + 0.71) : vec4(0.498);
+      float k = up > 0.5 ? 1.0 : 1.7, f = smoothstep(38.0, 7.0, dist) * uFine; vec2 d = (a.xy - 0.498) * 0.75 * k * f + (b.xy - 0.498) * 0.5 * k + (c.xy - 0.498) * 0.42 * smoothstep(26.0, 48.0, dist);
       d *= 1.0 + 1.3 * smoothstep(0.985, 0.88, up); // slopes keep less dust, more relief
       n = normalize(n + (up > 0.5 ? vec3(d.x, 0.0, d.y) : vec3(d.x, d.y, d.x) * 0.8));
       float way = -vP.z; if (way > 13.0 && way < 68.0) lit *= smoothstep(-0.9, 0.5, vP.y - (0.18 + way * 0.008) + 1.5); // deep in a crack it is dark
       float k2 = smoothstep(0.55, 0.2, dot(vec3(l.x, up, l.y), uSun)); // the tiny shadows are drawn for flat ground, slopes that face the sun have less
       lit *= mix(1.0, a.a, 0.75 * f * k2) * mix(1.0, b.a, 0.5 * k2);
       float alb = 0.125 * (0.72 + 0.7 * m.b) * (0.62 + 0.42 * a.b * f + 0.21 * (1.0 - f) + 0.36 * b.b);
-      if (way > 13.0 && way < 68.0) alb *= mix(0.2, 1.0, smoothstep(-5.0, -1.0, vP.y - 0.3)); vec3 col = moonlight(vP, n, alb, lit > 0.001 ? lit * sunMap(vP, vec3(l.x, up, l.y)) : 0.0, vTone);
+      if (way > 13.0 && way < 68.0) alb *= mix(0.2, 1.0, smoothstep(-5.0, -1.0, vP.y - 0.3)); vec3 col = moonlight(vP, n, alb, lit > 0.001 && dist < 32.0 && abs(vP.z - uFoot.z + 5.0) < 17.5 ? lit * sunMap(vP, vec3(l.x, up, l.y)) : lit, vTone);
       if (uPool > 0.0) { float h = distance(vP.xz, uFoot.xz); col *= 1.0 - 0.55 * smoothstep(uFoot.w, uFoot.w * 0.35, h) * step(vP.y, uFoot.y + 0.4); }
       gl_FragColor = vec4(col, 1.0); ${END} }` }));
   const o = new THREE.Mesh(geo, m); o.frustumCulled = false; o.renderOrder = 1; return o; // after the things that stand on it, so hidden ground costs nothing
@@ -95,20 +95,20 @@ export function terrain(moon) {
 export function cliffs(scene, moon) {
   const lines = []; // each a list of [x, s, how far apart]
   for (let k = 0; k < 3; k++) { // follow the contour both ways from where the path meets it, as far as there is a step to show
-    const go = way => { const l = []; let a = -18, b = edge(k, -18), low = 0; for (let i = 0; i < 260 && b < 181 && b > 112 && a > -60; i++) { const e = 0.15, by = (Math.abs(a + 18) < 12 ? 0.32 : 0.55) * way, slope = () => { const gx = moon.scarp(k, a + e, b) - moon.scarp(k, a - e, b), gs = moon.scarp(k, a, b + e) - moon.scarp(k, a, b - e), g = Math.hypot(gx, gs); return [gx / g, gs / g, g / (2 * e)]; }; let [gx, gs] = slope(); a += gs * by; b -= gx * by; for (let q = 0; q < 2; q++) { const [ux, us, g] = slope(), d = clamp(moon.scarp(k, a, b) / g, -0.4, 0.4); a -= ux * d; b -= us * d; if (!q) { gx = ux; gs = us; } } l.push([a, b]); low = moon.fine(a + gx * 1.3, b + gs * 1.3) - moon.raw(a + gx * 1.3, b + gs * 1.3) < 0.3 ? low + 1 : 0; if (low > 3) break; } return l; };
-    lines.push({ l: [...go(-1).reverse(), [-18, edge(k, -18)], ...go(1)], a: -2.7, b: 2.5, rows: 20, deep: 0 }); }
+    const go = way => { const l = []; let a = -18, b = edge(k, -18), low = 0; for (let i = 0; i < 260 && b < 181 && b > 112 && a > -60; i++) { const e = 0.15, by = (Math.abs(a + 18) < 12 ? 0.34 : 0.62) * way, slope = () => { const gx = moon.scarp(k, a + e, b) - moon.scarp(k, a - e, b), gs = moon.scarp(k, a, b + e) - moon.scarp(k, a, b - e), g = Math.hypot(gx, gs); return [gx / g, gs / g, g / (2 * e)]; }; let [gx, gs] = slope(); a += gs * by; b -= gx * by; for (let q = 0; q < 2; q++) { const [ux, us, g] = slope(), d = clamp(moon.scarp(k, a, b) / g, -0.4, 0.4); a -= ux * d; b -= us * d; if (!q) { gx = ux; gs = us; } } l.push([a, b]); low = moon.fine(a + gx * 1.3, b + gs * 1.3) - moon.raw(a + gx * 1.3, b + gs * 1.3) < 0.3 ? low + 1 : 0; if (low > 3) break; } return l; };
+    lines.push({ l: [...go(-1).reverse(), [-18, edge(k, -18)], ...go(1)], a: -2.7, b: 2.5, rows: 18, deep: 0 }); }
   for (const c of CRACKS.slice(0, 4)) { const l = []; for (let x = -c.half * 0.985; x < c.half * 0.985; x += Math.abs(x) < 13 ? 0.32 : 0.7) l.push([x, farLip(c, x), 0]); lines.push({ l, a: -1.75, b: 1.6, rows: 15, deep: 1 }); }
   const mat = lamps(new THREE.ShaderMaterial({ uniforms: U, vertexShader: /* glsl */`
     precision highp float; uniform vec3 uEye; attribute vec2 aTan; attribute vec2 aShade; varying vec3 vP, vN; varying vec2 vU, vT, vS; ${BEND}
     void main(){ vP = position; vN = normal; vU = uv; vT = aTan; vS = aShade; gl_Position = projectionMatrix * viewMatrix * vec4(bend(position), 1.0); }`, fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP, vN; varying vec2 vU, vT, vS; ${LIGHT}
     float soft(vec3 p, vec3 a, vec3 b){ return 0.25 * (sunMap(p + a * 0.05 + b * 0.015, b) + sunMap(p - a * 0.05 - b * 0.015, b) + sunMap(p + b * 0.05 - a * 0.015, b) + sunMap(p - b * 0.05 + a * 0.015, b)); }
-    void main(){ vec3 n = normalize(vN), T = normalize(vec3(vT.x, 0.0, vT.y)), B = cross(T, n); B *= B.y < 0.0 ? -1.0 : 1.0; float top = smoothstep(0.62, 0.84, n.y);
+    void main(){ bool near = distance(vP, uEye) < 30.0; vec3 n = normalize(vN), T = normalize(vec3(vT.x, 0.0, vT.y)), B = cross(T, n); B *= B.y < 0.0 ? -1.0 : 1.0; float top = smoothstep(0.62, 0.84, n.y);
       vec4 a = texture2D(uRock, vU * 0.37), b = texture2D(uRock, vU * 0.11 + 0.31), c = texture2D(uTile, vP.xz * 0.55), d = texture2D(uTile, vP.xz * 0.093 + 0.37); vec2 r = (a.xy - 0.498) * 0.95 + (b.xy - 0.498) * 1.1, e = (c.xy - 0.498) * 0.75 + (d.xy - 0.498) * 0.5;
       vec3 g = normalize(n + mix(T * r.x + B * r.y, vec3(e.x, 0.0, e.y), top)); float lit = smoothstep(-0.14, 0.14, vP.y - vS.x) * smoothstep(-1.6, -0.3, vP.y - vS.y);
       lit *= mix(mix(1.0, a.a, 0.45), mix(1.0, c.a, 0.6) * mix(1.0, d.a, 0.4), top); float alb = 0.125 * mix((0.6 + 0.3 * a.b + 0.5 * b.b) * (0.55 + 0.45 * a.a), 1.0 * (0.62 + 0.42 * c.b + 0.36 * d.b), top);
       if (vS.y > -50.0) alb *= mix(0.2, 1.0, smoothstep(-4.4, -0.4, vP.y - vS.y)); else alb *= mix(1.0, 0.86, smoothstep(1.5, 7.0, vP.y));
-      gl_FragColor = vec4(moonlight(vP, g, alb, lit > 0.001 ? lit * soft(vP + n * 0.05, T, B) : 0.0, vec3(1.0, 0.985, 0.96)), 1.0); ${END} }` }));
+      gl_FragColor = vec4(moonlight(vP, g, alb, lit > 0.001 && near ? lit * soft(vP + n * 0.05, T, B) : lit, vec3(1.0, 0.985, 0.96)), 1.0); ${END} }` }));
   const out = []; for (const { l, a, b, rows, deep } of lines) {
     const n = l.length, P = new Float32Array(n * rows * 3), Tn = new Float32Array(n * rows * 2), UV = new Float32Array(n * rows * 2), Sh = new Float32Array(n * rows * 2), idx = []; let along = 0;
     for (let i = 0; i < n; i++) { const [x, s] = l[i], p = l[Math.max(0, i - 2)], q = l[Math.min(n - 1, i + 2)], m = Math.hypot(q[0] - p[0], q[1] - p[1]), tx = (q[0] - p[0]) / m, ts = (q[1] - p[1]) / m, nx = -ts, ns = tx; if (i) along += Math.hypot(x - l[i - 1][0], s - l[i - 1][1]); // n points into the rock
