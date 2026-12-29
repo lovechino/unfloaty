@@ -64,16 +64,37 @@ function course(lane) {
   }
   return { level, top, terraces };
 }
-export function compute(raw) {
+/** The real map as heights, without anything made by hand: a smooth surface through its 521 m cells. */
+function mapped(raw) {
   const real = new Float32Array(MAP * MAP); for (let i = 0, v = 0; i < real.length; i++) { v = (v + (raw[i] | raw[i + MAP * MAP] << 8)) << 16 >> 16; real[i] = (v * 2 - FLOOR) * TALL; }
   const turn = i => i < 0 ? -i - 1 : i >= MAP ? 2 * MAP - 1 - i : i; // past the edge of the map the ground is mirrored, far behind the crater wall
   const px = (c, r) => real[turn(r) * MAP + turn(c)];
-  /** The map without the hand-made parts: a smooth surface through its 521 m cells. */
-  function base(x, s) {
+  return (x, s) => {
     const c = C0 + (s * FX - x * FR) / CELL, r = R0 + (s * FR + x * FX) / CELL, C = Math.floor(c), R = Math.floor(r), t = c - C, w = r - R, u = 1 - t, q = 1 - w;
     const a0 = u * u * u / 6, a1 = (3 * t * t * t - 6 * t * t + 4) / 6, a3 = t * t * t / 6, a2 = 1 - a0 - a1 - a3, b0 = q * q * q / 6, b1 = (3 * w * w * w - 6 * w * w + 4) / 6, b3 = w * w * w / 6, b2 = 1 - b0 - b1 - b3;
     const row = j => a0 * px(C - 1, j) + a1 * px(C, j) + a2 * px(C + 1, j) + a3 * px(C + 2, j); return b0 * row(R - 1) + b1 * row(R) + b2 * row(R + 1) + b3 * row(R + 2);
-  }
+  };
+}
+/** The ground as seen from orbit, 4 km across. The real map gives rim, terraces and central mountain, once where we are and once more, turned over and a quarter larger, on the ground ahead that the orbiter flies toward; round craters of all sizes from 9 m up are added
+    between them, few big and many small. Nothing finer, because from there finer things only flicker. Texture: lean x and z, brightness, sunlight. */
+export const HIGH_SUN = 25 * Math.PI / 180, WIDE = { w: 1536, h: 1536, cell: 8 / 3, x: -2048, z: -3500 };
+export function orbital(raw) {
+  const G = WIDE, L = G.cell, AHEAD = { x: 70, s: 1560 }, base = mapped(raw), H = new Float32Array(G.w * G.h), B = new Float32Array(H.length), R = rand(1972); for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < G.w; i++, o++) { const x = G.x + i * L, s = -G.z - j * L, r = Math.hypot(x + 88, s - 112), a = (x - AHEAD.x) / 1.25, b = (s - AHEAD.s) / 1.25, near = smooth(620, 420, r), next = smooth(620, 420, Math.hypot(a, b)); H[o] = ((near && base(x, s) * near) + (next && base(-88 - a, 112 + b) * 1.25 * next) + (1 - near - next) * 14) * 1.15 + noise(x * 0.021, s * 0.021) * 0.9 + noise(x * 0.055, s * 0.055) * 0.3 - rilleCut(x, s) * 0.6; }
+  // smooth plains: outside the big crater the map's hills are rounded off, so that craters, not lumps, carry the picture
+  const T = new Float32Array(H.length), P = H.slice(), W = G.w; for (let n = 0; n < 22; n++) { const k = n < 11 ? 1 : 2; for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < W; i++, o++) T[o] = (P[i < k ? o : o - k] + 2 * P[o] + P[i >= W - k ? o : o + k]) / 4; for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < W; i++, o++) P[o] = (T[j < k ? o : o - W * k] + 2 * T[o] + T[j >= G.h - k ? o : o + W * k]) / 4; }
+  for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < W; i++, o++) { const x = G.x + i * L, s = -G.z - j * L, k = smooth(300, 400, Math.min(Math.hypot(x + 88, s - 112), Math.hypot(x - AHEAD.x, s - AHEAD.s) / 1.25)); H[o] += (P[o] - H[o]) * (0.25 + 0.67 * k); }
+  const list = []; for (let i = 0; i < 5600; i++) list.push({ x: G.x + R() * 4096, s: -G.z - R() * 4096, r: 5.2 * Math.pow(1 - R() * 0.9965, -0.52), k: 0.35 + 0.65 * R() ** 1.3 }); list.sort((a, b) => b.r - a.r);
+  for (const c of list) { const dep = c.r * 0.44 * c.k * (1 - smooth(14, 50, c.r) * 0.45), rim = dep * 0.24, big = smooth(12, 30, c.r) * 0.45, m = c.r * 3, x0 = c.x - G.x, z0 = -c.s - G.z, old = look(H, G, c.x, -c.s); // big ones have flat floors
+    for (let j = Math.max(0, Math.ceil((z0 - m) / L)); j <= Math.min(G.h - 1, (z0 + m) / L); j++) for (let i = Math.max(0, Math.ceil((x0 - m) / L)); i <= Math.min(G.w - 1, (x0 + m) / L); i++) { const dx = i * L - x0, dz = j * L - z0, a = Math.atan2(dz, dx), d = Math.hypot(dx, dz) / c.r * (1 + 0.05 * Math.sin(a * 3 + c.x) + 0.03 * Math.sin(a * 7 + c.s)); if (d > 3) continue; const o = j * G.w + i;
+      H[o] += d < 1 ? (dep + rim) * smooth(big - 0.35, 1.12, d) / smooth(big - 0.35, 1.12, 1) - dep + (old - H[o]) * 0.25 * (1 - d) : rim * (1 / (d * d * d) - 0.037); if (c.k > 0.8) B[o] += (c.k - 0.8) * 2.2 * (d < 1 ? 1 : Math.max(0, 1 - (d - 1) / 2) ** 1.5 * (0.75 + 0.25 * Math.sin(a * 11 + c.x))); } }
+  // the sun stands a little higher here than down on the plain, so pits show a wall and a floor instead of a black hole
+  const S = new Float32Array(H.length), tan = Math.tan(HIGH_SUN), side = SUN[2] / SUN[0], drop = L * Math.cos(SUN_UP) / SUN[0] * tan; for (let i = G.w - 1; i >= 0; i--) for (let j = 0; j < G.h; j++) { const o = j * G.w + i; if (i === G.w - 1) { S[o] = -99; continue; } const a = o + 1, b = Math.min(j + 1, G.h - 1) * G.w + i + 1, p = Math.max(S[a], H[a]), q = Math.max(S[b], H[b]); S[o] = p + (q - p) * side - drop; }
+  const d = new Uint8Array(H.length * 4), b8 = v => clamp(Math.round(v * 255), 0, 255), at = (i, j) => H[clamp(j, 0, G.h - 1) * G.w + clamp(i, 0, G.w - 1)];
+  for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < G.w; i++, o++) { const x = (at(i + 1, j) - at(i - 1, j)) / (2 * L), z = (at(i, j + 1) - at(i, j - 1)) / (2 * L), l = 1 / Math.sqrt(1 + x * x + z * z); d[o * 4] = b8(0.5 - x * l * 0.5); d[o * 4 + 1] = b8(0.5 - z * l * 0.5); d[o * 4 + 2] = b8(0.45 + B[o] * 0.55 + noise(3 + i * 0.011, j * 0.011) * 0.2 + noise(i * 0.045, 9 + j * 0.045) * 0.05); d[o * 4 + 3] = b8(smooth(2.2, -0.6, S[o] - H[o])); }
+  return d;
+}
+export function compute(raw) {
+  const base = mapped(raw);
   const lane = []; for (let s = -60; s <= 230; s++) { let v = 0; for (let k = -4; k <= 4; k++) v += base(pathX(s), s + k * 3) / 9; lane.push(v); }
   const { level, top, terraces } = course(lane);
   const road = []; for (let s = 90; s <= 376; s++) { let v = 0; for (let k = -6; k <= 6; k++) v += base(laneX(s + k * 3), s + k * 3) / 13; road.push(v); }

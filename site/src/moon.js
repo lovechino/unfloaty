@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 
 export function moonHero({ lenis, reduced }) {
   const box = $('#game'), play = $('#play'), feel = [...box.querySelectorAll('[data-feel]')]; let asked = null, live = false, want = false, still = false, floaty = false;
+  window.__demo ??= { state: () => ({ ready: 0 }) }; // until the game takes over
   // Phones, data savers and people who asked for less motion get the picture until they press Play.
   const wait = reduced || matchMedia('(pointer: coarse)').matches || navigator.connection?.saveData;
   const load = () => { asked ??= import('../demos/moonhop/game.js').catch(failed); };

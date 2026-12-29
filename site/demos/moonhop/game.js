@@ -3,8 +3,8 @@
 import meta from './meta.js';
 import { runDemo } from '../_kit/shell.js';
 import * as THREE from 'three';
-import { BOWL, PAD, SUN, WALL, clamp, load, revive } from './moon.js';
-import { U, cliffs, grains, localLight, pebbles, prints, rocks, terrain, tracks } from './ground.js';
+import { BOWL, PAD, SUN, WALL, clamp, load, revive, smooth } from './moon.js';
+import { U, wide, cliffs, grains, localLight, pebbles, prints, rocks, terrain, tracks } from './ground.js';
 import { smoothEdges } from './edges.js';
 import { mirror, sky } from './sky.js';
 import { coyoteSuit } from './suit.js';
@@ -21,9 +21,9 @@ import { finds } from './finds.js';
 const box = document.getElementById('game'), stage = document.getElementById('stage'), AT = box.dataset.files ?? './'; box.style.minHeight = 'min(560px, 100svh)';
 function plain(text) { const p = document.createElement('p'); p.className = 'm-sorry'; p.textContent = text; stage.append(p); box.dispatchEvent(new CustomEvent('moon', { detail: 'failed' })); }
 /** The worker does the arithmetic. Where workers are blocked the page does it itself. */
-const numbers = raw => new Promise((ok, no) => {
-  const here = () => import('./worker.js').then(m => ok(m.all(raw)), no); let w; try { w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); } catch { here(); return; }
-  w.onmessage = e => { ok(e.data); w.terminate(); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage(raw);
+const numbers = (raw, later) => new Promise((ok, no) => {
+  const here = () => import('./worker.js').then(m => { ok(m.all(raw)); setTimeout(() => later(m.wide(raw)), 1500); }, no); let w; try { w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); } catch { here(); return; }
+  w.onmessage = e => { if (e.data.wide) { later(e.data.wide); w.terminate(); } else ok(e.data); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage(raw);
 });
 const AIMS = { land: 'Land between the lights', lift: 'Climb to the orbiter', dock: 'Line up and dock' }, KEYS = { land: ['Thrust', ''], lift: ['Thrust', ''], dock: ['Brake', ''] };
 const door = {}; // the way in for tests
@@ -53,10 +53,10 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   };
   stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { g.drag.id = e.pointerId; g.drag.x = e.clientX; } }); stage.addEventListener('pointermove', e => { if (g.drag.id && e.pointerId === g.drag.id) { g.drag.sum += (e.clientX - g.drag.x) * 0.006; g.drag.x = e.clientX; } }); for (const k of ['pointerup', 'pointercancel']) stage.addEventListener(k, () => { g.drag.id = 0; }); // dragging looks around; it eases back by itself
   const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, size.cap, Math.max(0.8, Math.sqrt(0.9589e6 / (size.w * size.h))))); renderer.setSize(size.w, size.h, false); };
-  const tint = new THREE.TextureLoader().load(`${AT}ground.webp`); tint.colorSpace = THREE.SRGBColorSpace; tint.anisotropy = 4; U.uMap.value = tint;
+  const tint = new THREE.TextureLoader().load(`${AT}ground.webp`); tint.colorSpace = THREE.SRGBColorSpace; tint.anisotropy = 4; tint.wrapS = tint.wrapT = THREE.MirroredRepeatWrapping; U.uMap.value = tint;
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!document.querySelector('.m-sorry')) plain('The browser stopped the 3D graphics. Reload the page to carry on.'); });
 
-  load(`${AT}height.bin`).then(numbers).then(async data => {
+  load(`${AT}height.bin`).then(raw => numbers(raw, wide)).then(async data => {
     const moon = g.moon = revive(data.ground); g.padY = moon.height(PAD.x, PAD.s); const env = mirror(renderer), metal = metals(env), rest = () => new Promise(r => setTimeout(r)); await rest();
     const hero = coyoteSuit(env), ship = lander(env, metal), car = roverShape(metal), orb = orbiter(metal), pad = padLights(moon, PAD, metal), dusty = sheet(), jet = flame(0.42, 2.6), jet2 = flame(0.3, 1.9), packs = [-1, 1].map(s => { const f = flame(0.045, 0.5); f.position.set(s * 0.1, 0.55, -0.27); hero.root.add(f); return f; }); await rest();
     scene.add(terrain(moon, data), hero.root, ship.root, car.root, orb.root, pad.root, dusty.mesh, roof(moon, 75.2, 82.8, WALL.thick)); dusty.u.tile.value = U.uTile.value; jet.position.y = 0.45; ship.body.add(jet); jet2.position.y = 2.02 - 3.1; ship.cabin.add(jet2); await rest();
@@ -131,7 +131,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   }
   function draw() {
     if (!g.moon || !parts || !g.foot.p) return; stopped(); const W = g.W, c = centre(), dark = dress(), i = parts.finds.take(); lens(); if (i >= 0) { parts.finds.frame(i, camera); U.uLamp.value.w = 0; W.hero.root.visible = W.rover.root.visible = false; }
-    const place = () => { U.uEye.value.copy(camera.position); heavens.at(camera); const glow = parts.finds.draw(camera), ring = g.land.draw(); localLight(dark > 0.01 || glow || ring); }; place(); const high = c.y > 60, dx = camera.position.x, far = Math.hypot(g.base.x - dx, g.base.s + camera.position.z);
+    const place = () => { U.uEye.value.copy(camera.position); U.uHigh.value = U.uWide.value && (g.phase === 'lift' || g.phase === 'dock') ? clamp((camera.position.y - 30) / 220, 0, 1) : 0; heavens.at(camera); const glow = parts.finds.draw(camera), ring = g.land.draw(); localLight(dark > 0.01 || glow || ring); }; place(); const high = c.y > 60, dx = camera.position.x, far = Math.hypot(g.base.x - dx, g.base.s + camera.position.z);
     const yaw = Math.atan2(g.view.look.x - g.view.eye.x, -(g.view.look.z - g.view.eye.z)); U.uC.value.set(c.x + Math.sin(yaw) * c.lead, -c.s - Math.cos(yaw) * c.lead); const q = g.foot.p, fl = g.phase === 'foot' ? g.foot.floor(q.x, q.s, q.y) : 0; U.uFoot.value.set(c.x, g.phase === 'foot' && fl > c.y - 4 ? fl : -99, -c.s, 0.42 + clamp((q.y - fl) * 0.06, 0, 0.2)); U.uPool.value = g.phase === 'foot' ? 1 : 0;
     if (g.landed) W.ship.root.position.y = g.padY - far * far / 17374; W.pad.root.visible = !high && far < 260; if (W.pad.root.visible) W.pad.blink(g.t, camera.position); W.walls.update(c.s); W.stones.update(c.x, c.s); W.bits.update(c.x, c.s); W.dust.draw(); shade(c);
     if (i >= 0) { sun.shadow.needsUpdate = true; renderer.toneMappingExposure = 1.05; if (post) post.draw(scene, camera); else renderer.render(scene, camera); H.photo(canvas, i, FINDS[i].name, FINDS[i].text); lens(); U.uLamp.value.w = dark; W.hero.root.visible = true; W.rover.root.visible = true; place(); }
@@ -147,7 +147,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   // A test can put a clumsy hand between the plan and the game: __moonHand(input).
   function bot(i) { if (!g.moon || !parts || !g.foot.p) return; const p = g.phase; if (p === 'foot') g.foot.bot(i); else if (p === 'land') g.land.bot(i); else if (p === 'drive') g.rover.bot(i); else if (!g.won) g.orbit.bot(i); if (g.mode === 'play') window.__moonHand?.(i); }
   function state() {
-    const q = parts && { foot: g.foot.p, land: g.land.l, drive: g.rover.r }[g.phase], c = parts && !q ? g.orbit.at : null; if (!parts) return { ready: 0, calls: 0, tris: 0 }; const f = g.foot.p, inf = post ?? renderer.info.render;
+    if (!parts || !g.foot?.p) return { ready: 0 }; const q = { foot: g.foot.p, land: g.land.l, drive: g.rover.r }[g.phase], c = !q ? g.orbit.at : null; if (!q && !c) return { ready: 0 }; const f = g.foot.p, inf = post ?? renderer.info.render;
     return { ready: 1, phase: g.won ? 'end' : g.phase, t: g.t, x: q ? q.x : c.x, y: q ? q.y : c.y, s: q ? q.s : -c.z, vx: q?.vx ?? g.orbit.o.vx, vy: q?.vy ?? g.orbit.o.vy, vs: q?.vs ?? g.orbit.o.v, on: g.phase === 'foot' ? +f.on : g.phase === 'drive' ? g.rover.r.on : +g.landed, air: g.phase === 'drive' ? g.rover.r.air : f.air, fuel: +f.fuel.toFixed(2), hang: f.hang ? 1 : 0, high: f.peak - f.high, sq: +f.sq.toFixed(3), lamp: +f.lamp.toFixed(2), bonk: f.bonk, finds: g.got.filter(Boolean).length, found: g.found.filter(Boolean).length, falls: g.falls, retries: g.retries, time: g.time, won: g.won, d: g.orbit.o.d ?? 0, rx: g.orbit.o.rx ?? 0, ry: g.orbit.o.ry ?? 0, legs: g.land.l.c, thr: g.land.l.thr, give: g.rover.r.give, flew: g.rover.r.best, shake, frozen, dust: g.W.dust.count, last: g.last ?? '', yaw: g.foot.cam.yaw, intro: g.land.intro, earth: +!heavens.late, ratio: renderer.getPixelRatio(), calls: inf.calls, tris: inf.triangles };
   }
   /** For tests: straight to one part of the flight. */

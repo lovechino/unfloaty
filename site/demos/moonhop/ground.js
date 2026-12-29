@@ -2,7 +2,7 @@
 // They share one light model (GLSL below): a hard sun, the way lunar soil shines back toward the sun, a trace of blue earthshine, lamp and samples.
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BIG_R, CRACKS, EARTH, FAR, FRAME, NEAR, SUN, clamp, edge, lipAt, noise, rand } from './moon.js';
+import { BIG_R, CRACKS, EARTH, FAR, FRAME, NEAR, SUN, WIDE, HIGH_SUN, clamp, edge, lipAt, noise, rand } from './moon.js';
 
 /** Lamp and ice light cost time in every pixel, so each material has a second version with them, used only when one is near. */
 const both = []; const lamps = m => { m.defines = {}; both.push(m); return m; };
@@ -11,7 +11,7 @@ const v2 = (a, b) => new THREE.Vector2(a, b), v3 = a => new THREE.Vector3(...a);
 /** Uniforms shared by all of it. */
 export const U = {
   uSun: { value: v3(SUN) }, uEarth: { value: v3(EARTH) }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uTile: { value: null }, uRock: { value: null }, uMap: { value: null }, uNearH: { value: null }, uFarH: { value: null }, uNearN: { value: null }, uFarN: { value: null },
-  uC: { value: v2(0, 0) }, uEye: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector4() }, uLampD: { value: new THREE.Vector3(0, 0, -1) }, uGlow: { value: new THREE.Vector4() }, uFoot: { value: new THREE.Vector4() }, uPool: { value: 0 }, uFine: { value: 1 },
+  uC: { value: v2(0, 0) }, uEye: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector4() }, uLampD: { value: new THREE.Vector3(0, 0, -1) }, uGlow: { value: new THREE.Vector4() }, uFoot: { value: new THREE.Vector4() }, uPool: { value: 0 }, uFine: { value: 1 }, uWide: { value: null }, uHigh: { value: 0 }, // uHigh: 0 on the ground, 1 in orbit
   uPing: { value: new THREE.Vector4() }, uPingC: { value: new THREE.Vector4() }, // a ring of light on the ground: x, z, radius, strength; colour and width
 };
 const BEND = `vec3 bend(vec3 p){ vec2 d = p.xz - uEye.xz; p.y -= dot(d, d) * ${(0.5 / BIG_R).toExponential(4)}; return p; }`;
@@ -38,21 +38,27 @@ const tile = d => { const n = Math.sqrt(d.length / 4), t = new THREE.DataTexture
 const floats = (H, G) => { const t = new THREE.DataTexture(H, G.w, G.h, THREE.RedFormat, THREE.FloatType); t.needsUpdate = true; return t; };
 const leans = (d, G) => { const t = new THREE.DataTexture(d, G.w, G.h, THREE.RGBAFormat); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.generateMipmaps = true; t.anisotropy = 2; t.needsUpdate = true; return t; };
 
+/** The view from orbit arrives after the rest. */
+export function wide(d) { const t = leans(d, WIDE); t.anisotropy = 8; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; U.uWide.value = t; }
+
 /** Ten grids inside each other, 0.25 m to 128 m between points, joined without gaps and drawn in one call. The last three only show from high up. */
 export function terrain(moon, tiles) {
   U.uNearH.value = floats(moon.near, NEAR); U.uFarH.value = floats(moon.far, FAR); U.uNearN.value = leans(moon.nearN, NEAR); U.uFarN.value = leans(moon.farN, FAR); U.uTile.value = tile(tiles.dust); U.uRock.value = tile(tiles.rock);
   const pos = [], idx = [], E = 32; for (let l = 0; l < 10; l++) { const id = new Map(), cell = 0.25 * 2 ** l, hole = l ? E / 2 : 0, at = (x, z) => { const k = x * 1000 + z; if (!id.has(k)) { id.set(k, pos.length / 3); pos.push(x, z, l && Math.max(Math.abs(x), Math.abs(z)) === hole ? -cell : cell); } return id.get(k); }; for (let z = -E; z < E; z++) for (let x = -E; x < E; x++) { if (l && x >= -hole && x < hole && z >= -hole && z < hole) continue; const a = at(x, z), b = at(x + 1, z), c = at(x, z + 1), d = at(x + 1, z + 1); if ((x + z) & 1) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); } }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
   const m = lamps(new THREE.ShaderMaterial({ uniforms: U, vertexShader: /* glsl */`
-    precision highp float; precision highp sampler2D; uniform sampler2D uNearH, uFarH; uniform vec2 uC; uniform vec3 uEye; uniform sampler2D uMap; varying vec3 vP, vTone; ${BEND}
+    precision highp float; precision highp sampler2D; uniform sampler2D uNearH, uFarH; uniform vec2 uC; uniform vec3 uEye; uniform sampler2D uMap; varying vec3 vP, vTone; varying vec2 vM; ${BEND}
     float four(sampler2D t, vec2 q, ivec2 m){ vec2 e = vec2(m - 1); q = e - abs(e - mod(q, 2.0 * e)); ivec2 i = clamp(ivec2(floor(q)), ivec2(0), m - 2); vec2 f = clamp(q - vec2(i), 0.0, 1.0); return mix(mix(texelFetch(t, i, 0).r, texelFetch(t, i + ivec2(1, 0), 0).r, f.x), mix(texelFetch(t, i + ivec2(0, 1), 0).r, texelFetch(t, i + ivec2(1, 1), 0).r, f.x), f.y); }
     float height(vec2 p){ float h; vec2 q = (p - vec2(${NEAR.x}.0, ${NEAR.z}.0)) * 4.0; if (all(greaterThanEqual(q, vec2(0.0))) && all(lessThanEqual(q, vec2(${NEAR.w - 1}.0, ${NEAR.h - 1}.0)))) h = four(uNearH, q, ivec2(${NEAR.w}, ${NEAR.h})); else h = four(uFarH, p - vec2(${FAR.x}.0, ${FAR.z}.0), ivec2(${FAR.w}, ${FAR.h})); return h; }
     void main(){ float c = abs(position.z); vec2 g = position.xy, o = floor(uC / (2.0 * c)) * 2.0 * c, p = o + g * c;
       if (position.z < 0.0) p += floor(uC / c) * c - o; // the hole follows the finer grid inside it
       else { float a = smoothstep(0.72, 0.95, max(abs(p.x - uC.x), abs(p.y - uC.y)) / (c * ${E}.0)); p -= mod(g, 2.0) * c * a; }
-      vP = vec3(p.x, height(p), p.y); vec2 r = vec2(p.x, -p.y), mp = vec2(${FRAME.C0} + (r.y * ${FRAME.FX.toFixed(6)} - r.x * ${FRAME.FR.toFixed(6)}) / ${FRAME.CELL.toFixed(6)}, ${FRAME.R0} + (r.y * ${FRAME.FR.toFixed(6)} + r.x * ${FRAME.FX.toFixed(6)}) / ${FRAME.CELL.toFixed(6)}) / ${FRAME.MAP}.0; vTone = mix(vec3(1.0), pow(textureLod(uMap, vec2(mp.x, 1.0 - mp.y), max(0.0, log2(c))).rgb / vec3(0.66, 0.63, 0.59), vec3(1.7)), 0.8); vTone = min(vTone, vec3(1.04)) * mix(1.0, 0.8, smoothstep(1.5, 7.0, vP.y)); gl_Position = projectionMatrix * viewMatrix * vec4(bend(vP), 1.0); }`, fragmentShader: /* glsl */`
-    precision highp float; varying vec3 vP, vTone; uniform sampler2D uNearN, uFarN; uniform float uFine; ${LIGHT}
-    void main(){ 
+      vP = vec3(p.x, height(p) * mix(1.0, 0.12, smoothstep(170.0, 400.0, uEye.y)), p.y); vec2 r = vec2(p.x, -p.y), mp = vec2(${FRAME.C0} + (r.y * ${FRAME.FX.toFixed(6)} - r.x * ${FRAME.FR.toFixed(6)}) / ${FRAME.CELL.toFixed(6)}, ${FRAME.R0} + (r.y * ${FRAME.FR.toFixed(6)} + r.x * ${FRAME.FX.toFixed(6)}) / ${FRAME.CELL.toFixed(6)}) / ${FRAME.MAP}.0; vM = vec2(mp.x, 1.0 - mp.y); vTone = mix(vec3(1.0), pow(textureLod(uMap, vec2(mp.x, 1.0 - mp.y), max(0.0, log2(c))).rgb / vec3(0.66, 0.63, 0.59), vec3(1.7)), 0.8); vTone = min(vTone, vec3(1.04)) * mix(1.0, 0.8, smoothstep(1.5, 7.0, vP.y)); gl_Position = projectionMatrix * viewMatrix * vec4(bend(vP), 1.0); }`, fragmentShader: /* glsl */`
+    precision highp float; varying vec3 vP, vTone; varying vec2 vM; uniform sampler2D uNearN, uFarN, uWide, uMap; uniform float uFine, uHigh; ${LIGHT}
+    vec3 orbit(){ // from high up: only what is big enough to see from there
+      vec4 m = texture2D(uWide, (vP.xz - vec2(${WIDE.x}.0, ${WIDE.z}.0) + 1.3) / ${WIDE.w * WIDE.cell}.0); vec2 l = m.xy * 2.0 - 1.0; vec3 n = normalize(vec3(l.x, sqrt(max(1.0 - dot(l, l), 0.02)), l.y)), t = vec3(1.03, 0.99, 0.945) * mix(vec3(1.0), pow(texture2D(uMap, vM).rgb / vec3(0.66, 0.63, 0.59), vec3(1.7)), 0.8 * smoothstep(560.0, 380.0, distance(vP.xz, vec2(-88.0, -112.0))));
+      float a = 0.125 * (0.62 + 0.86 * m.b); float s = max(dot(n, vec3(${[Math.cos(HIGH_SUN) * SUN[0] / Math.hypot(SUN[0], SUN[2]), Math.sin(HIGH_SUN), Math.cos(HIGH_SUN) * SUN[2] / Math.hypot(SUN[0], SUN[2])].map(v => v.toFixed(4))})), 0.0); return t * a * (vec3(1.0, 0.97, 0.93) * 4.9 * s * mix(0.12, 1.0, m.a) + vec3(0.24, 0.25, 0.27)); }
+    void main(){ if (uHigh > 0.995) { gl_FragColor = vec4(orbit(), 1.0); ${END} return; }
       vec2 q = (vP.xz - vec2(${NEAR.x}.0, ${NEAR.z}.0) + 0.125) / vec2(${NEAR.w / 4}.0, ${NEAR.h / 4}.0), e = min(q, 1.0 - q) * vec2(${NEAR.w / 4}.0, ${NEAR.h / 4}.0); float inn = clamp(min(e.x, e.y) * 0.25, 0.0, 1.0), dist = distance(vP, uEye);
       vec4 m = inn > 0.999 ? texture2D(uNearN, q) : mix(texture2D(uFarN, (vP.xz - vec2(${FAR.x}.0, ${FAR.z}.0) + 0.5) / ${FAR.w}.0), texture2D(uNearN, q), inn);
       vec2 l = m.xy * 2.0 - 1.0; float steep = smoothstep(0.25, 0.6, length(l)) * inn; if (steep > 0.0) { vec2 wl = textureLod(uNearN, q, 3.0).xy * 2.0 - 1.0; l = mix(l, wl * min(length(l) / max(length(wl), 0.05), 2.5), steep * 0.85 * step(length(wl), 0.96)); } // tall faces: calmer lean, or every column of the grid shows
@@ -69,7 +75,7 @@ export function terrain(moon, tiles) {
       float alb = 0.125 * (0.72 + 0.7 * m.b) * (0.62 + 0.42 * a.b * f + 0.21 * (1.0 - f) + 0.36 * b.b);
       if (way > 27.0 && way < 68.0) alb *= mix(0.2, 1.0, smoothstep(-5.0, -1.0, vP.y - 0.3)); vec3 col = moonlight(vP, n, alb, lit > 0.001 && dist < 32.0 && abs(vP.z - uFoot.z + 5.0) < 17.5 ? lit * sunMap(vP, vec3(l.x, up, l.y)) : lit, vTone);
       if (uPool > 0.0) { float h = distance(vP.xz, uFoot.xz); col *= 1.0 - 0.55 * smoothstep(uFoot.w, uFoot.w * 0.35, h) * step(vP.y, uFoot.y + 0.4); }
-      gl_FragColor = vec4(col, 1.0); ${END} }` }));
+      if (uHigh > 0.0) { float k = max(smoothstep(0.5, 1.0, uHigh), smoothstep(110.0, 420.0, distance(vP, uEye)) * smoothstep(0.0, 0.25, uHigh)); if (k > 0.0) col = mix(col, orbit(), k); } gl_FragColor = vec4(col, 1.0); ${END} }` }));
   const o = new THREE.Mesh(geo, m); o.frustumCulled = false; o.renderOrder = 1; return o; // after the things that stand on it, so hidden ground costs nothing
 }
 
