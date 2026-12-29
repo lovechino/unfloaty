@@ -28,13 +28,20 @@
 .m-end p{font:400 clamp(1.5rem,1rem + 2vw,2.5rem)/1.15 var(--disp);text-align:center;text-shadow:0 0 18px #000,0 0 6px #000}
 .m-end.in{animation:m-in .6s cubic-bezier(.3,1.3,.5,1)}
 .d-btns button.want{animation:m-want 1s ease-in-out infinite}@keyframes m-want{50%{background:var(--yellow);transform:scale(1.08)}}
-.d-btns button.idle{opacity:.35}
+.d-btns button.idle{visibility:hidden}.d-btns button{font-size:.9375rem}
+.m-close{display:none;position:absolute;left:14px;top:14px;width:48px;height:48px;border-radius:14px;background:var(--ink);place-items:center;pointer-events:auto}.m-close svg{width:20px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#game:has(.m-end:not([hidden])) :is(.d-pad,.d-say){display:none}
 .m-sorry{position:absolute;left:50%;top:112px;translate:-50% 0;width:min(420px,80vw);padding:20px 24px;border-radius:16px;background:var(--cream);color:var(--ink);text-align:center;line-height:1.5}
 @media(min-width:900px){#game[data-moon] .d-say{left:max(24px,5vw);right:auto;translate:0 0;margin-inline:0;top:17%}}
+/* small screens: the page's bar steps aside while playing, and a close button takes its place */
+@media(max-width:760px),(max-height:480px){
+  body:has(#game[data-moon].is-playing) .nav{visibility:hidden}.is-playing .m-close{display:grid}
+  .is-playing .d-hud{top:14px;right:14px}.is-playing .d-say{top:130px;padding:8px 14px;font-size:.9375rem;max-width:calc(100vw - 28px)}.is-playing .d-say b{font-size:1rem}
+}
 @media(max-width:760px),(max-height:620px){
   .m-shots canvas,.m-shots i{width:40px;height:27px}.m-tip{bottom:calc(100px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:.9375rem}
-  .m-card{top:204px;right:14px;width:min(330px,calc(100vw - 28px));display:grid;grid-template-columns:120px 1fr;column-gap:10px;padding:9px;rotate:.6deg}.m-card canvas{grid-row:1/3}.m-card b{margin:2px 0;font-size:1rem}.m-card p{margin:0;font-size:.875rem;line-height:1.35}.m-skip{top:88px}
+  .m-card{top:216px;right:14px;width:min(330px,calc(100vw - 28px));display:grid;grid-template-columns:120px 1fr;column-gap:10px;padding:9px;rotate:.6deg}.m-card canvas{grid-row:1/3}.m-card b{margin:2px 0;font-size:1rem}.m-card p{margin:0;font-size:.875rem;line-height:1.35}.m-skip{left:14px;top:72px}
 }
 @media(max-width:760px){.m-tip{bottom:calc(246px + env(safe-area-inset-bottom,0px))}.m-end ul{gap:8px}.m-end li{font-size:.8125rem;padding:5px 5px 9px}}
-@media(max-height:480px){.d-hud{top:14px;z-index:21}.m-card{top:132px;width:300px}.m-end ul{width:min(520px,70vw)}.m-end{gap:8px;bottom:70px}.m-skip{top:84px}}
+@media(max-height:480px){#game:has(.m-card:not([hidden])) .d-say{display:none}.is-playing .d-say{top:14px}.m-card{top:112px;width:300px}.m-tip{bottom:calc(24px + env(safe-area-inset-bottom,0px))}.m-end ul{width:min(360px,60vw)}.m-end li{font-size:.75rem;padding:4px 4px 7px}.m-end{gap:8px;bottom:20px}.m-end p{font-size:1.375rem}.m-skip{top:72px}}
 @media(prefers-reduced-motion:reduce){.d-btns button.want{animation:none;background:var(--yellow)}}

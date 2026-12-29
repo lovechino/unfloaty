@@ -120,7 +120,7 @@ export function foot(g) {
     const f = Math.abs(p.s - cam.s) > 5 ? 0.16 : 0.11; cam.x = track(cam.x, p.x + p.vx * 6, f, 0.12); cam.s = track(cam.s, p.s + p.vs * 9, f, 0.12); const rise = pit(p.x, p.s) > 1 && p.y < cam.ground - 1 ? cam.ground - 0.6 : p.y; cam.y = track(cam.y, cam.ground + (rise - cam.ground) * 0.55, 0.1, 0.07); aim();
   }
   function aim() {
-    const { eye, look } = g.view, tall = g.tall, m = (a, b) => a + (b - a) * tall, yaw = cam.yaw + turn, sy = Math.sin(yaw), cy = Math.cos(yaw), low = cam.low, H = moon(); let dist = m(6.4, 8.4) - low * 1.7, high = m(2.2, 3.5) - low * m(1.15, 2.1), fov = m(50, 64), ahead = m(5, 4.2), sx = 0, dy = m(-38, -12);
+    const { eye, look } = g.view, tall = g.tall, m = (a, b) => a + (b - a) * tall, yaw = cam.yaw + turn, sy = Math.sin(yaw), cy = Math.cos(yaw), low = cam.low, H = moon(); let dist = m(6.4, 8.4) - low * 1.7, high = m(2.2, 3.5) - low * m(1.15, 2.1), fov = m(50, 64), ahead = m(5, 4.2), sx = 0, dy = m(-38, 62);
     eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * ahead, cam.y + m(1.35, 1.1) - low * 0.1, -(cam.s + cy * ahead));
     if (title()) { // low on the sunny side, mountain left, Earth right, the coyote in the black sky between them
       dist = m(6.2, 9.2); eye.set(cam.x + m(1.7, -1.2), cam.ground + m(1.15, 1.6), -(cam.s - dist)); look.set(cam.x + m(-1.8, 0.15), cam.ground + m(1.95, 1.6), -(cam.s + 6)); fov = m(44, 60); dy = 0;
@@ -148,7 +148,7 @@ export function foot(g) {
   function climbTo(i) {
     const k = [0, 1, 2].find(n => edge(n, p.x) > p.s - 0.1), grabs = opt['ledge-grab'], hand = window.__moonHand ? 9 * p.vs : 0; if (k === undefined) return null; const face = edge(k, p.x), mid = grabs ? -18 : BENCH.fans[k];
     if (p.on) { const near = face - p.s - hand < (grabs ? 2.3 : 1.7); if (Math.abs(p.x - mid) > 0.9) { const foot = edge(k, mid) - 4.4; return [mid - p.x, clamp(foot - p.s, -3, 3)]; } if (near && (p.vs > 0.03 || face - p.s < 0.9)) { i.pressed.jump = i.held.jump = true; bot.short = false; } return [mid - p.x, 4]; }
-    i.held.jump = p.vy > 0 || p.burn; if (k === 2 && p.jumped && !p.burn && p.vy < 0.006 && p.fuel > 0.6) i.pressed.jump = i.held.jump = true; return [clamp(mid - p.x, -0.4, 0.4), 4];
+    i.held.jump = p.vy > 0 || p.burn; if (k === 2 && p.high > 6.2 && p.jumped && !p.burn && p.vy < 0.006 && p.fuel > 0.6) i.pressed.jump = i.held.jump = true; return [clamp(mid - p.x, -0.4, 0.4), 4];
   }
   function bot(i) {
     let goal = [0, 0]; const far = (x, s) => Math.hypot(x - p.x, s - p.s);

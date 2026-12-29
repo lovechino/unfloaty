@@ -12,8 +12,9 @@ export function makeHud({ box, stage, hud, again }) {
   const fuel = el('div', 'm-fuel', '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="15.9"/><circle cx="22" cy="22" r="15.9"/></svg>'); fuel.hidden = true; over.append(fuel); const arc = fuel.querySelector('circle+circle');
   const sight = document.createElementNS(NS, 'svg'), [ring, own, line] = ['circle', 'circle', 'line'].map(n => sight.appendChild(document.createElementNS(NS, n))); sight.setAttribute('class', 'm-sight'); own.setAttribute('class', 'own'); sight.style.display = 'none'; over.append(sight);
   const shots = el('div', 'm-shots'); box.querySelector('.d-hud').append(shots); const card = el('div', 'm-card', '<canvas width="640" height="400"></canvas><div><b></b><p></p></div>'); card.hidden = true; over.append(card);
-  const flash = el('div', 'm-flash'); over.append(flash); const end = el('div', 'm-end'); end.hidden = true; over.append(end); const skip = el('button', 'm-skip'); skip.hidden = true; over.append(skip);
-  let used = new Set(), now = null, cardT = 0, labels = {};
+  const flash = el('div', 'm-flash'); over.append(flash); const end = el('div', 'm-end'); end.hidden = true; over.append(end); const skip = el('button', 'm-skip'); skip.hidden = true; const close = el('button', 'm-close', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>'); close.setAttribute('aria-label', 'Stop playing'); over.append(close, skip);
+  close.addEventListener('click', () => stage.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape' }))); // the page's own way out
+  let used = new Set(), now = null, tipT = 0, cardT = 0, labels = {}; const BRIEF = ['jet', 'jump', 'hop', 'climb', 'line']; // these go away after ten seconds even if nobody listens
   skip.addEventListener('click', () => { api.onSkip?.(); stage.focus({ preventScroll: true }); });
 
   const api = {
@@ -24,13 +25,13 @@ export function makeHud({ box, stage, hud, again }) {
     keys(main, action) { for (const [k, text] of [['jump', main], ['act', action]]) { if (labels[k] === text) continue; labels[k] = text; const b = btn(k); if (!b) continue; if (text) b.textContent = text; b.classList.toggle('idle', !text); } },
     /** hint('jet', 'jump', 'Space', 'Again in the air: jetpack'). It stays until done('jet'). */
     hint(id, key, keys, text) {
-      if (used.has(id) || now === id) return; now = id; tip.innerHTML = ''; if (!coarse) tip.append(...keys.split(' ').map(k => el('kbd', '', k)));
+      if (used.has(id) || now === id) return; now = id; tipT = 0; tip.innerHTML = ''; if (!coarse) tip.append(...keys.split(' ').map(k => el('kbd', '', k)));
       tip.append(text); tip.hidden = false; tip.classList.remove('in'); void tip.offsetWidth; tip.classList.add('in'); for (const k of ['jump', 'act']) btn(k)?.classList.toggle('want', coarse && k === key);
     },
     done(id) { used.add(id); if (now === id) api.quiet(); }, quiet(id = now) { if (id !== now) return; now = null; tip.hidden = true; for (const k of ['jump', 'act']) btn(k)?.classList.remove('want'); }, get hinting() { return now; }, seen: id => used.has(id),
     /** Pointers to places: [{ x, y, z, text, tint }]. Those out of view stick to the side of the picture with an arrow. */
     marks(list, camera) {
-      mark.forEach((m, i) => { const q = list[i]; if (!q) { m.hidden = true; return; } v.set(q.x, q.y, q.z).project(camera); const behind = v.z > 1; let x = v.x * (behind ? -1 : 1), y = v.y * (behind ? -1 : 1); const { w, h } = size, side = Math.min(64, w * 0.12), top = h < 480 ? 96 : 150, low = coarse && h > w ? 330 : 140; let px = (x * 0.5 + 0.5) * w, py = (0.5 - y * 0.5) * h; const off = behind || px < side * 0.6 || px > w - side * 0.6 || py < top * 0.6 || py > h - low * 0.6;
+      mark.forEach((m, i) => { const q = list[i]; if (!q) { m.hidden = true; return; } v.set(q.x, q.y, q.z).project(camera); const behind = v.z > 1; let x = v.x * (behind ? -1 : 1), y = v.y * (behind ? -1 : 1); const { w, h } = size, side = Math.min(64, w * 0.14), top = h < 480 ? 96 : 150, low = coarse && h > w ? 330 : 140; let px = (x * 0.5 + 0.5) * w, py = (0.5 - y * 0.5) * h; const off = behind || px < side * 0.6 || px > w - side * 0.6 || py < top * 0.6 || py > h - low * 0.6;
         if (off) { if (behind) px = x < 0 ? -1e4 : 1e4; px = Math.max(side, Math.min(w - side, px)); py = Math.max(top, Math.min(h - low, behind ? h * 0.46 : py)); m.style.setProperty('--turn', `${px <= side + 1 ? -90 : px >= w - side - 1 ? 90 : py <= top + 1 ? 0 : 180}deg`); } else py -= 34;
         m.hidden = false; m.classList.toggle('off', off); m.style.setProperty('--tint', q.tint ?? 'var(--yellow)'); m.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-50%)`; const s = m.lastElementChild; if (s.textContent !== q.text) s.textContent = q.text; });
     },
@@ -44,12 +45,12 @@ export function makeHud({ box, stage, hud, again }) {
     photo(from, i, name, text) {
       const c = card.querySelector('canvas'), g = c.getContext('2d'), k = Math.min(from.width / 8, from.height / 5), w = k * 8, h = k * 5; g.drawImage(from, (from.width - w) / 2, (from.height - h) / 2, w, h, 0, 0, 640, 400);
       const copy = document.createElement('canvas'); copy.width = 640; copy.height = 400; copy.getContext('2d').drawImage(c, 0, 0); copy.dataset.name = name; shots.children[i]?.replaceWith(copy); card.querySelector('b').textContent = name; card.querySelector('p').textContent = text;
-      card.hidden = false; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); cardT = 420;
+      card.hidden = false; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); cardT = size.w < 761 || size.h < 481 ? 270 : 420;
     },
     flash(k) { flash.animate([{ opacity: k }, { opacity: 0 }], { duration: 420, easing: 'ease-out' }); },
     ending(line) { end.innerHTML = ''; const ul = el('ul'); for (const c of [...shots.children]) { const li = el('li'), d = document.createElement('canvas'); d.width = 640; d.height = 400; if (c.getContext) d.getContext('2d').drawImage(c, 0, 0); li.append(d, c.dataset.name ?? ''); ul.append(li); } const p = el('p'), b = el('button', 'btn', 'Fly again'); p.textContent = line; b.addEventListener('click', again); end.append(ul, p, b); end.hidden = false; end.classList.add('in'); shots.hidden = card.hidden = true; },
     skip(text) { if (skip.hidden !== !text || skip.textContent !== text) { skip.hidden = !text; skip.textContent = text ?? ''; } },
-    step() { if (cardT && !--cardT) card.hidden = true; },
+    step() { if (cardT && !--cardT) card.hidden = true; if (now && ++tipT > 600 && BRIEF.includes(now)) api.done(now); },
     reset(all) { if (all) used = new Set(); api.quiet(); cardT = 0; card.hidden = end.hidden = fuel.hidden = true; mark.forEach(m => { m.hidden = true; }); sight.style.display = 'none'; labels = {}; api.skip(null); },
   }; return api;
 }

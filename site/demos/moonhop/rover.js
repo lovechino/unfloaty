@@ -84,7 +84,7 @@ export function rover(g) {
   function aim() {
     const { eye, look } = g.view, m = (a, b) => a + (b - a) * g.tall, yaw = cam.yaw + cam.look, sy = Math.sin(yaw), cy = Math.cos(yaw), fast = cam.v / DRIVE.top, dist = m(6.6, 9.4) + fast * 1.6, high = m(2.15, 3.6) + fast * 0.25;
     eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * 6, cam.y + m(1.15, 0.9), -(cam.s + cy * 6)); let need = solid(eye.x, -eye.z) + 0.6; for (let k = 1; k < 7; k++) { const q = k / 8, x = eye.x + (r.x - eye.x) * q, s = -eye.z + (r.s + eye.z) * q; need = Math.max(need, (solid(x, s) + 0.4 - (r.y + 0.7) * q) / (1 - q)); }
-    cam.up += (clamp(need - eye.y, 0, 7) - cam.up) * (cam.fresh ? 0.15 : 1); cam.fresh = true; eye.y = Math.max(eye.y + cam.up, solid(eye.x, -eye.z) + 0.45); look.y -= cam.up * 0.4; Object.assign(g.view, { fov: m(52, 64) + fast * 9, sx: m(0, 90), dy: m(-30, -20) });
+    cam.up += (clamp(need - eye.y, 0, 7) - cam.up) * (cam.fresh ? 0.15 : 1); cam.fresh = true; eye.y = Math.max(eye.y + cam.up, solid(eye.x, -eye.z) + 0.45); look.y -= cam.up * 0.4; Object.assign(g.view, { fov: m(52, 64) + fast * 9, sx: m(0, 90), dy: m(-30, 58) });
   }
   function draw() {
     const o = g.W.rover.root; o.position.set(r.x, r.y, -r.s); o.rotation.set(-r.pitch, Math.PI - r.yaw, -r.roll, 'YXZ'); g.W.rover.edge.value.set(g.moon.shadow(r.x, r.s), r.x, -r.s, 0); if (parked) return;

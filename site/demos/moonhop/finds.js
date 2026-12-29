@@ -29,5 +29,5 @@ export function finds(g) {
     /** Which picture the director still has to take, or -1. */
     take() { const i = shot; shot = -1; return i; },
     /** The camera in the coyote's paw: from its side of the find, a step or two away. */
-    frame(i, camera) { const f = FINDS[i], who = g.phase === 'drive' ? g.rover.r : g.foot.p, a = Math.atan2(who.x - f.x, who.s - f.s), d = i === 1 ? 3.1 : 2.7, x = f.x + Math.sin(a) * d, s = f.s + Math.cos(a) * d, h = Math.max(g.moon.height(x, s) + 0.75, y(i) + 1.05); camera.position.set(x, h, -s); camera.fov = 42; camera.lookAt(f.x, y(i) + 0.62, -f.s); camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
+    frame(i, camera) { const f = FINDS[i], who = g.phase === 'drive' ? g.rover.r : g.foot.p, a = Math.atan2(who.x - f.x, who.s - f.s), d = i === 1 ? 3.1 : 2.7, x = f.x + Math.sin(a) * d, s = f.s + Math.cos(a) * d, h = Math.max(g.moon.height(x, s) + 0.75, y(i) + 1.05); camera.position.set(x, h, -s); camera.fov = 114.6 * Math.atan(0.384 * Math.max(1, 1.6 / camera.aspect)); camera.lookAt(f.x, y(i) + 0.62, -f.s); camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
 }
