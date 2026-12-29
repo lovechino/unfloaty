@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesa Run: playable game feel demo | unfloaty</title>
+<meta name="description" content="Run and jump a coyote across floating desert mesas in 3D, then switch coyote time, jump buffering and three more techniques off to feel what each one does.">
+<link rel="canonical" href="https://lovechino.github.io/unfloaty/demos/mesa-run/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="unfloaty">
+<meta property="og:title" content="Mesa Run: playable game feel demo | unfloaty"><meta property="og:description" content="Run and jump a coyote across floating desert mesas in 3D, then switch coyote time, jump buffering and three more techniques off to feel what each one does.">
+<meta property="og:url" content="https://lovechino.github.io/unfloaty/demos/mesa-run/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/demos/mesa-run.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="../../assets/index-CdvP5Kwg.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="../../assets/draw-RUYOdL6U.js">
+  <link rel="modulepreload" crossorigin href="../../assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="../../assets/shell-B_Q5hMSQ.js">
+  <link rel="modulepreload" crossorigin href="../../assets/kit3d-D3ExaBvr.js">
+  <link rel="stylesheet" crossorigin href="../../assets/shell-DSUR3iiy.css">
+</head><body class="demo-page" data-slug="mesa-run">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="../../">unfloaty</a>
+<nav aria-label="Site"><a href="../../demos/" aria-current="page">Demos</a><a href="../../terms/">Terms</a></nav>
+<a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a><a class="btn small" href="../../#install">Install</a></header>
+<main id="main">
+<section class="d-game" id="game" style="--veil:#ffe0bb">
+  <div class="d-stage" id="stage" tabindex="-1" role="application" aria-label="Mesa Run. Arrows / WASD: Run. Space: Jump, hold for higher. Escape to pause."><canvas id="cv"></canvas></div>
+  <div class="d-hud" id="hud" aria-live="off"></div>
+  <p class="d-say" id="say" aria-live="polite" hidden></p>
+  <div class="d-title" id="title"><h1>Mesa Run</h1>
+    <button class="btn" id="play">Play</button>
+    <dl class="d-keys"><div><dt><kbd>Arrows</kbd> <kbd>WASD</kbd></dt><dd>Run</dd></div><div><dt><kbd>Space</kbd></dt><dd>Jump, hold for higher</dd></div></dl></div>
+  <div class="d-dock"><div class="d-row">
+    <div class="d-feel" role="radiogroup" aria-label="Game feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
+    <div class="d-tools"><button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button><button class="d-tool" id="again">Restart</button><button class="d-tool" id="mute" aria-pressed="false">Sound on</button></div></div>
+    <div class="switches" id="switches" role="group" aria-label="Techniques"><button class="switch" role="switch" aria-checked="true" data-term="coyote-time"><i></i><span>Coyote time</span></button><button class="switch" role="switch" aria-checked="true" data-term="jump-buffer"><i></i><span>Jump buffer</span></button><button class="switch" role="switch" aria-checked="true" data-term="variable-jump-height"><i></i><span>Variable jump height</span></button><button class="switch" role="switch" aria-checked="true" data-term="squash-and-stretch"><i></i><span>Squash and stretch</span></button><button class="switch" role="switch" aria-checked="true" data-term="landing-dust"><i></i><span>Landing dust</span></button></div></div>
+  <div class="d-pad" id="pad" hidden><div class="d-stick" id="stick" data-axis="xy"><i></i></div><div class="d-btns"><button data-key="jump">Jump</button></div></div>
+</section>
+<section class="band dark d-terms"><div class="wrap"><h2>What the switches do</h2><ol><li><p class="d-quote">“I pressed jump at the edge and just fell off.”</p><div><h3><a href="../../terms/#coyote-time">Coyote time</a></h3><p>For 7 frames (117 ms) after the coyote runs off an edge, a jump still counts as a jump from the ground.</p></div></li><li><p class="d-quote">“I land, press jump, and half the time nothing happens.”</p><div><h3><a href="../../terms/#jump-buffer">Jump buffer</a></h3><p>A jump pressed up to 8 frames (133 ms) before landing is remembered and happens on the first frame of contact.</p></div></li><li><p class="d-quote">“Every jump is the same height, I can’t do a small hop.”</p><div><h3><a href="../../terms/#variable-jump-height">Variable jump height</a></h3><p>Letting go of jump on the way up keeps only 35% of the upward speed. A quick tap goes 1.2 high, a full hold goes 3.</p></div></li><li><p class="d-quote">“The character looks stiff and landing has no weight.”</p><div><h3><a href="../../terms/#squash-and-stretch">Squash and stretch</a></h3><p>The coyote gets 20% taller at takeoff and up to 30% shorter on a hard landing, then springs back in about 12 frames. The collision size never changes.</p></div></li><li><p class="d-quote">“The feet don’t seem to touch the ground.”</p><div><h3><a href="../../terms/#landing-dust">Landing dust</a></h3><p>A landing kicks up 4 to 10 puffs, more for a harder fall. Takeoffs and sharp turns kick up a smaller cloud.</p></div></li></ol></div></section>
+<section class="band yellow"><div class="wrap d-take"><h2>Put this in your own game</h2><div><div class="cmd"><pre id="cmd" tabindex="0">npx unfloaty init --target game --dim 3d</pre><button class="btn" id="copy">Copy</button></div><p>Then tell your coding agent what feels wrong, in your own words.</p></div></div></section>
+<section class="d-next"><a href="../../demos/star-run/"><img src="../../demos/star-run.webp" alt="" loading="lazy" width="1280" height="720"><span>Next: Star Run</span></a></section>
+</main>
+<footer class="foot d-foot"><div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="../../">Home</a><a href="../../demos/">Demos</a><a href="../../terms/">Terms</a><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a></nav></div></footer></body></html>

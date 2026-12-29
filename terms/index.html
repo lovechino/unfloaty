@@ -1,0 +1,421 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms: name what feels wrong in your game or page | unfloaty</title>
+<meta name="description" content="Type what feels wrong in your own words and find its name. 54 terms for games and interfaces, with starting values and steps.">
+<link rel="canonical" href="https://lovechino.github.io/unfloaty/terms/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="unfloaty">
+<meta property="og:title" content="Terms: name what feels wrong in your game or page | unfloaty"><meta property="og:description" content="Type what feels wrong in your own words and find its name. 54 terms for games and interfaces, with starting values and steps.">
+<meta property="og:url" content="https://lovechino.github.io/unfloaty/terms/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="../assets/index-Cf7S4fob.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="../assets/draw-RUYOdL6U.js">
+  <link rel="stylesheet" crossorigin href="../assets/index-BmPfIR8b.css">
+</head><body class="plain-page terms-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="../">unfloaty</a>
+<nav aria-label="Site"><a href="../demos/">Demos</a><a href="../terms/" aria-current="page">Terms</a></nav>
+<a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a><a class="btn small" href="../#install">Install</a></header>
+<main id="main">
+<section class="find" id="find"><canvas id="scene" aria-hidden="true"></canvas><div class="wrap">
+<h1 id="ask">What feels wrong?</h1>
+<form class="ask" role="search" id="form"><input id="q" type="search" aria-labelledby="ask" aria-describedby="now" placeholder="jump doesn't work at the edge" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="160"><button class="btn" id="go">Find the word</button></form>
+<ul class="samples" id="samples" aria-label="Try one of these"><li><button type="button">I can spam the ability</button></li><li><button type="button">kick up some dust when I land</button></li><li><button type="button">the grey text is hard to read</button></li><li><button type="button">it flashes blank when I switch tabs</button></li></ul>
+<div class="chain" id="chain">
+<div class="c-you"><div><h2>You say it</h2><p id="said">“<mark>jump</mark> doesn't work at the <mark>edge</mark>”</p></div><i id="post"></i></div>
+<div class="c-word"><h2>The skill finds the word</h2><p class="c-name" id="name"><a href="#coyote-time">Coyote time</a></p><p id="def">A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.</p><div class="c-or" id="or" hidden><span>Or was it</span> </div></div>
+<div class="c-agent"><h2>Your agent fixes it</h2><div id="fix"><dl class="t-values"><div><dt>window</dt><dd>60–150 ms, or 4–9 frames at 60 fps</dd></div></dl><ol><li>Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.</li></ol><p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./coyote-time.md">Full page<span class="sr"> for Coyote time</span></a></p></div></div>
+</div><p class="sr" id="now" role="status"></p>
+</div></section>
+<div class="lists">
+<section class="group g-games" id="group-games" aria-labelledby="h-games"><div class="wrap g-head"><h2 id="h-games">17 words for games</h2><p><a href="#group-pages">Pages and apps</a> <a href="#group-movement">Page movement</a></p></div>
+<article class="term-row is-game" id="coyote-time" data-aliases="coyote jump|grace jump"><div class="wrap t-grid">
+<h3><a href="#coyote-time">Coyote time</a></h3>
+<div class="t-main"><p class="t-def">A short grace period after the character walks or falls off a ledge during which a jump still counts as a grounded jump, compensating for human reaction time.</p>
+<ul class="t-says" aria-label="What people say"><li>“jump doesn't work at the edge”</li><li>“I pressed jump but fell off”</li><li>“edge jumps feel unfair”</li></ul>
+<dl class="t-values"><div><dt>window</dt><dd>60–150 ms, or 4–9 frames at 60 fps</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./coyote-time.md">Full page<span class="sr"> for Coyote time</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Coyote time</span></span></summary><div class="wrap t-dig"><div><ol><li>Keep a timer that restarts while the character is on the ground and counts down once it leaves the ground without jumping.</li><li>Allow a grounded jump while the timer is still running, then clear it immediately so the grace jump cannot be reused.</li><li>Do not start the grace period when the character left the ground by jumping.</li></ol><p>Also called coyote jump, grace jump.</p></div></div></details></article>
+<article class="term-row is-game" id="jump-buffer" data-aliases="input buffer (jump)|jump buffering"><div class="wrap t-grid">
+<h3><a href="#jump-buffer">Jump buffer</a></h3>
+<div class="t-main"><p class="t-def">Remembers a jump press made slightly too early, while still airborne just before landing, and performs the jump as soon as the character touches the ground.</p>
+<ul class="t-says" aria-label="What people say"><li>“jump feels unresponsive”</li><li>“jump input gets eaten when landing”</li><li>“controls feel sluggish”</li></ul>
+<dl class="t-values"><div><dt>window</dt><dd>80–150 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./jump-buffer.md">Full page<span class="sr"> for Jump buffer</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Jump buffer</span></span></summary><div class="wrap t-dig"><div><ol><li>When jump is pressed, store a short countdown instead of discarding the press if the character cannot jump yet.</li><li>Each step, if the countdown is still running and the character is now grounded, perform the jump and clear the countdown.</li><li>Let the countdown expire on its own so old presses are not replayed.</li></ol><p>Also called input buffer (jump), jump buffering.</p></div></div></details></article>
+<article class="term-row is-game" id="ledge-grab" data-aliases="ledge hang"><div class="wrap t-grid">
+<h3><a href="#ledge-grab">Ledge grab</a></h3>
+<div class="t-main"><p class="t-def">When a jump falls slightly short, the character catches the edge of the platform and can climb up instead of sliding down.</p>
+<ul class="t-says" aria-label="What people say"><li>“I barely missed the ledge and fell”</li><li>“grab the edge”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./ledge-grab.md">Full page<span class="sr"> for Ledge grab</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Ledge grab</span></span></summary><div class="wrap t-dig"><div><ol><li>While falling next to a platform edge, check whether the character's hands are within a small vertical band below the top of the ledge.</li><li>If so, stop movement and snap the character to a hanging position at the edge.</li><li>Offer clear inputs to climb up or drop down, and play a short climb before control returns.</li></ol><p>Also called ledge hang.</p></div></div></details></article>
+<article class="term-row is-game" id="variable-jump-height" data-aliases="short hop|variable-height jump"><div class="wrap t-grid">
+<h3><a href="#variable-jump-height">Variable jump height</a></h3>
+<div class="t-main"><p class="t-def">Jump height depends on how long the jump button is held: a quick tap gives a short hop, holding gives a full jump.</p>
+<ul class="t-says" aria-label="What people say"><li>“every jump is the same height”</li><li>“can't do small hops”</li><li>“jump feels stiff”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./variable-jump-height.md">Full page<span class="sr"> for Variable jump height</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Variable jump height</span></span></summary><div class="wrap t-dig"><div><ol><li>When the button is released while the character is still rising, cut the upward velocity (for example to a fraction of its value) or apply stronger gravity.</li><li>Only react to the release while rising; releasing on the way down should change nothing.</li><li>Keep the full-height jump unchanged so existing level design still works.</li></ol><p>Also called short hop, variable-height jump.</p></div></div></details></article>
+<article class="term-row is-game" id="wall-jump" data-aliases="wall kick"><div class="wrap t-grid">
+<h3><a href="#wall-jump">Wall jump</a></h3>
+<div class="t-main"><p class="t-def">Jumping off a vertical surface, which pushes the character up and away from the wall; repeated between two close walls, it lets the player climb.</p>
+<ul class="t-says" aria-label="What people say"><li>“bounce off walls”</li><li>“kick off the wall”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./wall-jump.md">Full page<span class="sr"> for Wall jump</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Wall jump</span></span></summary><div class="wrap t-dig"><div><ol><li>Detect contact with a wall on the left or right while airborne.</li><li>On jump, set an upward velocity and a horizontal velocity away from the wall.</li><li>Briefly reduce horizontal control after the jump so the player cannot immediately cling back to the same wall, unless climbing one wall is intended.</li></ol><p>Also called wall kick.</p></div></div></details></article>
+<article class="term-row is-game" id="animation-priority" data-aliases="animation commitment|animation lock"><div class="wrap t-grid">
+<h3><a href="#animation-priority">Animation priority</a></h3>
+<div class="t-main"><p class="t-def">An action's animation takes priority over new input: once an attack starts, the character must finish it before doing anything else, even dodging.</p>
+<ul class="t-says" aria-label="What people say"><li>“I pressed dodge and nothing happened”</li><li>“stuck in attack animation”</li><li>“controls feel delayed”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./animation-priority.md">Full page<span class="sr"> for Animation priority</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Animation priority</span></span></summary><div class="wrap t-dig"><div><ol><li>Give each action a committed phase during which new commands are ignored or queued.</li><li>Decide per action which commands may cancel it and when (for example a dodge may cancel only the end of an attack).</li><li>Make the committed phase visible through animation so players can read it.</li><li>Decide what the committed phase locks: facing, movement or both. Locking only the facing lets the character slide backwards during the action.</li></ol><p>Also called animation commitment, animation lock.</p></div></div></details></article>
+<article class="term-row is-game" id="cooldown" data-aliases=""><div class="wrap t-grid">
+<h3><a href="#cooldown">Cooldown</a></h3>
+<div class="t-main"><p class="t-def">The minimum time a player must wait after using an ability before it can be used again.</p>
+<ul class="t-says" aria-label="What people say"><li>“I can spam the ability”</li><li>“dash has no limit”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./cooldown.md">Full page<span class="sr"> for Cooldown</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Cooldown</span></span></summary><div class="wrap t-dig"><div><ol><li>Store the time when the ability becomes available again, and refuse to use it before then.</li><li>Show the remaining time in the interface (an icon that fills or a number).</li><li>Count the time in game time so pausing does not end cooldowns.</li><li>Start with the ability ready and begin the wait when it is used, so the first use is not delayed unless the user asks for it.</li><li>Use the same clock as the other gameplay timers: count down with the game's delta time, or use the engine's game clock.</li></ol></div></div></details></article>
+<article class="term-row is-game" id="hitbox" data-aliases="attack box"><div class="wrap t-grid">
+<h3><a href="#hitbox">Hitbox</a></h3>
+<div class="t-main"><p class="t-def">The area of an attack that can damage or affect other objects; it is checked against the target's hurtbox.</p>
+<ul class="t-says" aria-label="What people say"><li>“my hit didn't connect”</li><li>“attack range feels wrong”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./hitbox.md">Full page<span class="sr"> for Hitbox</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Hitbox</span></span></summary><div class="wrap t-dig"><div><ol><li>Create a separate area for each attack, active only during the frames when the attack should hit.</li><li>Check overlap with targets' hurtboxes and apply each hit at most once per target per attack.</li><li>Draw hitboxes in a debug mode so their size and timing can be tuned.</li></ol><p>Also called attack box.</p></div></div></details></article>
+<article class="term-row is-game" id="knockback" data-aliases="knock-back"><div class="wrap t-grid">
+<h3><a href="#knockback">Knockback</a></h3>
+<div class="t-main"><p class="t-def">The character is pushed back by the force of a hit, usually losing control briefly while being pushed.</p>
+<ul class="t-says" aria-label="What people say"><li>“enemies don't get pushed back”</li><li>“add pushback on hit”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a href="./knockback.md">Full page<span class="sr"> for Knockback</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Knockback</span></span></summary><div class="wrap t-dig"><div><ol><li>On hit, set a velocity away from the attacker, often with a small upward component.</li><li>Disable or reduce player control for a short time so the push is visible.</li><li>Scale the force with the attack's strength.</li><li>While the push lasts, switch off everything else that changes horizontal speed, for the player and for enemies: movement keys, friction, braking and AI movement. Otherwise the push is gone within a few frames.</li></ol><p>Also called knock-back.</p></div></div></details></article>
+<article class="term-row is-game" id="mercy-invincibility" data-aliases="flashing invulnerability|invulnerability period"><div class="wrap t-grid">
+<h3><a href="#mercy-invincibility">Mercy invincibility</a></h3>
+<div class="t-main"><p class="t-def">After taking a hit, the character flashes and ignores further damage for a short time, so one source cannot drain health repeatedly.</p>
+<ul class="t-says" aria-label="What people say"><li>“touching an enemy drains all my health”</li><li>“taking damage every frame”</li></ul>
+<dl class="t-values"><div><dt>duration</dt><dd>1000–2000 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./mercy-invincibility.md">Full page<span class="sr"> for Mercy invincibility</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Mercy invincibility</span></span></summary><div class="wrap t-dig"><div><ol><li>When the character takes damage, start an invincibility timer and ignore damage while it runs.</li><li>Show it clearly, usually by blinking the sprite.</li><li>Decide whether the character can still hurt enemies or pass through them during this time.</li></ol><p>Also called flashing invulnerability, invulnerability period.</p></div></div></details></article>
+<article class="term-row is-game" id="hit-flash" data-aliases="damage flash|white flash|flash on hit"><div class="wrap t-grid">
+<h3><a href="#hit-flash">Hit flash</a></h3>
+<div class="t-main"><p class="t-def">The target's whole shape turns one solid colour (usually white) for a few frames when it is hit, so the player sees at once who took the hit.</p>
+<ul class="t-says" aria-label="What people say"><li>“can't tell if the enemy got hit”</li><li>“make enemies flash when hit”</li><li>“the enemy looks the same after a hit”</li></ul>
+<dl class="t-values"><div><dt>duration</dt><dd>50–120 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a href="./hit-flash.md">Full page<span class="sr"> for Hit flash</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Hit flash</span></span></summary><div class="wrap t-dig"><div><ol><li>When damage is applied, fill the target's sprite with one flat colour, then restore its look after a short time.</li><li>If a second hit lands during the flash, restart the timer instead of starting another one.</li><li>Flash once per hit. Repeated blinking belongs to <code>mercy-invincibility</code>.</li><li>Pair it with a sound or particles, so it does not rely on colour alone.</li></ol><p>Also called damage flash, white flash, flash on hit.</p></div></div></details></article>
+<article class="term-row is-game" id="hit-particles" data-aliases="impact particles|hit sparks|particle burst"><div class="wrap t-grid">
+<h3><a href="#hit-particles">Hit particles</a></h3>
+<div class="t-main"><p class="t-def">A burst of small pieces (sparks, debris, drops) thrown from the point of impact that quickly disappears, showing where a hit landed and how strong it was.</p>
+<ul class="t-says" aria-label="What people say"><li>“nothing flies off when I hit something”</li><li>“add sparks on impact”</li><li>“hits need some debris”</li></ul>
+<dl class="t-values"><div><dt>count</dt><dd>5–15</dd></div><div><dt>lifespan</dt><dd>150–400 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a href="./hit-particles.md">Full page<span class="sr"> for Hit particles</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Hit particles</span></span></summary><div class="wrap t-dig"><div><ol><li>Emit one short burst at the contact point, on the frame the hit is confirmed.</li><li>Send most pieces in the direction of the attack, with some spread and random speed and size.</li><li>Let each piece shrink or fade, and vanish within half a second.</li><li>Use more pieces for stronger hits, and colours that fit what was hit.</li><li>Reuse one emitter or a pool instead of creating objects on every hit.</li></ol><p>Also called impact particles, hit sparks, particle burst.</p></div></div></details></article>
+<article class="term-row is-game" id="hitstop" data-aliases="hitlag|hit pause|freeze frame"><div class="wrap t-grid">
+<h3><a href="#hitstop">Hitstop</a></h3>
+<div class="t-main"><p class="t-def">When a hit lands, the attacker and the target (or the whole game) freeze for a few frames, giving the hit weight and impact.</p>
+<ul class="t-says" aria-label="What people say"><li>“hits feel weak”</li><li>“attacks have no impact”</li><li>“combat feels floaty”</li></ul>
+<dl class="t-values"><div><dt>duration</dt><dd>30–120 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a class="t-feel" href="../demos/beetle-duel/">Feel it in Beetle Duel</a><a href="./hitstop.md">Full page<span class="sr"> for Hitstop</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Hitstop</span></span></summary><div class="wrap t-dig"><div><ol><li>On a successful hit, pause the affected objects' movement and animation for a short duration.</li><li>Scale the duration with the strength of the hit.</li><li>Resume exactly where they stopped; do not drop the knockback or damage that the hit applies.</li><li>Keep reading input during the freeze, and apply it when the freeze ends.</li><li>In multiplayer, freeze only the attacker and the target. Everyone else keeps moving.</li></ol><p>Also called hitlag, hit pause, freeze frame.</p></div></div></details></article>
+<article class="term-row is-game" id="landing-dust" data-aliases="dust puff|dust cloud|landing puff"><div class="wrap t-grid">
+<h3><a href="#landing-dust">Landing dust</a></h3>
+<div class="t-main"><p class="t-def">A small puff of dust at the character's feet when they land, take off or turn sharply, which makes them look heavy and truly on the ground.</p>
+<ul class="t-says" aria-label="What people say"><li>“kick up some dust when I land”</li><li>“feet don't seem to touch the ground”</li><li>“landing looks empty”</li></ul>
+<dl class="t-values"><div><dt>count</dt><dd>4–10</dd></div><div><dt>lifespan</dt><dd>200–400 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a class="t-feel" href="../demos/chimney-climb/">Feel it in Chimney Climb</a><a href="./landing-dust.md">Full page<span class="sr"> for Landing dust</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Landing dust</span></span></summary><div class="wrap t-dig"><div><ol><li>Detect the landing: on the ground this frame, in the air the frame before.</li><li>Emit one small burst at the feet, spreading left and right and slightly up, in a colour close to the ground.</li><li>Scale the amount with the fall speed, and skip it for tiny drops.</li><li>Optionally add a smaller puff on takeoff and on sharp turns.</li><li>Leave the dust in the world where it was made; it should not follow the character.</li></ol><p>Also called dust puff, dust cloud, landing puff.</p></div></div></details></article>
+<article class="term-row is-game" id="screen-shake" data-aliases="camera shake|screenshake"><div class="wrap t-grid">
+<h3><a href="#screen-shake">Screen shake</a></h3>
+<div class="t-main"><p class="t-def">A brief shake of the camera on a heavy impact, explosion or strong attack, to stress its force. Offer a way to turn it off.</p>
+<ul class="t-says" aria-label="What people say"><li>“explosions feel weak”</li><li>“add some shake”</li></ul>
+<dl class="t-values"><div><dt>duration</dt><dd>80–250 ms</dd></div><div><dt>intensity</dt><dd>2–8 px</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/star-run/">Feel it in Star Run</a><a class="t-feel" href="../demos/canyon-brawl/">Feel it in Canyon Brawl</a><a href="./screen-shake.md">Full page<span class="sr"> for Screen shake</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Screen shake</span></span></summary><div class="wrap t-dig"><div><ol><li>Trigger it only on big moments (heavy hit, explosion, hard landing), so it keeps its meaning.</li><li>Offset the camera by a small random amount each frame, start at full strength and fade to zero. Never move the characters or the physics world.</li><li>Scale strength and length with the size of the event.</li><li>Draw health bars and text on a layer that does not shake.</li><li>Add a setting to reduce or turn off the shake, and follow the system's reduced-motion preference when the platform has one.</li></ol><p>Also called camera shake, screenshake.</p></div></div></details></article>
+<article class="term-row is-game" id="delta-time" data-aliases="frame-rate independence|delta timing"><div class="wrap t-grid">
+<h3><a href="#delta-time">Delta time</a></h3>
+<div class="t-main"><p class="t-def">The time elapsed between two frames, used to scale movement so the game runs at the same speed regardless of frame rate.</p>
+<ul class="t-says" aria-label="What people say"><li>“game runs faster on a fast PC”</li><li>“speed depends on frame rate”</li></ul>
+
+<p class="t-links"><a href="./delta-time.md">Full page<span class="sr"> for Delta time</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Delta time</span></span></summary><div class="wrap t-dig"><div><ol><li>Multiply velocities, timers and accelerations by the elapsed time since the last frame instead of assuming a fixed frame duration.</li><li>For physics, prefer a fixed time step (accumulate elapsed time and advance in equal steps) so results are stable.</li></ol><p>Also called frame-rate independence, delta timing.</p></div></div></details></article>
+<article class="term-row is-game" id="squash-and-stretch" data-aliases=""><div class="wrap t-grid">
+<h3><a href="#squash-and-stretch">Squash and stretch</a></h3>
+<div class="t-main"><p class="t-def">An animation principle: a shape flattens on impact and lengthens when it moves fast, which gives a feeling of weight and elasticity.</p>
+<ul class="t-says" aria-label="What people say"><li>“character looks stiff”</li><li>“landing has no weight”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/mesa-run/">Feel it in Mesa Run</a><a href="./squash-and-stretch.md">Full page<span class="sr"> for Squash and stretch</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Squash and stretch</span></span></summary><div class="wrap t-dig"><div><ol><li>Stretch the picture (taller and thinner) on takeoff, and squash it (shorter and wider) on landing, then ease back to normal within 100 to 200 ms.</li><li>Keep the area roughly the same: when height goes down, width goes up.</li><li>Pivot at the feet so the character stays on the ground.</li><li>Change only the picture. The collision box keeps its size.</li><li>Scale the amount with the landing speed, and start small (10 to 25%).</li></ol></div></div></details></article>
+</section>
+<section class="group g-pages" id="group-pages" aria-labelledby="h-pages"><div class="wrap g-head"><h2 id="h-pages">32 words for pages and apps</h2><p><a href="#group-games">Games</a> <a href="#group-movement">Page movement</a></p></div>
+<article class="term-row" id="leading" data-aliases="leading|line spacing"><div class="wrap t-grid">
+<h3><a href="#leading">Line height</a></h3>
+<div class="t-main"><p class="t-def">The vertical distance between lines of text; too tight and the eye slips to the wrong line, too loose and the paragraph falls apart.</p>
+<ul class="t-says" aria-label="What people say"><li>“the text is hard to read”</li><li>“lines are too close together”</li></ul>
+<dl class="t-values"><div><dt>line height body</dt><dd>1.4–1.6</dd></div><div><dt>line height heading</dt><dd>1.05–1.25</dd></div></dl>
+<p class="t-links"><a href="./leading.md">Full page<span class="sr"> for Line height</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Line height</span></span></summary><div class="wrap t-dig"><div><ol><li>Set line-height without a unit: about 1.5 for body text and 1.05 to 1.25 for large headings.</li><li>Increase it slightly for longer lines.</li><li>Vietnamese stacks accents above and below letters, so check headings with accented capitals before tightening.</li></ol><p>Also called leading, line spacing.</p></div></div></details></article>
+<article class="term-row" id="letter-spacing" data-aliases="tracking|letterspacing"><div class="wrap t-grid">
+<h3><a href="#letter-spacing">Letter spacing</a></h3>
+<div class="t-main"><p class="t-def">Uniform space between the characters of a piece of text, as opposed to kerning, which adjusts individual pairs.</p>
+<ul class="t-says" aria-label="What people say"><li>“the all-caps labels look cramped”</li><li>“the big headline looks loose”</li></ul>
+<dl class="t-values"><div><dt>small uppercase</dt><dd>+0.05em to +0.12em</dd></div><div><dt>large display</dt><dd>-0.01em to -0.03em</dd></div></dl>
+<p class="t-links"><a href="./letter-spacing.md">Full page<span class="sr"> for Letter spacing</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Letter spacing</span></span></summary><div class="wrap t-dig"><div><ol><li>Leave body text at the font's default.</li><li>Open up small uppercase labels a little; tighten very large headings slightly.</li><li>Use em units so the spacing follows the font size.</li></ol><p>Also called tracking, letterspacing.</p></div></div></details></article>
+<article class="term-row" id="line-length" data-aliases="measure|characters per line"><div class="wrap t-grid">
+<h3><a href="#line-length">Line length</a></h3>
+<div class="t-main"><p class="t-def">The number of characters per line in a block of text; very long lines make the next line hard to find, very short ones break the rhythm.</p>
+<ul class="t-says" aria-label="What people say"><li>“reading long text is tiring”</li><li>“the text stretches across the whole screen”</li></ul>
+<dl class="t-values"><div><dt>chars per line</dt><dd>45–75 for paragraphs, about 90 at most</dd></div></dl>
+<p class="t-links"><a href="./line-length.md">Full page<span class="sr"> for Line length</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Line length</span></span></summary><div class="wrap t-dig"><div><ol><li>Limit reading text with max-width of about 60 to 70ch.</li><li>Limit the text block, not the whole section, so images and tables can stay wide.</li></ol><p>Also called measure, characters per line.</p></div></div></details></article>
+<article class="term-row" id="type-scale" data-aliases="typographic scale|modular scale"><div class="wrap t-grid">
+<h3><a href="#type-scale">Type scale</a></h3>
+<div class="t-main"><p class="t-def">A fixed set of text sizes for the whole interface, each step related to the next by a similar ratio; every heading, paragraph and caption uses one of them.</p>
+<ul class="t-says" aria-label="What people say"><li>“font sizes are all over the place”</li><li>“the headings don't feel related to the text”</li></ul>
+<dl class="t-values"><div><dt>ratio</dt><dd>1.2–1.333</dd></div><div><dt>steps</dt><dd>5–7 sizes</dd></div></dl>
+<p class="t-links"><a href="./type-scale.md">Full page<span class="sr"> for Type scale</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Type scale</span></span></summary><div class="wrap t-dig"><div><ol><li>Pick a base size (usually 16 px) and a ratio, then define 5 to 7 sizes as variables.</li><li>Assign each size a role (caption, body, subheading, heading, display) and use only those.</li><li>Use weight and colour to separate levels before adding another size.</li></ol><p>Also called typographic scale, modular scale.</p></div></div></details></article>
+<article class="term-row" id="typographic-alignment" data-aliases="text alignment|flush left|ragged right"><div class="wrap t-grid">
+<h3><a href="#typographic-alignment">Typographic alignment</a></h3>
+<div class="t-main"><p class="t-def">Which edge the lines of text line up on: left, centre, right or both. Multi-line text is easiest to read aligned to the start of the line.</p>
+<ul class="t-says" aria-label="What people say"><li>“everything is centered and floating”</li><li>“centered paragraphs are hard to read”</li></ul>
+<dl class="t-values"><div><dt>centered max lines</dt><dd>2–3 lines</dd></div></dl>
+<p class="t-links"><a href="./typographic-alignment.md">Full page<span class="sr"> for Typographic alignment</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Typographic alignment</span></span></summary><div class="wrap t-dig"><div><ol><li>Align paragraphs, lists and form labels to the start edge.</li><li>Keep centring for very short text, two or three lines at most.</li><li>Align numbers in tables to the end edge with tabular figures.</li></ol><p>Also called text alignment, flush left, ragged right.</p></div></div></details></article>
+<article class="term-row" id="widows-orphans" data-aliases="widow|orphan|runt"><div class="wrap t-grid">
+<h3><a href="#widows-orphans">Widows and orphans</a></h3>
+<div class="t-main"><p class="t-def">A last line holding a single stray word, or a single line separated from its paragraph at a column or page break.</p>
+<ul class="t-says" aria-label="What people say"><li>“the headline wraps with one word alone”</li><li>“a single word on the last line”</li></ul>
+<dl class="t-values"><div><dt>min words last line</dt><dd>2</dd></div></dl>
+<p class="t-links"><a href="./widows-orphans.md">Full page<span class="sr"> for Widows and orphans</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Widows and orphans</span></span></summary><div class="wrap t-dig"><div><ol><li>Use text-wrap: balance on headings and text-wrap: pretty on paragraphs.</li><li>Check headings at phone and desktop widths.</li></ol><p>Also called widow, orphan, runt.</p></div></div></details></article>
+<article class="term-row" id="autosave" data-aliases="auto-save|draft saving"><div class="wrap t-grid">
+<h3><a href="#autosave">Autosave</a></h3>
+<div class="t-main"><p class="t-def">Saves work in progress regularly or after each change, so nothing is lost if the browser closes or the network drops.</p>
+<ul class="t-says" aria-label="What people say"><li>“I lost everything when the page reloaded”</li><li>“I forgot to hit save and lost my work”</li></ul>
+<dl class="t-values"><div><dt>interval</dt><dd>2000–30000 ms</dd></div></dl>
+<p class="t-links"><a href="./autosave.md">Full page<span class="sr"> for Autosave</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Autosave</span></span></summary><div class="wrap t-dig"><div><ol><li>Save shortly after the user stops typing, and also when the page is hidden.</li><li>Show a quiet status: Saving, Saved, or Not saved with a retry.</li><li>Keep a local copy when offline and send it once the connection returns.</li></ol><p>Also called auto-save, draft saving.</p></div></div></details></article>
+<article class="term-row" id="debounce" data-aliases="debouncing"><div class="wrap t-grid">
+<h3><a href="#debounce">Debounce</a></h3>
+<div class="t-main"><p class="t-def">Collapses a burst of events (typing, resizing, repeated clicks) into one action that runs only after the burst has paused for a short time.</p>
+<ul class="t-says" aria-label="What people say"><li>“search reloads on every keystroke”</li><li>“typing in the search box is laggy”</li></ul>
+<dl class="t-values"><div><dt>delay</dt><dd>200–500 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/orbit-tours/">Feel it in Orbit Tours</a><a href="./debounce.md">Full page<span class="sr"> for Debounce</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Debounce</span></span></summary><div class="wrap t-dig"><div><ol><li>On each event, cancel the pending timer and start a new one; run the work when the timer fires.</li><li>For search, also cancel or ignore the previous request so an older response cannot overwrite a newer one.</li><li>Run immediately on explicit submit (Enter), without waiting for the timer.</li></ol><p>Also called debouncing.</p></div></div></details></article>
+<article class="term-row" id="modal-dialog" data-aliases="modal window|modal"><div class="wrap t-grid">
+<h3><a href="#modal-dialog">Modal dialog</a></h3>
+<div class="t-main"><p class="t-def">A window above the page that blocks everything behind it until the user finishes or closes it; keyboard focus stays inside and returns where it was on close.</p>
+<ul class="t-says" aria-label="What people say"><li>“the page behind the popup still scrolls”</li><li>“Escape doesn't close the popup”</li></ul>
+
+<p class="t-links"><a href="./modal-dialog.md">Full page<span class="sr"> for Modal dialog</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Modal dialog</span></span></summary><div class="wrap t-dig"><div><ol><li>Prefer the native dialog element with showModal(), which handles the backdrop, Escape and making the page behind inert.</li><li>Give it a visible title and connect it with aria-labelledby.</li><li>Return focus to the control that opened it, and scroll long content inside the dialog.</li></ol><p>Also called modal window, modal.</p></div></div></details></article>
+<article class="term-row" id="tooltip" data-aliases="hover hint|hover delay"><div class="wrap t-grid">
+<h3><a href="#tooltip">Tooltip</a></h3>
+<div class="t-main"><p class="t-def">A small text label that explains an element, shown on hover or keyboard focus and hidden when the pointer or focus leaves.</p>
+<ul class="t-says" aria-label="What people say"><li>“I don't know what this icon does”</li><li>“the hint pops up instantly and gets in the way”</li></ul>
+<dl class="t-values"><div><dt>show delay</dt><dd>300–700 ms</dd></div></dl>
+<p class="t-links"><a href="./tooltip.md">Full page<span class="sr"> for Tooltip</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Tooltip</span></span></summary><div class="wrap t-dig"><div><ol><li>Show it on focus as well as hover, and connect it with aria-describedby.</li><li>Let Escape close it, and keep it open while the pointer is over the tooltip itself.</li><li>Flip or shift it to stay inside the viewport.</li></ol><p>Also called hover hint, hover delay.</p></div></div></details></article>
+<article class="term-row" id="undo" data-aliases=""><div class="wrap t-grid">
+<h3><a href="#undo">Undo</a></h3>
+<div class="t-main"><p class="t-def">Reverses the last change and restores the previous state, usually offered right after an action that is easy to do by mistake.</p>
+<ul class="t-says" aria-label="What people say"><li>“I deleted it by accident and can't get it back”</li><li>“there's no way to go back a step”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/orbit-tours/">Feel it in Orbit Tours</a><a href="./undo.md">Full page<span class="sr"> for Undo</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Undo</span></span></summary><div class="wrap t-dig"><div><ol><li>Apply the action, then show an Undo button for several seconds.</li><li>Keep the data needed to restore the item, including its position, until the undo period ends.</li></ol></div></div></details></article>
+<article class="term-row" id="color-contrast" data-aliases="color contrast|text contrast"><div class="wrap t-grid">
+<h3><a href="#color-contrast">Contrast ratio</a></h3>
+<div class="t-main"><p class="t-def">The luminance ratio between text or icons and the background behind them; a low ratio makes text hard to read.</p>
+<ul class="t-says" aria-label="What people say"><li>“the grey text is hard to read”</li><li>“I can't read it in sunlight”</li></ul>
+
+<p class="t-links"><a href="./color-contrast.md">Full page<span class="sr"> for Contrast ratio</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Contrast ratio</span></span></summary><div class="wrap t-dig"><div><ol><li>Meet WCAG AA: at least 4.5:1 for normal text, 3:1 for large text and for the parts that identify a control.</li><li>Compute the ratio for each text and background pair, including hover, disabled-looking and placeholder text.</li><li>Fix it by changing lightness within the same hue, so the palette stays consistent.</li></ol><p>Also called color contrast, text contrast.</p></div></div></details></article>
+<article class="term-row" id="focus-indicator" data-aliases="focus ring|focus outline|focus-visible"><div class="wrap t-grid">
+<h3><a href="#focus-indicator">Focus indicator</a></h3>
+<div class="t-main"><p class="t-def">A visible mark (outline, background change) showing which element will receive key presses.</p>
+<ul class="t-says" aria-label="What people say"><li>“I can't see where I am when tabbing”</li><li>“remove the ugly blue outline on buttons”</li></ul>
+
+<p class="t-links"><a href="./focus-indicator.md">Full page<span class="sr"> for Focus indicator</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Focus indicator</span></span></summary><div class="wrap t-dig"><div><ol><li>Style :focus-visible with a clear outline and a small offset, so it appears for keyboard use but not on every mouse click.</li><li>Give the outline at least 3:1 contrast against the colours around it.</li></ol><p>Also called focus ring, focus outline, focus-visible.</p></div></div></details></article>
+<article class="term-row" id="reduced-motion" data-aliases="prefers-reduced-motion"><div class="wrap t-grid">
+<h3><a href="#reduced-motion">Reduced motion</a></h3>
+<div class="t-main"><p class="t-def">Respects the operating system's reduce-motion setting by removing or softening sliding, zooming, shaking and parallax effects.</p>
+<ul class="t-says" aria-label="What people say"><li>“the animations make me dizzy”</li><li>“too much motion on this page”</li></ul>
+
+<p class="t-links"><a href="./reduced-motion.md">Full page<span class="sr"> for Reduced motion</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Reduced motion</span></span></summary><div class="wrap t-dig"><div><ol><li>Put large movement inside @media (prefers-reduced-motion: no-preference), or switch it off in the reduce query.</li><li>Replace movement with a short fade or an instant change, keeping the information it carried.</li><li>Check the same setting for animations driven by JavaScript.</li></ol><p>Also called prefers-reduced-motion.</p></div></div></details></article>
+<article class="term-row" id="touch-target-size" data-aliases="target size|tap target|hit area"><div class="wrap t-grid">
+<h3><a href="#touch-target-size">Touch target size</a></h3>
+<div class="t-main"><p class="t-def">The size of the area that responds to a tap or click, which can be larger than the visible icon, plus enough distance from its neighbours.</p>
+<ul class="t-says" aria-label="What people say"><li>“the buttons are too small to tap”</li><li>“I keep hitting the wrong button”</li></ul>
+
+<p class="t-links"><a href="./touch-target-size.md">Full page<span class="sr"> for Touch target size</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Touch target size</span></span></summary><div class="wrap t-dig"><div><ol><li>Aim for about 44 by 44 CSS px for touch controls; WCAG 2.2 AA sets a minimum of 24 by 24, with a spacing exception.</li><li>Enlarge the area with padding on the button itself, keeping the icon the same size.</li><li>Make the whole label or row clickable for checkboxes and list items.</li></ol><p>Also called target size, tap target, hit area.</p></div></div></details></article>
+<article class="term-row" id="flat-design" data-aliases=""><div class="wrap t-grid">
+<h3><a href="#flat-design">Flat design</a></h3>
+<div class="t-main"><p class="t-def">An interface style without shadows, gradients or fake depth, using flat colour areas, simple shapes and clear type.</p>
+<ul class="t-says" aria-label="What people say"><li>“make it flat”</li><li>“no shadows, simple shapes”</li></ul>
+
+<p class="t-links"><a href="./flat-design.md">Full page<span class="sr"> for Flat design</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Flat design</span></span></summary><div class="wrap t-dig"><div><ol><li>Separate surfaces with colour or a thin border.</li><li>Keep clickable things recognisable through fill, underline or border, plus clear hover and focus states.</li></ol></div></div></details></article>
+<article class="term-row" id="glassmorphism" data-aliases="frosted glass UI"><div class="wrap t-grid">
+<h3><a href="#glassmorphism">Glassmorphism</a></h3>
+<div class="t-main"><p class="t-def">A frosted-glass style: a translucent panel that blurs what is behind it, with a thin light border.</p>
+<ul class="t-says" aria-label="What people say"><li>“everything is blurry and translucent”</li><li>“frosted glass everywhere”</li></ul>
+<dl class="t-values"><div><dt>blur</dt><dd>8–24 px</dd></div><div><dt>use for</dt><dd>floating layers such as menus and dialogs, not the whole page</dd></div></dl>
+<p class="t-links"><a href="./glassmorphism.md">Full page<span class="sr"> for Glassmorphism</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Glassmorphism</span></span></summary><div class="wrap t-dig"><div><ol><li>Reserve it for one or two floating layers, such as a menu or player bar.</li><li>Combine backdrop-filter: blur() with a fairly opaque background colour, so text stays readable.</li><li>Provide a solid background where backdrop-filter is not supported.</li></ol><p>Also called frosted glass UI.</p></div></div></details></article>
+<article class="term-row" id="neumorphism" data-aliases="soft UI|neomorphism"><div class="wrap t-grid">
+<h3><a href="#neumorphism">Neumorphism</a></h3>
+<div class="t-main"><p class="t-def">A style where controls look raised from or pressed into a background of the same colour, using a pair of soft light and dark shadows.</p>
+<ul class="t-says" aria-label="What people say"><li>“soft extruded buttons”</li><li>“everything the same color but raised”</li></ul>
+
+<p class="t-links"><a href="./neumorphism.md">Full page<span class="sr"> for Neumorphism</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Neumorphism</span></span></summary><div class="wrap t-dig"><div><ol><li>Use it on a few large controls, not on text or dense forms.</li><li>Add a border, icon or colour change so the pressed and focused states are clear.</li></ol><p>Also called soft UI, neomorphism.</p></div></div></details></article>
+<article class="term-row" id="swiss-style" data-aliases="Swiss style|Swiss design"><div class="wrap t-grid">
+<h3><a href="#swiss-style">International Typographic Style</a></h3>
+<div class="t-main"><p class="t-def">A graphic style built on a strict grid, sans-serif type, left-aligned text and generous space, with little decoration.</p>
+<ul class="t-says" aria-label="What people say"><li>“modern but serious, typography-led”</li><li>“a clean European poster look”</li></ul>
+
+<p class="t-links"><a href="./swiss-style.md">Full page<span class="sr"> for International Typographic Style</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: International Typographic Style</span></span></summary><div class="wrap t-dig"><div><ol><li>Set a clear grid and align everything to it, including large type.</li><li>Create contrast with size and position rather than boxes, shadows or gradients.</li><li>Use black, white and one strong accent.</li></ol><p>Also called Swiss style, Swiss design.</p></div></div></details></article>
+<article class="term-row" id="grid-system" data-aliases="layout grid|typographic grid|column grid"><div class="wrap t-grid">
+<h3><a href="#grid-system">Grid system</a></h3>
+<div class="t-main"><p class="t-def">A set of columns and gaps that every block lines up with, so edges align and spacing repeats predictably.</p>
+<ul class="t-says" aria-label="What people say"><li>“things don't line up”</li><li>“the layout feels random”</li></ul>
+<dl class="t-values"><div><dt>columns</dt><dd>12 (desktop), 4–6 (mobile)</dd></div><div><dt>gutter</dt><dd>16–32 px</dd></div></dl>
+<p class="t-links"><a href="./grid-system.md">Full page<span class="sr"> for Grid system</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Grid system</span></span></summary><div class="wrap t-dig"><div><ol><li>Define one container width and side margin, and reuse them in every section.</li><li>Use CSS grid with a consistent gap; let blocks span different numbers of columns to match their importance.</li><li>Check that the left edges of headings, text and images line up.</li></ol><p>Also called layout grid, typographic grid, column grid.</p></div></div></details></article>
+<article class="term-row" id="responsive-design" data-aliases="responsive web design|mobile-friendly layout"><div class="wrap t-grid">
+<h3><a href="#responsive-design">Responsive design</a></h3>
+<div class="t-main"><p class="t-def">A layout that resizes and rearranges itself for the available width, using flexible grids and media or container queries.</p>
+<ul class="t-says" aria-label="What people say"><li>“the site breaks on my phone”</li><li>“I have to zoom in to read on mobile”</li></ul>
+
+<p class="t-links"><a href="./responsive-design.md">Full page<span class="sr"> for Responsive design</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Responsive design</span></span></summary><div class="wrap t-dig"><div><ol><li>Start with the narrow layout and add columns when the content has room, not at specific device sizes.</li><li>Use minmax(), clamp() and max-width instead of fixed widths.</li><li>Check at about 360, 768 and 1280 px: no horizontal scrolling and nothing cut off.</li></ol><p>Also called responsive web design, mobile-friendly layout.</p></div></div></details></article>
+<article class="term-row" id="whitespace" data-aliases="negative space|spacing"><div class="wrap t-grid">
+<h3><a href="#whitespace">White space</a></h3>
+<div class="t-main"><p class="t-def">Deliberate empty space around and between elements that separates groups and gives important content room; it need not be white.</p>
+<ul class="t-says" aria-label="What people say"><li>“everything is crammed together”</li><li>“the layout feels cramped”</li></ul>
+
+<p class="t-links"><a href="./whitespace.md">Full page<span class="sr"> for White space</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: White space</span></span></summary><div class="wrap t-dig"><div><ol><li>Use less space inside a group than between groups, so the grouping is visible without boxes.</li><li>Take every gap from one spacing scale.</li><li>Give the most important element the most room.</li></ol><p>Also called negative space, spacing.</p></div></div></details></article>
+<article class="term-row" id="optimistic-ui" data-aliases="optimistic update|optimistic response"><div class="wrap t-grid">
+<h3><a href="#optimistic-ui">Optimistic UI</a></h3>
+<div class="t-main"><p class="t-def">Updates the interface right after the user acts, assuming the server will accept the change, and rolls back with a message if it fails.</p>
+<ul class="t-says" aria-label="What people say"><li>“the like button takes a second to respond”</li><li>“the app feels slow even on fast internet”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/orbit-tours/">Feel it in Orbit Tours</a><a href="./optimistic-ui.md">Full page<span class="sr"> for Optimistic UI</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Optimistic UI</span></span></summary><div class="wrap t-dig"><div><ol><li>Save the previous state, apply the change on screen, then send the request.</li><li>On failure, restore the previous state and say what went wrong, with a way to retry.</li><li>On success, reconcile with the server's value.</li></ol><p>Also called optimistic update, optimistic response.</p></div></div></details></article>
+<article class="term-row" id="skeleton-screen" data-aliases="skeleton loader|content placeholder"><div class="wrap t-grid">
+<h3><a href="#skeleton-screen">Skeleton screen</a></h3>
+<div class="t-main"><p class="t-def">Pale placeholder shapes that match the layout of content still loading, so the page structure is visible at once.</p>
+<ul class="t-says" aria-label="What people say"><li>“the page is blank while loading”</li><li>“content pops in all at once”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/orbit-tours/">Feel it in Orbit Tours</a><a href="./skeleton-screen.md">Full page<span class="sr"> for Skeleton screen</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Skeleton screen</span></span></summary><div class="wrap t-dig"><div><ol><li>Give the placeholder the same dimensions as the real content, so nothing moves when it arrives.</li><li>Mark the loading region with aria-busy and hide the placeholder shapes from screen readers.</li><li>Replace the placeholder with an error or empty state when loading fails or returns nothing.</li></ol><p>Also called skeleton loader, content placeholder.</p></div></div></details></article>
+<article class="term-row" id="toast" data-aliases="toast|snackbar"><div class="wrap t-grid">
+<h3><a href="#toast">Toast notification</a></h3>
+<div class="t-main"><p class="t-def">A small temporary message at the edge of the screen that reports a result without blocking the user, then disappears by itself.</p>
+<ul class="t-says" aria-label="What people say"><li>“no confirmation after saving”</li><li>“the message disappears before I can read it”</li></ul>
+<dl class="t-values"><div><dt>duration</dt><dd>4000–10000 ms</dd></div></dl>
+<p class="t-links"><a href="./toast.md">Full page<span class="sr"> for Toast notification</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Toast notification</span></span></summary><div class="wrap t-dig"><div><ol><li>Render messages in a live region (role=&quot;status&quot;) so screen readers announce them.</li><li>Pause the timer while the toast is hovered or focused, and offer a close button.</li><li>Stack or queue several messages instead of overlapping them.</li></ol><p>Also called toast, snackbar.</p></div></div></details></article>
+<article class="term-row" id="color-scheme" data-aliases="colour scheme|color palette|palette"><div class="wrap t-grid">
+<h3><a href="#color-scheme">Color scheme</a></h3>
+<div class="t-main"><p class="t-def">A deliberately chosen set of colours for the whole interface: neutrals for background and text, usually one accent, and variations of these.</p>
+<ul class="t-says" aria-label="What people say"><li>“too many colors”</li><li>“it looks like every AI template, purple everywhere”</li></ul>
+<dl class="t-values"><div><dt>accent hues</dt><dd>1 (2 at most)</dd></div><div><dt>neutrals</dt><dd>3–6 steps</dd></div></dl>
+<p class="t-links"><a href="./color-scheme.md">Full page<span class="sr"> for Color scheme</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Color scheme</span></span></summary><div class="wrap t-dig"><div><ol><li>Start from the brand or the subject (product photos, place, material) and choose the accent from it.</li><li>Assign roles: background, surface, text, muted text, border, accent, and success, warning and error.</li><li>Keep the accent for the main action and key highlights, so it still stands out.</li></ol><p>Also called colour scheme, color palette, palette.</p></div></div></details></article>
+<article class="term-row" id="tint-shade" data-aliases="tint|shade|tone|tonal scale"><div class="wrap t-grid">
+<h3><a href="#tint-shade">Tint and shade</a></h3>
+<div class="t-main"><p class="t-def">Variations of one colour mixed with white (tint), black (shade) or grey (tone), used for backgrounds, borders and states instead of new colours.</p>
+<ul class="t-says" aria-label="What people say"><li>“the hover color doesn't match”</li><li>“the light background clashes with the button”</li></ul>
+<dl class="t-values"><div><dt>steps</dt><dd>9–11 from light to dark</dd></div></dl>
+<p class="t-links"><a href="./tint-shade.md">Full page<span class="sr"> for Tint and shade</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Tint and shade</span></span></summary><div class="wrap t-dig"><div><ol><li>Build a light-to-dark ramp for the accent and for the neutrals; oklch() keeps the lightness steps even.</li><li>Use pale steps for backgrounds, middle ones for borders, dark ones for text.</li><li>Move one or two steps for hover and pressed states.</li></ol><p>Also called tint, shade, tone, tonal scale.</p></div></div></details></article>
+<article class="term-row" id="design-system" data-aliases="design language|component library|UI kit"><div class="wrap t-grid">
+<h3><a href="#design-system">Design system</a></h3>
+<div class="t-main"><p class="t-def">Shared rules and components (colour, type, spacing, corners, buttons, fields) that keep every screen consistent.</p>
+<ul class="t-says" aria-label="What people say"><li>“every page looks different”</li><li>“the buttons don't match”</li></ul>
+
+<p class="t-links"><a href="./design-system.md">Full page<span class="sr"> for Design system</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Design system</span></span></summary><div class="wrap t-dig"><div><ol><li>Look for existing tokens and components in the project first and reuse them.</li><li>Define each component's states: default, hover, focus, disabled, loading and error.</li><li>Vary corner radius and shadow by role instead of applying one value to everything.</li></ol><p>Also called design language, component library, UI kit.</p></div></div></details></article>
+<article class="term-row" id="design-token" data-aliases="design tokens|CSS custom properties for design"><div class="wrap t-grid">
+<h3><a href="#design-token">Design token</a></h3>
+<div class="t-main"><p class="t-def">A name for a design value (accent colour, heading size, medium gap) that code uses instead of the raw number, so one edit changes it everywhere.</p>
+<ul class="t-says" aria-label="What people say"><li>“changing the brand color means editing everything”</li><li>“spacing values are all different”</li></ul>
+<dl class="t-values"><div><dt>spacing scale</dt><dd>multiples of 4 or 8 px</dd></div></dl>
+<p class="t-links"><a href="./design-token.md">Full page<span class="sr"> for Design token</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Design token</span></span></summary><div class="wrap t-dig"><div><ol><li>Declare tokens as CSS custom properties on :root, named by purpose.</li><li>Base spacing on multiples of 4 or 8 px.</li><li>Switch themes by changing token values, not component rules.</li></ol><p>Also called design tokens, CSS custom properties for design.</p></div></div></details></article>
+<article class="term-row" id="filler-text" data-aliases="placeholder text|lorem ipsum|dummy content"><div class="wrap t-grid">
+<h3><a href="#filler-text">Filler text</a></h3>
+<div class="t-main"><p class="t-def">Temporary content used before the real content exists: lorem ipsum, made-up names, numbers and testimonials.</p>
+<ul class="t-says" aria-label="What people say"><li>“it looks like a template”</li><li>“there's still placeholder text”</li></ul>
+
+<p class="t-links"><a href="./filler-text.md">Full page<span class="sr"> for Filler text</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Filler text</span></span></summary><div class="wrap t-dig"><div><ol><li>Write copy about the user's actual subject from what they told you.</li><li>For ordinary details you were not given (a name, a menu, prices, hours), write believable sample ones, keep them together in the code, and list them in your reply.</li><li>Leave out what you cannot know and what could mislead: reviews, awards, customer numbers, phone number, address. Say in your reply that it is missing, not on the page.</li></ol><p>Also called placeholder text, lorem ipsum, dummy content.</p></div></div></details></article>
+<article class="term-row" id="stock-photography" data-aliases="stock photo|stock image"><div class="wrap t-grid">
+<h3><a href="#stock-photography">Stock photography</a></h3>
+<div class="t-main"><p class="t-def">Generic library images used instead of pictures of the actual product, people or place.</p>
+<ul class="t-says" aria-label="What people say"><li>“the photos look generic”</li><li>“those people don't work here”</li></ul>
+
+<p class="t-links"><a href="./stock-photography.md">Full page<span class="sr"> for Stock photography</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Stock photography</span></span></summary><div class="wrap t-dig"><div><ol><li>Use the user's own images when they exist.</li><li>Without images, draw the subject (SVG, CSS or canvas), or let type, colour or a real interface screenshot carry the page. Ask for photos in your reply, not on the page.</li></ol><p>Also called stock photo, stock image.</p></div></div></details></article>
+<article class="term-row" id="layout-shift" data-aliases="cumulative layout shift|CLS"><div class="wrap t-grid">
+<h3><a href="#layout-shift">Layout shift</a></h3>
+<div class="t-main"><p class="t-def">Content already on screen jumps to another position because something (image, ad, font) loaded late.</p>
+<ul class="t-says" aria-label="What people say"><li>“the text jumps while I'm reading”</li><li>“the button moved right as I clicked it”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/orbit-tours/">Feel it in Orbit Tours</a><a href="./layout-shift.md">Full page<span class="sr"> for Layout shift</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Layout shift</span></span></summary><div class="wrap t-dig"><div><ol><li>Set width and height, or aspect-ratio, on images, video and embeds.</li><li>Reserve space for banners and late content, or insert it below what the user is reading.</li><li>Use a fallback font with similar metrics while the web font loads.</li></ol><p>Also called cumulative layout shift, CLS.</p></div></div></details></article>
+</section>
+<section class="group g-movement" id="group-movement" aria-labelledby="h-movement"><div class="wrap g-head"><h2 id="h-movement">5 words for things that move on a page</h2><p><a href="#group-games">Games</a> <a href="#group-pages">Pages and apps</a></p></div>
+<article class="term-row" id="layout-animation" data-aliases="FLIP|FLIP animation|reorder animation"><div class="wrap t-grid">
+<h3><a href="#layout-animation">Layout animation</a></h3>
+<div class="t-main"><p class="t-def">When items in a list or grid change places, each one slides from its old place to its new one instead of jumping, so the eye can follow what went where. FLIP is one way to do it: measure the old places, change the order, measure the new places, then animate the difference.</p>
+<ul class="t-says" aria-label="What people say"><li>“the cards jump around when I filter”</li><li>“I lose track of the row when the list is sorted”</li><li>“items teleport when the order changes”</li><li>“the rest of the list snaps up when I delete one”</li></ul>
+<dl class="t-values"><div><dt>duration</dt><dd>200–400 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/night-camp/">Feel it in Night Camp</a><a href="./layout-animation.md">Full page<span class="sr"> for Layout animation</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Layout animation</span></span></summary><div class="wrap t-dig"><div><ol><li>Keep what the click does. The final order, and which item moves where, must be the same as before; only the way there changes.</li><li>Measure every item, not only the one that was clicked: the others move too.</li><li>Change the order in the page at once, then measure again and animate each moved item from its old place to its new one with transform.</li><li>Start from where an item is on screen at that moment, so a second click during the movement does not make it jump.</li><li>With reduced motion, skip the animation and keep the new order.</li></ol><p>Also called FLIP, FLIP animation, reorder animation.</p></div></div></details></article>
+<article class="term-row" id="view-transition" data-aliases="View Transition API|cross-fade between views"><div class="wrap t-grid">
+<h3><a href="#view-transition">View transition</a></h3>
+<div class="t-main"><p class="t-def">Changing from one screen or piece of content to another without an empty moment: the old one stays visible until the new one has appeared.</p>
+<ul class="t-says" aria-label="What people say"><li>“it flashes blank when I switch tabs”</li><li>“the page blinks between views”</li><li>“the old content disappears before the new one is there”</li></ul>
+<dl class="t-values"><div><dt>duration</dt><dd>150–300 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/night-camp/">Feel it in Night Camp</a><a href="./view-transition.md">Full page<span class="sr"> for View transition</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: View transition</span></span></summary><div class="wrap t-dig"><div><ol><li>Find the gap: the old content is hidden first, and the new content starts invisible, waits, or is still loading.</li><li>Change the content at once if that is enough. No animation is better than a blank one.</li><li>For a soft change let both overlap: document.startViewTransition(change), or a cross-fade of two layers in the same place.</li><li>Where startViewTransition is missing, call the change directly, so the page works the same without the effect.</li><li>If the new content has to be fetched, keep the old content until it has arrived.</li></ol><p>Also called View Transition API, cross-fade between views.</p></div></div></details></article>
+<article class="term-row" id="pause-control" data-aliases="pause|stop|hide|stop autoplay"><div class="wrap t-grid">
+<h3><a href="#pause-control">Pause control</a></h3>
+<div class="t-main"><p class="t-def">A way for the viewer to stop things that move or change by themselves, such as a slideshow or a ticker. It works with mouse, keyboard and touch, and what is stopped stays still until it is started again.</p>
+<ul class="t-says" aria-label="What people say"><li>“the banner moves on before I finish reading”</li><li>“I cannot stop the slideshow”</li><li>“the ticker never stands still”</li><li>“let me hold this slide”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/night-camp/">Feel it in Night Camp</a><a href="./pause-control.md">Full page<span class="sr"> for Pause control</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Pause control</span></span></summary><div class="wrap t-dig"><div><ol><li>Add one real button next to the moving part, in the language and style of the page. Its label says what a press will do: pause, then play.</li><li>Stop the timer or the animation itself, not only its look, and keep the current item on screen.</li><li>Keep it stopped until the user starts it again: not until the pointer leaves, and not until the next item.</li><li>When nothing needs to move by itself, not starting at all is also a good answer, as long as every item can still be reached.</li></ol><p>Also called pause, stop, hide, stop autoplay.</p></div></div></details></article>
+<article class="term-row" id="scroll-hijacking" data-aliases="scrolljacking|scroll-jacking"><div class="wrap t-grid">
+<h3><a href="#scroll-hijacking">Scroll hijacking</a></h3>
+<div class="t-main"><p class="t-def">The page intercepts scrolling and decides itself how far and how fast to go, so the wheel or finger no longer controls it. Usually it should be removed, not made smoother.</p>
+<ul class="t-says" aria-label="What people say"><li>“the page fights my scroll wheel”</li><li>“scrolling skips a whole screen”</li><li>“the page keeps gliding after I stop scrolling”</li><li>“I cannot scroll at my own speed”</li></ul>
+
+<p class="t-links"><a class="t-feel" href="../demos/night-camp/">Feel it in Night Camp</a><a href="./scroll-hijacking.md">Full page<span class="sr"> for Scroll hijacking</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Scroll hijacking</span></span></summary><div class="wrap t-dig"><div><ol><li>Find what intercepts it: a wheel or touchmove listener that calls preventDefault, a loop that calls scrollTo, or a smooth-scroll library.</li><li>Remove that code and let the browser scroll. One turn of the wheel should move the page as far as on any other page.</li><li>Keep what else that code did, such as highlighting the current section, and drive it from the scroll position without changing it.</li></ol><p>Also called scrolljacking, scroll-jacking.</p></div></div></details></article>
+<article class="term-row" id="stagger" data-aliases="staggered animation|staggered entrance"><div class="wrap t-grid">
+<h3><a href="#stagger">Stagger</a></h3>
+<div class="t-main"><p class="t-def">Letting several items appear slightly after one another instead of all at once. The whole takes the step times the number of items, plus the time of one item, so a long list means a long wait unless there is a ceiling.</p>
+<ul class="t-says" aria-label="What people say"><li>“the items trickle in one at a time”</li><li>“it takes forever until the whole list is there”</li><li>“the cards show up too slowly one after another”</li></ul>
+<dl class="t-values"><div><dt>step</dt><dd>20–50 ms</dd></div><div><dt>time until last item is done</dt><dd>at most about 500 ms</dd></div></dl>
+<p class="t-links"><a class="t-feel" href="../demos/night-camp/">Feel it in Night Camp</a><a href="./stagger.md">Full page<span class="sr"> for Stagger</span></a></p></div>
+</div><details><summary><span>How to do it<span class="sr">: Stagger</span></span></summary><div class="wrap t-dig"><div><ol><li>Work out when the last item is done: step x (number of items - 1) + the time of one item. That is the number people complain about.</li><li>Shorten the step until the last item is done within about half a second, or cap it, for example min(index * 30ms, 200ms).</li><li>If the user simply wants everything there, remove the delay and show all items at once.</li><li>Change only the timing. The effect of a single item stays as it is.</li></ol><p>Also called staggered animation, staggered entrance.</p></div></div></details></article>
+</section>
+</div>
+<section class="band yellow"><div class="wrap d-take"><h2>Give your agent the words</h2><div><p>The skills hold every term on this page. Install them once, then describe problems the way you did above.</p><a class="btn" href="../#install">Install</a></div></div></section>
+</main>
+<a class="btn to-find" id="to-find" href="#find" hidden>Search</a>
+<footer class="foot d-foot"><div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="../">Home</a><a href="../demos/">Demos</a><a href="../terms/">Terms</a><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a></nav></div></footer>
+<script type="application/json" id="broad">[{"phrases":["make it look modern","it looks dated","make it sleek","make it cleaner","it's cluttered","less busy","make it look premium","it looks cheap","more high-end","make it look professional","it looks amateur","make it trustworthy","it looks AI-generated","make it look less generic","make it prettier","the page is cluttered and confusing","nothing stands out","make the cancel button harder to find","pre-check the marketing consent box"],"areas":[{"area":"accessibility","ids":["focus-indicator","reduced-motion","touch-target-size","color-contrast"]},{"area":"color","ids":["color-scheme","tint-shade"]},{"area":"content","ids":["filler-text","stock-photography"]},{"area":"feedback","ids":["optimistic-ui","skeleton-screen","toast"]},{"area":"interaction","ids":["debounce","tooltip","modal-dialog","undo","autosave"]},{"area":"layout","ids":["whitespace","responsive-design","grid-system"]},{"area":"performance","ids":["layout-shift"]},{"area":"system","ids":["design-system","design-token"]},{"area":"typography","ids":["leading","type-scale","line-length","letter-spacing","typographic-alignment","widows-orphans"]},{"area":"visual-style","ids":["swiss-style","flat-design","neumorphism","glassmorphism"]}]},{"phrases":["make it feel alive","the page feels static","add some motion","make it more dynamic"],"areas":[{"area":"scrolling","ids":["scroll-hijacking"]},{"area":"state-change","ids":["layout-animation","view-transition"]},{"area":"timing","ids":["stagger"]},{"area":"user-control","ids":["pause-control"]}]},{"phrases":["make it feel better","game feels flat","needs more juice"],"areas":[{"area":"animation","ids":["squash-and-stretch"]},{"area":"combat","ids":["animation-priority","hitbox","knockback","mercy-invincibility","cooldown"]},{"area":"feedback","ids":["hitstop","screen-shake","hit-particles","landing-dust","hit-flash"]},{"area":"movement","ids":["coyote-time","jump-buffer","variable-jump-height","wall-jump","ledge-grab"]},{"area":"tech","ids":["delta-time"]}]}]</script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Camp: five web motion fixes you can feel | unfloaty</title>
+<meta name="description" content="The website of a made-up desert campsite, with a live 3D camp behind it. Flip one switch and the page starts to fight your wheel, trickle, jump, blink and run on.">
+<link rel="canonical" href="https://lovechino.github.io/unfloaty/demos/night-camp/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="unfloaty">
+<meta property="og:title" content="Night Camp: five web motion fixes you can feel | unfloaty"><meta property="og:description" content="The website of a made-up desert campsite, with a live 3D camp behind it. Flip one switch and the page starts to fight your wheel, trickle, jump, blink and run on.">
+<meta property="og:url" content="https://lovechino.github.io/unfloaty/demos/night-camp/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/demos/night-camp.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="../../assets/index-BAPhtUdG.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="../../assets/draw-RUYOdL6U.js">
+  <link rel="modulepreload" crossorigin href="../../assets/kit3d-D3ExaBvr.js">
+  <link rel="stylesheet" crossorigin href="../../assets/index-BL2oCjnv.css">
+</head>
+<body class="demo-page nc" data-slug="night-camp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="../../">unfloaty</a>
+<nav aria-label="Site"><a href="../../demos/" aria-current="page">Demos</a><a href="../../terms/">Terms</a></nav>
+<a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a><a class="btn small" href="../../#install">Install</a></header>
+<main id="main">
+<div class="nc-camp" id="camp">
+  <div class="nc-scene" aria-hidden="true"><div><canvas id="cv"></canvas></div></div>
+  <section class="nc-sec nc-hero" data-stop><div class="nc-copy"><h1>Night Camp</h1><a class="btn" href="#pitches">See the pitches</a></div></section>
+  <section class="nc-sec nc-fire" data-stop><div class="nc-copy"><h2>The fire is lit at seven</h2><p>There is one fire for the whole camp, and anyone can sit down. Wood is included. The kettle stays on until the last person goes to bed.</p></div></section>
+  <section class="nc-sec nc-pitches" id="pitches" data-stop aria-labelledby="pitches-h">
+    <div class="nc-wide">
+      <div class="nc-head"><h2 id="pitches-h">Pick a pitch</h2>
+        <div class="nc-tools"><div class="nc-sort" role="group" aria-label="Sort the pitches"><button data-sort="map" aria-pressed="true">Map</button><button data-sort="price" aria-pressed="false">Price</button><button data-sort="shade" aria-pressed="false">Shade</button></div><button class="nc-filter" id="fire" aria-pressed="false">Fire pit</button></div></div>
+      <ul class="nc-grid" id="grid"></ul>
+    </div></section>
+  <section class="nc-sec nc-stars" data-stop><div class="nc-copy"><h2>Then the stars come out</h2><p>The nearest town is 70 kilometres away. Give your eyes twenty minutes without a phone and the sky fills up.</p></div></section>
+  <section class="nc-sec nc-notes" id="notes" data-stop aria-labelledby="notes-h">
+    <div class="nc-head"><h2 id="notes-h">From the book by the tap</h2><button class="btn nc-pause" id="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Pause</span></button></div>
+    <div class="nc-strip" id="strip" tabindex="0" role="group" aria-label="Notes left by visitors"><div class="nc-track" id="track"><ul><li>Shake out your boots in the morning. Every morning.</li><li>Fox at the tap around five. She does not mind you if you sit still.</li><li>Bring one more blanket than you think you need.</li><li>The shade at Two Cactus is gone by ten.</li><li>Best stars were on the second night, after the wind stopped.</li><li>Found one blue sock. It is on the fence.</li><li>If the kettle is empty, fill it.</li><li>The walk to the tall rock takes forty minutes, not twenty.</li></ul></div></div></section>
+  <section class="nc-sec nc-dawn" data-stop><div class="nc-copy"><h2>Coffee at sunrise</h2><dl><div><dt>Season</dt><dd>October to April</dd></div><div><dt>Arrive</dt><dd>From three in the afternoon</dd></div><div><dt>Leave</dt><dd>Before eleven</dd></div><div><dt>Bring</dt><dd>Water bottle, torch, warm layers</dd></div></dl><p class="nc-made">Night Camp is a made-up place, so there is nothing to book.</p></div></section>
+</div>
+<section class="band dark d-terms"><div class="wrap"><h2>What the switches do</h2><ol><li><p class="d-quote">“the page fights my scroll wheel”</p><div><h3><a href="../../terms/#scroll-hijacking">Scroll hijacking</a></h3><p>Off, one turn of the wheel starts a 1.2 second glide of a whole screen, and further turns are ignored until it lands. On, the browser scrolls and the camera only watches where the page is.</p></div></li><li><p class="d-quote">“the items trickle in one at a time”</p><div><h3><a href="../../terms/#stagger">Stagger</a></h3><p>Off, each of the 12 pitches waits 250 ms longer than the one before, so the last one arrives after 3.1 seconds. On, the wait is 30 ms per pitch and never more than 150 ms, so all 12 are there in half a second.</p></div></li><li><p class="d-quote">“the cards jump around when I filter”</p><div><h3><a href="../../terms/#layout-animation">Layout animation</a></h3><p>Off, sorting puts every pitch in its new place at once. On, the order changes just as fast, but each card glides from its old place to the new one in 300 ms, so you can follow it.</p></div></li><li><p class="d-quote">“the old content disappears before the new one is there”</p><div><h3><a href="../../terms/#view-transition">View transition</a></h3><p>Off, opening a pitch clears the screen and leaves it empty for 380 ms. On, the list stays until the picture you pressed has grown into the pitch page, which takes 300 ms.</p></div></li><li><p class="d-quote">“the ticker never stands still”</p><div><h3><a href="../../terms/#pause-control">Pause control</a></h3><p>Off, the notes run past at 100 pixels a second with no way to stop them. On, there is a Pause button that holds them until you press Play, and they also wait while you point at them or tab to them.</p></div></li></ol></div></section>
+<section class="band yellow"><div class="wrap d-take"><h2>Put this in your own page</h2><div><div class="cmd"><pre id="cmd" tabindex="0">npx unfloaty init --skill uxmotion</pre><button class="btn" id="copy">Copy</button></div><p>Then tell your coding agent what feels wrong, in your own words.</p></div></div></section>
+<section class="d-next"><a href="../../demos/mesa-run/"><img src="../../demos/mesa-run.webp" alt="" loading="lazy" width="1280" height="720"><span>Next: Mesa Run</span></a></section>
+</main>
+<footer class="foot d-foot"><div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="../../">Home</a><a href="../../demos/">Demos</a><a href="../../terms/">Terms</a><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a></nav></div></footer>
+<section class="nc-detail" id="detail" role="dialog" aria-labelledby="d-name" hidden><div class="nc-detail-in"><div class="nc-pic" id="d-pic"></div><div class="nc-info"><h2 id="d-name"></h2><p class="nc-price" id="d-price"></p><p id="d-text"></p><dl id="d-facts"></dl><button class="btn" id="back">Back to all pitches</button></div></div></section>
+<p class="d-say nc-say" id="say" aria-live="polite" hidden></p>
+<div class="nc-bar" id="bar" role="region" aria-label="Demo switches">
+  <div class="d-feel" role="radiogroup" aria-label="Page feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
+  <button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button>
+  <div class="switches" id="switches" role="group" aria-label="Techniques"><button class="switch" role="switch" aria-checked="true" data-term="scroll-hijacking"><i></i><span>No scroll hijacking</span></button><button class="switch" role="switch" aria-checked="true" data-term="stagger"><i></i><span>Stagger</span></button><button class="switch" role="switch" aria-checked="true" data-term="layout-animation"><i></i><span>Layout animation</span></button><button class="switch" role="switch" aria-checked="true" data-term="view-transition"><i></i><span>View transition</span></button><button class="switch" role="switch" aria-checked="true" data-term="pause-control"><i></i><span>Pause control</span></button></div>
+</div>
+</body>
+</html>

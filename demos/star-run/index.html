@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Star Run: playable game feel demo | unfloaty</title>
+<meta name="description" content="Fly a coyote in a homemade rocket through an asteroid belt to a ringed planet, then switch the hitbox, cooldown, hit flash and three more techniques off to feel what each one does.">
+<link rel="canonical" href="https://lovechino.github.io/unfloaty/demos/star-run/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="unfloaty">
+<meta property="og:title" content="Star Run: playable game feel demo | unfloaty"><meta property="og:description" content="Fly a coyote in a homemade rocket through an asteroid belt to a ringed planet, then switch the hitbox, cooldown, hit flash and three more techniques off to feel what each one does.">
+<meta property="og:url" content="https://lovechino.github.io/unfloaty/demos/star-run/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/demos/star-run.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="../../assets/index-BprIK_Pn.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="../../assets/draw-RUYOdL6U.js">
+  <link rel="modulepreload" crossorigin href="../../assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="../../assets/shell-B_Q5hMSQ.js">
+  <link rel="modulepreload" crossorigin href="../../assets/kit3d-D3ExaBvr.js">
+  <link rel="stylesheet" crossorigin href="../../assets/shell-DSUR3iiy.css">
+</head><body class="demo-page" data-slug="star-run">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="../../">unfloaty</a>
+<nav aria-label="Site"><a href="../../demos/" aria-current="page">Demos</a><a href="../../terms/">Terms</a></nav>
+<a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a><a class="btn small" href="../../#install">Install</a></header>
+<main id="main">
+<section class="d-game" id="game" style="--veil:#4a2a72">
+  <div class="d-stage" id="stage" tabindex="-1" role="application" aria-label="Star Run. Arrows / WASD: Fly. Space / J: Hold to fire. K / Shift: Roll. Escape to pause."><canvas id="cv"></canvas></div>
+  <div class="d-hud" id="hud" aria-live="off"></div>
+  <p class="d-say" id="say" aria-live="polite" hidden></p>
+  <div class="d-title" id="title"><h1>Star Run</h1>
+    <button class="btn" id="play">Play</button>
+    <dl class="d-keys"><div><dt><kbd>Arrows</kbd> <kbd>WASD</kbd></dt><dd>Fly</dd></div><div><dt><kbd>Space</kbd> <kbd>J</kbd></dt><dd>Hold to fire</dd></div><div><dt><kbd>K</kbd> <kbd>Shift</kbd></dt><dd>Roll</dd></div></dl></div>
+  <div class="d-dock"><div class="d-row">
+    <div class="d-feel" role="radiogroup" aria-label="Game feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
+    <div class="d-tools"><button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button><button class="d-tool" id="again">Restart</button><button class="d-tool" id="mute" aria-pressed="false">Sound on</button></div></div>
+    <div class="switches" id="switches" role="group" aria-label="Techniques"><button class="switch" role="switch" aria-checked="true" data-term="hitbox"><i></i><span>Hitbox</span></button><button class="switch" role="switch" aria-checked="true" data-term="cooldown"><i></i><span>Cooldown</span></button><button class="switch" role="switch" aria-checked="true" data-term="mercy-invincibility"><i></i><span>Mercy invincibility</span></button><button class="switch" role="switch" aria-checked="true" data-term="hit-flash"><i></i><span>Hit flash</span></button><button class="switch" role="switch" aria-checked="true" data-term="hit-particles"><i></i><span>Hit particles</span></button><button class="switch" role="switch" aria-checked="true" data-term="screen-shake"><i></i><span>Screen shake</span></button></div></div>
+  <div class="d-pad" id="pad" hidden><div class="d-stick" id="stick" data-axis="xy"><i></i></div><div class="d-btns"><button data-key="roll">Roll</button><button data-key="fire">Fire</button></div></div>
+</section>
+<section class="band dark d-terms"><div class="wrap"><h2>What the switches do</h2><ol><li><p class="d-quote">“I clearly dodged that rock and it still hit me.”</p><div><h3><a href="../../terms/#hitbox">Hitbox</a></h3><p>A rock can only hurt you with the inner 80% of its shape, and only if it reaches a circle 0.9 wide around the coyote. The rocket is drawn 2.3 wide, so a scraped fin is free. Off, the whole drawn rock is tested against a box as big as the drawn rocket.</p></div></li><li><p class="d-quote">“I hold fire, everything comes out at once, and then the gun is empty.”</p><div><h3><a href="../../terms/#cooldown">Cooldown</a></h3><p>The gun waits 8 frames (133 ms) between bolts, so holding fire gives a steady stream. The rocket can have 10 bolts in the air. Off, all 10 leave in 10 frames and you wait for them to come back.</p></div></li><li><p class="d-quote">“I touched one rock and lost nearly all my hearts.”</p><div><h3><a href="../../terms/#mercy-invincibility">Mercy invincibility</a></h3><p>After a hit the rocket blinks and cannot be hurt for 90 frames (1.5 seconds). Without it, a rock takes a heart on every frame it touches you.</p></div></li><li><p class="d-quote">“I can’t tell if my shots are doing anything.”</p><div><h3><a href="../../terms/#hit-flash">Hit flash</a></h3><p>Whatever was hit turns solid white for 5 frames (83 ms). One target never flashes more than three times a second.</p></div></li><li><p class="d-quote">“The rock just disappears when I shoot it.”</p><div><h3><a href="../../terms/#hit-particles">Hit particles</a></h3><p>A hit knocks 5 chips off the point of contact. A rock that breaks throws 12 to 15. They are gone in under half a second.</p></div></li><li><p class="d-quote">“I crashed into a rock and it felt like nothing.”</p><div><h3><a href="../../terms/#screen-shake">Screen shake</a></h3><p>The picture jumps 8 pixels when you are hit and 5 when a big rock breaks, then settles within 16 frames. Small rocks never shake it. It stays still if your system asks for less motion.</p></div></li></ol></div></section>
+<section class="band yellow"><div class="wrap d-take"><h2>Put this in your own game</h2><div><div class="cmd"><pre id="cmd" tabindex="0">npx unfloaty init --target game --dim 3d</pre><button class="btn" id="copy">Copy</button></div><p>Then tell your coding agent what feels wrong, in your own words.</p></div></div></section>
+<section class="d-next"><a href="../../demos/canyon-brawl/"><img src="../../demos/canyon-brawl.webp" alt="" loading="lazy" width="1280" height="720"><span>Next: Canyon Brawl</span></a></section>
+</main>
+<footer class="foot d-foot"><div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="../../">Home</a><a href="../../demos/">Demos</a><a href="../../terms/">Terms</a><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a></nav></div></footer></body></html>

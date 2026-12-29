@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canyon Brawl: playable game feel demo | unfloaty</title>
+<meta name="description" content="Punch three waves of beetles off a sunset mesa, then switch hitstop, knockback, hit flash, screen shake and more off to feel what each one does.">
+<link rel="canonical" href="https://lovechino.github.io/unfloaty/demos/canyon-brawl/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="unfloaty">
+<meta property="og:title" content="Canyon Brawl: playable game feel demo | unfloaty"><meta property="og:description" content="Punch three waves of beetles off a sunset mesa, then switch hitstop, knockback, hit flash, screen shake and more off to feel what each one does.">
+<meta property="og:url" content="https://lovechino.github.io/unfloaty/demos/canyon-brawl/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/demos/canyon-brawl.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="../../assets/index-Ve6py214.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="../../assets/draw-RUYOdL6U.js">
+  <link rel="modulepreload" crossorigin href="../../assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="../../assets/shell-B_Q5hMSQ.js">
+  <link rel="modulepreload" crossorigin href="../../assets/kit3d-D3ExaBvr.js">
+  <link rel="stylesheet" crossorigin href="../../assets/shell-DSUR3iiy.css">
+</head><body class="demo-page" data-slug="canyon-brawl">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="../../">unfloaty</a>
+<nav aria-label="Site"><a href="../../demos/" aria-current="page">Demos</a><a href="../../terms/">Terms</a></nav>
+<a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a><a class="btn small" href="../../#install">Install</a></header>
+<main id="main">
+<section class="d-game" id="game" style="--veil:#e9825f">
+  <div class="d-stage" id="stage" tabindex="-1" role="application" aria-label="Canyon Brawl. Arrows / WASD: Run. J / Space: Punch. K / Shift: Dash. Escape to pause."><canvas id="cv"></canvas></div>
+  <div class="d-hud" id="hud" aria-live="off"></div>
+  <p class="d-say" id="say" aria-live="polite" hidden></p>
+  <div class="d-title" id="title"><h1>Canyon Brawl</h1>
+    <button class="btn" id="play">Play</button>
+    <dl class="d-keys"><div><dt><kbd>Arrows</kbd> <kbd>WASD</kbd></dt><dd>Run</dd></div><div><dt><kbd>J</kbd> <kbd>Space</kbd></dt><dd>Punch</dd></div><div><dt><kbd>K</kbd> <kbd>Shift</kbd></dt><dd>Dash</dd></div></dl></div>
+  <div class="d-dock"><div class="d-row">
+    <div class="d-feel" role="radiogroup" aria-label="Game feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
+    <div class="d-tools"><button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button><button class="d-tool" id="again">Restart</button><button class="d-tool" id="mute" aria-pressed="false">Sound on</button></div></div>
+    <div class="switches" id="switches" role="group" aria-label="Techniques"><button class="switch" role="switch" aria-checked="true" data-term="hitstop"><i></i><span>Hitstop</span></button><button class="switch" role="switch" aria-checked="true" data-term="knockback"><i></i><span>Knockback</span></button><button class="switch" role="switch" aria-checked="true" data-term="hit-flash"><i></i><span>Hit flash</span></button><button class="switch" role="switch" aria-checked="true" data-term="screen-shake"><i></i><span>Screen shake</span></button><button class="switch" role="switch" aria-checked="true" data-term="hit-particles"><i></i><span>Hit particles</span></button><button class="switch" role="switch" aria-checked="true" data-term="mercy-invincibility"><i></i><span>Mercy invincibility</span></button></div></div>
+  <div class="d-pad" id="pad" hidden><div class="d-stick" id="stick" data-axis="xy"><i></i></div><div class="d-btns"><button data-key="dash">Dash</button><button data-key="hit">Punch</button></div></div>
+</section>
+<section class="band dark d-terms"><div class="wrap"><h2>What the switches do</h2><ol><li><p class="d-quote">“My punches feel weak”</p><div><h3><a href="../../terms/#hitstop">Hitstop</a></h3><p>Coyote and beetle both hold still for 4 frames (67 ms) when a punch lands, and 7 frames (117 ms) on the third punch. Buttons pressed during the pause still count.</p></div></li><li><p class="d-quote">“I hit them and they just stand there”</p><div><h3><a href="../../terms/#knockback">Knockback</a></h3><p>A punch shoves the beetle away, and it cannot walk or bite until it stops. The third punch throws a small one up to 7 metres, on a mesa 17 metres across. The big one only flies on the third.</p></div></li><li><p class="d-quote">“I can’t tell which one I hit”</p><div><h3><a href="../../terms/#hit-flash">Hit flash</a></h3><p>The beetle that was hit turns solid white for 5 frames (83 ms), once per punch.</p></div></li><li><p class="d-quote">“The big punch looks as light as the small one”</p><div><h3><a href="../../terms/#screen-shake">Screen shake</a></h3><p>The picture moves by 2 pixels for a jab and 7 pixels for the third punch, then settles within 14 frames. It stays still if your system asks for less motion.</p></div></li><li><p class="d-quote">“Nothing flies off when I hit something”</p><div><h3><a href="../../terms/#hit-particles">Hit particles</a></h3><p>A star and 7 chips fly from the point of contact, 15 on the third punch. They are gone in under half a second.</p></div></li><li><p class="d-quote">“One touch and all my health is gone”</p><div><h3><a href="../../terms/#mercy-invincibility">Mercy invincibility</a></h3><p>After a bite, the coyote blinks and cannot be hurt again for 75 frames (1.25 seconds). Without it, a bite takes a heart on every frame of contact.</p></div></li></ol></div></section>
+<section class="band yellow"><div class="wrap d-take"><h2>Put this in your own game</h2><div><div class="cmd"><pre id="cmd" tabindex="0">npx unfloaty init --target game --dim 3d</pre><button class="btn" id="copy">Copy</button></div><p>Then tell your coding agent what feels wrong, in your own words.</p></div></div></section>
+<section class="d-next"><a href="../../demos/chimney-climb/"><img src="../../demos/chimney-climb.webp" alt="" loading="lazy" width="1280" height="720"><span>Next: Chimney Climb</span></a></section>
+</main>
+<footer class="foot d-foot"><div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="../../">Home</a><a href="../../demos/">Demos</a><a href="../../terms/">Terms</a><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a></nav></div></footer></body></html>

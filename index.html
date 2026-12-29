@@ -25,8 +25,10 @@
 <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('wait','first');setTimeout(()=>d.classList.remove('wait'),2500)}</script>
-  <script type="module" crossorigin src="./assets/index-CzgnFw0l.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DM8lvQTG.css">
+  <script type="module" crossorigin src="./assets/index-DtKqwZVe.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="./assets/draw-RUYOdL6U.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-9JHQ_6DP.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lovechino.github.io/unfloaty/#site","url":"https://lovechino.github.io/unfloaty/","name":"unfloaty","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://lovechino.github.io/unfloaty/#app","name":"unfloaty","url":"https://lovechino.github.io/unfloaty/","description":"Tell your coding agent what feels wrong. unfloaty finds the technique, from coyote time to white space, and how to build it. Free and open source.","image":"https://lovechino.github.io/unfloaty/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.5.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"lovechino","url":"https://github.com/lovechino"},"downloadUrl":"https://www.npmjs.com/package/unfloaty","license":"https://github.com/lovechino/unfloaty/blob/main/LICENSE","sameAs":["https://github.com/lovechino/unfloaty","https://www.npmjs.com/package/unfloaty"]},{"@type":"FAQPage","@id":"https://lovechino.github.io/unfloaty/#faq","mainEntity":[{"@type":"Question","name":"Can’t the model just figure out what I mean?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Measuring how often is the point of the test above."}},{"@type":"Question","name":"Does it only work with Phaser?","acceptedAnswer":{"@type":"Answer","text":"No. The terms work in any engine. Our tests use Phaser because they need a real game to play."}},{"@type":"Question","name":"Does it send anything over the network?","acceptedAnswer":{"@type":"Answer","text":"The skills send nothing and need no API key. They are text files and small scripts. The page checker opens your page in a browser, which loads whatever that page links to."}},{"@type":"Question","name":"Where do the definitions come from?","acceptedAnswer":{"@type":"Answer","text":"Mostly Wikipedia and Wiktionary, rewritten, with the source of every entry listed. Code is Apache-2.0 and the vocabulary is CC BY-SA 4.0."}}]}]}</script>
   <link rel="preload" as="font" type="font/woff2" href="./assets/be-vietnam-pro-latin-400-normal-CUeZSnpy.woff2" crossorigin="">
   <link rel="preload" as="font" type="font/woff2" href="./assets/dela-gothic-one-latin-400-normal-DnLczPp0.woff2" crossorigin="">
@@ -37,7 +39,7 @@
   <canvas id="runner" aria-hidden="true"></canvas>
   <a class="logo" href="#top">unfloaty</a>
   <nav aria-label="Page">
-    <a href="#difference">Same input</a><a href="#lookup">How it works</a><a href="#interfaces">Interfaces</a><a href="#results">Results</a>
+    <a href="./demos/">Demos</a><a href="#difference">Same input</a><a href="#lookup">How it works</a><a href="#interfaces">Interfaces</a><a href="#results">Results</a>
   </nav>
   <button class="still" id="still" aria-label="Pause all motion"><svg viewBox="0 0 24 24"><path class="ico-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="ico-play" d="M8 5l11 7-11 7z"/></svg></button>
   <a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a>
@@ -106,6 +108,11 @@
       <p class="note" id="note"></p>
     </div>
   </div>
+</section>
+
+<section class="pick-demo" id="demos" aria-label="Playable demos">
+  <div class="pick-head"><h2 data-land>Play the difference</h2><a class="btn" href="./demos/">See all demos</a></div>
+  <div class="pick-row"><a href="./demos/mesa-run/"><img src="./demos/mesa-run.webp" alt="" loading="lazy" width="1280" height="720"><b>Mesa Run</b></a><a href="./demos/star-run/"><img src="./demos/star-run.webp" alt="" loading="lazy" width="1280" height="720"><b>Star Run</b></a><a href="./demos/canyon-brawl/"><img src="./demos/canyon-brawl.webp" alt="" loading="lazy" width="1280" height="720"><b>Canyon Brawl</b></a><a href="./demos/chimney-climb/"><img src="./demos/chimney-climb.webp" alt="" loading="lazy" width="1280" height="720"><b>Chimney Climb</b></a><a href="./demos/beetle-duel/"><img src="./demos/beetle-duel.webp" alt="" loading="lazy" width="1280" height="720"><b>Beetle Duel</b></a><a href="./demos/night-camp/"><img src="./demos/night-camp.webp" alt="" loading="lazy" width="1280" height="720"><b>Night Camp</b></a><a href="./demos/orbit-tours/"><img src="./demos/orbit-tours.webp" alt="" loading="lazy" width="1280" height="720"><b>Orbit Tours</b></a></div>
 </section>
 
 <section class="lookup" id="lookup">
@@ -242,7 +249,7 @@
 
 <footer class="foot">
   <canvas id="night" role="img" aria-label="Night in the desert. A coyote howls at the moon."></canvas>
-  <div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a><a href="https://github.com/lovechino/unfloaty/blob/main/CONTRIBUTING.md">Contribute</a><a href="./index.md">Markdown</a><a href="./llms.txt">llms.txt</a><a href="./terms.json">Glossary JSON</a></nav></div>
+  <div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a><a href="https://github.com/lovechino/unfloaty/blob/main/CONTRIBUTING.md">Contribute</a><a href="./demos/">Demos</a><a href="./terms/">Terms</a><a href="./index.md">Markdown</a><a href="./llms.txt">llms.txt</a><a href="./terms.json">Glossary JSON</a></nav></div>
   <p class="big" id="big" aria-hidden="true">unfloaty</p>
 </footer>
 </body>

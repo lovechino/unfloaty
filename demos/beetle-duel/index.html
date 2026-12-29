@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beetle Duel: playable game feel demo | unfloaty</title>
+<meta name="description" content="A one on one fight with a rhinoceros beetle under a big moon. Turn hitboxes, animation priority, cooldown, mercy invincibility and hitstop off and on while you play.">
+<link rel="canonical" href="https://lovechino.github.io/unfloaty/demos/beetle-duel/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="unfloaty">
+<meta property="og:title" content="Beetle Duel: playable game feel demo | unfloaty"><meta property="og:description" content="A one on one fight with a rhinoceros beetle under a big moon. Turn hitboxes, animation priority, cooldown, mercy invincibility and hitstop off and on while you play.">
+<meta property="og:url" content="https://lovechino.github.io/unfloaty/demos/beetle-duel/"><meta property="og:image" content="https://lovechino.github.io/unfloaty/demos/beetle-duel.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6cc9dc">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="../../assets/index-CCoCkQvW.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="../../assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="../../assets/shell-B_Q5hMSQ.js">
+  <link rel="modulepreload" crossorigin href="../../assets/draw-RUYOdL6U.js">
+  <link rel="stylesheet" crossorigin href="../../assets/shell-DSUR3iiy.css">
+</head><body class="demo-page" data-slug="beetle-duel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="../../">unfloaty</a>
+<nav aria-label="Site"><a href="../../demos/" aria-current="page">Demos</a><a href="../../terms/">Terms</a></nav>
+<a class="nav-gh" href="https://github.com/lovechino/unfloaty">GitHub</a><a class="btn small" href="../../#install">Install</a></header>
+<main id="main">
+<section class="d-game" id="game" style="--veil:#2b1650">
+  <div class="d-stage" id="stage" tabindex="-1" role="application" aria-label="Beetle Duel. A / D: Run. J / Click: Hit. K / Shift: Dash. Space: Jump. Escape to pause."><canvas id="cv"></canvas></div>
+  <div class="d-hud" id="hud" aria-live="off"></div>
+  <p class="d-say" id="say" aria-live="polite" hidden></p>
+  <div class="d-title" id="title"><h1>Beetle Duel</h1>
+    <button class="btn" id="play">Play</button>
+    <dl class="d-keys"><div><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Run</dd></div><div><dt><kbd>J</kbd> <kbd>Click</kbd></dt><dd>Hit</dd></div><div><dt><kbd>K</kbd> <kbd>Shift</kbd></dt><dd>Dash</dd></div><div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div></dl></div>
+  <div class="d-dock"><div class="d-row">
+    <div class="d-feel" role="radiogroup" aria-label="Game feel"><button role="radio" data-feel="floaty" aria-checked="false">Floaty</button><button role="radio" data-feel="unfloaty" aria-checked="true">Unfloaty</button></div>
+    <div class="d-tools"><button class="d-tool" id="open-terms" aria-expanded="false" aria-controls="switches">Techniques</button><button class="d-tool" id="again">Restart</button><button class="d-tool" id="mute" aria-pressed="false">Sound on</button></div></div>
+    <div class="switches" id="switches" role="group" aria-label="Techniques"><button class="switch" role="switch" aria-checked="true" data-term="hitbox"><i></i><span>Hitbox</span></button><button class="switch" role="switch" aria-checked="true" data-term="animation-priority"><i></i><span>Animation priority</span></button><button class="switch" role="switch" aria-checked="true" data-term="cooldown"><i></i><span>Cooldown</span></button><button class="switch" role="switch" aria-checked="true" data-term="mercy-invincibility"><i></i><span>Mercy invincibility</span></button><button class="switch" role="switch" aria-checked="true" data-term="hitstop"><i></i><span>Hitstop</span></button></div></div>
+  <div class="d-pad" id="pad" hidden><div class="d-stick" id="stick" data-axis="x"><i></i></div><div class="d-btns"><button data-key="hit">Hit</button><button data-key="dash">Dash</button><button data-key="jump">Jump</button></div></div>
+</section>
+<section class="band dark d-terms"><div class="wrap"><h2>What the switches do</h2><ol><li><p class="d-quote">“I hit it and nothing happened”</p><div><h3><a href="../../terms/#hitbox">Hitbox</a></h3><p>The area that hurts follows the staff you see, for the 5 frames it cuts, and the beetle only hurts where it is drawn. Off, the staff is one 40 px box by the paws and the beetle is one big rectangle.</p></div></li><li><p class="d-quote">“I mash the button and it never swings”</p><div><h3><a href="../../terms/#animation-priority">Animation priority</a></h3><p>A swing that has started finishes: 9 frames back, 5 cutting, 12 to recover. One press made meanwhile is kept and used next. Off, every press starts the swing again from frame 1.</p></div></li><li><p class="d-quote">“I can dash forever”</p><div><h3><a href="../../terms/#cooldown">Cooldown</a></h3><p>After a dash the next one takes 54 frames (0.9 seconds) to come back. The ring at the paws fills and the scarf turns yellow again. Off, you can dash without end, so you are untouchable most of the time and the fight has no tension.</p></div></li><li><p class="d-quote">“One touch takes all my hearts”</p><div><h3><a href="../../terms/#mercy-invincibility">Mercy invincibility</a></h3><p>After a hit the coyote blinks and cannot be hurt for 75 frames (1.25 seconds). Off, every frame of contact takes another heart.</p></div></li><li><p class="d-quote">“My hits feel weak”</p><div><h3><a href="../../terms/#hitstop">Hitstop</a></h3><p>When the staff connects, everything holds still for 5 frames (83 ms), and 12 on the last blow. Presses made during the freeze still count.</p></div></li></ol></div></section>
+<section class="band yellow"><div class="wrap d-take"><h2>Put this in your own game</h2><div><div class="cmd"><pre id="cmd" tabindex="0">npx unfloaty init --target game --dim 2d</pre><button class="btn" id="copy">Copy</button></div><p>Then tell your coding agent what feels wrong, in your own words.</p></div></div></section>
+<section class="d-next"><a href="../../demos/night-camp/"><img src="../../demos/night-camp.webp" alt="" loading="lazy" width="1280" height="720"><span>Next: Night Camp</span></a></section>
+</main>
+<footer class="foot d-foot"><div class="wrap foot-row"><p>Open source, made by lovechino.</p><nav aria-label="Links"><a href="../../">Home</a><a href="../../demos/">Demos</a><a href="../../terms/">Terms</a><a href="https://github.com/lovechino/unfloaty">GitHub</a><a href="https://www.npmjs.com/package/unfloaty">npm</a></nav></div></footer></body></html>
