@@ -1,5 +1,5 @@
 // The ground as numbers. The real crater map (200 km across) is shrunk 200 times and stretched 1.6 times in height, then small craters,
-// cracks, a rock wall and three benches are added by hand with a fixed seed. Physics and picture both read the arrays made here.
+// cracks, a rock wall and three terraces are added by hand with a fixed seed. Physics and picture both read the arrays made here.
 // Local frame: x is right, s is forward (s = -z), forward points at the Earth, 114.5 degrees from north. One unit is one metre for the coyote.
 const MAP = 384, CELL = 1000 / MAP, TALL = 1.6 / 200, FLOOR = -3700, AZ = 114.5 * Math.PI / 180, FX = Math.sin(AZ), FR = -Math.cos(AZ), C0 = 150.5, R0 = 202.5;
 export const EARTH_UP = 11.7 * Math.PI / 180, SUN_UP = 11.5 * Math.PI / 180, SUN_AZ = 97.5 * Math.PI / 180;
@@ -21,13 +21,17 @@ export const pathX = s => -4 * smooth(88, 104, s) - 14 * smooth(112, 134, s);
 export const CRACKS = [{ s: 21, w: 2.9, tilt: 0.16, half: 27 }, { s: 35.5, w: 3.9, tilt: -0.1, half: 44 }, { s: 47.2, w: 3.9, tilt: 0.05, half: 31 }, { s: 59, w: 4.2, tilt: 0.19, half: 38 }, { s: 79.2, w: 1.45, tilt: 0, half: 5 }].map((c, i) => ({ depth: 7, i, ...c }));
 export const WALL = { s0: 74.6, s1: 83.4, h: 4.6, gap: 3.1, roof: 2.5, thick: 1.5 };
 export const BOWL = { s: 105, x: -4, r: 11, depth: 4.7, rim: 0.65 };
-export const BENCH = { x0: -31, x1: -5, faces: [136, 143.6, 151.2], rise: 2.9, end: 166, step: [-10.4, -7.2] };
+/** The slumped foot of the mountain: three scarps, like contour lines. They run across the way, turned toward the sun, bend round a nose on the right and die out in the slope on the left. */
+export const BENCH = { gap: 7.6, rise: 3.05, end: 169, fans: [-10, -11.5, -25] };
+const scarp = (k, x, s) => { const a = s - 136 - 0.35 * (x + 18) + noise(x * 0.11, 4.4) * 1.6, b = 4 - x + noise(9.5, s * 0.12) * 1.8 + noise(s * 0.4, 2.5) * 0.5; return 0.5 * (a + b - Math.sqrt((a - b) * (a - b) + 64)) - k * BENCH.gap + noise(x * 0.21 + k * 11, s * 0.21) * 0.9 - Math.abs(noise(x * 0.6 + k * 5, s * 0.6)) * 0.55 + smooth(3.5, 10, Math.abs(x + 18)) * (noise(x * 0.17 + k * 31, s * 0.1 + 5) * 2.3 - Math.pow(Math.max(0, noise(x * 0.32 + k * 17, 8.8)), 2) * 3.4); };
+/** Where scarp k stands on the line x, 999 where it does not cross it. */
+export function edge(k, x) { let a = 112, b = 172; if (scarp(k, x, b) < 0) return 999; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (scarp(k, x, m) < 0) a = m; else b = m; } return b; }
 const wide = x => smooth(5, 15, Math.abs(x)), crackMid = (c, x) => c.s + c.tilt * x * wide(x) + noise(x * 0.09 + c.i * 17, c.i * 5.3) * (c.half < 10 ? 0.15 : 0.7 + wide(x) * 1.6) + noise(x * 0.5, c.i * 9.1) * 0.22;
 const crackHalf = (c, x) => c.w * (1 + noise(x * 0.33 + 40, c.i * 3.7) * 0.1 + (noise(x * 0.17 + 9, c.i * 7.7) * 0.6 - 0.15) * wide(x)) * Math.sqrt(Math.max(0, 1 - (x / c.half) ** 4));
-/** The benches are not straight: how far edge k swings back or forward at x. */
-export const swing = (k, x) => noise(x * 0.13 + k * 11, 4.4 + k * 3) * 1.5 + noise(x * 0.41, k * 7.3) * 0.35;
-/** How much is cut away here by a crack: 0 on solid ground. */
-export function cut(x, s) { let d = 0; for (const c of CRACKS) { if (Math.abs(x) >= c.half || Math.abs(s - c.s) > c.w * 1.7 + 4 + Math.abs(c.tilt * x)) continue; const e = Math.abs(s - crackMid(c, x)) - crackHalf(c, x) + noise(x * 1.3 + c.i, s * 1.3) * 0.2; if (e < 0.6) d = Math.max(d, c.depth * (0.5 * smooth(0.12, -0.6, e) + 0.5 * smooth(-0.5, -1.5, e)) + 0.16 * smooth(0.6, 0, e)); } return d; }
+/** How much is cut away here by a crack: 0 on solid ground. back moves the far wall away, for the ground that hides behind a cliff mesh. */
+export function cut(x, s, back = 0) { let d = 0; for (const c of CRACKS) { if (Math.abs(x) >= c.half || Math.abs(s - c.s) > c.w * 1.7 + 4 + Math.abs(c.tilt * x)) continue; const e = Math.abs(s - crackMid(c, x)) - crackHalf(c, x) + noise(x * 1.3 + c.i, s * 1.3) * 0.2 - (back && s > c.s + c.tilt * x * wide(x) && c.i < 4 ? back : 0); if (e < 0.6) d = Math.max(d, c.depth * (0.5 * smooth(0.12, -0.6, e) + 0.5 * smooth(-0.5, -1.5, e)) + 0.16 * smooth(0.6, 0, e)); } return d; }
+/** The far lip of crack c on the line x. */
+export const farLip = (c, x) => crackMid(c, x) + crackHalf(c, x);
 const wallAt = (x, s) => { // a spur of broken rock that runs down from the mountain, with one way through
   const w = noise(x * 0.16, 3.1) * 1.3 * smooth(3, 9, Math.abs(x)) - noise(x * 0.07, 1.7) * 2 * smooth(6, 16, Math.abs(x)), along = smooth(-46, -38, x) * smooth(33, 20, x), a = smooth(WALL.s0 - 0.5 + w, WALL.s0 + 1.3 + w, s) * smooth(WALL.s1 + 0.5 + w * 0.7, WALL.s1 - 1.4 + w * 0.7, s), gap = smooth(WALL.gap - 0.2, WALL.gap + 1, Math.abs(x) + noise(s * 0.5, 8) * 0.25);
   return along * a * gap * (WALL.h + noise(x * 0.21, s * 0.2) * 1.1 + noise(x * 0.09, 6.6) * 1.2 * smooth(6, 12, Math.abs(x)) + 1.6 * smooth(10, 34, -x)); };
@@ -47,34 +51,47 @@ export function build(raw) {
   const flat = (x, s) => smooth(-44, -14, s) * smooth(196, 172, s) * smooth(26, 11, Math.abs(x - pathX(s)));
   const ground = (x, s) => { const b = base(x, s), f = s > -44 && s < 196 ? flat(x, s) : 0; return f ? b + (level(s) - b) * f : b; };
   const benchLevel = level(130), top = k => benchLevel + BENCH.rise * k;
+  // talus fans: half cones of rubble against the scarps. The first of each scarp is high enough to climb by, for a jump that cannot grab.
+  const fans = [0, 1, 2].map(k => [[BENCH.fans[k], 1.75, 0.55], ...[[[-31, 1.3], [-24.5, 0.7], [-3, 1.2]], [[-33, 1.1], [-26, 0.8], [-5.5, 1]], [[-33, 1.2], [-12.5, 0.9]]][k].map(f => [...f, 0.6])].map(([x, h, lean]) => ({ x, s: edge(k, x) - 0.2, h, lean })));
+  /** Puts the terraces on ground of height h0. back moves the scarps away and leaves out the rubble at their feet. */
+  function terraces(x, s, h0, back = 0) {
+    if (s < 112 || s > 184 || x < -62 || x > 12) return h0; let h = h0; const calm = smooth(3, 8, Math.abs(x + 18));
+    for (let k = 0; k < 3; k++) { const d = scarp(k, x, s) - back; if (d < -7) break; const T = top(k + 1) + (noise(x * 0.13 + k * 7, s * 0.07) * 1.25 * calm + noise(x * 0.5, s * 0.5) * 0.07 + noise(x * 1.7, s * 1.7) * 0.03) + 0.05 * Math.max(0, -26 - x); if (T <= h) continue;
+      const up = 0.9 * smooth(-0.15, 0.4, d) + 0.1 * smooth(0.2, 1.3, d); let foot = 0; if (!back && d < 0.5) { foot = smooth(-2.4, 0, d) * (0.24 + 0.3 * calm * (noise(x * 0.35 + k * 9, s * 0.35) + 0.6)); for (const f of fans[k]) { const r = Math.hypot(x - f.x, s - f.s), c = Math.min(f.h, f.h + 0.3 - r * f.lean * (1 + noise(x * 0.8, s * 0.8) * 0.12)); if (c > foot) foot = c; } foot *= smooth(0, 2, T - h); }
+      h = Math.max(h + foot, h + (T - h) * up); }
+    return h0 + (h - h0) * smooth(BENCH.end + 13, BENCH.end - 1, s) * smooth(-62, -41, x);
+  }
 
   // craters, big to small, sizes by the usual power law; none on the hand-made places
-  const R = rand(1961), craters = [], busy = (x, s, r) => { for (const c of CRACKS) if (Math.abs(s - c.s - c.tilt * x) < c.w * 1.3 + r * 1.5 + 1 && Math.abs(x) < c.half) return true; return s > 70 && s < 88 && Math.abs(x) < 46 + r || Math.hypot(x - BOWL.x, s - BOWL.s) < BOWL.r * 1.5 + r * 1.5 || s > 126 - r && s < 172 + r && x > BENCH.x0 - 8 - r && x < BENCH.x1 + 5 + r || Math.hypot(x - LANDER.x, s - LANDER.s) < 4 + r * 1.6 || Math.hypot(x, s) < 2 + r * 1.3; };
+  const R = rand(1961), craters = [], busy = (x, s, r) => { for (const c of CRACKS) if (Math.abs(s - c.s - c.tilt * x) < c.w * 1.3 + r * 1.5 + 1 && Math.abs(x) < c.half) return true; return s > 70 && s < 88 && Math.abs(x) < 46 + r || Math.hypot(x - BOWL.x, s - BOWL.s) < BOWL.r * 1.5 + r * 1.5 || s > 122 - r && s < 176 + r && x > -40 - r && x < 8 + r || Math.hypot(x - LANDER.x, s - LANDER.s) < 4 + r * 1.6 || Math.hypot(x, s) < 2 + r * 1.3; };
   for (let i = 0; i < 520; i++) { const r = 4.5 * Math.pow(1 - R() * 0.985, -0.42), x = FAR.x + R() * 1024, s = -FAR.z - R() * 1024; craters.push({ x, s, r, k: 0.45 + R() * 0.55 }); }
+  for (let i = 0; i < 900; i++) craters.push({ x: -240 + R() * 420, s: -120 + R() * 420, r: 1.5 * Math.pow(1 - R() * 0.97, -0.4), k: 0.4 + R() * 0.6 });
   const small = []; for (let i = 0; i < 1500; i++) small.push({ x: NEAR.x + R() * 128, s: -NEAR.z - R() * 240, r: 0.32 * Math.pow(1 - R() * 0.992, -0.52), k: 0.2 + R() * R() * 0.8 });
   const stamp = (H, B, G, c) => { // bowl a fifth as deep as wide when fresh, raised rim, skirt that falls off with the cube of the distance
     if (busy(c.x, c.s, c.r) || c.r > 3.2 && c.s > -30 && c.s < 172 && Math.abs(c.x - pathX(c.s)) < c.r * 1.3 + 7) return; const dep = c.r * 0.4 * c.k, rim = c.r * 0.085 * c.k, m = c.r * 2.6, z = -c.s, i0 = Math.max(0, Math.ceil((c.x - m - G.x) / G.cell)), i1 = Math.min(G.w - 1, Math.floor((c.x + m - G.x) / G.cell)), j0 = Math.max(0, Math.ceil((z - m - G.z) / G.cell)), j1 = Math.min(G.h - 1, Math.floor((z + m - G.z) / G.cell));
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = G.x + i * G.cell - c.x, dz = G.z + j * G.cell - z, wob = 1 + noise(c.x + dx * 1.3 / c.r, z + dz * 1.3 / c.r) * 0.1, d = Math.sqrt(dx * dx + dz * dz) / c.r * wob; if (d > 2.6) continue; const o = j * G.w + i; H[o] += d < 1 ? (dep + rim) * Math.pow(d, 2.3) - dep : rim * (1 / (d * d * d) - 0.057); if (B && c.k > 0.7) B[o] += (d < 1 ? 0.2 : 0.2 * smooth(2.6, 1, d)) * (c.k - 0.7) * 3; }
   };
 
+  /** The map is too coarse for what runs down a slope: gullies and shoulders, deeper where it is steep, none on the flat. */
+  const gullies = (H, G) => { const n = Math.round(4 / G.cell), O = H.slice(); for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < G.w; i++, o++) { const a = O[j * G.w + Math.min(G.w - 1, i + n)] - O[j * G.w + Math.max(0, i - n)], b = O[Math.min(G.h - 1, j + n) * G.w + i] - O[Math.max(0, j - n) * G.w + i], k = clamp((Math.hypot(a, b) / 8 - 0.1) * 2.4, 0, 1); if (!k) continue; const x = G.x + i * G.cell, s = -G.z - j * G.cell, f = s > -44 && s < 196 ? 1 - flat(x, s) : 1; if (!f) continue;
+    const dx = x + 88, ds = s - 112, r = Math.hypot(dx, ds), w = noise(x * 0.045, s * 0.045) * 1.6, main = smooth(75, 35, r), ang = Math.atan2(ds, dx) * 7 + w; // round the mountain they run straight down
+    const run = 1 - 2 * Math.abs(noise(ang, 3.3 + r * 0.012)), fine = 1 - 2 * Math.abs(noise(ang * 2.7 + 9, 7.1 + r * 0.03)), lump = 1 - 2 * Math.abs(noise(x * 0.07 + w * 0.3, s * 0.07)); H[o] += k * f * (main * (run * 1.35 + fine * 0.7) + (1 - main * 0.6) * lump * 1.4 + noise(x * 0.23, s * 0.23) * 0.6 + (1 - 2 * Math.abs(noise(x * 0.4 + 3, s * 0.4))) * 0.22); } };
   const F = new Float32Array(FAR.w * FAR.h); for (let j = 0, o = 0; j < FAR.h; j++) for (let i = 0; i < FAR.w; i++, o++) { const x = FAR.x + i, s = -FAR.z - j, b = ground(x, s); F[o] = b + (noise(x * 0.13, s * 0.13) * 0.35 + noise(x * 0.31 + 9, s * 0.31) * 0.16) * (1 + clamp(b * 0.09, 0, 1.6)) * (s > -30 && s < 180 ? 1 - flat(x, s) * 0.8 : 1); }
-  for (const c of craters) stamp(F, null, FAR, c);
-  const N = new Float32Array(NEAR.w * NEAR.h), B = new Float32Array(N.length);
+  gullies(F, FAR, null); for (const c of craters) stamp(F, null, FAR, c);
+  const N = new Float32Array(NEAR.w * NEAR.h), N0 = N.slice(), V = N.slice(), B = new Float32Array(N.length);
   for (let j = 0, o = 0; j < NEAR.h; j++) for (let i = 0; i < NEAR.w; i++, o++) { const x = NEAR.x + i * 0.25, s = -NEAR.z - j * 0.25, b = ground(x, s), f = flat(x, s); N[o] = b + (noise(x * 0.13, s * 0.13) * 0.35 + noise(x * 0.31 + 9, s * 0.31) * 0.16) * (1 + clamp(b * 0.09, 0, 1.6)) * (1 - f * 0.8); }
-  for (const c of craters) stamp(N, B, NEAR, c); for (const c of small) stamp(N, B, NEAR, c);
+  gullies(N, NEAR); for (const c of craters) stamp(N, B, NEAR, c); for (const c of small) stamp(N, B, NEAR, c);
   for (let j = 0, o = 0; j < NEAR.h; j++) for (let i = 0; i < NEAR.w; i++, o++) {
     const x = NEAR.x + i * 0.25, s = -NEAR.z - j * 0.25, edge = Math.min(i, j, NEAR.w - 1 - i, NEAR.h - 1 - j); let h = N[o];
     // grain the map cannot know, rougher on slopes
     if (edge > 2) h += smooth(2, 30, edge) * (noise(x * 0.9, s * 0.9) * 0.032 + noise(x * 1.9 + 31, s * 1.9) * 0.011) * (1 + clamp(h * 0.12, 0, 2.2));
     if (Math.abs(x) < 47 && s > 72 && s < 87) h = Math.max(h, level(s) + wallAt(x, s)); if (Math.abs(x) < WALL.gap + 1 && s > 72 && s < 86) { const k = smooth(WALL.gap + 0.6, WALL.gap - 0.6, Math.abs(x)); if (wallAt(x, s) < 0.3) h += (level(79) - h) * k * smooth(72, 74, s) * smooth(86, 84, s); }
     const d = Math.hypot(x - BOWL.x, s - BOWL.s) / BOWL.r * (1 + noise(x * 0.16, s * 0.16) * 0.05); if (d < 2.4) h += d < 1 ? (BOWL.depth + BOWL.rim) * Math.pow(d, 2.1) - BOWL.depth : BOWL.rim * (1 / (d * d * d) - 0.072);
-    if (s > 134 && s < 176 && x > BENCH.x0 - 6 && x < BENCH.x1 + 5) {
-      const side = smooth(BENCH.x1 + 2.6, BENCH.x1, x + noise(s * 0.6, 1) * 0.5), left = smooth(BENCH.x0 - 5, BENCH.x0, x); let t = -9;
-      BENCH.faces.forEach((f0, k) => { const f = f0 + swing(k, x), up = smooth(f - 0.12, f + 0.36, s); if (up) t = Math.max(t, (k ? top(k) : h) * (1 - up) + top(k + 1) * up); if (x > BENCH.step[0] - 0.3 && x < BENCH.step[1] + 0.3) { const q = smooth(f - 2.9, f - 2.4, s) * smooth(BENCH.step[0] - 0.3, BENCH.step[0] + 0.1, x) * smooth(BENCH.step[1] + 0.3, BENCH.step[1] - 0.1, x), lo = k ? top(k) : h; if (q && s < f + 0.5) t = Math.max(t, lo + (top(k) + 1.45 - lo) * q); } });
-      if (t > -9) h = Math.max(h, h + (t + noise(x * 0.5, s * 0.5) * 0.05 - h) * side * left * smooth(BENCH.end + 8, BENCH.end - 1, s));
-    }
-    N[o] = h - cut(x, s);
+    N0[o] = h; const T = terraces(x, s, h), c = cut(x, s); N[o] = T - c; V[o] = (T === h ? h : terraces(x, s, h, 1)) - (c || (s > 14 && s < 74) ? cut(x, s, 0.9) : 0);
   }
+
+  /** The same ground between the grid points, for the cliff meshes. */
+  const fine = (x, s) => terraces(x, s, look(N0, NEAR, x, -s)) - cut(x, s);
 
   // boulders: where rock is broken (wall, crack rims, benches, mountain foot) and here and there on the plain
   const rocks = [], Q = rand(1972), at = (x, s) => look(N, NEAR, x, -s);
@@ -84,25 +101,28 @@ export function build(raw) {
   for (let i = 0; i < 64; i++) { const x = (Q() < 0.5 ? -1 : 1) * (WALL.gap + 1.2 + Q() * Q() * 26), front = Q() < 0.72, s = front ? WALL.s0 - 0.4 - Q() * 2.4 : WALL.s1 + 0.5 + Q() * 1.8; add(x, s, 0.35 + Q() * Q() * 1.3); }
   for (const c of CRACKS.slice(0, 4)) for (let i = 0; i < 9; i++) { const x = (Q() < 0.5 ? -1 : 1) * (6 + Q() * 22), side = Q() < 0.5 ? -1 : 1, r = 0.25 + Q() * 0.5; add(x, crackMid(c, x) + side * (crackHalf(c, x) + 0.5 + r + Q()), r); }
   for (let i = 0; i < 14; i++) { const a = Q() * 6.28; add(BOWL.x + Math.cos(a) * BOWL.r * (1.1 + Q() * 0.5), BOWL.s + Math.sin(a) * BOWL.r * (1.1 + Q() * 0.5), 0.25 + Q() * 0.45); } for (let i = rocks.length - 14; i < rocks.length; i++) if (Math.abs(rocks[i].x - pathX(rocks[i].s)) < 3.4) rocks[i].x += rocks[i].x < pathX(rocks[i].s) ? -4 : 4;
-  const slabs = []; // the broken rock along each bench edge, tops level with the dust
-  BENCH.faces.forEach((f, k) => { let x = BENCH.x0 - 1; while (x < BENCH.x1 + 1.5) { const w = 1.3 + Q() * Q() * 3.4, m = x + w / 2, lo = k ? top(k) : at(m, f - 1.6), far = smooth(5, 10, Math.abs(m + 18)), sink = Q() * Q() * 0.9 * far, a = Math.atan2(swing(k, m + 0.8) - swing(k, m - 0.8), 1.6); slabs.push({ x: m, s: f + swing(k, m) + 0.78 + Q() * 0.14, w: w * 0.66, h: (top(k + 1) - lo) * 0.5 + 0.4, d: 0.86 + Q() * 0.2, y: (top(k + 1) + lo) / 2 - 0.3 - sink, turn: a + (Q() - 0.5) * 0.3, kind: Math.floor(Q() * 3) }); if (Q() < 0.75) add(m + Q(), f + swing(k, m) - 0.7 - Q() * 1.1, 0.25 + Q() * Q() * 0.95 * (0.35 + 0.65 * far)); x += w * 0.88; }
-    const lo = k ? top(k) : at(-8.8, f - 4); slabs.push({ x: (BENCH.step[0] + BENCH.step[1]) / 2, s: f + swing(k, -8.8) - 1.25, w: 2.15, h: 1.05, d: 1.45, y: lo + 0.44, turn: 0.05, kind: k % 3 });  });
+  // rubble under the scarps, thicker on the fans, and a few blocks that have not fallen yet; the way itself stays free of big ones
+  for (let k = 0; k < 3; k++) { for (let i = 0; i < 46; i++) { const x = -38 + Q() * 40, e = edge(k, x), r = 0.18 + Q() * Q() * Q() * 1.15, off = Math.abs(x + 18); if (e > 180 || off < 3.2 && r > 0.3 || Math.abs(x - BENCH.fans[k]) < 2.6 && r > 0.34) continue; add(x, e - 0.5 - r - Q() * Q() * 3.2, r, { box: Q() < 0.25 }); }
+    for (let i = 0; i < 9; i++) { const x = -36 + Q() * 34, e = edge(k, x), r = 0.2 + Q() * 0.4; if (e < 180 && Math.abs(x + 18) > 3) add(x, e + 0.9 + Q() * 1.4, r, { box: Q() < 0.25 }); }
+    for (let i = 0; i < 12; i++) { const s = 142 + k * 6 + Q() * 26; let x = 9; while (scarp(k, x, s) < 0 && x > -20) x -= 0.25; const r = 0.25 + Q() * Q() * 0.9; add(x + 0.7 + r + Q() * 2, s, r, { box: Q() < 0.25 }); } }
 
   // sunlight: walk away from the sun, keeping the height the shadow edge has above each point
   const tan = Math.tan(SUN_UP), side = SUN[2] / SUN[0], reach = 1 / (SUN[0] / Math.cos(SUN_UP));
   const shade = (O, G, first) => { const S = new Float32Array(O.length), drop = G.cell * reach * tan; for (let i = G.w - 1; i >= 0; i--) for (let j = 0; j < G.h; j++) { const o = j * G.w + i; if (i === G.w - 1) { S[o] = first ? first(G.x + i * G.cell, G.z + j * G.cell) : -99; continue; } const a = Math.min(j, G.h - 1) * G.w + i + 1, b = Math.min(j + 1, G.h - 1) * G.w + i + 1, p = Math.max(S[a], O[a]), q = Math.max(S[b], O[b]); S[o] = p + (q - p) * side - drop; } return S; };
   const SF = shade(F, FAR), sf = (x, z) => look(SF, FAR, x, z), SG = shade(N, NEAR, sf), O = N.slice();
   const dome = (x, s, rx, rz, y, h) => { for (let j = Math.ceil((-s - rz - NEAR.z) / 0.25); j <= (-s + rz - NEAR.z) / 0.25; j++) for (let i = Math.ceil((x - rx - NEAR.x) / 0.25); i <= (x + rx - NEAR.x) / 0.25; i++) { const d = ((NEAR.x + i * 0.25 - x) / rx) ** 2 + ((NEAR.z + j * 0.25 + s) / rz) ** 2, o = j * NEAR.w + i; if (d < 1 && O[o] !== undefined) O[o] = Math.max(O[o], y + h * Math.sqrt(1 - d)); } };
-  for (const r of rocks) if (r.r > 0.3) dome(r.x, r.s, r.r * 0.8, r.r * 0.8, r.y, r.r * r.sy * 0.85); for (const b of slabs) dome(b.x, b.s, b.w, b.d * 0.9, b.y, b.h * 0.9);
+  for (const r of rocks) if (r.r > 0.3) dome(r.x, r.s, r.r * 0.8, r.r * 0.8, r.y, r.r * r.sy * 0.85);
   const roofY = level(79) + WALL.roof; for (let j = 0; j < NEAR.h; j++) for (let i = 0; i < NEAR.w; i++) { const x = NEAR.x + i * 0.25, s = -NEAR.z - j * 0.25; if (Math.abs(x) < 4.6 && s > 75.4 && s < 82.6) O[j * NEAR.w + i] = roofY + WALL.thick; }
   const SN = shade(O, NEAR, sf);
-  const pack = (H, S, G, Br) => { const d = new Uint8Array(H.length * 4), b8 = v => clamp(Math.round(v * 255), 0, 255); for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < G.w; i++, o++) { const x = (H[o + (i < G.w - 1 ? 1 : 0)] - H[o - (i ? 1 : 0)]) / (2 * G.cell), z = (H[o + (j < G.h - 1 ? G.w : 0)] - H[o - (j ? G.w : 0)]) / (2 * G.cell), l = 1 / Math.sqrt(1 + x * x + z * z); d[o * 4] = b8(0.5 - x * l * 0.5); d[o * 4 + 1] = b8(0.5 - z * l * 0.5); d[o * 4 + 2] = b8(0.4 + (Br ? Br[o] : 0) * 0.6); d[o * 4 + 3] = b8((S[o] - H[o] + 0.5) / 2); } return d; };
+  const blur = (S, G, n) => { const T = new Float32Array(S.length); for (; n--;) { for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < G.w; i++, o++) T[o] = (S[i ? o - 1 : o] + 2 * S[o] + S[i < G.w - 1 ? o + 1 : o]) / 4; for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < G.w; i++, o++) S[o] = (T[j ? o - G.w : o] + 2 * T[o] + T[j < G.h - 1 ? o + G.w : o]) / 4; } return S; };
+  blur(SF, FAR, 2); blur(SN, NEAR, 1);
+  const pack = (H, S, G, Br) => { const d = new Uint8Array(H.length * 4), b8 = v => clamp(Math.round(v * 255), 0, 255); for (let j = 0, o = 0; j < G.h; j++) for (let i = 0; i < G.w; i++, o++) { const x = (H[o + (i < G.w - 1 ? 1 : 0)] - H[o - (i ? 1 : 0)]) / (2 * G.cell), z = (H[o + (j < G.h - 1 ? G.w : 0)] - H[o - (j ? G.w : 0)]) / (2 * G.cell), l = 1 / Math.sqrt(1 + x * x + z * z); d[o * 4] = b8(0.5 - x * l * 0.5); d[o * 4 + 1] = b8(0.5 - z * l * 0.5); d[o * 4 + 2] = b8(0.4 + (Br ? Br[o] : 0) * 0.6); d[o * 4 + 3] = b8((S[o] - H[o] + 1) / 2); } return d; };
 
   // for the physics: boulders you can stand on, looked up by square
   const grid = new Map(), key = (x, s) => Math.floor(x / 4) * 1000 + Math.floor(s / 4); for (const r of rocks) if (r.r > 0.5) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const k = key(r.x + a * r.r, r.s + b * r.r); if (!grid.has(k)) grid.set(k, new Set()); grid.get(k).add(r); }
   const height = (x, s) => look(N, NEAR, x, -s, F);
   function solid(x, s) { let h = height(x, s); const g = grid.get(key(x, s)); if (g) for (const r of g) { const d = ((x - r.x) ** 2 + (s - r.s) ** 2) / (r.r * r.r * 0.86); if (d < 1) h = Math.max(h, r.y + r.r * r.sy * 0.93 * Math.sqrt(1 - d)); } return h; }
-  return { near: N, far: F, nearN: pack(N, SN, NEAR, B), farN: pack(F, SF, FAR), height, solid, level, top, roofY, rocks, slabs,
+  return { near: V, far: F, fine, raw: (x, s) => look(N0, NEAR, x, -s), scarp, nearN: pack(V, SN, NEAR, B), farN: pack(F, SF, FAR), height, solid, level, top, roofY, rocks,
     /** Height of the shadow edge over a point: anything lower is in the dark. body = true counts boulders and the roof too. */
     shadow: (x, s, body = true) => look(body ? SN : SG, NEAR, x, -s, SF),
     slope: (x, s) => [(height(x + 0.3, s) - height(x - 0.3, s)) / 0.6, (height(x, s + 0.3) - height(x, s - 0.3)) / 0.6] };

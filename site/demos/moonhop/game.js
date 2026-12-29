@@ -2,21 +2,22 @@
 import meta from './meta.js';
 import { runDemo } from '../_kit/shell.js';
 import * as THREE from 'three';
-import { BENCH, BOWL, CRACKS, LANDER, SUN, WALL, build, clamp, cut, load, pathX, smooth, swing } from './moon.js';
-import { U, grains, localLight, pebbles, prints, rocks, terrain } from './ground.js';
+import { BENCH, BOWL, CRACKS, LANDER, SUN, WALL, build, clamp, cut, edge, load, pathX, smooth } from './moon.js';
+import { U, grains, localLight, cliffs, pebbles, prints, rocks, terrain } from './ground.js';
 import { mirror, sky } from './sky.js';
 import { coyoteSuit } from './suit.js';
 import { crystal, halo, lander, roof } from './props.js';
 
 // The Moon pulls 1.62 m/s2. That number is used as it is for rising, in both modes.
 const G = 1.62 / 3600, HIGH = 2.1, V0 = Math.sqrt(2 * G * HIGH), FAST_FALL = 1.8, CUT = 0.42, MIN_HOLD = 4, COYOTE = 6, BUFFER = 7;
-const RUN = 5.2 / 60, GO = 0.0052, STOP = 0.0062, AIR = 0.00115, TALL = 1.5, HANG = 1.38, GRAB = [1.0, 1.75];
-const SAMPLES = [{ x: 0.8, s: 67.5 }, { x: BOWL.x, s: BOWL.s + 0.5 }, { x: -17.5, s: 159.5 }], END = 470;
+const RUN = 5.2 / 60, GO = 0.0052, STOP = 0.0062, AIR = 0.00115, TALL = 1.5, HANG = 1.36, GRAB = [1.0, 1.75];
+const SAMPLES = [{ x: 0.8, s: 67.5 }, { x: BOWL.x, s: BOWL.s + 0.5 }, { x: -17.5, s: 161 }], END = 470;
 const frames = n => `${n} frame${n === 1 ? '' : 's'}`, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = k => k * k * (3 - 2 * k), clock = f => `${Math.floor(f / 3600)}:${String(Math.floor(f / 60) % 60).padStart(2, '0')}`;
 
 function plain(text) { const p = document.createElement('p'); p.textContent = text; p.style.cssText = 'position:absolute;left:50%;top:112px;translate:-50% 0;width:min(420px,80vw);padding:20px 24px;border-radius:16px;background:var(--cream);color:var(--ink);text-align:center;line-height:1.5'; document.getElementById('stage').append(p); }
 
 const box = document.getElementById('game'); box.style.minHeight = 'min(560px, 100svh)';
+{ const s = document.createElement('style'); s.textContent = '@media(min-width:900px){#game .d-say{left:max(24px,5vw);right:auto;translate:0 0;margin-inline:0}}'; document.head.append(s); } // texts on the side of the mountain, so the Earth stays in view
 runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch { plain('This browser could not start 3D graphics, so the Moon cannot be drawn here. Try another browser, or turn on hardware acceleration.'); return { step() {}, draw() {}, reset() {}, state: () => ({ ready: 0, failed: 1 }) }; }
   const coarse = matchMedia('(pointer: coarse)').matches; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = true;
@@ -31,12 +32,12 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!document.querySelector('.m-lost')) { plain('The browser stopped the 3D graphics. Reload the page to carry on.'); document.querySelector('#stage p:last-child').className = 'm-lost'; } });
 
   load('./height.bin').then(raw => {
-    moon = build(raw); const env = mirror(renderer), hero = coyoteSuit(env), ship = lander(env); scene.add(terrain(moon), hero.root, ship);
+    moon = build(raw); const env = mirror(renderer), hero = coyoteSuit(env), ship = lander(env); scene.add(terrain(moon), hero.root, ship); const walls = cliffs(scene, moon);
     const shipY = moon.height(LANDER.x, LANDER.s) - 0.05; ship.position.set(LANDER.x, shipY, -LANDER.s); ship.rotation.y = 0.5;
     const ices = SAMPLES.map((q, i) => { const c = crystal(i + 1); c.y = moon.height(q.x, q.s); scene.add(c.root); return c; }), slab = roof(moon, 75.2, 82.8, WALL.thick); scene.add(slab);
     const beam = halo('#fff0d0', 0.5); scene.add(beam);
     for (const on of [true, false]) { localLight(on); renderer.compile(scene, camera); } // both versions ready now, so nothing stalls later
-    W = { hero, ship, shipY, ices, beam, stones: rocks(scene, moon), bits: pebbles(scene, moon), steps: prints(scene, moon), dust: grains(scene, moon) };
+    W = { walls, brow: edge(2, -18.75), hero, ship, shipY, ices, beam, stones: rocks(scene, moon), bits: pebbles(scene, moon), steps: prints(scene, moon), dust: grains(scene, moon) };
     reset(); if (mode === 'play') intro = 1; draw();
   }).catch(e => { console.warn(e); plain('The map of the crater did not load. Reload the page to try again.'); });
 
@@ -85,7 +86,7 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     // facing, lamp
     if (push > 0.1 && !p.hang) { const to = Math.atan2(p.vx * 6 + wx * 0.1, p.vs * 6 + ws * 0.1), d = wrap(to - p.yaw); p.yaw += d * (p.on ? 0.2 : 0.09); p.turn += (clamp(d, -1, 1) - p.turn) * 0.1; } else p.turn *= 0.9;
     const under = moon.shadow(p.x, p.s) - p.y; p.under = under; p.dark = under > 0.9 ? Math.min(30, p.dark + 1) : Math.max(0, p.dark - 1); p.lamp += ((p.dark > 9 ? 1 : 0) - p.lamp) * (p.dark > 9 ? 0.16 : 0.08); if (p.dark === 10 && under > 0.9 && p.lamp < 0.1) sfx.play('ui');
-    pick(); W.dust.step(G); W.hero.pose({ phase: p.phase, speed: clamp(Math.hypot(p.vx, p.vs) / RUN, 0, 1), air: !p.on, rise: p.vy / V0, crouch: p.crouch, hang: !!p.hang, climb: p.hang?.climb ? ease(clamp(p.hang.climb / 30, 0, 1)) : 0, t, turn: p.turn, sy: 1 + p.sq, cheer: p.cheer }); follow(i, wx, ws);
+    pick(); W.dust.step(G); W.hero.pose({ phase: p.phase, speed: clamp(Math.hypot(p.vx, p.vs) / RUN, 0, 1), air: !p.on, rise: p.vy / V0, crouch: p.crouch, hang: !!p.hang, climb: p.hang?.climb ? clamp(p.hang.climb / 38, 0, 1) : 0, grip: p.hang ? { y: p.hang.hold - p.y + 0.1, z: Math.max(0.1, 0.42 - ((p.x - p.hang.x) * p.hang.gx + (p.s - p.hang.s) * p.hang.gs) + (p.hang.climb ? 0 : p.hang.d * (1))) } : null, t, turn: p.turn, sy: 1 + p.sq, cheer: p.cheer }); follow(i, wx, ws);
     if (t % 12 === 0) tellHud(); if (mode === 'title' && p.s > 69) { reset(); fade = 1; }
   }
 
@@ -104,25 +105,30 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
       const e = floor(p.x + 0.2, p.s, p.y) - floor(p.x - 0.2, p.s, p.y), f = floor(p.x, p.s + 0.2, p.y) - floor(p.x, p.s - 0.2, p.y), k = Math.hypot(e, f); if (k > 0.95 && cut(p.x, p.s) < 1) { p.x -= e / k * 0.06; p.s -= f / k * 0.06; p.vx = p.vs = 0; } else { const s = -p.vy; p.y = h; land(s); } } else if (p.y < h) p.y = h;
     // ledge: only while falling, only when pushing at a wall whose top is just out of reach
     if (!p.on && !p.noGrab && p.vy <= 0 && push > 0.3 && (hit || p.sink || true)) { const gx = wx / push, gs = ws / push, front = floor(p.x + gx * 0.5, p.s + gs * 0.5, p.y) - p.y; if (front > 0.3) { let top = -99, k = 0; for (const d of [0.65, 0.85, 1.05, 1.25]) { const q = floor(p.x + gx * d, p.s + gs * d, p.y); if (q > top + 0.05) { top = q; k = d; } } const up = top - p.y, level = Math.abs(floor(p.x + gx * (k + 0.35), p.s + gs * (k + 0.35), p.y) - top) < 0.4;
-      if (up > GRAB[0] && up < GRAB[1] && level) { if (opt['ledge-grab']) { p.hang = { x: p.x, s: p.s, y: top - HANG, from: p.y, top, gx, gs, k: k + 0.5, n: 0, climb: 0 }; p.vx = p.vs = p.vy = 0; p.yaw = Math.atan2(gx, gs); sfx.play('grab'); speak('ledge-grab', `Caught the edge ${up.toFixed(1)} m above the boots.`); } else { p.noGrab = true; speak('ledge-grab', `The edge was ${(up - HANG < 0.05 ? 0.1 : up - HANG + 0.1).toFixed(1)} m out of reach.`, false); } } } }
+      if (up > GRAB[0] && up < GRAB[1] && level) { if (opt['ledge-grab']) { p.hang = lip(gx, gs, top); p.vx = p.vs = p.vy = 0; sfx.play('grab'); speak('ledge-grab', `Caught the edge ${up.toFixed(1)} m above the boots.`); } else { p.noGrab = true; speak('ledge-grab', `The edge was ${(up - HANG < 0.05 ? 0.1 : up - HANG + 0.1).toFixed(1)} m out of reach.`, false); } } } }
+  }
+  /** Which way the wall faces, where its edge is, and where the body hangs from it. */
+  function lip(gx, gs, top) {
+    let nx = gx * 0.4, ns = gs * 0.4; for (let a = 0; a < 16; a++) { const c = Math.cos(a * 0.3927), q = Math.sin(a * 0.3927); for (const r of [0.6, 0.95]) { const h = clamp(floor(p.x + c * r, p.s + q * r, p.y) - p.y, 0, 1.2); nx += c * h; ns += q * h; } } const n = Math.hypot(nx, ns) || 1; nx /= n; ns /= n;
+    let d = 0; while (d < 1.6 && floor(p.x + nx * d, p.s + ns * d, p.y) < top - 0.4) d += 0.04; const hold = Math.min(top, floor(p.x + nx * (d + 0.1), p.s + ns * (d + 0.1), p.y)); return { x: p.x, s: p.s, d: d - 0.37, y: hold - HANG, hold, top, gx: nx, gs: ns, n: 0, climb: 0 };
   }
   function hang(wx, ws, i) {
-    const q = p.hang; q.n++; p.buf = 99; if (!q.climb) { p.y += (q.y - p.y) * 0.25; if (q.n < 8) { q.x -= q.gx * 0.045; q.s -= q.gs * 0.045; p.x = q.x; p.s = q.s; } if (wx * q.gx + ws * q.gs < -0.4) { p.hang = null; p.jumped = true; p.cut = true; p.noGrab = true; p.air = 99; return; } if (q.n > 12 && (wx * q.gx + ws * q.gs > 0.3 || i.pressed.jump)) { q.climb = 1; q.y = p.y; sfx.play('step'); } return; }
-    const k = ++q.climb / 34, a = ease(clamp(k * 1.35, 0, 1)), b = ease(clamp(k * 1.7 - 0.7, 0, 1)); p.y = q.y + (q.top - q.y) * a; p.x = q.x + q.gx * q.k * b; p.s = q.s + q.gs * q.k * b;
+    const q = p.hang; q.n++; p.buf = 99; if (!q.climb) { p.y += (q.y - p.y) * 0.25; if (q.n <= 8) { const f = ease(q.n / 8) * q.d; p.x = q.x + q.gx * f; p.s = q.s + q.gs * f; } p.yaw += wrap(Math.atan2(q.gx, q.gs) - p.yaw) * 0.3; if (wx * q.gx + ws * q.gs < -0.4) { p.hang = null; p.jumped = true; p.cut = true; p.noGrab = true; p.air = 99; return; } if (q.n > 12 && (wx * q.gx + ws * q.gs > 0.3 || i.pressed.jump)) { q.climb = 1; q.y = p.y; q.x = p.x; q.s = p.s; sfx.play('step'); } return; }
+    const k = ++q.climb / 38, a = ease(clamp(k * 1.3, 0, 1)), b = ease(clamp(k * 1.7 - 0.7, 0, 1)) * 0.95; p.x = q.x + q.gx * b; p.s = q.s + q.gs * b; p.y = Math.max(q.y + (q.top - q.y) * a, b > 0.3 ? floor(p.x, p.s, p.y + 0.3) : -99);
     if (k >= 1) { p.hang = null; p.on = true; p.jumped = false; p.air = 0; p.y = floor(p.x, p.s, p.y + 0.3); p.crouch = 0.6; p.vx = q.gx * 0.03; p.vs = q.gs * 0.03; }
   }
   function pick() {
     SAMPLES.forEach((q, k) => { if (q.got) { q.got++; return; } if (mode === 'title' || intro || Math.hypot(p.x - q.x, p.s - q.s) > 1.35 || Math.abs(p.y - W.ices[k].y) > 1.3) return; q.got = 1; got++; sfx.play('coin'); W.hero.ice(got - 1, true); if (got === 3) { won = 1; hud('far', null); hud('ice', 'Ice samples 3 of 3'); } tellHud(); });
   }
-  /** The last scene: the coyote walks to the brow while the camera sinks behind the rock, then rises and brings the Earth up with it. */
-  function end() { won++; const x = -18.6 - p.x, s = 162.6 - p.s, l = Math.hypot(x, s), k = won < 40 || l < 0.15 ? 0 : Math.min(0.5, l * 0.5); end.x = l ? x / l * k : 0; end.s = l ? s / l * k : 0; if (l < 0.6 && won > 80) p.yaw += wrap(0.04 - p.yaw) * 0.05; p.cheer += ((won > 330 && won < 450 ? 1 : 0) - p.cheer) * 0.06;
+  /** The last scene: the coyote walks to the brow while the camera drops back to the foot of the terraces, then climbs over them and brings the Earth up with it. */
+  function end() { won++; const x = -18.6 - p.x, s = 164.8 - p.s, l = Math.hypot(x, s), k = won < 40 || l < 0.15 ? 0 : Math.min(0.5, l * 0.5); end.x = l ? x / l * k : 0; end.s = l ? s / l * k : 0; if (l < 0.6 && won > 80) p.yaw += wrap(0.04 - p.yaw) * 0.05; p.cheer += ((won > 330 && won < 450 ? 1 : 0) - p.cheer) * 0.06;
     if (won === END - 60 || won === END) { sfx.play(won === END ? 'ui' : 'win'); hud('ice', `Earthrise in ${clock(time)} with ${falls} fall${falls === 1 ? '' : 's'}`); hud('far', null); } }
 
   // ---- camera ----
   function follow(i, wx, ws) {
     const calm = reduced(), v = Math.hypot(p.vx, p.vs), tall = clamp((1.25 - aspect) / 0.75, 0, 1); cam.title = calm ? +!i.playing : Math.max(0, cam.title - (i.playing ? 1 : 0)); if (mode === 'title') cam.title = 1;
     cam.away = p.vs * Math.cos(cam.yaw) + p.vx * Math.sin(cam.yaw) < -0.03 ? (cam.away ?? 0) + 1 : Math.max(0, (cam.away ?? 0) - 2); if (cam.away > 45) cam.free = 150; if (cam.free > 0) cam.free--;
-    let to = Math.atan2(pathX(p.s + 13) - p.x, 13) * 0.85; to = clamp(to, -0.75, 0.75); if (won >= END || cam.free > 0 || p.s > 164) to = v > 0.03 ? Math.atan2(p.vx, p.vs) : cam.yaw; if (p.hang) to = cam.yaw; cam.yaw += clamp(wrap(to - cam.yaw) * 0.022, -0.016, 0.016); turn *= turn && !drag.id ? 0.97 : 1;
+    let to = Math.atan2(pathX(p.s + 13) - p.x, 13) * 0.85; to = clamp(to, -0.36, 0.75); if (won >= END || cam.free > 0 || p.s > 164) to = v > 0.03 ? Math.atan2(p.vx, p.vs) : cam.yaw; if (p.hang) to = cam.yaw; cam.yaw += clamp(wrap(to - cam.yaw) * 0.022, -0.016, 0.016); turn *= turn && !drag.id ? 0.97 : 1;
     const inGap = smooth(70.5, 74, p.s) * smooth(90, 86, p.s) * smooth(7, 5, Math.abs(p.x)); cam.low += (inGap - cam.low) * 0.06;
     if (p.on || p.hang) cam.ground += ((p.hang ? p.hang.top - 0.9 : p.y) - cam.ground) * 0.07; else if (p.y < cam.ground - 0.6 && cut(p.x, p.s) < 0.5) cam.ground += (p.y - cam.ground) * 0.06;
     const f = Math.abs(p.s - cam.s) > 5 ? 0.16 : 0.11; cam.x += (p.x + p.vx * 6 - cam.x) * f; cam.s += (p.s + p.vs * 9 - cam.s) * f; const rise = cut(p.x, p.s) > 1 && p.y < cam.ground - 1 ? cam.ground - 0.6 : p.y; cam.y += (cam.ground + (rise - cam.ground) * 0.55 - cam.y) * 0.1;
@@ -133,18 +139,18 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
 
   function aimCamera() {
     const tall = cam.tall ?? 0, m = (a, b) => a + (b - a) * tall, yaw = cam.yaw + turn, sy = Math.sin(yaw), cy = Math.cos(yaw), low = cam.low; let dist = m(6.4, 8.4) - low * 1.7, high = m(2.2, 3.5) - low * m(1.15, 2.1), fov = m(50, 64), ahead = m(5, 4.2);
-    eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * ahead, cam.y + m(1.35, 1.1) - low * 0.1, -(cam.s + cy * ahead)); let sx = 0, dy = m(-38, -12);
+    eye.set(cam.x - sy * dist, cam.y + high, -(cam.s - cy * dist)); look.set(cam.x + sy * ahead, cam.y + m(1.35, 1.1) - low * 0.1, -(cam.s + cy * ahead)); let sx = 0, dy = m(-38, -12); const aside = (cam.title ? 0 : 1) * (1 - low), step = m(0, -0.95) * aside; eye.x += cy * step; eye.z += sy * step; look.x += cy * step; look.z += sy * step; sx = m(0, 235) * aside;
     if (cam.title) { // low on the sunny side, mountain left, Earth right, the coyote in the black sky between them
       dist = m(6.2, 9.2); eye.set(cam.x + m(1.7, -1.2), cam.ground + m(1.15, 1.6), -(cam.s - dist)); look.set(cam.x + m(-1.8, 0.15), cam.ground + m(1.95, 1.6), -(cam.s + 6)); fov = m(44, 60); sx = dy = 0; }
     // never inside the ground, and always with a clear line to the coyote
     const clear = (x, s) => { const h = moon.solid(x, s); return roofed(x, s) && eye.y > moon.roofY - 0.2 && eye.y < moon.roofY + 3 ? h : h; }; let need = clear(eye.x, -eye.z) + 0.55; for (let k = 1; k < 8; k++) { const q = k / 9, x = eye.x + (p.x - eye.x) * q, s = -eye.z + (p.s + eye.z) * q, h = clear(x, s) + 0.35 - (p.y + 0.6) * q; need = Math.max(need, h / (1 - q)); } cam.up += (Math.max(0, Math.min(6, need - eye.y)) - cam.up) * (cam.fresh ? 0.17 : 1); cam.fresh = true; eye.y += cam.up; if (!cam.title) look.y -= cam.up * 0.4; if (eye.y < moon.solid(eye.x, -eye.z) + 0.4) eye.y = moon.solid(eye.x, -eye.z) + 0.4; if (low > 0.5 && roofed(eye.x, -eye.z)) eye.y = Math.min(eye.y, moon.roofY - 0.45);
     if (intro) { // from 600 m up, the whole ring in view, down to the lander. The distance shrinks by the same factor each frame.
       const k = ease(clamp((intro - 1) / 140, 0, 1)), far = m(760, 1250), d0 = eye.distanceTo(look), d = far * Math.pow(d0 / far, k), up = 1.32 + (Math.asin(clamp((eye.y - look.y) / d0, -1, 1)) - 1.32) * ease(clamp(k * 1.25 - 0.25, 0, 1)), q = Math.pow(1 - k, 2.2), lx = look.x + (-69 - look.x) * q, lz = look.z + (-87 - look.z) * q, a = yaw - 0.5 * (1 - k); look.set(lx, look.y, lz); eye.set(lx - Math.sin(a) * Math.cos(up) * d, look.y + Math.sin(up) * d, lz + Math.cos(a) * Math.cos(up) * d); const g = moon.height(eye.x, -eye.z) + 0.6; if (eye.y < g) eye.y = g; }
-    if (won && won < END + 70) { const k = reduced() ? (won < END ? 1 : 0) : ease(clamp((won - 30) / 75, 0, 1)) * (1 - ease(clamp((won - END) / 70, 0, 1))), r = reduced() ? 1 : Math.sin(clamp((won - 88) / 300, 0, 1) * Math.PI / 2), lip = moon.top(3); v.set(-18.75, lip - 0.62 + r * m(0.97, 1.02), -148.9 - swing(2, -18.7)); eye.lerp(v, k); v.set(-18.6, lip + 3 - r * m(1.35, 1.2), -166); look.lerp(v, k); fov += (m(32, 42) - fov) * k; dy *= 1 - k; if (won >= END) won++; }
+    if (won && won < END + 70) { const k = reduced() ? (won < END ? 1 : 0) : ease(clamp((won - 30) / 75, 0, 1)) * (1 - ease(clamp((won - END) / 70, 0, 1))), r = reduced() ? 1 : ease(clamp((won - 100) / 300, 0, 1)), lip = moon.top(3), e = W.brow; v.set(-20.5 + r * 1.75, 2.4 + r * (lip - 2.4 + m(0.35, 0.4)), -(e - 25 + r * 22.7)); eye.lerp(v, k); v.set(-18.6, lip + 1.65 + r * m(0, 0.15), -(e + 15)); look.lerp(v, k); fov += (m(32, 42) - fov) * k; dy *= 1 - k; if (won >= END) won++; }
     Object.assign(cam, { fov, sx, dy });
   }
   function lens() { const w = window.__moonView; if (w) { eye.set(...w.eye); look.set(...w.look); Object.assign(cam, { fov: w.fov, sx: 0, dy: 0 }); } // for close looks while testing
-    camera.position.copy(eye); camera.fov = cam.fov; camera.lookAt(look); camera.setViewOffset(1000 * aspect, 1000, cam.sx * aspect * 1.78, cam.dy, 1000 * aspect, 1000); }
+    camera.position.copy(eye); camera.fov = cam.fov; camera.lookAt(look); camera.setViewOffset(1000 * aspect, 1000, cam.sx * aspect, cam.dy, 1000 * aspect, 1000); }
 
   function draw() {
     if (!moon || !p || !cam) { renderer.render(scene, camera); return; } const h = W.hero; h.root.position.set(p.x, p.y, -p.s); h.root.rotation.y = Math.PI - p.yaw; const hx = p.x, hz = -p.s;
@@ -153,26 +159,27 @@ runDemo(meta, ({ canvas, opt, say, hud, sfx, reduced }) => {
     const sy = Math.sin(p.yaw), cy = Math.cos(p.yaw); U.uC.value.set(intro > 0 && intro < 90 ? p.x : p.x + Math.sin(cam.yaw) * 4, intro > 0 && intro < 90 ? -p.s : -p.s - Math.cos(cam.yaw) * 4); U.uLamp.value.set(p.x + sy * 0.25, p.y + 1.22, -p.s - cy * 0.25, p.lamp); U.uLampD.value.set(sy * 0.95, -0.27, -cy * 0.95).normalize(); W.beam.visible = p.lamp > 0.05; W.beam.position.set(p.x + sy * 0.32 + cy * 0.2, p.y + 1.2 - p.crouch * 0.2, -p.s - cy * 0.32 + sy * 0.2); W.beam.scale.setScalar(0.5 * p.lamp);
     SAMPLES.forEach((q, k) => { const c = W.ices[k], g = U.uGlow.value[k], d = Math.hypot(q.x - camera.position.x, q.s + camera.position.z), a = q.got ? clamp(1 - q.got / 26, 0, 1) : 1; c.root.visible = a > 0; if (q.got) { const e = ease(1 - a); c.root.position.set(q.x + (p.x - q.x) * e, c.y + (p.y + 1 - c.y) * e + Math.sin(e * 3.14) * 0.6, -(q.s + (p.s - q.s) * e)); } else c.root.position.set(q.x, c.y - d * d / 17374, -q.s); c.root.scale.setScalar(q.got ? Math.max(0.05, a * 0.8) : 1); c.glow.scale.setScalar((2.0 + Math.sin(t * 0.045 + k) * 0.25) * Math.max(1, d / 17)); g.set(c.root.position.x, c.root.position.y + 0.5, c.root.position.z, a * (0.85 + Math.sin(t * 0.045 + k) * 0.12) * smooth(62, 48, d)); }); localLight(p.lamp > 0.01 || U.uGlow.value.some(g => g.w > 0));
     const fl = floor(p.x, p.s, p.y); U.uFoot.value.set(p.x, cut(p.x, p.s) > 1 ? -99 : fl, -p.s, 0.42 + clamp((p.y - fl) * 0.06, 0, 0.2)); U.uPool.value = 1; const ds = Math.hypot(LANDER.x - camera.position.x, LANDER.s + camera.position.z); W.ship.position.y = W.shipY - ds * ds / 17374;
-    W.stones.update(p.x, p.s); W.bits.update(p.x, p.s); W.dust.draw(); shade(); renderer.toneMappingExposure = 1 - fade; renderer.render(scene, camera); if (sun.shadow.map) { U.uShadow.value = sun.shadow.map.depthTexture; }
+    W.walls.update(p.s); W.stones.update(p.x, p.s); W.bits.update(p.x, p.s); W.dust.draw(); shade(); renderer.toneMappingExposure = 1 - fade; renderer.render(scene, camera); if (sun.shadow.map) { U.uShadow.value = sun.shadow.map.depthTexture; }
     if (size.first) { const n = performance.now(), dt = n - size.last; size.last = n; if (dt < 200) { size.sum = (size.sum ?? 0) + dt; if (++size.n >= 45) { if (size.sum / size.n > 24 && size.cap > 0.75) { size.cap = Math.max(0.7, renderer.getPixelRatio() * 0.85); fit(); } size.n = size.sum = 0; } } else size.n = size.sum = 0; } else { size.first = 1; size.n = 0; size.last = performance.now(); }
   }
   function shade() { // the sun's camera moves in whole texels, so shadow edges do not crawl
     const cx = p.x, cs = p.s + (cam.title ? 4 : 5), y = cam.ground + 1.5, sh = sun.shadow, a = 34 / sh.mapSize.x, b = 16 / sh.mapSize.y; v.set(cx, y, -cs); const r = v.dot(right), q = v.dot(above); v.addScaledVector(right, Math.round(r / a) * a - r).addScaledVector(above, Math.round(q / b) * b - q); sun.target.position.copy(v); sun.position.copy(v).addScaledVector(L, 85); U.uShadowM.value = sh.matrix; }
 
   // ---- plays by itself ----
+  // A test can put a clumsy hand between this and the game (__moonHand): it is told 9 frames early and presses when it likes.
   // Uses the same two controls as a player. bot.late makes it press a few frames past a rim, now and then.
   function bot(i) {
-    if (!moon || !p || !cam || intro || (won && won < END)) return; if (won) { return; } const goal = next(), press = () => { i.pressed.jump = i.held.jump = true; }; let tx = clamp(pathX(p.s + 5), -40, 40), ts = p.s + 5; const grabs = opt['ledge-grab'], face = BENCH.faces.map((f, k) => f + swing(k, p.x)).find(f => f > p.s - 0.1), gapAhead = CRACKS.find(c => c.s + c.w > p.s);
+    if (!moon || !p || !cam || intro || won) return; const hand = window.__moonHand, ahead = hand ? 9 * p.vs : 0; const goal = next(), press = () => { i.pressed.jump = i.held.jump = true; }; let tx = clamp(pathX(p.s + 5), -40, 40), ts = p.s + 5; const grabs = opt['ledge-grab'], side = p.s > 112 ? [0, 1, 2].map(k => edge(k, p.x)).findIndex(f => f > p.s - 0.1) : -1, face = side < 0 ? 0 : edge(side, p.x), gapAhead = CRACKS.find(c => c.s + c.w > p.s);
     if (goal && Math.abs(goal.s - p.s) < 9 && p.on) { tx = goal.x; ts = goal.s; } if (goal && p.on && p.s > goal.s + 1) { tx = goal.x; ts = goal.s; } if (p.s > 66 && p.s < 88) tx = goal && goal.s < 70 && p.s < 69 ? goal.x : 0;
-    if (!grabs && face && p.s > 122) { const mid = (BENCH.step[0] + BENCH.step[1]) / 2; if (p.s > face - 5.2 && Math.abs(p.x - mid) > 0.7 && p.on) { ts = face - 4.4; } else ts = p.s + 4; tx = mid; if (Math.abs(p.x - mid) > 1.2) ts = Math.min(ts, face - 4.2); }
+    if (!grabs && face && p.s > 122) { const mid = BENCH.fans[side], foot = edge(side, mid) - 4.4; tx = mid; ts = Math.abs(p.x - mid) > 0.8 && p.on ? foot : p.s + 4; }
     let dx = tx - p.x, ds = ts - p.s, l = Math.hypot(dx, ds) || 1, go = 1; if (goal && Math.abs(goal.s - p.s) < 9 && l < 1) go = 0.6; if (l < 0.25) go = 0;
     if (p.hang) { dx = p.hang.gx; ds = p.hang.gs; l = 1; }
     else if (p.on) { const v = Math.hypot(p.vx, p.vs), small = gapAhead && gapAhead.w < 2;
-      if (gapAhead && gapAhead.s - p.s < gapAhead.w + 3 && p.s < gapAhead.s) { dx = clamp(-p.x * (small ? 1 : 0.2), -1, 1); ds = 4; l = Math.hypot(dx, ds); const edge = cut(p.x, p.s + 0.5) > 0.3; if (small) { if (cut(p.x, p.s + 0.75) > 0.3 && v > 0.05) { press(); bot.short = true; } } else if (!bot.late && edge && v > 0.04) { if (gapAhead.i % 2 && mode === 'play' && !(spots[gapAhead.i] > 0)) bot.late = 3; else { press(); bot.short = false; } } }
-      else if (face && p.s > 124 && face - p.s < (grabs ? 2.3 : 5.2) && face - p.s > 0) { const mid = (BENCH.step[0] + BENCH.step[1]) / 2; if (grabs) { if (v > 0.03 || face - p.s < 0.9) { press(); bot.short = false; } } else if (Math.abs(p.x - mid) < 0.9 && (face - p.s < 4.3)) { press(); bot.short = false; } } }
+      if (gapAhead && gapAhead.s - p.s < gapAhead.w + 3 && p.s < gapAhead.s) { dx = clamp(-p.x * (small ? 1 : 0.2), -1, 1); ds = 4; l = Math.hypot(dx, ds); const rim = cut(p.x, p.s + 0.5 + ahead) > 0.3; if (small) { if (cut(p.x, p.s + 0.75 + ahead) > 0.3 && v > 0.05) { press(); bot.short = true; } } else if (!bot.late && rim && v > 0.04) { if (!hand && gapAhead.i % 2 && mode === 'play' && !(spots[gapAhead.i] > 0)) bot.late = 3; else { press(); bot.short = false; } } }
+      else if (face && p.s > 124 && face - p.s - ahead < (grabs ? 2.3 : 1.7) && face - p.s > 0) { const mid = BENCH.fans[side]; if (grabs) { if (v > 0.03 || face - p.s < 0.9) { press(); bot.short = false; } } else if (Math.abs(p.x - mid) < 0.9) { press(); bot.short = false; } } }
     else { if (!p.jumped && bot.late && p.air + 1 >= bot.late) { press(); bot.short = false; bot.late = 0; } if (p.jumped && p.vy > 0) i.held.jump = !(bot.short && p.hold >= 3);
       const c = CRACKS.find(k => p.s > k.s - k.w - 2 && p.s < k.s + k.w + 3 && k.w > 2); if (c && p.jumped) { const n = CRACKS[c.i + 1], land = c.s + c.w + (n && n.w > 2 ? 2.0 : 2.4), y = moon.level(land), g = opt['variable-jump-height'] ? G * FAST_FALL : G, fall = p.vy > 0 ? p.vy / G + Math.sqrt(2 * Math.max(0, p.y + p.vy * p.vy / (2 * G) - y) / g) : (p.vy + Math.sqrt(Math.max(0, p.vy * p.vy + 2 * g * (p.y - y)))) / g, miss = land - (p.s + p.vs * fall); ds = clamp(miss * 1.2, -1, 1); dx = clamp((0 - p.x) * 0.15, -0.4, 0.4); l = 1; } }
-    const k = go / Math.max(1e-6, l > 1 || go === 0 ? l : 1), x = dx * k, s = ds * k, sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw); i.x = clamp(x * cy - s * sy, -1, 1); i.y = clamp(s * cy + x * sy, -1, 1);
+    const k = go / Math.max(1e-6, l > 1 || go === 0 ? l : 1), x = dx * k, s = ds * k, sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw); i.x = clamp(x * cy - s * sy, -1, 1); i.y = clamp(s * cy + x * sy, -1, 1); hand?.(i);
   }
   return { step, draw, reset, bot, resize(a, b) { aspect = a / b; size.w = a; size.h = b; fit(); }, state: () => p ? { ready: 1, t, x: p.x, y: p.y, s: p.s, vx: p.vx, vy: p.vy, vs: p.vs, on: +p.on, air: p.air, jumped: +p.jumped, cut: +p.cut, hang: p.hang ? 1 + +(p.hang.climb > 0) : 0, high: p.peak - p.high, sq: +p.sq.toFixed(3), samples: got, falls, time, won, intro, lamp: +p.lamp.toFixed(2), bonk: p.bonk, dust: W.dust.count, last: lastTech, yaw: cam?.yaw ?? 0, earth: +!heavens.late, ratio: renderer.getPixelRatio(), calls: renderer.info.render.calls, tris: renderer.info.render.triangles } : { ready: 0, calls: 0, tris: 0 }, _: { get cam() { return cam; }, get p() { return p; } } };
 });
